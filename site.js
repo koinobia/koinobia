@@ -6,8 +6,24 @@ window.KOINOBIA = {
   newsApi: { url: 'https://knzibzjnpkcpelwfqdvx.supabase.co', key: 'sb_publishable_zWrybkJVwpzQ04XnUoxnSA_keakooJI' },
   // 문의 받을 이메일 주소. 예: 'hello@example.com'. 비우면 문의 칸이 숨겨집니다.
   contactEmail: 'koinobia.admin@gmail.com',
-  // 후원 안내 페이지(/support/)의 [후원하기] 버튼 주소(https://로 시작). 비우면 '준비 중'으로 보입니다.
+  // 후원 안내 페이지(/support/)의 [후원하기] 버튼 주소(https://로 시작). 아래 donate를 채우면 거기서 바로 후원하니 비워 둬도 돼요.
+  // donate도 donateUrl도 비어 있으면 '준비 중'으로 보입니다.
   donateUrl: '',
+  // 후원 페이지(/support/)의 후원 방법. 채운 것만 화면에 나타나요. 자세한 켜는 순서는 README의 '후원 켜기'를 보세요.
+  //   portone: 카드 후원(한 번). 포트원(portone.io) 관리자 콘솔에서 복사한 두 값이에요(둘 다 공개되어도 되는 값).
+  //            storeId = 상점 아이디, channelKey = 결제 채널 키. 시험 채널 값을 넣으면 실제 돈이 빠져나가지 않는 시험 결제가 돼요.
+  //   monthly: 카드 후원(매달). 카드를 등록하는 '빌링키 채널 키'(billingChannelKey)와, 매달 결제를 맡는 서버 주소(endpoint)가 둘 다 있어야 켜져요.
+  //            서버는 아직 없어요(README '매달 후원' 참고). 비워 두면 '매달' 선택이 나타나지 않아요.
+  //   transfer: 결제 회사 계약 전에 쓸 수 있는 임시 방법. url = 토스 송금 링크(https://toss.me/...), account = 계좌 안내 글.
+  //   amounts: 금액 버튼(원). 비우면 10,000 · 30,000 · 50,000.
+  //   business: 결제를 받으려면 화면에 밝혀야 하는 사업자 정보. name을 채우면 후원 페이지 맨 아래에 나타나요.
+  donate: {
+    portone: { storeId: '', channelKey: '' },
+    monthly: { billingChannelKey: '', endpoint: '' },
+    transfer: { url: '', account: '' },
+    amounts: [10000, 30000, 50000],
+    business: { name: '', owner: '', regNo: '', address: '', phone: '' }
+  },
   // 개인정보 처리방침 주소(https://로 시작). 방침 글은 privacy/index.html에 있어요. 비우면 "개인정보 처리방침 · 준비 중"으로 보입니다.
   privacyUrl: 'https://koinobia.com/privacy/',
   // "기도와 말씀" 구역 아래에 한 번 보이는 작은 글. 비우면 숨겨집니다.
