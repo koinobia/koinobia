@@ -66,6 +66,7 @@
   if (foot) {
     var f = [C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 · 준비 중</span>'];
     if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
+    f.push('<a href="/books/">교재</a>');
     f.push('<a href="/support/">후원 안내</a>');
     foot.innerHTML = f.join('');
   }

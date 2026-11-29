@@ -24,6 +24,17 @@ window.KOINOBIA = {
     amounts: [10000, 30000, 50000],
     business: { name: '', owner: '', regNo: '', address: '', phone: '' }
   },
+  // 교재 페이지(/books/)의 교재 목록. 비워 두면 '첫 교재를 준비하고 있습니다'로 보여요. 한 권을 아래 모양으로 적어 더하면 그 교재 카드가 나타나요.
+  // 지금은 결제 없이 [구매 문의] 메일로 받아요. 사업자등록과 결제 연결이 끝나면 카드에 결제 단추를 더해요(docs는 README '교재 올리기').
+  //   id: 영문 소문자·숫자·하이픈. app: 'didako' 같은 앱 이름(카드 색). title / sub: 제목과 부제. desc: 소개 글(한두 문장).
+  //   points: 이 교재의 특징이나 목차 몇 줄(글자 배열). cover: 표지 사진 주소(/books/covers/이름.webp). 없으면 글자 표지가 나와요.
+  //   preview: 무료 미리보기 PDF 주소(https:// 또는 /books/files/이름.pdf). 없으면 미리보기 단추가 숨겨져요. 미리보기에는 몇 쪽만 담아요.
+  //   pdf, print: 그 형태가 준비되었으면 { price: 숫자(원) } 또는 { price: null }(가격은 곧 알려 드립니다). 준비 안 된 형태는 빼요.
+  //   status: 'soon'이면 '준비 중' 표시와 함께 문의 단추 대신 '소식 받기'가 나와요.
+  //   예) { id: 'didako-1', app: 'didako', title: '교재 이름', sub: '부제', desc: '소개 글', points: ['특징 1', '특징 2'],
+  //         cover: '/books/covers/didako-1.webp', preview: '/books/files/didako-1-preview.pdf', pdf: { price: 12000 }, print: { price: 18000 }, status: 'open' }
+  // 유료 PDF 원본은 이 저장소(공개)에 올리지 않아요. 미리보기에 쓰는 몇 쪽짜리 파일만 올려요.
+  books: [],
   // 개인정보 처리방침 주소(https://로 시작). 방침 글은 privacy/index.html에 있어요. 비우면 "개인정보 처리방침 · 준비 중"으로 보입니다.
   privacyUrl: 'https://koinobia.com/privacy/',
   // "기도와 말씀" 구역 아래에 한 번 보이는 작은 글. 비우면 숨겨집니다.

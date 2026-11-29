@@ -520,10 +520,10 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
   </div>
 </footer>
 
-<script src="site.js?v=20261129"></script>
+<script src="site.js?v=20261129b"></script>
 <script src="news.js?v=20261123b"></script>
 <script src="blog.js?v=20261127b"></script>
-<script src="tabs.js?v=20261124b"></script>
+<script src="tabs.js?v=20261129b"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
@@ -894,6 +894,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
   var f = [];
   f.push(C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 · 준비 중</span>');
   if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
+  f.push('<a href="/books/">교재</a>');
   f.push('<a href="/support/">후원 안내</a>');
   $('#foot').innerHTML = f.join('');
 
