@@ -97,10 +97,14 @@
 포트원 콘솔의 결제 내역과, 정산은 결제 회사 콘솔에서 봐요. 이 사이트에는 후원자 정보도 금액도 남지 않아요.
 
 ### 매달 후원(서버가 필요해요)
-카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 해요. 하지만 **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해야 해서**, 서버를 만들기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택이 보이지 않아요). 서버(예: Supabase 함수)는 이 저장소 밖(pray-for)에서 따로 만들고, 주소를 `monthly.endpoint`에 넣어요. 서버가 지켜야 할 약속:
-- `POST endpoint`, 본문 `{ "billingKey": "…", "amount": 30000, "issueId": "…" }`(JSON). 이 페이지가 카드를 등록한 직후에 보내요.
-- 서버는 빌링키로 첫 결제를 바로 하고 다음 달부터 매달 결제를 예약해요(포트원 REST API의 빌링키 결제·결제 예약). 성공하면 200, 실패하면 200이 아닌 값을 돌려줘요.
-- 금액은 서버에서도 다시 확인해요(1,000원 이상 1,000,000원 이하). 멈춤은 지금은 문의 메일로 받아 서버에서 빌링키를 지워요.
+카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 하고, **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해요.** 서버는 코이데 저장소(`kwjgl/pray-for`)의 `supabase/047_donation_monthly.sql`(표와 함수)과 `supabase/functions/donate-monthly`(Edge Function)이고, 켜는 순서는 그 저장소 `docs/setup.md` 50장이에요. 서버를 켜기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택과 "매달 후원 멈추기"가 보이지 않아요). 켜면 `monthly.endpoint`에 함수 주소(`https://프로젝트ref.supabase.co/functions/v1/donate-monthly`)와 `billingChannelKey`를 넣어요.
+
+서버와 이 페이지의 약속(JSON, `POST endpoint`):
+- 시작 `{ "action": "start", "billingKey": "…", "amount": 30000, "issueId": "…" }` → 서버가 카드를 확인하고 **첫 결제를 바로 하고** 성공하면 `{ "ok": true, "code": "XXXX-XXXX-XXXX" }`. 이 **후원 번호**를 페이지가 한 번 보여 줘요(서버에는 번호의 해시만 있어서 다시 알려 줄 수 없어요). 실패하면 `ok: false`와 한국어 `message`.
+- 멈추기 `{ "action": "cancel", "code": "XXXX-XXXX-XXXX" }` → `{ "ok": true }`. "매달 후원 멈추기"에서 후원하는 사람이 스스로 해요.
+- 서버는 이름·연락처를 받지 않고, 금액은 서버에서도 다시 확인해요(1,000원 이상 1,000,000원 이하). 매달 결제는 하루 한 번 서버가 해요(실패하면 3일 뒤 다시, 3번 실패하면 멈춤).
+- 후원 번호를 잃은 분은 문의로 알려 받아요. 포트원 결제 내역의 결제 번호(`koi-m-이름표-번호`)로 운영자가 줄을 찾아 멈춰요(setup.md 50장 11번).
+- 켜기 전에 이 사이트 `privacy/index.html`에 결제 처리(포트원·결제 회사)와 서버에 두는 항목(카드 등록 열쇠·금액·결제일·상태, 멈춘 뒤 13개월 보관)을 넣어요.
 
 ## GitHub Pages 켜기
 저장소 Settings → Pages → Deploy from a branch → `main` / `(root)` 로 저장하세요. 잠시 뒤 https://koinobia.com/ 에서 보여요(www도 같은 곳으로 와요). 예전 https://kwjgl.github.io/koinobia/ 주소는 GitHub이 새 주소로 넘겨 줘요.
