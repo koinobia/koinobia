@@ -23,3 +23,13 @@
 .biz { margin-top: 10px; color: var(--ink-2); font-size: .85rem; word-break: keep-all; }
 .prose a.btn-ghost { color: var(--ink); }
 .prose a.btn-ghost:hover { color: var(--accent); }
+.dn-note > * + * { margin-top: 8px; }
+.dn-note .dn-code-h, .dn-note .dn-code, .dn-note .dn-code-f { display: block; }
+.dn-note .dn-code-h { margin-top: 10px; color: var(--ink-2); font-size: .88rem; }
+.dn-note .dn-code { font-size: 1.35rem; letter-spacing: .08em; word-break: break-all; user-select: all; }
+.dn-note .dn-code-f { color: var(--ink-2); font-size: .92rem; }
+.dn-stop { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; background: var(--surface); }
+.dn-stop summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; list-style: none; }
+.dn-stop summary::-webkit-details-marker { display: none; }
+.dn-stop[open] { padding-bottom: 16px; }
+.dn-stop .dn-fine { margin-top: 0; }

@@ -4,7 +4,8 @@
 // ── 어떻게 돌아가나 ──
 //   카드 후원은 포트원(PortOne) 결제창을 써요. 결제창 스크립트는 [후원하기]를 눌렀을 때에만 불러와요(그냥 페이지를 열 때는 부르지 않아요).
 //   - 한 번 후원: 결제창에서 결제가 끝나면 이 페이지에서 감사 글을 보여 줘요. 돈이 들어온 기록은 포트원 관리자 콘솔에서 봐요.
-//   - 매달 후원: 결제창에서 카드를 등록하면(빌링키) 그 값을 monthly.endpoint(서버)로 보내요. 매달 결제는 서버가 맡아요.
+//   - 매달 후원: 결제창에서 카드를 등록하면(빌링키) 그 값을 monthly.endpoint(서버)로 보내요. 서버가 첫 결제를 하고 "후원 번호"를 돌려줘요.
+//     매달 결제는 서버가 맡아요. 후원하는 사람은 그 번호로 아래 "매달 후원 멈추기"에서 스스로 멈춰요. 서버 약속은 README '매달 후원'.
 //   - 휴대폰에서는 결제창이 다른 화면으로 갔다가 이 주소로 돌아와요. 돌아온 주소에 붙은 결과(?paymentId=…, ?billingKey=…, ?code=…)를 읽고 바로 지워요.
 //   카드 번호는 이 사이트가 받지도 저장하지도 않아요. 이름·연락처도 받지 않아요(결제창에서 결제 회사가 받아요).
 //   서버가 준 글은 모두 textContent로만 넣어요.
@@ -54,17 +55,55 @@
   }
   function clean() { try { history.replaceState(null, '', location.pathname); } catch (e) { /* 무시 */ } }
 
-  // 매달 후원: 등록한 카드(빌링키)를 서버로 보내 매달 결제를 맡겨요
+  // 후원 번호는 이때 한 번만 보여 줘요(서버에는 번호 자체가 남지 않아요). 적어 두거나 복사하게 해요
+  function codeNote(amount, code) {
+    note('ok', '매달 ' + won(amount) + ' 후원을 시작했습니다. 첫 결제가 되었습니다. 마음을 보태 주셔서 감사합니다.');
+    var n = document.getElementById('dnNote');
+    n.appendChild(el('span', 'dn-code-h', '후원 번호'));
+    var c = el('strong', 'dn-code', code); n.appendChild(c);
+    if (navigator.clipboard) {
+      var b = el('button', 'btn btn-ghost btn-sm', '복사'); b.type = 'button';
+      b.addEventListener('click', function () { navigator.clipboard.writeText(code).then(function () { b.textContent = '복사했습니다'; }); });
+      n.appendChild(b);
+    }
+    n.appendChild(el('span', 'dn-code-f', '이 번호는 다시 보여 드릴 수 없습니다. 후원을 멈추실 때 필요하니 꼭 적어 두세요.'));
+  }
+  function ask(body) {   // 서버로 보내고 {ok, status, j}를 돌려줘요. 서버에 못 닿으면 j는 비어 있어요
+    return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, status: r.status, j: j }; }); })
+      .catch(function () { return { ok: false, status: 0, j: {} }; });
+  }
+
+  // 매달 후원: 등록한 카드(빌링키)를 서버로 보내 첫 결제를 하고 매달 결제를 맡겨요
   function startMonthly(billingKey, amount, issueId) {
-    return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ billingKey: billingKey, amount: amount, issueId: issueId }) })
-      .then(function (r) { if (!r.ok) throw new Error('x'); })
-      .then(function () {
-        note('ok', '매달 ' + won(amount) + ' 후원을 시작했습니다. 마음을 보태 주셔서 감사합니다. 멈추고 싶으실 때는 문의로 알려 주세요.');
-      })
-      .catch(function () {
-        note('err', '카드는 등록되었지만 매달 후원을 시작하지 못했습니다. 문의로 알려 주시면 확인해 드리겠습니다.');
-      });
+    return ask({ action: 'start', billingKey: billingKey, amount: amount, issueId: issueId }).then(function (r) {
+      if (r.ok && r.j.code) { codeNote(amount, r.j.code); return; }
+      if (r.status === 500 && r.j.error === 'confirm') { note('err', r.j.message); return; }
+      note('err', '매달 후원을 시작하지 못했습니다. ' + (r.j.message ? '(' + r.j.message + ') ' : '') + '카드가 결제되었는지 확인이 필요하면 문의로 알려 주세요.');
+    });
+  }
+
+  // 매달 후원 멈추기: 후원 번호로
+  function renderStop() {
+    var box = el('details', 'dn-stop');
+    box.appendChild(el('summary', null, '매달 후원 멈추기'));
+    var p = el('p', 'dn-fine', '후원을 시작할 때 받으신 후원 번호(영문·숫자 12자)를 적어 주세요. 번호가 없으시면 문의로 알려 주세요.');
+    var row = el('div', 'dn-custom');
+    var label = el('label', null, '후원 번호'); label.setAttribute('for', 'dnStop');
+    var input = el('input'); input.id = 'dnStop'; input.type = 'text'; input.autocomplete = 'off'; input.maxLength = 20; input.placeholder = 'XXXX-XXXX-XXXX';
+    row.appendChild(label); row.appendChild(input);
+    var act = el('div', 'dn-act'); var go = el('button', 'btn btn-ghost btn-sm', '멈추기'); go.type = 'button'; act.appendChild(go);
+    go.addEventListener('click', function () {
+      var code = input.value.trim();
+      if (!code) { input.focus(); return; }
+      go.disabled = true;
+      ask({ action: 'cancel', code: code }).then(function (r) {
+        if (r.ok) { note('ok', '매달 후원을 멈췄습니다. 지금까지 함께해 주셔서 감사합니다.'); input.value = ''; box.open = false; }
+        else note('err', r.status === 400 && r.j.message ? r.j.message : '멈추지 못했습니다. 잠시 뒤 다시 시도하시거나 문의로 알려 주세요.');
+      }).then(function () { go.disabled = false; });
+    });
+    box.appendChild(p); box.appendChild(row); box.appendChild(act);
+    return box;
   }
 
   // 휴대폰 결제창에서 돌아왔을 때 결과를 읽어요
@@ -198,7 +237,10 @@
     if (canPay) {
       kids.push(el('p', null, '카드로 후원하실 수 있습니다. 금액을 고르고 후원하기를 눌러 주세요.'));
       kids.push(renderForm());
-      if (canMonthly) kids.push(el('p', 'dn-fine', '매달 후원은 등록한 카드로 매달 같은 금액이 결제됩니다. 멈추고 싶으실 때는 문의로 알려 주시면 바로 멈춥니다.'));
+      if (canMonthly) {
+        kids.push(el('p', 'dn-fine', '매달 후원은 등록한 카드로 매달 같은 날 같은 금액이 결제됩니다. 후원을 시작하면 후원 번호를 알려 드리며, 그 번호로 언제든 스스로 멈추실 수 있습니다.'));
+        kids.push(renderStop());
+      }
       var alt = renderTransfer(false); if (alt) kids.push(alt);
     } else if (D.transfer && ((D.transfer.url && /^https:\/\//i.test(D.transfer.url)) || D.transfer.account)) {
       kids.push(el('p', null, '아래 방법으로 후원하실 수 있습니다.'));
