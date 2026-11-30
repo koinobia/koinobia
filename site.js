@@ -34,7 +34,28 @@ window.KOINOBIA = {
   //   예) { id: 'didako-1', app: 'didako', title: '교재 이름', sub: '부제', desc: '소개 글', points: ['특징 1', '특징 2'],
   //         cover: '/books/covers/didako-1.webp', preview: '/books/files/didako-1-preview.pdf', pdf: { price: 12000 }, print: { price: 18000 }, status: 'open' }
   // 유료 PDF 원본은 이 저장소(공개)에 올리지 않아요. 미리보기에 쓰는 몇 쪽짜리 파일만 올려요.
-  books: [],
+  books: [
+    {
+      id: 'feasts', app: 'didako', title: '성경의 절기', sub: '레위기 23장의 절기를 그리스도 안에서 읽는 12과 소그룹 교재',
+      desc: '안식일과 유월절, 오순절, 속죄일, 초막절, 안식년과 희년까지 성경이 말하는 절기를 한 해의 순서대로 읽습니다. 각 절기가 그때 이스라엘에게 무엇이었는지를 본문과 그 시대 자료로 살펴본 뒤, 그리스도 안에서 어떻게 이루어졌는지를 봅니다. 절기를 다시 지키자는 책이 아니라, 그림자 너머의 실체를 배우는 책입니다.',
+      points: [
+        '한 해의 틀과 안식일에서 시작해 봄 절기, 가을 절기, 안식년과 희년, 부림절·봉헌절과 주의 날까지 열두 과',
+        '과마다 마음 열기, 말씀 관찰, 삶에 적용으로 이어지는 질문으로 소그룹에서 함께 나눕니다',
+        '성경 본문과 공개된 고대 자료의 출처를 각주로 밝혔습니다'
+      ],
+      cover: '/books/covers/feasts.webp', pdf: { price: null }, print: { price: null }, status: 'open'
+    },
+    {
+      id: 'jesus-walk', app: 'didako', title: '예수님과 함께 걷기', sub: '누가복음 열두 장면으로 드리는 가정예배 교재',
+      desc: '예수님이 걸으신 길에는 저마다의 사연을 품은 사람들이 있었습니다. 그물을 내려놓은 어부, 용서받은 여인, 길가에 쓰러진 사람, 집으로 돌아오는 아들까지. 이 책은 누가복음의 열두 장면을 따라 예수님이 사람들을 어떻게 만나시고, 사랑하시며, 변화시키시는지 살펴봅니다.',
+      points: [
+        '열두 과, 한 과에 15분에서 20분. 부모가 이끌고 아이도 함께 드립니다',
+        '찬송, 말씀, 이야기, 기도 네 걸음으로 이어지고, 과마다 본문과 교리문답이 하나의 고백으로 만납니다',
+        '과마다 오늘의 한 문장과, 이번 주 우리 집의 작은 실천이 있습니다'
+      ],
+      cover: '/books/covers/jesus-walk.webp', pdf: { price: null }, print: { price: null }, status: 'open'
+    }
+  ],
   // 개인정보 처리방침 주소(https://로 시작). 방침 글은 privacy/index.html에 있어요. 비우면 "개인정보 처리방침 · 준비 중"으로 보입니다.
   privacyUrl: 'https://koinobia.com/privacy/',
   // "기도와 말씀" 구역 아래에 한 번 보이는 작은 글. 비우면 숨겨집니다.
