@@ -118,6 +118,10 @@
     if (b.kind) main.appendChild(el('p', 'bk-kind', b.kind));
     main.appendChild(el('h1', 'bk-title', b.title));
     if (b.sub) main.appendChild(el('p', 'bk-sub', b.sub));
+    if (typeof b.pages === 'number' && b.pages > 0) {
+      var n = Array.isArray(b.toc) && b.toc.length ? ' · ' + b.toc.length + '과' : '';
+      main.appendChild(el('p', 'bk-spec', 'B5 판형 · 약 ' + b.pages + '쪽' + n));
+    }
     if (b.desc) main.appendChild(el('p', 'bk-desc', b.desc));
     if (Array.isArray(b.points) && b.points.length) {
       var ul = el('ul', 'bk-points');
@@ -130,6 +134,7 @@
       if (b.print) forms.appendChild(form('인쇄본', b.print));
       main.appendChild(forms);
     }
+    if (soon) main.appendChild(el('p', 'bk-soon-note', '교역자 감수를 마치는 대로 판매를 시작합니다. 소식은 문의로 먼저 받으실 수 있습니다.'));
     var act = el('div', 'row bk-act');
     if (okFile(b.preview)) {
       var pv = el('a', 'btn btn-ghost', '무료 미리보기');
@@ -155,11 +160,12 @@
       host.appendChild(sec);
     }
 
-    // 다른 교재: 목록에 둘 이상일 때만
-    var others = books.filter(function (x) { return x.id !== id; });
+    // 다른 교재: 같은 분류의 다른 책 가운데 네 권까지. 같은 분류가 없으면 다른 책 네 권
+    var same = books.filter(function (x) { return x.id !== id && x.kind && x.kind === b.kind; });
+    var others = (same.length ? same : books.filter(function (x) { return x.id !== id; })).slice(0, 4);
     if (others.length) {
       var more = el('section', 'bk-sec');
-      more.appendChild(el('p', 'eyebrow', '다른 교재'));
+      more.appendChild(el('p', 'eyebrow', same.length ? '같은 분류의 다른 교재' : '다른 교재'));
       var g = el('div', 'bk-grid');
       others.forEach(function (x) { g.appendChild(tile(x)); });
       more.appendChild(g);

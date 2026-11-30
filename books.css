@@ -60,3 +60,9 @@
 .bk-toc li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .bk-detail > .bk-sec:first-of-type { margin-top: clamp(28px, 5vw, 48px); }
 .bk-detail { padding-top: clamp(20px, 4vw, 36px); }
+
+.bk-spec { margin: .5em 0 0; color: var(--ink-2); font-size: .9rem; }
+.bk-soon-note { margin: 1em 0 0; color: var(--ink-2); font-size: .94rem; word-break: keep-all; }
+/* 목록 타일의 '준비 중' 표시는 표지 위 모서리에 얹어서, 책마다 제목 줄 높이가 같게 해요 */
+.bk-tile { position: relative; }
+.bk-tile-t .soon { position: absolute; top: 24px; left: 24px; margin: 0; background: var(--surface); }
