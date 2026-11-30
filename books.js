@@ -1,12 +1,16 @@
-// 교재 페이지(/books/)의 교재 카드와 문의 단추를 그려요.
-// 교재 목록은 site.js의 books에 있어요(적는 모양은 그 주석). 목록이 비어 있으면 HTML에 있는 '첫 교재 준비 중' 카드가 그대로 보여요.
-// 지금은 결제 없이 문의 메일로 받아요. 결제를 연결할 때는 카드의 단추 줄(.bk-act)에 결제 단추를 더해요.
+// 교재 페이지를 그려요. 두 곳에서 같이 써요.
+//  - 교재 목록(/books/): site.js의 books에서 표지와 제목만 있는 타일을 그려요. 분류(kind)가 둘 이상이면 분류별로 나눠요.
+//  - 교재 상세(/books/<id>/): <body data-book="<id>">인 페이지가 그 책의 소개·차례·구매 문의를 그려요.
+// 교재 목록이 비어 있으면 HTML에 있는 '첫 교재 준비 중' 카드가 그대로 보여요.
+// 지금은 결제 없이 문의 메일로 받아요. 결제를 연결할 때는 상세 페이지의 단추 줄(.bk-act)에 결제 단추를 더해요.
 // 서버가 준 글이 아니라 이 저장소의 설정이라도 모두 textContent로만 넣어요. 사진·파일 주소는 정해진 모양일 때만 써요.
 (function () {
   'use strict';
   var C = window.KOINOBIA || {};
   var mail = C.contactEmail || '';
-  var books = Array.isArray(C.books) ? C.books : [];
+  var books = Array.isArray(C.books) ? C.books.filter(function (b) {
+    return b && typeof b.title === 'string' && b.title && typeof b.id === 'string' && /^[a-z0-9-]+$/.test(b.id);
+  }) : [];
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -20,17 +24,68 @@
   function mailto(subject, body) {
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   }
+  function cover(b, cls) {
+    var c = el('div', cls);
+    if (okCover(b.cover)) {
+      var img = el('img');
+      img.src = b.cover; img.alt = b.title + ' 표지'; img.loading = 'lazy';
+      c.appendChild(img);
+    } else {
+      c.classList.add('bk-cover-text');
+      c.appendChild(el('span', null, b.title));
+    }
+    return c;
+  }
 
   // 문의 단추(data-contact): contactEmail이 비어 있으면 숨겨요
   document.querySelectorAll('[data-contact]').forEach(function (a) {
     if (mail) a.href = mailto('교재 문의'); else a.hidden = true;
   });
 
-  if (!books.length) return;
-  var list = document.getElementById('bookList');
-  var empty = document.getElementById('bookEmpty');
-  if (!list) return;
+  var detailId = document.body.getAttribute('data-book');
+  if (detailId) drawDetail(detailId); else drawList();
 
+  // ---- 목록 ----
+  function tile(b) {
+    var a = el('a', 'card bk-tile' + (b.app === 'didako' ? ' bk-didako' : ''));
+    a.href = '/books/' + b.id + '/';
+    a.appendChild(cover(b, 'bk-cover'));
+    var t = el('div', 'bk-tile-t');
+    if (b.status === 'soon') t.appendChild(el('span', 'soon', '준비 중'));
+    t.appendChild(el('h3', 'bk-tile-title', b.title));
+    if (b.sub) t.appendChild(el('p', 'bk-tile-sub', b.sub));
+    a.appendChild(t);
+    return a;
+  }
+  function drawList() {
+    if (!books.length) return;
+    var list = document.getElementById('bookList');
+    var empty = document.getElementById('bookEmpty');
+    if (!list) return;
+    var kinds = [];
+    books.forEach(function (b) {
+      var k = typeof b.kind === 'string' ? b.kind : '';
+      if (kinds.indexOf(k) < 0) kinds.push(k);
+    });
+    var grouped = kinds.filter(Boolean).length > 1;
+    if (!grouped) {
+      var g = el('div', 'bk-grid');
+      books.forEach(function (b) { g.appendChild(tile(b)); });
+      list.appendChild(g);
+    } else {
+      kinds.forEach(function (k) {
+        var sec = el('div', 'bk-group');
+        sec.appendChild(el('h3', 'bk-group-t', k || '그 밖의 교재'));
+        var g = el('div', 'bk-grid');
+        books.forEach(function (b) { if ((b.kind || '') === k) g.appendChild(tile(b)); });
+        sec.appendChild(g);
+        list.appendChild(sec);
+      });
+    }
+    if (empty) empty.hidden = true;
+  }
+
+  // ---- 상세 ----
   function form(label, spec) {
     var p = el('p', 'bk-form');
     p.appendChild(el('b', null, label));
@@ -38,28 +93,30 @@
     p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : '가격은 곧 알려 드립니다'));
     return p;
   }
-
-  var drawn = 0;
-  books.forEach(function (b) {
-    if (!b || typeof b.title !== 'string' || !b.title) return;
+  function drawDetail(id) {
+    var host = document.getElementById('bookDetail');
+    if (!host) return;
+    var b = books.filter(function (x) { return x.id === id; })[0];
+    if (!b) {
+      var none = el('article', 'card bk-empty');
+      none.appendChild(el('h3', null, '이 교재를 찾지 못했습니다'));
+      var np = el('p', null, '주소가 바뀌었거나 아직 열리지 않은 교재입니다. ');
+      var back = el('a', null, '교재 목록으로 돌아가기');
+      back.href = '/books/';
+      np.appendChild(back);
+      none.appendChild(np);
+      host.appendChild(none);
+      return;
+    }
+    document.title = b.title + ' · 교재 · 코이노비아';
     var soon = b.status === 'soon';
     var card = el('article', 'card bk' + (b.app === 'didako' ? ' bk-didako' : ''));
-    if (b.id && /^[a-z0-9-]+$/.test(b.id)) card.id = b.id;
-
-    var cover = el('div', 'bk-cover');
-    if (okCover(b.cover)) {
-      var img = el('img');
-      img.src = b.cover; img.alt = b.title + ' 표지'; img.loading = 'lazy';
-      cover.appendChild(img);
-    } else {
-      cover.classList.add('bk-cover-text');
-      cover.appendChild(el('span', null, b.title));
-    }
-    card.appendChild(cover);
+    card.appendChild(cover(b, 'bk-cover'));
 
     var main = el('div', 'bk-main');
     if (soon) main.appendChild(el('span', 'soon', '준비 중'));
-    main.appendChild(el('h3', 'bk-title', b.title));
+    if (b.kind) main.appendChild(el('p', 'bk-kind', b.kind));
+    main.appendChild(el('h1', 'bk-title', b.title));
     if (b.sub) main.appendChild(el('p', 'bk-sub', b.sub));
     if (b.desc) main.appendChild(el('p', 'bk-desc', b.desc));
     if (Array.isArray(b.points) && b.points.length) {
@@ -73,7 +130,6 @@
       if (b.print) forms.appendChild(form('인쇄본', b.print));
       main.appendChild(forms);
     }
-
     var act = el('div', 'row bk-act');
     if (okFile(b.preview)) {
       var pv = el('a', 'btn btn-ghost', '무료 미리보기');
@@ -88,8 +144,26 @@
     }
     main.appendChild(act);
     card.appendChild(main);
-    list.appendChild(card);
-    drawn++;
-  });
-  if (drawn && empty) empty.hidden = true;
+    host.appendChild(card);
+
+    if (Array.isArray(b.toc) && b.toc.length) {
+      var sec = el('section', 'bk-sec');
+      sec.appendChild(el('p', 'eyebrow', '차례'));
+      var ol = el('ol', 'bk-toc');
+      b.toc.forEach(function (t) { if (typeof t === 'string' && t) ol.appendChild(el('li', null, t)); });
+      sec.appendChild(ol);
+      host.appendChild(sec);
+    }
+
+    // 다른 교재: 목록에 둘 이상일 때만
+    var others = books.filter(function (x) { return x.id !== id; });
+    if (others.length) {
+      var more = el('section', 'bk-sec');
+      more.appendChild(el('p', 'eyebrow', '다른 교재'));
+      var g = el('div', 'bk-grid');
+      others.forEach(function (x) { g.appendChild(tile(x)); });
+      more.appendChild(g);
+      host.appendChild(more);
+    }
+  }
 })();
