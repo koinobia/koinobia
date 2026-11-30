@@ -35,3 +35,28 @@
 .bk-forms .card p { margin-top: .6em; color: var(--ink-2); word-break: keep-all; }
 .bk-forms .card ul { margin: .9em 0 0; padding-left: 1.2em; word-break: keep-all; }
 .bk-forms .card li + li { margin-top: .35em; }
+
+/* 교재 목록: 표지와 제목만 있는 타일. 휴대폰은 두 줄, 넓은 화면은 네 줄 */
+.bk-group + .bk-group { margin-top: clamp(28px, 5vw, 44px); }
+.bk-group-t { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; line-height: 1.35; margin: 0 0 14px; word-break: keep-all; }
+.bk-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .bk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 960px) { .bk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bk-tile { display: flex; flex-direction: column; gap: 12px; padding: 14px; margin-top: 0; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.bk-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.bk-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bk-tile .bk-cover { width: 100%; box-shadow: none; }
+.bk-tile-t .soon { margin-bottom: .5em; }
+.bk-tile-title { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; line-height: 1.4; margin: 0; word-break: keep-all; }
+.bk-tile-sub { margin: .3em 0 0; color: var(--ink-2); font-size: .9rem; line-height: 1.5; word-break: keep-all; }
+
+/* 교재 상세: 목록으로 가는 줄, 분류, 차례 */
+.bk-back { display: inline-block; margin-bottom: 18px; color: var(--ink-2); text-decoration: none; font-size: .94rem; }
+.bk-back:hover { color: var(--accent); }
+.bk-kind { margin: 0 0 .4em; color: var(--accent); font-weight: 600; font-size: .9rem; }
+.bk-title { margin: 0; }
+.bk-toc { margin: .8em 0 0; padding-left: 1.6em; max-width: 780px; word-break: keep-all; }
+.bk-toc li { padding: .35em 0; border-bottom: 1px solid var(--line); }
+.bk-toc li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bk-detail > .bk-sec:first-of-type { margin-top: clamp(28px, 5vw, 48px); }
+.bk-detail { padding-top: clamp(20px, 4vw, 36px); }
