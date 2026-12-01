@@ -523,7 +523,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
 <script src="site.js?v=20261130d"></script>
 <script src="news.js?v=20261130"></script>
 <script src="blog.js?v=20261127b"></script>
-<script src="tabs.js?v=20261129b"></script>
+<script src="tabs.js?v=20261201"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
@@ -896,6 +896,8 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
   if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
   f.push('<a href="/books/">교재</a>');
   f.push('<a href="/support/">후원 안내</a>');
+  f.push('<a href="/terms/">이용약관</a>');
+  f.push('<a href="/credits/">출처</a>');
   $('#foot').innerHTML = f.join('');
 
   /* ───── 스크롤 등장: 첫 화면 아래에 있는 것만 숨겼다가 보일 때 올라와요 ───── */
