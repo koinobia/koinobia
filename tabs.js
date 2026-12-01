@@ -1,4 +1,6 @@
-// 코이노비아 탭 ─ 다섯 페이지(홈·이야기·앱·교회·소식)가 같이 쓰는 위쪽 메뉴와 아래쪽 탭 막대예요.
+// 코이노비아 탭 ─ 네 곳(홈·앱·공방·소식)이 같이 쓰는 위쪽 메뉴와 아래쪽 탭 막대예요.
+// 교회 페이지(/church/)는 '앱' 탭 안에 있어요(앱 페이지 위의 두 칸으로 오가요). 이야기(/about/)는 탭이 아니라 바닥글 링크예요.
+// 공방은 교재가 먼저 들어가 있고(/books/), 문구 같은 다른 상품이 생기면 같은 탭 안에 칸을 더해요.
 // 휴대폰에서는 화면 아래에 탭 막대가, PC(넓은 화면)에서는 위쪽 띠에 메뉴 글자가 보여요(코이데·디다코와 같은 방식).
 // 탭을 더하거나 이름을 바꾸려면 아래 TABS만 고치면 돼요: [구분 이름, 보이는 이름, 주소, 그림, 새 표시(true면 작은 '새' 배지)]
 // 새 표시는 새 탭을 연 뒤 한동안만 달고, 그다음엔 true를 지워요
@@ -6,9 +8,8 @@
 (function () {
   var TABS = [
     ['home', '홈', '/', '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/>'],
-    ['about', '이야기', '/about/', '<path d="M12 6.5c-2.2-1.6-5-1.9-8-1.1V18c3-.8 5.8-.5 8 1 2.2-1.5 5-1.8 8-1V5.4c-3-.8-5.8-.5-8 1.1zM12 6.5V19"/>'],
     ['apps', '앱', '/apps/', '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'],
-    ['church', '교회', '/church/', '<path d="M12 3v4M10 5h4"/><path d="M6 20V11l6-4 6 4v9z"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/>'],
+    ['books', '공방', '/books/', '<path d="M12 6.5c-2.2-1.6-5-1.9-8-1.1V18c3-.8 5.8-.5 8 1 2.2-1.5 5-1.8 8-1V5.4c-3-.8-5.8-.5-8 1.1zM12 6.5V19"/>'],
     ['news', '소식', '/news/', '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>']
   ];
   var cur = document.body.getAttribute('data-tab');
@@ -56,6 +57,16 @@
     document.body.appendChild(defs);
   }
 
+  // 바닥글 링크(두 줄). 홈(index.html)도 이 함수로 같은 링크를 그려요.
+  // 첫 줄은 소개와 안내, 둘째 줄은 규정이에요. 링크를 더하거나 빼려면 여기만 고쳐요
+  window.KOINOBIA_FOOT = function () {
+    var a = ['<a href="/about/">코이노비아 이야기</a>', '<a href="/support/">후원 안내</a>'];
+    if (C.contactEmail) a.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
+    var b = [C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 준비 중</span>',
+      '<a href="/terms/">이용약관</a>', '<a href="/credits/">출처</a>'];
+    return '<span class="foot-row">' + a.join('') + '</span><span class="foot-row legal">' + b.join('') + '</span>';
+  };
+
   // 아래부터는 홈이 아닌 페이지(이야기·앱·소식)에서만 해요. 홈(index.html)은 자기 코드로 같은 일을 해요
   if (cur === 'home') return;
   var brand = document.getElementById('brand');
@@ -63,13 +74,5 @@
   var fb = document.getElementById('footBrand');
   if (fb) fb.innerHTML = '<span class="foot-mark">' + LOGO + WORDMARK + '</span> <span class="foot-tag">코이노비아 · 공동체로 존재하는 그리스도인의 삶</span>';
   var foot = document.getElementById('foot');
-  if (foot) {
-    var f = [C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 · 준비 중</span>'];
-    if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
-    f.push('<a href="/books/">교재</a>');
-    f.push('<a href="/support/">후원 안내</a>');
-    f.push('<a href="/terms/">이용약관</a>');
-    f.push('<a href="/credits/">출처</a>');
-    foot.innerHTML = f.join('');
-  }
+  if (foot) foot.innerHTML = window.KOINOBIA_FOOT();
 })();
