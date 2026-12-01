@@ -38,6 +38,7 @@
 ## 소식 올리기
 **소식 글은 모두 운영자 사이트(admin.koinobia.com) '소식' 메뉴에서 쓰고, 고치고, 지워요.** 글은 서버(Supabase)에 저장되고 `blog.js`가 읽어 와 보여 줘요. `news.js`는 2026-11-30부터 일부러 비워 둔 파일이에요. 거기에 글이 남아 있으면 운영자 사이트에서 지운 글이 다시 나타나기 때문이에요(옛 글 사본은 git 기록에 있어요). 서버에 못 닿으면 마지막으로 받아 둔 글(브라우저에 기억)만 보이고, 처음 방문이면 소식이 비어 보여요.
 - 개발 노트에 사진을 붙이려면 `images: [['/screens/notes/사진.jpg', '사진 설명']]`처럼 적어요. 노트용 사진은 `screens/notes/`에 있고, 앱 화면이 바뀌면 `node tools/make-note-screens.js`로 다시 찍어요. GitHub 웹에서 연필(✏️) 버튼으로 고치고 저장(Commit)하면 1~2분 뒤 사이트에 보여요.
+- 서버로 옮긴 글(2026-11-30 이후)에는 운영자 사이트에서 사진을 바꾸는 칸이 아직 없어서, 글의 사진 칸(`images`)은 서버 SQL로만 바꿔요. 2026-12-01에 더한 사진 8장(`didako-books-*`, `admin-*`, `didako-vine`, `didako-meditate`, `didako-walk-list`)은 `node tools/make-note-screens-2.js 디다코주소 운영자주소 대문주소`로 다시 찍어요(운영자 화면은 `?demo` 가짜 데이터).
 
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
