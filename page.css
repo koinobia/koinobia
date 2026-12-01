@@ -137,14 +137,23 @@ img { max-width: 100%; display: block; }
 .foot-mark svg.wm { height: 15px; }
 .foot-tag { word-break: keep-all; }
 .foot-brand b { font-family: var(--f-display); color: var(--ink); font-size: 1rem; font-weight: 700; }
-.foot-links { display: flex; flex-wrap: wrap; gap: .3em 1.4em; }
+.foot-links { display: flex; flex-direction: column; gap: .5em; }
+.foot-row { display: flex; flex-wrap: wrap; gap: .3em 1.4em; }
 .foot a { color: var(--accent); }
+.foot-row.legal a, .foot-row.legal span { color: var(--ink-2); }
+@media (min-width: 720px) { .foot-row { justify-content: flex-end; } }
 
 /* 소식: 종류 고르기 단추, 노트 펼쳐 읽기 */
 /* 코이데의 고르기 단추(seg2)와 같은 모양 */
 .chips { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; margin-top: 1.4em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
 .chips button { font: inherit; font-size: .9rem; font-weight: 500; min-height: 38px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
 .chips button:hover { color: var(--ink); }
+/* 앱 탭 안의 두 칸(세 앱 화면 | 교회와 함께 쓰기): 링크로 된 같은 모양 */
+.chips a { display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 500; min-height: 38px; padding: 0 18px; border-radius: 9px; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.chips a:hover { color: var(--ink); }
+.chips a[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px var(--shadow); }
+.chips.subnav { margin: clamp(16px, 3vw, 24px) 0 0; }
+.subnav + .head { padding-top: clamp(20px, 4vw, 36px); }
 .chips button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px var(--shadow); }
 details.news-item summary { list-style: none; cursor: pointer; }
 details.news-item summary::-webkit-details-marker { display: none; }

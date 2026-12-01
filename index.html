@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="tabs.css?v=20261123b">
+<link rel="stylesheet" href="tabs.css?v=20261201b">
 <style>
 /* 코이노비아 색: 흰 바탕 + 먹색 포인트. 세 앱의 색(--c0 코이데·--c1 디다코·--c2 텔리오)은 매듭 고리와 앱 카드에 써요 */
 :root {
@@ -349,7 +349,10 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
 .foot-brand { flex-wrap: wrap; min-width: 0; max-width: 100%; }
 .foot-tag { word-break: keep-all; }
 .foot-brand b { font-family: var(--f-display); color: var(--ink); font-size: 1rem; font-weight: 700; }
-.foot-links { display: flex; flex-wrap: wrap; gap: .3em 1.4em; }
+.foot-links { display: flex; flex-direction: column; gap: .5em; }
+.foot-row { display: flex; flex-wrap: wrap; gap: .3em 1.4em; }
+.foot-row.legal a, .foot-row.legal span { color: var(--ink-2); }
+@media (min-width: 720px) { .foot-row { justify-content: flex-end; } }
 .foot a { color: var(--accent); }
 
 /* ───── 스크롤 등장: 첫 화면 아래 것만 JS가 숨겼다가 보여 줘요 ───── */
@@ -523,7 +526,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
 <script src="site.js?v=20261130d"></script>
 <script src="news.js?v=20261130"></script>
 <script src="blog.js?v=20261127b"></script>
-<script src="tabs.js?v=20261201"></script>
+<script src="tabs.js?v=20261201b"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
@@ -891,14 +894,7 @@ h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(3rem, 8vw
   })();
 
   /* ───── 아래쪽 안내: 채워진 것만 보인다 ───── */
-  var f = [];
-  f.push(C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 · 준비 중</span>');
-  if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
-  f.push('<a href="/books/">교재</a>');
-  f.push('<a href="/support/">후원 안내</a>');
-  f.push('<a href="/terms/">이용약관</a>');
-  f.push('<a href="/credits/">출처</a>');
-  $('#foot').innerHTML = f.join('');
+  $('#foot').innerHTML = window.KOINOBIA_FOOT();   // 링크 목록은 tabs.js의 KOINOBIA_FOOT 한 곳에서 관리해요
 
   /* ───── 스크롤 등장: 첫 화면 아래에 있는 것만 숨겼다가 보일 때 올라와요 ───── */
   if (!reduce && 'IntersectionObserver' in window) {
