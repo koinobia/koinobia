@@ -2,7 +2,7 @@
 //  - 교재 목록(/books/): site.js의 books에서 표지와 제목만 있는 타일을 그려요. 분류(kind)가 둘 이상이면 분류별로 나눠요.
 //  - 교재 상세(/books/<id>/): <body data-book="<id>">인 페이지가 그 책의 소개·차례·구매 문의를 그려요.
 // 교재 목록이 비어 있으면 HTML에 있는 '첫 교재 준비 중' 카드가 그대로 보여요.
-// 지금은 결제 없이 문의 메일로 받아요. 결제를 연결할 때는 상세 페이지의 단추 줄(.bk-act)에 결제 단추를 더해요.
+// 이 사이트에는 결제·주문 장치가 없어요. 종이책은 주문형 출판 서비스에서 주문하도록 준비 중이라, 책마다 buy(주문 주소)가 있으면 [종이책 주문하기]를, 없으면 문의 메일 단추를 보여 줘요.
 // 서버가 준 글이 아니라 이 저장소의 설정이라도 모두 textContent로만 넣어요. 사진·파일 주소는 정해진 모양일 때만 써요.
 (function () {
   'use strict';
@@ -20,6 +20,7 @@
   }
   function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
   function okCover(u) { return typeof u === 'string' && /^(\/books\/covers\/[\w.-]+|https:\/\/[^\s"'<>]+)$/.test(u); }
+  function okBuy(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u); }
   function okFile(u) { return typeof u === 'string' && /^(\/books\/files\/[\w.-]+|https:\/\/[^\s"'<>]+)$/.test(u); }
   function mailto(subject, body) {
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
@@ -90,7 +91,7 @@
     var p = el('p', 'bk-form');
     p.appendChild(el('b', null, label));
     p.appendChild(document.createTextNode(' '));
-    p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : '가격은 곧 알려 드립니다'));
+    p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : '주문 방법과 가격은 곧 알려 드립니다'));
     return p;
   }
   function drawDetail(id) {
@@ -128,10 +129,9 @@
       b.points.forEach(function (t) { if (typeof t === 'string' && t) ul.appendChild(el('li', null, t)); });
       main.appendChild(ul);
     }
-    if (!soon && (b.pdf || b.print)) {
+    if (!soon && b.print) {
       var forms = el('div', 'bk-forms-row');
-      if (b.pdf) forms.appendChild(form('PDF', b.pdf));
-      if (b.print) forms.appendChild(form('인쇄본', b.print));
+      forms.appendChild(form('종이책', b.print));
       main.appendChild(forms);
     }
     if (soon) main.appendChild(el('p', 'bk-soon-note', '교역자 감수를 마치는 대로 판매를 시작합니다. 소식은 문의로 먼저 받으실 수 있습니다.'));
@@ -141,10 +141,16 @@
       pv.href = b.preview; pv.target = '_blank'; pv.rel = 'noopener';
       act.appendChild(pv);
     }
+    var canBuy = !soon && okBuy(b.buy);
+    if (canBuy) {
+      var buy = el('a', 'btn', '종이책 주문하기');
+      buy.href = b.buy; buy.target = '_blank'; buy.rel = 'noopener';
+      act.appendChild(buy);
+    }
     if (mail) {
-      var ask = el('a', soon ? 'btn btn-ghost' : 'btn', soon ? '소식 받기 문의' : '구매 문의');
-      ask.href = mailto((soon ? '교재 소식 문의: ' : '교재 구매 문의: ') + b.title,
-        soon ? '' : '교재: ' + b.title + '\n원하시는 모양(PDF / 인쇄본):\n권수:\n');
+      var ask = el('a', canBuy ? 'btn btn-ghost' : (soon ? 'btn btn-ghost' : 'btn'), soon ? '소식 받기 문의' : (canBuy ? '문의하기' : '종이책 소식 문의'));
+      ask.href = mailto((soon ? '교재 소식 문의: ' : '교재 문의: ') + b.title,
+        soon ? '' : '교재: ' + b.title + '\n문의하실 내용(필요한 권수 등):\n');
       act.appendChild(ask);
     }
     main.appendChild(act);
