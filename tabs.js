@@ -68,6 +68,8 @@
     if (C.contactEmail) f.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
     f.push('<a href="/books/">교재</a>');
     f.push('<a href="/support/">후원 안내</a>');
+    f.push('<a href="/terms/">이용약관</a>');
+    f.push('<a href="/credits/">출처</a>');
     foot.innerHTML = f.join('');
   }
 })();
