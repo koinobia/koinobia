@@ -121,7 +121,7 @@
     if (b.sub) main.appendChild(el('p', 'bk-sub', b.sub));
     if (typeof b.pages === 'number' && b.pages > 0) {
       var n = Array.isArray(b.toc) && b.toc.length ? ' · ' + b.toc.length + '과' : '';
-      main.appendChild(el('p', 'bk-spec', 'B5 판형 · 약 ' + b.pages + '쪽' + n));
+      main.appendChild(el('p', 'bk-spec', '크라운판 · 약 ' + b.pages + '쪽' + n));
     }
     if (b.desc) main.appendChild(el('p', 'bk-desc', b.desc));
     if (Array.isArray(b.points) && b.points.length) {
