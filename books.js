@@ -1,5 +1,5 @@
 // 교재 페이지를 그려요. 두 곳에서 같이 써요.
-//  - 교재 목록(/books/): site.js의 books에서 표지와 제목만 있는 타일을 그려요. 분류(kind)가 둘 이상이면 분류별로 나눠요.
+//  - 교재 목록(/books/): site.js의 books에서 표지와 제목만 있는 타일을 그려요. 책이 있는 구역(bookShelves)이 둘 이상이면 큰 구역으로 나누고, 구역 안에서는 분류(kind)가 둘 이상일 때 분류별로 나눠요.
 //  - 교재 상세(/books/<id>/): <body data-book="<id>">인 페이지가 그 책의 소개·차례·구매 문의를 그려요.
 // 교재 목록이 비어 있으면 HTML에 있는 '첫 교재 준비 중' 카드가 그대로 보여요.
 // 이 사이트에는 결제·주문 장치가 없어요. 종이책은 주문형 출판 서비스에서 주문하도록 준비 중이라, 책마다 buy(주문 주소)가 있으면 [종이책 주문하기]를, 없으면 문의 메일 단추를 보여 줘요.
@@ -58,28 +58,67 @@
     a.appendChild(t);
     return a;
   }
+  // 같은 분류(kind)끼리 묶어 그려요. 분류가 둘 미만이면 묶지 않고 한 줄 격자로 그려요.
+  function drawKinds(host, list) {
+    var kinds = [];
+    list.forEach(function (b) {
+      var k = typeof b.kind === 'string' ? b.kind : '';
+      if (kinds.indexOf(k) < 0) kinds.push(k);
+    });
+    if (kinds.filter(Boolean).length < 2) {
+      var g = el('div', 'bk-grid');
+      list.forEach(function (b) { g.appendChild(tile(b)); });
+      host.appendChild(g);
+      return;
+    }
+    kinds.forEach(function (k) {
+      var sec = el('div', 'bk-group');
+      sec.appendChild(el('h3', 'bk-group-t', k || '그 밖의 교재'));
+      var g = el('div', 'bk-grid');
+      list.forEach(function (b) { if ((b.kind || '') === k) g.appendChild(tile(b)); });
+      sec.appendChild(g);
+      host.appendChild(sec);
+    });
+  }
+  // 큰 구역(site.js의 bookShelves). shelf를 안 적었거나 모르는 이름이면 첫 구역에 넣어요.
+  // (아래 drawList가 파일 위쪽에서 바로 불리기 때문에, 구역 목록은 함수 안에서 만들어요)
+  function shelfList() {
+    return Array.isArray(C.bookShelves) ? C.bookShelves.filter(function (s) {
+      return s && typeof s.name === 'string' && s.name;
+    }) : [];
+  }
+  function shelfOf(shelves, b) {
+    for (var i = 0; i < shelves.length; i++) if (shelves[i].name === b.shelf) return i;
+    return 0;
+  }
   function drawList() {
     if (!books.length) return;
     var list = document.getElementById('bookList');
     var empty = document.getElementById('bookEmpty');
     if (!list) return;
-    var kinds = [];
-    books.forEach(function (b) {
-      var k = typeof b.kind === 'string' ? b.kind : '';
-      if (kinds.indexOf(k) < 0) kinds.push(k);
-    });
-    var grouped = kinds.filter(Boolean).length > 1;
-    if (!grouped) {
-      var g = el('div', 'bk-grid');
-      books.forEach(function (b) { g.appendChild(tile(b)); });
-      list.appendChild(g);
+    var shelves = shelfList();
+    var parts = shelves.map(function () { return []; });
+    if (shelves.length) books.forEach(function (b) { parts[shelfOf(shelves, b)].push(b); });
+    var used = parts.filter(function (p) { return p.length; }).length;
+    if (used < 2) {
+      drawKinds(list, books);
     } else {
-      kinds.forEach(function (k) {
-        var sec = el('div', 'bk-group');
-        sec.appendChild(el('h3', 'bk-group-t', k || '그 밖의 교재'));
-        var g = el('div', 'bk-grid');
-        books.forEach(function (b) { if ((b.kind || '') === k) g.appendChild(tile(b)); });
-        sec.appendChild(g);
+      var nav = el('nav', 'bk-jump');
+      nav.setAttribute('aria-label', '구역 바로가기');
+      shelves.forEach(function (s, i) {
+        if (!parts[i].length) return;
+        var a = el('a', null, s.name);
+        a.href = '#shelf-' + i;
+        nav.appendChild(a);
+      });
+      list.appendChild(nav);
+      shelves.forEach(function (s, i) {
+        if (!parts[i].length) return;
+        var sec = el('section', 'bk-shelf');
+        sec.id = 'shelf-' + i;
+        sec.appendChild(el('h2', 'h2', s.name));
+        if (typeof s.desc === 'string' && s.desc) sec.appendChild(el('p', 'bk-shelf-d', s.desc));
+        drawKinds(sec, parts[i]);
         list.appendChild(sec);
       });
     }
