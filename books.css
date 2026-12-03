@@ -66,3 +66,13 @@
 /* 목록 타일의 '준비 중' 표시는 표지 위 모서리에 얹어서, 책마다 제목 줄 높이가 같게 해요 */
 .bk-tile { position: relative; }
 .bk-tile-t .soon { position: absolute; top: 24px; left: 24px; margin: 0; background: var(--surface); }
+
+/* 공방 목록의 큰 구역(성경공부 교재 / 교육 연구): 맨 위 바로가기와 구역 제목·설명 */
+.bk-list:has(.bk-shelf) { gap: 0; }
+.bk-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 4vw, 32px); }
+.bk-jump a { padding: .45em 1em; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: .94rem; }
+.bk-jump a:hover { border-color: var(--accent); }
+.bk-jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bk-shelf { scroll-margin-top: 72px; }
+.bk-shelf + .bk-shelf { margin-top: clamp(44px, 8vw, 80px); padding-top: clamp(32px, 6vw, 56px); border-top: 1px solid var(--line); }
+.bk-shelf-d { margin: .6em 0 clamp(18px, 3vw, 28px); max-width: 640px; color: var(--ink-2); word-break: keep-all; }
