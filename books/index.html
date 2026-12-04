@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>교재 · 코이노비아</title>
-<meta name="description" content="디다코와 이어지는 성경공부 교재와 교육 데이터를 읽는 책을 소개합니다. 종이책은 교보문고의 주문형 출판 서비스로 만나실 수 있도록 준비하고 있습니다.">
-<meta name="theme-color" content="#FFFFFF">
+<title>공방 · 코이노비아</title>
+<meta name="description" content="세상의 학문을 쉽게 풀어 쓴 칼로스 총서와, 디다코와 이어지는 성경공부 교재를 소개합니다. 종이책은 교보문고의 주문형 출판 서비스로 만나실 수 있도록 준비하고 있습니다.">
+<meta name="theme-color" content="#F4EFE4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="교재 · 코이노비아">
-<meta property="og:description" content="디다코와 이어지는 성경공부 교재와 교육 데이터를 읽는 책을 소개합니다. 종이책은 교보문고의 주문형 출판 서비스로 만나실 수 있도록 준비하고 있습니다.">
+<meta property="og:title" content="공방 · 코이노비아">
+<meta property="og:description" content="세상의 학문을 쉽게 풀어 쓴 칼로스 총서와, 디다코와 이어지는 성경공부 교재를 소개합니다. 종이책은 교보문고의 주문형 출판 서비스로 만나실 수 있도록 준비하고 있습니다.">
 <meta property="og:image" content="https://koinobia.com/og.png">
 <meta property="og:url" content="https://koinobia.com/books/">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261201c">
-<link rel="stylesheet" href="/tabs.css?v=20261201b">
-<link rel="stylesheet" href="/books.css?v=20261203a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/page.css?v=20261204a">
+<link rel="stylesheet" href="/tabs.css?v=20261204a">
+<link rel="stylesheet" href="/books.css?v=20261204a">
 </head>
 <body data-tab="books">
 <header class="nav gut">
@@ -27,45 +27,53 @@
     <nav class="toplinks" id="toplinks" aria-label="메뉴"></nav>
   </div>
 </header>
-<main class="gut">
-  <div class="box">
-    <!-- 이 페이지의 글은 합쇼체(~습니다)로 씁니다. 이 사이트에는 결제·주문 장치가 없습니다. 종이책은 교보문고 바로출판(주문형 출판)에서 주문하도록 준비 중이라, 주문 주소·가격은 판매 승인이 난 뒤에 적습니다(정해지면 아래 FAQ의 "가격은 얼마인가요?"·"환불이나 교환은 어떻게 되나요?" 답과 각 책의 buy 주소도 함께 고쳐요) -->
-    <div class="head narrow" style="margin:0">
+<main>
+  <!-- 이 페이지의 글은 합쇼체(~습니다)로 씁니다. 이 사이트에는 결제·주문 장치가 없습니다. 종이책은 교보문고 바로출판(주문형 출판)에서 주문하도록 준비 중이라, 책마다 주문 주소(buy)가 생기면 그 책의 쪽에 [종이책 주문하기]가 나옵니다 -->
+  <div class="band gut">
+    <div class="box">
       <p class="eyebrow">공방</p>
       <h1 class="title">함께 읽고 나누는 책</h1>
-      <p class="lead">코이노비아가 펴내는 책을 모았습니다. 디다코와 이어지는 성경공부 교재와, 교육 현장의 데이터를 읽는 책이 있습니다. 책을 누르면 소개와 차례를 보실 수 있습니다. 종이책으로 만나실 수 있도록 준비하고 있습니다.</p>
+      <p class="lead">코이노비아가 펴내는 책을 모았습니다. 세상의 학문을 쉽게 풀어 쓴 칼로스 총서와, 디다코와 이어지는 성경공부 교재가 있습니다. 책을 누르면 소개와 차례를 보실 수 있습니다.</p>
+      <!-- 책장 바로가기: books.js가 책이 있는 책장만 채워요 -->
+      <nav class="pill-links" id="bookJump" aria-label="책장 바로가기" hidden></nav>
     </div>
+  </div>
 
-    <div class="body">
-      <!-- 교재 목록: site.js의 books에서 books.js가 표지·제목 타일로 그려요(누르면 /books/<id>/ 상세로). 비어 있으면 아래 '준비 중' 카드가 보여요 -->
-      <section class="bk-sec" aria-labelledby="bk-list-t">
-        <h2 class="bk-vh" id="bk-list-t">교재 목록</h2>
-        <div class="bk-list" id="bookList">
-          <article class="card bk-empty" id="bookEmpty">
-            <span class="soon">첫 교재 준비 중</span>
-            <h3>첫 교재를 준비하고 있습니다</h3>
-            <p>교재가 준비되면 이 자리에 표지와 목차, 무료 미리보기가 올라옵니다. 열리는 날 <a href="/news/">소식</a>에서 먼저 알려 드립니다.</p>
-            <div class="row"><a class="btn btn-ghost" href="#" data-contact>교재 소식 문의하기</a></div>
-          </article>
-        </div>
-      </section>
+  <!-- 책장: site.js의 bookShelves 순서대로, 책장 안에서는 분류(kind)별로 books.js가 표지·제목 타일을 그려요(누르면 /books/<id>/ 상세로). 비어 있으면 아래 '준비 중' 카드가 보여요 -->
+  <section class="sec gut paper" aria-labelledby="bk-list-t">
+    <div class="box">
+      <h2 class="bk-vh" id="bk-list-t">책 목록</h2>
+      <div class="bk-list" id="bookList">
+        <article class="card bk-empty" id="bookEmpty">
+          <span class="soon">첫 교재 준비 중</span>
+          <h3>첫 교재를 준비하고 있습니다</h3>
+          <p>교재가 준비되면 이 자리에 표지와 목차, 무료 미리보기가 올라옵니다. 열리는 날 <a href="/news/">소식</a>에서 먼저 알려 드립니다.</p>
+          <div class="row"><a class="btn btn-ghost" href="#" data-contact>교재 소식 문의하기</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <section class="bk-sec" aria-labelledby="bk-form-t">
+  <section class="sec gut cream rule" aria-labelledby="bk-form-t">
+    <div class="box bk-print">
+      <div>
         <p class="eyebrow">종이책</p>
-        <h2 class="h2" id="bk-form-t">필요한 만큼, 한 권씩</h2>
-        <div class="bk-forms">
-          <article class="card">
-            <h3>교보문고 바로출판으로 준비 중입니다</h3>
-            <p>주문이 들어오면 그때 한 권씩 인쇄해서 보내 주는 교보문고의 주문형 출판 서비스에 올리려고 합니다. 모임에서 펼쳐 놓고 쓰기 좋은 종이책입니다.</p>
-            <ul><li>미리 많이 찍어 두지 않으니 필요한 만큼만 주문하실 수 있습니다</li><li>책마다 주문하실 수 있게 되면 그 책의 쪽에 [종이책 주문하기]가 생깁니다</li><li>가격은 그때 책마다 이 쪽에 적습니다</li></ul>
-          </article>
-        </div>
-      </section>
+        <h2 class="sec-title" id="bk-form-t">필요한 만큼, 한 권씩</h2>
+        <p class="bk-print-lead">주문이 들어오면 그때 한 권씩 인쇄해서 보내 주는 교보문고의 주문형 출판 서비스(바로출판)로 준비하고 있습니다. 모임에서 펼쳐 놓고 쓰기 좋은 종이책입니다.</p>
+      </div>
+      <ol class="bk-print-list">
+        <li>미리 많이 찍어 두지 않으니 필요한 만큼만 주문하실 수 있습니다</li>
+        <li>책마다 주문하실 수 있게 되면 그 책의 쪽에 [종이책 주문하기]가 생깁니다</li>
+        <li>가격은 그때 책마다 이 쪽에 적습니다</li>
+      </ol>
+    </div>
+  </section>
 
-      <section class="bk-sec" aria-labelledby="bk-faq-t">
-        <p class="eyebrow">자주 묻는 질문</p>
-        <h2 class="h2" id="bk-faq-t">미리 답해 드립니다</h2>
-        <div class="faq">
+  <section class="sec gut paper rule" aria-labelledby="bk-faq-t">
+    <div class="box">
+      <p class="eyebrow">자주 묻는 질문</p>
+      <h2 class="sec-title" id="bk-faq-t">미리 답해 드립니다</h2>
+      <div class="faq">
           <details open><summary>디다코 앱과 어떻게 이어지나요?</summary><p>교재로 모임에서 함께 공부하고, 그 자리에서 생긴 질문은 디다코 앱에 이어서 남길 수 있습니다. 앱과 종이는 서로를 대신하지 않고 보완합니다. 교재만 따로 쓰셔도 되고, 앱만 쓰셔도 됩니다.</p></details>
           <details><summary>종이책은 어디서 어떻게 사나요?</summary><p>교보문고의 바로출판(주문형 출판) 서비스로 준비하고 있습니다. 판매가 시작되면 인터넷 교보문고(모바일 포함)에서 책 이름으로 찾아 주문하실 수 있고, 이 쪽의 책마다 바로 가는 단추를 드립니다. 판매를 시작하는 날은 이 쪽과 <a href="/news/">소식</a>에서 알려 드립니다.</p></details>
           <details><summary>주문하면 얼마나 걸리나요?</summary><p>주문이 들어오면 그때 한 권씩 인쇄하기 때문에 서점에 쌓여 있는 책보다 시간이 걸립니다. 교보문고 안내로는 보통 영업일 기준 3~4일 안에 발송합니다. 1권부터 주문하실 수 있습니다.</p></details>
@@ -75,15 +83,13 @@
           <details><summary>교회나 모임에서 여러 권이 필요합니다.</summary><p>같은 책을 필요한 권수만큼 주문하시면 됩니다. 한꺼번에 많이 필요하시거나 배송이 걱정되시면 권수와 모임 형편을 문의로 알려 주세요. 함께 방법을 찾아보겠습니다.</p></details>
           <details><summary>교재의 내용은 누가 검토하나요?</summary><p>교재의 신학적 내용은 출처를 밝히고, 필요하면 신학적 검토를 거쳐 냅니다.</p></details>
         </div>
-      </section>
-
       <div class="cta">
-        <h2 class="h2">교재가 궁금하시면</h2>
-        <p>필요한 모임의 모습을 들려 주시면 교재를 만드는 데 도움이 됩니다.</p>
+        <h2 class="h2">책이 궁금하시면</h2>
+        <p>필요한 모임의 모습을 들려 주시면 책을 만드는 데 도움이 됩니다.</p>
         <div class="row"><a class="btn" href="#" data-contact>문의하기</a></div>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 <footer class="foot gut">
   <div class="foot-in box">
@@ -91,8 +97,8 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261203a"></script>
-<script src="/tabs.js?v=20261201b"></script>
-<script src="/books.js?v=20261203a"></script>
+<script src="/site.js?v=20261204a"></script>
+<script src="/tabs.js?v=20261204a"></script>
+<script src="/books.js?v=20261204a"></script>
 </body>
 </html>

@@ -4,20 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이야기 · 코이노비아</title>
-<meta name="description" content="코이노비아가 바라는 삶과 세 앱을 만든 까닭을 적었습니다.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="코이노비아가 바라는 삶과, 앱과 책을 만드는 까닭을 적었습니다.">
+<meta name="theme-color" content="#F4EFE4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이야기 · 코이노비아">
-<meta property="og:description" content="코이노비아가 바라는 삶과 세 앱을 만든 까닭을 적었습니다.">
+<meta property="og:description" content="코이노비아가 바라는 삶과, 앱과 책을 만드는 까닭을 적었습니다.">
 <meta property="og:image" content="https://koinobia.com/og.png">
 <meta property="og:url" content="https://koinobia.com/about/">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261201c">
-<link rel="stylesheet" href="/tabs.css?v=20261201b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/page.css?v=20261204a">
+<link rel="stylesheet" href="/tabs.css?v=20261204a">
+<style>
+/* 이야기 쪽만의 모양: 남색 머리 아래로 칸마다 가는 선을 두고 말머리·큰 제목·글을 차례로 놓아요 */
+.story-sec { padding-block: clamp(48px, 7vw, 88px) 0; }
+.story-sec + .story-sec .story-in { border-top: 1px solid var(--line-strong); padding-top: clamp(40px, 6vw, 56px); }
+.story-in { display: flex; flex-direction: column; gap: 1.1em; font-size: 1.04rem; }
+.story-in .sec-title { margin: 0 0 .2em; font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.ilist { display: flex; flex-direction: column; gap: 1.1em; }
+.ilist > div { border-left: 2px solid var(--c, var(--link)); padding-left: 18px; }
+.ilist b { display: block; font-weight: 600; color: var(--c, var(--link)); }
+.ilist p { margin-top: 4px; font-size: .98rem; }
+.story-in a:not(.more-link) { color: var(--link); }
+.story-end { padding-bottom: clamp(64px, 9vw, 112px); }
+</style>
 </head>
 <body data-tab="about">
 <header class="nav gut">
@@ -27,85 +40,84 @@
   </div>
 </header>
 
-<main class="gut">
-  <div class="narrow">
-    <div class="head">
+<main class="paper">
+  <div class="band gut">
+    <div class="box">
       <p class="eyebrow">이야기</p>
       <h1 class="title">코이노비아 이야기</h1>
-      <p class="lead">코이노비아가 바라는 삶과 세 앱을 만든 까닭을 적었습니다.</p>
-    </div>
-
-    <!-- 이 페이지의 글은 모두 합쇼체(~습니다)로 씁니다. 고칠 때도 말투를 맞춰 주세요 -->
-    <div class="body">
-      <!-- ① 이름의 뜻 -->
-      <section class="card prose">
-        <h2 class="h2">이름에 담은 뜻</h2>
-        <p>코이노비아라는 이름은 초대교회의 "코이노비온"에서 왔습니다. 함께 살고 함께 기도하던 공동체를 가리키는 그리스어입니다.</p>
-        <p>그들은 대단한 일을 하려고 모인 사람들이 아니었습니다. 같은 식탁에서 빵을 떼고, 서로의 이름을 부르며 기도하고, 하루하루를 함께 살아 냈습니다. 신앙은 그렇게 자랐습니다. 혼자 높은 곳에 올라가서가 아니라, 곁에 있는 사람과 같은 길을 걸으면서 자랐습니다.</p>
-        <p>우리가 바라는 것도 그 삶입니다. <b>공동체로 존재하는 그리스도인의 삶</b>입니다.</p>
-      </section>
-
-      <!-- ② 기획 의도 (초안입니다. 직접 고쳐 주세요) -->
-      <section class="card prose">
-        <h2 class="h2">왜 만들었습니까</h2>
-        <p>교회 공동체가 하는 일은 사실 단순합니다. 서로를 위해 기도하고, 같은 말씀을 읽고, 서로의 삶을 돌봅니다. 그런데 단순한 일일수록 꾸준히 하기가 어렵습니다.</p>
-        <p>월요일이 되면 주일에 나눈 기도제목이 벌써 흐려집니다. 단톡방에 올라온 부탁은 다른 소식들 아래로 금세 묻힙니다. 함께 읽던 말씀은 모임이 끝나면 저마다 바쁜 한 주 속으로 흩어집니다. 누구의 잘못도 아닙니다. 우리의 삶이 원래 그렇게 생겼을 뿐입니다.</p>
-        <p>코이노비아의 세 앱은 바로 이 평범한 자리에서 일하려고 만들었습니다. 잊기 쉬운 것을 기억하게 하고, 흩어지기 쉬운 것을 다시 모으도록 곁에서 거드는 도구입니다.</p>
-        <p>앱이 공동체를 만들어 주지는 못합니다. 공동체는 언제나 사람과 사람 사이에서, 하나님이 일하시는 바로 그 자리에서 자랍니다. 앱은 그 자리로 가는 길을 조금 덜 험하게 닦아 둘 뿐입니다.</p>
-      </section>
-
-      <!-- ③ 세 고리 -->
-      <section class="card prose">
-        <h2 class="h2">세 고리가 하나로 엮여 있습니다</h2>
-        <p>코이노비아의 로고는 세 고리가 끊기지 않는 한 줄로 엮인 매듭입니다. 어느 고리도 따로 떨어져 있지 않습니다. 기도는 말씀으로 이어지고, 말씀은 삶의 자람으로 이어지고, 자라는 삶은 다시 기도로 돌아옵니다.</p>
-        <ul>
-          <li><b>기도 · 코이데</b> ─ 공동체가 서로의 기도제목을 나누고 함께 기도합니다. 나만의 기도 노트도 쓸 수 있습니다.</li>
-          <li><b>말씀 · 디다코</b> ─ 말씀 앞에서 생긴 질문을 품고 발견과 이어 갑니다. 교회의 성경공부 교재와 모임도 준비하고 있습니다.</li>
-          <li><b>자람 · 텔리오</b> ─ 지적·신체적·영적·사회적 네 영역에서 한 해와 분기, 한 주의 걸음을 하나님 앞에서 돌보도록 준비하고 있습니다.</li>
-        </ul>
-        <p>세 고리에는 또 하나의 고백이 담겨 있습니다. 성부, 성자, 성령 삼위 하나님이십니다. 세 위격은 서로 구별되시지만, 본체가 같으시고 권능과 영광이 동등하신 한 분 하나님이십니다. 우리가 서로 나누는 사귐(코이노니아)도 이 하나님의 사귐에서 시작됩니다. 물론 어떤 그림도 하나님을 다 담을 수는 없습니다. 이 매듭은 그 신비를 가리키는 작은 표지일 뿐입니다.</p>
-        <p><a href="/apps/">세 앱의 실제 화면 보기 →</a></p>
-      </section>
-
-      <!-- ④ 세 앱이 함께 지키는 것(앱 철학) -->
-      <section class="card prose">
-        <h2 class="h2">세 앱이 함께 지키는 것</h2>
-        <ul class="und-list">
-          <li><b>화면보다 얼굴입니다</b><p>모임에서는 화면을 내려놓고 서로의 얼굴을 바라봅니다. 앱은 모임 전에 준비하고 모임 뒤에 기억하는 일을 돕습니다. 모임 한가운데 자리는 사람에게 내어 드립니다.</p></li>
-          <li><b>기도는 골방에서 드립니다</b><p>예수님은 골방에 들어가 문을 닫고, 은밀한 중에 계신 아버지께 기도하라고 하셨습니다(마태복음 6:6). 기도는 남에게 보이려고 하는 일이 아닙니다. 그래서 코이데는 누가 몇 번 기도했는지 세어 보여 주지 않습니다. 기도제목은 내가 고른 사람에게만 보입니다. 디다코에 남긴 기록도 암호화해 보관하므로 운영자도, 목사님도, 리더도 볼 수 없습니다. 하나님과 나 사이의 이야기는 그 자리에 머물러야 합니다.</p></li>
-          <li><b>겨루지 않고 함께 엮습니다</b><p>코이데에서는 기도할 때마다 기도의 끈에 매듭이 하나씩 지어지고, 모두를 위해 기도하면 비로소 끈이 완성됩니다. 우리는 누가 더 많이 했는지 묻지 않습니다. 함께 무엇을 엮었는지 봅니다.</p></li>
-          <li><b>오래, 같은 방향으로 걷습니다</b><p>신앙은 하루 반짝 타오르는 열심보다, 매주 매달 되풀이되는 작은 신실함으로 자랍니다. 그래서 코이데는 달마다 기도제목을 새로 나누고, 디다코는 말씀 앞에서 생긴 질문을 오래 품고 다시 돌아보도록 구상했습니다. 앱은 대단한 결심을 요구하지 않습니다. 다음 한 걸음을 내딛도록 도울 뿐입니다.</p></li>
-        </ul>
-      </section>
-
-      <!-- ⑤ 기도와 말씀 이해(홈의 "기도와 말씀" 구역과 같은 내용을 합쇼체로 옮겼습니다. 한쪽을 고치면 다른 쪽도 같이 고쳐 주세요) -->
-      <section class="card prose">
-        <h2 class="h2">코이데는 기도를 이렇게 이해합니다</h2>
-        <ul class="und-list">
-          <li><b>하나님 아버지께</b><p>주기도문을 따라 하늘 아버지께 기도합니다.</p></li>
-          <li><b>예수 그리스도의 이름으로</b><p>그리스도께서 지금도 우리를 위해 간구하십니다. 우리의 기도는 그 간구에 함께하는 것입니다.</p></li>
-          <li><b>성령의 도우심으로</b><p>우리를 잇는 기도의 끈은 성령의 교통하심(코이노니아)입니다.</p></li>
-        </ul>
-      </section>
-      <section class="card prose">
-        <h2 class="h2">디다코는 말씀을 이렇게 이해합니다</h2>
-        <ul class="und-list">
-          <li><b>아버지께서 주신 말씀</b><p>공교회에서 선포되는 말씀을 공동체가 함께 읽고 듣습니다.</p></li>
-          <li><b>그리스도를 가리키는 말씀</b><p>성경 전체는 예수 그리스도를 증언합니다. 우리는 말씀을 통해 예수님이 어떤 분이시고 우리를 위해 무엇을 하셨는지 배웁니다.</p></li>
-          <li><b>성령께서 깨닫게 하시는 말씀</b><p>기도하며 말씀을 열고, 서로 나누며 마음에 간직합니다.</p></li>
-        </ul>
-      </section>
-      <p class="muted" style="text-align:center;font-size:.88rem">웨스트민스터 대요리문답이 풀어 쓴 기도와 말씀의 뜻을 쉬운 말로 옮겼습니다.</p>
-
-      <!-- ⑥ 앞으로 -->
-      <section class="card prose">
-        <h2 class="h2">앞으로</h2>
-        <p>코이데가 먼저 문을 열었습니다. 디다코는 개인의 질문 노트와 공동체 성경공부를 차근차근 준비하고 있으며, 텔리오는 네 영역의 삶을 돌보는 앱으로 기획하고 있습니다.</p>
-        <p>이 일을 함께 이어 가는 방법은 <a href="/support/">후원 안내</a>에 적었습니다.</p>
-        <p>새 소식은 <a href="/news/">소식</a> 탭에서 전해 드리겠습니다.</p>
-      </section>
+      <p class="lead">코이노비아가 바라는 삶과, 앱과 책을 만드는 까닭을 적었습니다.</p>
     </div>
   </div>
+
+  <!-- 이 페이지의 글은 모두 합쇼체(~습니다)로 씁니다. 고칠 때도 말투를 맞춰 주세요 -->
+  <!-- ① 이름의 뜻 -->
+  <section class="story-sec gut">
+    <div class="narrow story-in">
+      <p class="eyebrow">이름에 담은 뜻</p>
+      <h2 class="sec-title">함께 기도하고, 함께 배우던 사람들</h2>
+      <p>코이노비아라는 이름은 4세기 이집트의 수도 공동체 ‘코이노비온’에서 왔습니다. 함께 살아가는 삶이라는 뜻의 그리스어입니다.</p>
+      <p>그들은 같은 식탁에서 먹고, 같은 시간에 기도하고, 함께 일했습니다. 그리고 함께 배웠습니다. 글을 모르는 사람이 들어오면 날마다 시간을 들여 읽기를 가르쳐, 공동체 안에 읽지 못하는 사람이 없게 했습니다.</p>
+      <p>우리가 바라는 것도 그 삶입니다. 함께 기도하고, 배운 것을 함께 나누는 삶입니다.</p>
+    </div>
+  </section>
+  <!-- ② 우리가 바라는 사람 -->
+  <section class="story-sec gut">
+    <div class="narrow story-in">
+      <p class="eyebrow">우리가 바라는 사람</p>
+      <h2 class="sec-title">받은 것을 자라나게 하는 삶</h2>
+      <p>하나님께 받은 재능과 시간을 소중히 여깁니다. 그것을 성실히 길러 곁의 사람과 세상에 보탬이 되는 것. 우리가 그리는 빛과 소금의 한 모습입니다.</p>
+      <p>달란트 비유에서 다섯 달란트를 남긴 사람도, 두 달란트를 남긴 사람도 같은 칭찬을 들었습니다. 누구와 견주지 않고, 받은 만큼 충실하게. 배우는 일에 마음을 다하고, 배운 것은 겸손히 나눕니다.</p>
+    </div>
+  </section>
+  <!-- ③ 기획 의도 -->
+  <section class="story-sec gut">
+    <div class="narrow story-in">
+      <p class="eyebrow">만든 까닭</p>
+      <h2 class="sec-title">왜 만들었습니까</h2>
+      <p>교회 공동체가 하는 일은 사실 단순합니다. 서로를 위해 기도하고, 같은 말씀을 읽고, 서로의 삶을 돌봅니다. 그런데 단순한 일일수록 꾸준히 하기가 어렵습니다.</p>
+      <p>월요일이 되면 주일에 나눈 기도제목이 벌써 흐려집니다. 단톡방에 올라온 부탁은 다른 소식들 아래로 금세 묻힙니다. 함께 읽던 말씀은 모임이 끝나면 저마다 바쁜 한 주 속으로 흩어집니다. 누구의 잘못도 아닙니다. 우리의 삶이 원래 그렇게 생겼을 뿐입니다.</p>
+      <p>코이노비아의 세 앱은 바로 이 평범한 자리에서 일하려고 만들었습니다. 잊기 쉬운 것을 기억하게 하고, 흩어지기 쉬운 것을 다시 모으도록 곁에서 거드는 도구입니다.</p>
+      <p>앱이 공동체를 만들어 주지는 못합니다. 공동체는 언제나 사람과 사람 사이에서, 하나님이 일하시는 바로 그 자리에서 자랍니다. 앱은 그 자리로 가는 길을 조금 덜 험하게 닦아 둘 뿐입니다.</p>
+    </div>
+  </section>
+  <!-- ④ 세 고리 -->
+  <section class="story-sec gut">
+    <div class="narrow story-in">
+      <p class="eyebrow">로고</p>
+      <h2 class="sec-title">세 고리가 하나로 엮여 있습니다</h2>
+      <p>코이노비아의 로고는 세 고리가 끊기지 않는 한 줄로 엮인 매듭입니다. 어느 고리도 따로 떨어져 있지 않습니다. 기도는 말씀으로 이어지고, 말씀은 삶의 자람으로 이어지고, 자라는 삶은 다시 기도로 돌아옵니다.</p>
+      <div class="ilist">
+        <div style="--c:var(--c0)"><b>기도 · 코이데</b><p>공동체가 서로의 기도제목을 나누고 같은 날 함께 기도하는 앱입니다. 혼자 쓰는 기도 노트부터 사랑방과 교회의 기도까지 한곳에서 이어 갑니다.</p></div>
+        <div style="--c:var(--c1)"><b>말씀 · 디다코</b><p>말씀 앞에서 생긴 질문을 품고 천천히 묵상하는 앱입니다. 혼자 적은 질문은 모임의 나눔이 되고, 나눔은 다시 한 주의 묵상으로 이어집니다.</p></div>
+        <div style="--c:var(--c2)"><b>자람 · 텔리오</b><p>지적·신체적·영적·사회적 네 영역에서 한 해와 분기, 한 주의 걸음을 하나님 앞에서 돌아보며 받은 것을 고르게 키워 가도록 돕는 앱을 준비하고 있습니다.</p></div>
+      </div>
+      <p>세 고리에는 또 하나의 고백이 담겨 있습니다. 성부, 성자, 성령 삼위 하나님이십니다. 세 위격은 서로 구별되시지만, 본체가 같으시고 권능과 영광이 동등하신 한 분 하나님이십니다. 우리가 서로 나누는 사귐(코이노니아)도 이 하나님의 사귐에서 시작됩니다. 물론 어떤 그림도 하나님을 다 담을 수는 없습니다. 이 매듭은 그 신비를 가리키는 작은 표지일 뿐입니다.</p>
+      <p><a class="more-link" href="/apps/">세 앱의 실제 화면 보기 →</a></p>
+    </div>
+  </section>
+  <!-- ⑤ 세 앱이 함께 지키는 것(앱 철학) -->
+  <section class="story-sec gut">
+    <div class="narrow story-in">
+      <p class="eyebrow">앱이 지키는 것</p>
+      <h2 class="sec-title">세 앱이 함께 지키는 것</h2>
+      <div class="ilist">
+        <div><b>화면보다 얼굴입니다</b><p>모임에서는 화면을 내려놓고 서로의 얼굴을 바라봅니다. 앱은 모임 전에 준비하고 모임 뒤에 기억하는 일을 돕습니다. 모임 한가운데 자리는 사람에게 내어 드립니다.</p></div>
+        <div><b>기도는 골방에서 드립니다</b><p>예수님은 골방에 들어가 문을 닫고, 은밀한 중에 계신 아버지께 기도하라고 하셨습니다(마태복음 6:6). 기도는 남에게 보이려고 하는 일이 아닙니다. 그래서 코이데는 누가 몇 번 기도했는지 세어 보여 주지 않습니다. 기도제목은 내가 고른 사람에게만 보입니다. 디다코에 남긴 기록도 암호화해 보관하므로 운영자도, 목사님도, 리더도 볼 수 없습니다. 하나님과 나 사이의 이야기는 그 자리에 머물러야 합니다.</p></div>
+        <div><b>겨루지 않고 함께 엮습니다</b><p>코이데에서는 기도할 때마다 기도의 끈에 매듭이 하나씩 지어지고, 모두를 위해 기도하면 비로소 끈이 완성됩니다. 우리는 누가 더 많이 했는지 묻지 않습니다. 함께 무엇을 엮었는지 봅니다.</p></div>
+        <div><b>오래, 같은 방향으로 걷습니다</b><p>신앙은 하루 반짝 타오르는 열심보다, 매주 매달 되풀이되는 작은 신실함으로 자랍니다. 그래서 코이데는 달마다 기도제목을 새로 나누고, 디다코는 말씀 앞에서 생긴 질문을 오래 품고 다시 돌아보도록 구상했습니다. 앱은 대단한 결심을 요구하지 않습니다. 다음 한 걸음을 내딛도록 도울 뿐입니다.</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- ⑥ 앞으로 -->
+  <section class="story-sec gut story-end">
+    <div class="narrow story-in">
+      <p class="eyebrow">앞으로</p>
+      <h2 class="sec-title">앞으로</h2>
+      <p>코이데가 먼저 문을 열었습니다. 디다코는 개인의 질문 노트와 공동체 성경공부를 차근차근 준비하고 있으며, 텔리오는 네 영역의 삶을 돌보는 앱으로 기획하고 있습니다.</p>
+      <p>이 일을 함께 이어 가는 방법은 <a href="/support/">후원 안내</a>에 적었습니다.</p>
+      <p>새 소식은 <a href="/news/">소식</a> 탭에서 전해 드리겠습니다.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="foot gut">
@@ -114,7 +126,7 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261203a"></script>
-<script src="/tabs.js?v=20261201b"></script>
+<script src="/site.js?v=20261204a"></script>
+<script src="/tabs.js?v=20261204a"></script>
 </body>
 </html>
