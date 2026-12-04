@@ -67,7 +67,7 @@
 .bk-tile { position: relative; }
 .bk-tile-t .soon { position: absolute; top: 24px; left: 24px; margin: 0; background: var(--surface); }
 
-/* 공방 목록의 큰 구역(성경공부 교재 / 교육 연구): 맨 위 바로가기와 구역 제목·설명 */
+/* 공방 목록의 큰 구역(성경공부 교재 / 교육·연구): 맨 위 바로가기와 구역 제목·설명 */
 .bk-list:has(.bk-shelf) { gap: 0; }
 .bk-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 4vw, 32px); }
 .bk-jump a { padding: .45em 1em; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: .94rem; }
