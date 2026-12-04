@@ -48,7 +48,7 @@
 
   // ---- 목록 ----
   function tile(b) {
-    var a = el('a', 'card bk-tile' + (b.app === 'didako' ? ' bk-didako' : ''));
+    var a = el('a', 'bk-tile' + (b.app === 'didako' ? ' bk-didako' : ''));
     a.href = '/books/' + b.id + '/';
     a.appendChild(cover(b, 'bk-cover'));
     var t = el('div', 'bk-tile-t');
@@ -57,6 +57,15 @@
     if (b.sub) t.appendChild(el('p', 'bk-tile-sub', b.sub));
     a.appendChild(t);
     return a;
+  }
+  // 아직 안 나온 책의 자리(site.js bookShelves의 soon): 점선 틀 + 주제 이름
+  function soonTile(name) {
+    var d = el('div', 'bk-tile bk-soon');
+    d.appendChild(el('div', 'bk-cover bk-frame', '준비 중'));
+    var t = el('div', 'bk-tile-t');
+    t.appendChild(el('h3', 'bk-tile-title', name));
+    d.appendChild(t);
+    return d;
   }
   // 같은 분류(kind)끼리 묶어 그려요. 분류가 둘 미만이면 묶지 않고 한 줄 격자로 그려요.
   function drawKinds(host, list) {
@@ -73,7 +82,9 @@
     }
     kinds.forEach(function (k) {
       var sec = el('div', 'bk-group');
-      sec.appendChild(el('h3', 'bk-group-t', k || '그 밖의 교재'));
+      var gt = el('h3', 'bk-group-t', k || '그 밖의 책');
+      gt.appendChild(el('span', null, list.filter(function (b) { return (b.kind || '') === k; }).length + '권'));
+      sec.appendChild(gt);
       var g = el('div', 'bk-grid');
       list.forEach(function (b) { if ((b.kind || '') === k) g.appendChild(tile(b)); });
       sec.appendChild(g);
@@ -87,8 +98,10 @@
       return s && typeof s.name === 'string' && s.name;
     }) : [];
   }
+  // 책장 고르기: shelf 이름이 맞는 책장 → 책의 app이 같은 책장 → 첫 책장
   function shelfOf(shelves, b) {
     for (var i = 0; i < shelves.length; i++) if (shelves[i].name === b.shelf) return i;
+    for (i = 0; i < shelves.length; i++) if (shelves[i].app && shelves[i].app === b.app) return i;
     return 0;
   }
   function drawList() {
@@ -103,22 +116,36 @@
     if (used < 2) {
       drawKinds(list, books);
     } else {
-      var nav = el('nav', 'bk-jump');
-      nav.setAttribute('aria-label', '구역 바로가기');
+      // 바로가기는 남색 머리(#bookJump)에 넣어요. 없으면 목록 맨 위에
+      var nav = document.getElementById('bookJump');
+      if (!nav) { nav = el('nav', 'bk-jump'); nav.setAttribute('aria-label', '책장 바로가기'); list.appendChild(nav); }
       shelves.forEach(function (s, i) {
         if (!parts[i].length) return;
         var a = el('a', null, s.name);
         a.href = '#shelf-' + i;
         nav.appendChild(a);
       });
-      list.appendChild(nav);
+      nav.hidden = false;
+      // 책장 하나: 왼쪽에 이름과 설명(넓은 화면에서는 따라 내려와요), 오른쪽에 분류별 표지
       shelves.forEach(function (s, i) {
         if (!parts[i].length) return;
         var sec = el('section', 'bk-shelf');
         sec.id = 'shelf-' + i;
-        sec.appendChild(el('h2', 'h2', s.name));
-        if (typeof s.desc === 'string' && s.desc) sec.appendChild(el('p', 'bk-shelf-d', s.desc));
-        drawKinds(sec, parts[i]);
+        var h = el('div', 'bk-shelf-h');
+        var t = el('h2', 'bk-shelf-t', s.name);
+        if (typeof s.note === 'string' && s.note) t.appendChild(el('small', null, '(' + s.note + ')'));
+        h.appendChild(t);
+        if (typeof s.desc === 'string' && s.desc) h.appendChild(el('p', 'bk-shelf-d', s.desc));
+        sec.appendChild(h);
+        var body = el('div', 'bk-shelf-b');
+        drawKinds(body, parts[i]);
+        var soon = Array.isArray(s.soon) ? s.soon.filter(function (x) { return typeof x === 'string' && x; }) : [];
+        if (soon.length) {
+          var grids = body.querySelectorAll('.bk-grid');
+          var g = grids.length ? grids[grids.length - 1] : body.appendChild(el('div', 'bk-grid'));
+          soon.forEach(function (x) { g.appendChild(soonTile(x)); });
+        }
+        sec.appendChild(body);
         list.appendChild(sec);
       });
     }
