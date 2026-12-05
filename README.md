@@ -44,7 +44,7 @@
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
 - 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.
-- 각 앱의 데모 모드로 다시 찍으려면 저장소 맨 위에서 `node tools/make-screens.js`(Playwright가 있는 곳에서).
+- 각 앱의 데모 모드로 다시 찍으려면 저장소 맨 위에서 `node tools/make-screens.js`(Playwright가 있는 곳에서). 찍은 뒤에는 `python3 tools/make-thumbs.py`로 작은 판(-xs 240px, -s 460px)도 같이 만들어요. 큰 사진을 작게 줄여 보이면 글자가 뭉개져서, 화면이 알맞은 판을 골라 써요.
 - 텔리오처럼 `screens`가 없는 앱은 "화면은 준비 중이에요"로 보여요.
 
 ## 챗지피티 같은 AI에게 고쳐 달라고 할 때
@@ -126,3 +126,5 @@
 - 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `kwjgl/koinobia-content`의 `docs/brand/`에 있어요).
 - 이야기·앱·소식 페이지도 같은 미리보기 그림(`og.png`)을 써요. 각 페이지 `<head>`의 `og:url`은 그 페이지 주소예요.
 - `index.html`의 `og:image`와 `og:url`은 새 도메인(https://koinobia.com/)으로 맞춰 두었어요. 도메인을 또 바꾸면 이 두 주소도 같이 바꿔 주세요. 안 바꾸면 미리보기 그림이 안 나올 수 있어요.
+
+- **자료실(2026-12-05)**: 공방 아래쪽 '자료실'과 책 상세의 '자료실'은 `site.js` books의 `files`에서 그려요. `files: [['이름', '/books/files/파일', '한 줄 설명']]`. `files`를 적은 책만 나오고, 빈 배열이면 '자료 준비 중'으로 보여요. 파일은 `books/files/`에 올려요(책 본문 PDF는 올리지 않아요).

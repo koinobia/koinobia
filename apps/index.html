@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261204a">
-<link rel="stylesheet" href="/tabs.css?v=20261204a">
+<link rel="stylesheet" href="/page.css?v=20261205a">
+<link rel="stylesheet" href="/tabs.css?v=20261205a">
 </head>
 <body data-tab="apps">
 <header class="nav gut">
@@ -46,8 +46,8 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261204a"></script>
-<script src="/tabs.js?v=20261204a"></script>
+<script src="/site.js?v=20261205a"></script>
+<script src="/tabs.js?v=20261205a"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
@@ -66,7 +66,8 @@
     if (phone.length) {
       if (a.id === 'didako') html += '<p class="muted app-screen-note">아래 사진은 공동체 성경공부 시안입니다. 개인 질문 노트는 별도로 준비하고 있습니다.</p>';
       html += '<p class="shots-label">휴대폰</p><div class="shots">' + phone.map(function (p) {
-        return '<figure class="shot"><a href="' + esc(img(p[0])) + '" target="_blank" rel="noopener"><img src="' + esc(img(p[0])) +
+        var src = esc(img(p[0])), set = /\.jpg$/.test(src) ? '" srcset="' + src.replace(/\.jpg$/, '-xs.jpg') + ' 240w, ' + src.replace(/\.jpg$/, '-s.jpg') + ' 460w, ' + src + ' 780w" sizes="(max-width: 500px) 46vw, 230px' : '';
+        return '<figure class="shot"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + set +
           '" alt="' + esc(a.name + ' 화면: ' + (p[1] || '')) + '" loading="lazy" width="390" height="844"></a><figcaption>' + esc(p[1] || '') + '</figcaption></figure>';
       }).join('') + '</div>';
     }
