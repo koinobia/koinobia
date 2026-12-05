@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>소식 · 코이노비아</title>
-<meta name="description" content="코이노비아와 세 앱의 소식, 그리고 개발 노트예요.">
+<meta name="description" content="코이노비아의 안내, 공방의 새 책, 세 앱 이야기, 그리고 코이노비아가 걸어가는 길.">
 <meta name="theme-color" content="#F4EFE4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="소식 · 코이노비아">
-<meta property="og:description" content="코이노비아와 세 앱의 소식, 그리고 개발 노트예요.">
+<meta property="og:description" content="코이노비아의 안내, 공방의 새 책, 세 앱 이야기, 그리고 코이노비아가 걸어가는 길.">
 <meta property="og:image" content="https://koinobia.com/og.png">
 <meta property="og:url" content="https://koinobia.com/news/">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261205e">
-<link rel="stylesheet" href="/tabs.css?v=20261205e">
+<link rel="stylesheet" href="/page.css?v=20261205f">
+<link rel="stylesheet" href="/tabs.css?v=20261205f">
 </head>
 <body data-tab="news">
 <header class="nav gut">
@@ -34,13 +34,16 @@
     <div class="head">
       <p class="eyebrow">소식</p>
       <h1 class="title">코이노비아 소식</h1>
-      <p class="lead">앱 업데이트와 안내, 그리고 앱을 만들며 쓴 개발 노트를 전해 드려요.</p>
-      <div class="chips" id="chips" role="tablist" aria-label="소식 종류">
+      <p class="lead">안내와 공방의 새 책, 세 앱이 자라는 이야기, 그리고 코이노비아가 걸어가는 길을 전해 드립니다.</p>
+      <!-- 분류(2026-12-05): 공지 · 공방 · 앱 · 이야기. 글 수가 0인 분류도 단추는 늘 보여요 -->
+      <div class="chips" id="chips" role="tablist" aria-label="소식 분류">
         <button type="button" role="tab" data-type="all" aria-selected="true">전체</button>
         <button type="button" role="tab" data-type="notice" aria-selected="false">공지</button>
-        <button type="button" role="tab" data-type="note" aria-selected="false">개발 노트</button>
+        <button type="button" role="tab" data-type="books" aria-selected="false">공방</button>
+        <button type="button" role="tab" data-type="note" aria-selected="false">앱</button>
+        <button type="button" role="tab" data-type="story" aria-selected="false">이야기</button>
       </div>
-      <!-- 앱 고르기: 노트가 있는 앱이 둘 이상이면 "개발 노트"를 골랐을 때 나와요 -->
+      <!-- 앱 고르기: 노트가 있는 앱이 둘 이상이면 "앱"을 골랐을 때 나와요 -->
       <div class="app-chips" id="appChips" hidden></div>
       <details class="news-toc-mobile" id="newsTocMobile"><summary>목차 보기</summary><nav id="newsTocMobileItems" aria-label="모바일 소식 목차"></nav></details>
     </div>
@@ -63,10 +66,10 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261205e"></script>
+<script src="/site.js?v=20261205f"></script>
 <script src="/news.js?v=20261130"></script>
 <script src="/blog.js?v=20261127b"></script>
-<script src="/tabs.js?v=20261205e"></script>
+<script src="/tabs.js?v=20261205f"></script>
 <script>
 (function () {
   var B = window.KoinobiaBlog;
@@ -90,6 +93,16 @@
   }
   function day(d) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(d || ''); return m ? m[1] + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일' : esc(d || ''); }
   function isNote(n) { return n.type === 'note'; }
+  // 분류: 개발 노트는 '앱', 공지는 꼬리표로 나눠요. 꼬리표가 '공방'·'책'·'교재'면 공방, '이야기'면 이야기, 그 밖은 공지.
+  // (운영자 사이트에서 공지를 쓸 때 꼬리표만 그렇게 적으면 돼요. 서버는 바꾸지 않아요)
+  var CAT_NAME = { notice: '공지', books: '공방', note: '앱', story: '이야기' };
+  function cat(n) {
+    if (isNote(n)) return 'note';
+    var t = String(n.tag || '').trim();
+    if (t === '공방' || t === '책' || t === '교재') return 'books';
+    if (t === '이야기') return 'story';
+    return 'notice';
+  }
   // 참고 자료: 여러 줄이면 목록으로
   function src(v) {
     if (!v || !v.length) return '';
@@ -106,9 +119,11 @@
         '<span class="more" aria-hidden="true"></span></summary>' + body(n.body) +
         shots(n.images) + src(n.source) + '</details>';
     }
-    if (n.tag) top += '<span class="pill">' + esc(n.tag) + '</span>';
+    var c = cat(n);
+    // 분류 알약 하나: 공지는 꼬리표(업데이트·안내 등)를, 공방·이야기는 분류 이름을 보여요
+    top += '<span class="pill pill-' + c + '">' + esc(c === 'notice' ? (n.tag || '공지') : CAT_NAME[c]) + '</span>';
     // 공지: 노트처럼 제목과 요약만 보이고, 누르면 펼쳐져요. summary가 없으면 본문 첫 문단을 요약으로 써요
-    return '<details class="card prose news-item notice"' + (n.id ? ' id="' + esc(n.id) + '"' : '') + ' data-type="notice"><summary>' + top +
+    return '<details class="card prose news-item notice"' + (n.id ? ' id="' + esc(n.id) + '"' : '') + ' data-type="' + c + '"><summary>' + top +
       '<h2 class="h2">' + esc(n.title) + '</h2><p class="sum">' + inline(n.summary || lead(n.body)) + '</p>' +
       '<span class="more" aria-hidden="true"></span></summary>' + body(n.body) + '</details>';
   }
@@ -133,15 +148,17 @@
     return '<li><a href="#' + esc(n.id) + '" data-news-id="' + esc(n.id) + '">' + esc(n.title) + '</a></li>';
   }
   function tocHtml() {
-    var notices = NEWS.filter(function (n) { return !isNote(n); });
     var out = '<p class="news-toc-title">목차</p>';
-    if (notices.length) out += '<section class="news-toc-group"><h2>공지 <span>' + notices.length + '</span></h2><ol>' + notices.map(tocLink).join('') + '</ol></section>';
+    ['notice', 'books', 'story'].forEach(function (c) {
+      var rows = NEWS.filter(function (n) { return cat(n) === c; });
+      if (rows.length) out += '<section class="news-toc-group"><h2>' + CAT_NAME[c] + ' <span>' + rows.length + '</span></h2><ol>' + rows.map(tocLink).join('') + '</ol></section>';
+    });
     APPS.forEach(function (app) {
       var notes = NEWS.filter(function (n) { return isNote(n) && n.app === app; });
       out += '<details class="news-toc-group"><summary>' + esc(app) + ' <span>' + notes.length + '</span></summary><ol>' + notes.map(tocLink).join('') + '</ol></details>';
     });
     var other = NEWS.filter(function (n) { return isNote(n) && !n.app; });
-    if (other.length) out += '<details class="news-toc-group"><summary>기타 개발 노트 <span>' + other.length + '</span></summary><ol>' + other.map(tocLink).join('') + '</ol></details>';
+    if (other.length) out += '<details class="news-toc-group"><summary>그 밖의 앱 이야기 <span>' + other.length + '</span></summary><ol>' + other.map(tocLink).join('') + '</ol></details>';
     return out;
   }
   // 단추에 글 수를 함께 보여 줘요(노트가 많은 앱부터)
