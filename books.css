@@ -99,10 +99,33 @@
 .bk-lib-t a { color: var(--ink); text-decoration: none; }
 .bk-lib-t a:hover { color: var(--link); }
 .bk-lib-none { margin-top: .5em; color: var(--ink-2); font-size: .92rem; }
-.bk-files { list-style: none; margin: .6em 0 0; padding: 0; display: grid; gap: 2px; }
-.bk-files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
-.bk-files li:first-child { border-top: 0; }
-.bk-files a { color: var(--link); font-weight: 500; }
-.bk-files a::after { content: " ↓"; }
-.bk-files a.is-page::after { content: " →"; }
-.bk-files span { color: var(--ink-2); font-size: .88rem; }
+/* 자료실: 상자 하나에 자료를 한 줄씩(종류 표시 | 이름·설명 | 내려받기). 줄 전체를 누를 수 있어요 */
+.bk-files { list-style: none; margin: .8em 0 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.bk-files li + li { border-top: 1px solid var(--line); }
+.bk-file { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 16px; color: var(--ink); text-decoration: none; transition: background .2s; }
+.bk-file:hover { background: var(--surface-2); }
+.bk-file:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.bk-file-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-family: var(--f-label); font-size: .7rem; letter-spacing: .05em; }
+.bk-file-b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.bk-file-t { font-family: var(--f-display); font-weight: 700; font-size: 1rem; line-height: 1.45; }
+.bk-file-m { color: var(--accent-mid); font-size: .78rem; letter-spacing: .02em; }
+.bk-file-d { order: 2; flex-basis: 100%; color: var(--ink-2); font-size: .86rem; line-height: 1.5; }
+.bk-file-go { display: inline-flex; align-items: center; min-height: 34px; padding: 0 .95em; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--link); font-size: .84rem; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.bk-file:hover .bk-file-go { background: var(--link); border-color: var(--link); color: var(--surface); }
+/* 공방 아래 자료실 칸(흰 상자, 두 줄로 좁음): 설명은 책 상세에서 보고, 여기서는 이름과 작은 정보만. 단추는 화살표 하나 */
+.bk-lib-row .bk-files { background: var(--surface-2); }
+.bk-lib-row .bk-file { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; padding: 10px 12px; }
+.bk-lib-row .bk-file:hover { background: var(--surface-3); }
+.bk-lib-row .bk-file-ic { width: 34px; height: 34px; font-size: .64rem; }
+.bk-lib-row .bk-file-d { display: none; }
+.bk-lib-row .bk-file-go { width: 34px; padding: 0; justify-content: center; font-size: 0; }
+.bk-lib-row .bk-file-go::before { content: "↓"; font-size: .95rem; }
+.bk-lib-row .is-page .bk-file-go::before { content: "→"; }
+@media (max-width: 560px) {
+  .bk-file { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
+  .bk-file-ic { width: 34px; height: 34px; font-size: .64rem; }
+  .bk-file-go { width: 34px; padding: 0; justify-content: center; font-size: 0; }
+  .bk-file-go::before { content: "↓"; font-size: .95rem; }
+  .is-page .bk-file-go::before { content: "→"; }
+}
+

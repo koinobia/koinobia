@@ -155,19 +155,32 @@
   }
 
   // ---- 자료실 ----
-  // 책 하나의 자료 목록(files: [['이름', '주소', '한 줄 설명'], ...]). 비어 있으면 '자료 준비 중'
+  // 책 하나의 자료 목록(files: [['이름', '주소', '한 줄 설명', '작은 정보(선택)'], ...]). 비어 있으면 '자료 준비 중'
+  // 자료 하나가 카드 하나예요: 왼쪽 종류 표시(ZIP·PDF·웹 등), 가운데 이름과 설명, 오른쪽 [내려받기]나 [열기]
+  function fileKind(u) {
+    if (/(\.html|\/)$/.test(u)) return '웹';
+    var m = /\.([a-z0-9]+)$/i.exec(u);
+    return m ? m[1].toUpperCase().slice(0, 4) : '파일';
+  }
   function fileList(b) {
     var ok = (b.files || []).filter(function (f) { return Array.isArray(f) && typeof f[0] === 'string' && f[0] && okFile(f[1]); });
     if (!ok.length) return el('p', 'bk-lib-none', '자료 준비 중');
     var ul = el('ul', 'bk-files');
     ok.forEach(function (f) {
       var li = el('li');
-      var a = el('a', null, f[0]);
+      var page = /(\.html|\/)$/.test(f[1]);
+      var a = el('a', 'bk-file' + (page ? ' is-page' : ''));
       a.href = f[1];
-      // 파일(PDF·txt 등)은 내려받기, 웹 쪽(.html이나 /로 끝나는 주소)은 그냥 열어요
-      if (!/(\.html|\/)$/.test(f[1])) a.setAttribute('download', ''); else a.className = 'is-page';
+      // 파일(zip·PDF 등)은 내려받기, 웹 쪽(.html이나 /로 끝나는 주소)은 그냥 열어요
+      if (!page) a.setAttribute('download', '');
+      a.appendChild(el('span', 'bk-file-ic', fileKind(f[1])));
+      var body = el('span', 'bk-file-b');
+      body.appendChild(el('strong', 'bk-file-t', f[0]));
+      if (typeof f[2] === 'string' && f[2]) body.appendChild(el('span', 'bk-file-d', f[2]));
+      if (typeof f[3] === 'string' && f[3]) body.appendChild(el('span', 'bk-file-m', f[3]));
+      a.appendChild(body);
+      a.appendChild(el('span', 'bk-file-go', page ? '열기 →' : '내려받기 ↓'));
       li.appendChild(a);
-      if (typeof f[2] === 'string' && f[2]) li.appendChild(el('span', null, f[2]));
       ul.appendChild(li);
     });
     return ul;
