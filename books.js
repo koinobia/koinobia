@@ -120,8 +120,10 @@
       // 바로가기는 남색 머리(#bookJump)에 넣어요. 없으면 목록 맨 위에
       var nav = document.getElementById('bookJump');
       if (!nav) { nav = el('nav', 'bk-jump'); nav.setAttribute('aria-label', '책장 바로가기'); list.appendChild(nav); }
+      // 책이 아직 없어도 준비 중 자리(soon)가 있으면 책장을 보여요(파레시아 총서처럼)
+      function hasSoon(s) { return Array.isArray(s.soon) && s.soon.some(function (x) { return typeof x === 'string' && x; }); }
       shelves.forEach(function (s, i) {
-        if (!parts[i].length) return;
+        if (!parts[i].length && !hasSoon(s)) return;
         var a = el('a', null, s.name);
         a.href = '#shelf-' + i;
         nav.appendChild(a);
@@ -129,7 +131,7 @@
       nav.hidden = false;
       // 책장 하나: 왼쪽에 이름과 설명(넓은 화면에서는 따라 내려와요), 오른쪽에 분류별 표지
       shelves.forEach(function (s, i) {
-        if (!parts[i].length) return;
+        if (!parts[i].length && !hasSoon(s)) return;
         var sec = el('section', 'bk-shelf');
         sec.id = 'shelf-' + i;
         var h = el('div', 'bk-shelf-h');
@@ -137,6 +139,7 @@
         if (typeof s.note === 'string' && s.note) t.appendChild(el('small', null, '(' + s.note + ')'));
         h.appendChild(t);
         if (typeof s.desc === 'string' && s.desc) h.appendChild(el('p', 'bk-shelf-d', s.desc));
+        if (typeof s.why === 'string' && s.why) h.appendChild(el('p', 'bk-shelf-w', s.why));
         sec.appendChild(h);
         var body = el('div', 'bk-shelf-b');
         drawKinds(body, parts[i]);
