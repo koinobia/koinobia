@@ -42,7 +42,7 @@
   // 바닥글 링크(두 줄). 홈(index.html)도 이 함수로 같은 링크를 그려요.
   // 첫 줄은 소개와 안내, 둘째 줄은 규정이에요. 링크를 더하거나 빼려면 여기만 고쳐요
   // 바닥글 로고 옆 한 줄(홈도 같이 써요)
-  window.KOINOBIA_FOOT_TAG = '함께 기도하고, 함께 배웁니다.';
+  window.KOINOBIA_FOOT_TAG = '기도로 뿌리내리고, 배움으로 자랍니다.'; // 공식 한 줄(2026-12-05)
   window.KOINOBIA_FOOT = function () {
     var a = ['<a href="/about/">코이노비아 이야기</a>', '<a href="/support/">후원 안내</a>'];
     if (C.contactEmail) a.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
