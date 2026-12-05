@@ -16,8 +16,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261205g">
-<link rel="stylesheet" href="/tabs.css?v=20261205g">
+<link rel="stylesheet" href="/page.css?v=20261205h">
+<link rel="stylesheet" href="/tabs.css?v=20261205h">
+<style>
+/* 앱을 만든 까닭 · 세 앱이 함께 지키는 것(이야기 쪽과 같은 모양) */
+.story-sec { padding-top: clamp(40px, 6vw, 56px); border-top: 1px solid var(--line-strong); }
+.story-sec + .story-sec { margin-top: clamp(40px, 6vw, 56px); }
+.story-in { display: flex; flex-direction: column; gap: 1.1em; font-size: 1.04rem; }
+.story-in .sec-title { margin: 0 0 .2em; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.ilist { display: flex; flex-direction: column; gap: 1.1em; }
+.ilist > div { border-left: 2px solid var(--c, var(--link)); padding-left: 18px; }
+.ilist b { display: block; font-weight: 600; color: var(--c, var(--link)); }
+.ilist p { margin-top: 4px; font-size: .98rem; }
+.story-end { padding-bottom: clamp(64px, 9vw, 112px); }
+</style>
 </head>
 <body data-tab="apps">
 <header class="nav gut">
@@ -33,10 +45,35 @@
     <div class="head narrow" style="margin:0">
       <p class="eyebrow">앱</p>
       <h1 class="title">세 앱 소개</h1>
-      <p class="lead">세 앱의 방향과 준비 중인 화면을 소개해요. 사진을 누르면 크게 볼 수 있어요.</p>
+      <p class="lead">세 앱의 방향과 준비 중인 화면, 앱을 만든 까닭을 소개해요. 사진을 누르면 크게 볼 수 있어요.</p>
     </div>
     <!-- 앱 카드는 site.js의 apps(이름·설명·열기 주소·screens 사진)에서 가져와 채워요 -->
     <div class="body" id="list"></div>
+    <!-- 앱을 만든 까닭과 세 앱이 함께 지키는 것(2026-12-05 이야기 쪽에서 옮김). 이 두 칸은 합쇼체 -->
+    <section class="story-sec narrow" id="why">
+      <div class="story-in">
+      <p class="eyebrow">만든 까닭</p>
+      <h2 class="sec-title">앱을 만든 까닭</h2>
+      <p>교회 공동체가 하는 일은 사실 단순합니다. 서로를 위해 기도하고, 같은 말씀을 읽고, 서로의 삶을 돌봅니다. 그런데 단순한 일일수록 꾸준히 하기가 어렵습니다.</p>
+      <p>월요일이 되면 주일에 나눈 기도제목이 벌써 흐려집니다. 단톡방에 올라온 부탁은 다른 소식들 아래로 금세 묻힙니다. 함께 읽던 말씀은 모임이 끝나면 저마다 바쁜 한 주 속으로 흩어집니다. 누구의 잘못도 아닙니다. 우리의 삶이 원래 그렇게 생겼을 뿐입니다.</p>
+      <p>코이노비아의 세 앱은 바로 이 평범한 자리에서 일하려고 만들었습니다. 잊기 쉬운 것을 기억하게 하고, 흩어지기 쉬운 것을 다시 모으도록 곁에서 거드는 도구입니다.</p>
+      <p>앱이 공동체를 만들어 주지는 못합니다. 공동체는 언제나 사람과 사람 사이에서, 하나님이 일하시는 바로 그 자리에서 자랍니다. 앱은 그 자리로 가는 길을 조금 덜 험하게 닦아 둘 뿐입니다.</p>
+    
+      </div>
+    </section>
+    <section class="story-sec narrow story-end">
+      <div class="story-in">
+      <p class="eyebrow">앱이 지키는 것</p>
+      <h2 class="sec-title">세 앱이 함께 지키는 것</h2>
+      <div class="ilist">
+        <div><b>화면보다 얼굴입니다</b><p>모임에서는 화면을 내려놓고 서로의 얼굴을 바라봅니다. 앱은 모임 전에 준비하고 모임 뒤에 기억하는 일을 돕습니다. 모임 한가운데 자리는 사람에게 내어 드립니다.</p></div>
+        <div><b>기도는 골방에서 드립니다</b><p>예수님은 골방에 들어가 문을 닫고, 은밀한 중에 계신 아버지께 기도하라고 하셨습니다(마태복음 6:6). 기도는 남에게 보이려고 하는 일이 아닙니다. 그래서 코이데는 누가 몇 번 기도했는지 세어 보여 주지 않습니다. 기도제목은 내가 고른 사람에게만 보입니다. 디다코에 남긴 기록도 암호화해 보관하므로 운영자도, 목사님도, 리더도 볼 수 없습니다. 하나님과 나 사이의 이야기는 그 자리에 머물러야 합니다.</p></div>
+        <div><b>겨루지 않고 함께 엮습니다</b><p>코이데에서는 기도할 때마다 기도의 끈에 매듭이 하나씩 지어지고, 모두를 위해 기도하면 비로소 끈이 완성됩니다. 우리는 누가 더 많이 했는지 묻지 않습니다. 함께 무엇을 엮었는지 봅니다.</p></div>
+        <div><b>오래, 같은 방향으로 걷습니다</b><p>신앙은 하루 반짝 타오르는 열심보다, 매주 매달 되풀이되는 작은 신실함으로 자랍니다. 그래서 코이데는 달마다 기도제목을 새로 나누고, 디다코는 말씀 앞에서 생긴 질문을 오래 품고 다시 돌아보도록 구상했습니다. 앱은 대단한 결심을 요구하지 않습니다. 다음 한 걸음을 내딛도록 도울 뿐입니다.</p></div>
+      </div>
+    
+      </div>
+    </section>
   </div>
 </main>
 
@@ -46,8 +83,8 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261205g"></script>
-<script src="/tabs.js?v=20261205g"></script>
+<script src="/site.js?v=20261205h"></script>
+<script src="/tabs.js?v=20261205h"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
