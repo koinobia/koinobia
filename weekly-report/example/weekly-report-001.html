@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml"><title>우리 집 경제 주간 보고서 제1호</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>/*
+VOICE: 조용한 가계 보고서. 신문 그래픽 데스크처럼 결론과 숫자가 먼저.
+IDEA: 토요일 아침 식탁에 놓인 인쇄된 주간 보고서 한 묶음(A4 낱장).
+PICTURE: 첫 장의 반원 계기판 여섯 개와 날씨 다섯 줄.
+COLOUR and TYPE: 흰 종이, 먹색 글, 강조는 남색 하나. Pretendard 네 크기.
+LAYOUT: 낱장(시트)을 세로로 쌓고, 인쇄하면 한 시트가 한 쪽.
+*/
+:root{color-scheme:light;--ink:#151515;--mute:#5c5c5c;--line:#d6d6d6;--acc:#1f4fa3;--accbg:#e8eef8;--paper:#ffffff;--desk:#eceae6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.toc{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,10px);background:rgba(236,234,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+.toc a:hover,.toc a:focus-visible{background:#fff;outline:2px solid var(--acc)}
+.sheet{background:var(--paper);max-width:860px;margin:22px auto;padding:clamp(22px,5vw,56px) clamp(18px,5.5vw,62px);box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.05)}
+p,li{text-align:justify;text-justify:inter-character}
+h2{font-size:27px;line-height:1.3;margin:4px 0 18px;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:17px;margin:26px 0 8px}
+.kicker{font-size:14px;color:var(--acc);font-weight:700}
+/* 첫 장 */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2.5px solid var(--ink);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}
+.tt{font-size:clamp(26px,4.4vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.sub{font-size:14px;color:var(--mute);margin-top:6px}
+.date{font-size:14px;color:var(--mute);text-align:right;line-height:1.5}
+.fh{font-size:18px;margin:20px 0 10px}
+.fhs{font-size:13px;color:var(--mute);font-weight:400;margin-left:8px}
+.weather{display:grid;gap:7px}
+.wrow{display:grid;grid-template-columns:7.2em 1.6em minmax(0,1fr);align-items:baseline;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:6px}
+.wrow.up,.wrow.down{background:#f6f7f9}
+.wn{font-weight:700;font-size:15.5px}
+.wt{font-size:15px;line-height:1.6;text-align:justify}
+.sg{font-size:15px;text-align:center;display:inline-block;width:1.2em}
+.sg.up{color:#111}.sg.down{color:#111}.sg.flat{color:#777}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.dials svg{width:100%;height:auto;font-family:inherit}
+.ffoot{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.ffoot p{margin:0;font-size:13px;color:var(--mute);text-align:left}
+/* 표 */
+table{border-collapse:collapse;width:100%;margin:6px 0 4px;font-size:14.5px}
+th{font-weight:600;text-align:right;border-bottom:1.5px solid var(--ink);padding:6px 8px;line-height:1.35;font-size:13.5px;color:#333}
+td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.tfoot{font-size:13px;color:var(--mute);margin:4px 0 0;line-height:1.6}
+.vt td,.vt th{text-align:left;white-space:normal}
+.vt tr.chg td:nth-child(2),.four td.c{background:var(--accbg)}
+.vn{display:block;font-size:12px;color:var(--mute)}
+.four tr.sm td{color:var(--mute);font-size:13px}
+.four tr.vrow td{font-weight:600}
+.chk td,.chk th{white-space:normal;text-align:left}
+.chk td:last-child{white-space:nowrap}
+/* 꼭지 */
+figure{margin:18px 0 6px}
+figure svg{width:100%;height:auto;display:block}
+.read{font-size:15.5px}
+.expl{padding-left:0;list-style:none;counter-reset:e;margin:0}
+.expl li{counter-increment:e;position:relative;padding:6px 0 6px 2em;border-bottom:1px dashed var(--line)}
+.expl li::before{content:counter(e);position:absolute;left:0;top:7px;width:1.45em;height:1.45em;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;line-height:1.45em;text-align:center}
+.lab{font-weight:700;margin-right:6px}
+.home{margin:20px 0 6px;background:var(--accbg);border-left:4px solid var(--acc);padding:12px 16px;border-radius:0 6px 6px 0}
+.home p{margin:4px 0 0}
+.hl{font-weight:700;font-size:14.5px;color:var(--acc)}
+sup.fn{color:var(--acc);font-weight:700;font-size:.68em;margin-left:1px}
+.notes{list-style:none;padding:10px 0 0;margin:20px 0 0;border-top:1px solid var(--line);font-size:13px;color:#444;line-height:1.6}
+.notes li{margin:2px 0}
+.src{font-size:12.5px;color:var(--mute);margin:12px 0 0;text-align:left}
+.virt{font-size:14px;color:var(--mute)}
+.diff li{margin:6px 0}
+@media(max-width:640px){
+  body{font-size:15.5px}
+  h2{font-size:22px}
+  .dials{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrow{grid-template-columns:5.4em 1.4em minmax(0,1fr);padding:8px 10px}
+  table{font-size:13px}
+  .num{display:block;overflow-x:auto}
+  .sheet{margin:10px 0}
+}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.4pt;line-height:1.62}
+  .toc{display:none}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+  figure,table,.home{break-inside:avoid}
+  h2{font-size:16pt;margin:2px 0 8px} h3{font-size:11pt;margin:10px 0 4px}
+  table{font-size:8.8pt} th{font-size:8.4pt;padding:3px 6px} td{padding:3px 6px}
+  figure{margin:8px 0 2px} figure svg{max-height:62mm;width:auto;max-width:100%;margin:0 auto}
+  .read{font-size:9.2pt;margin:6px 0}
+  .expl li{padding:3px 0 3px 2em} .expl li::before{top:4px}
+  .home{margin:10px 0 4px;padding:7px 12px}
+  .notes{margin-top:8px;padding-top:6px;font-size:7.8pt;line-height:1.5}
+  .src{font-size:7.8pt;margin-top:5px} .tfoot{font-size:8pt}
+  .mast{margin-bottom:10px;padding-bottom:8px}
+  .fh{margin:10px 0 6px}
+  .weather{gap:4px} .wrow{padding:5px 10px} .wt{font-size:9.4pt;line-height:1.5}
+  .dials{max-width:150mm;margin:0 auto;gap:0 6px}
+  .ffoot{margin-top:6px;padding-top:6px} .ffoot p{font-size:8pt}
+}
+</style></head>
+<body>
+<nav class="toc"><a href="../index.html">← 자료실</a><a href="#front">첫 장</a><a href="#s1">금리</a><a href="#s2">물가</a><a href="#s3">환율</a><a href="#s4">경기와 일자리</a><a href="#s5">집</a><a href="#s6">우리 집 점검</a><a href="#verdict">판정표</a><a href="#process">만든 과정</a></nav>
+
+<section class="sheet front" id="front">
+  <header class="mast">
+    <div><div class="tt">우리 집 경제 주간 보고서</div><div class="sub">제 1호 · 「살림의 경제학」 11장 양식으로 만든 한 호</div></div>
+    <div class="date">기준일 2026년 12월 4일(금)<br>받은 날 12월 5일(토)</div>
+  </header>
+  <h2 class="fh">이번 주 경제 날씨</h2>
+  <div class="weather"><div class="wrow up"><div class="wn">금리</div><span class="sg up" title="오름">▲</span><div class="wt">국고채 3년<sup class="fn">1</sup> 3.741%(12월 4일), 4주 전(11월 6일 3.613%)보다 0.128%p<sup class="fn">2</sup> 오름. 기준금리<sup class="fn">3</sup>는 11월 26일 0.25%p 올린 3.25% 그대로.</div></div><div class="wrow flat"><div class="wn">물가</div><span class="sg flat" title="그대로">━</span><div class="wt">11월 소비자물가 상승률 2.73%, 10월(2.82%)보다 0.09%p 낮음. 목표 2%보다는 0.73%p 위.</div></div><div class="wrow down"><div class="wn">환율</div><span class="sg down" title="내림">▽</span><div class="wt">원/달러 매매기준율<sup class="fn">4</sup> 1,321.0원(12월 4일), 지난주보다 1.62%, 4주 전보다 1.56% 내림. 6월 이후 가장 낮은 값.</div></div><div class="wrow flat"><div class="wn">경기와 일자리</div><span class="sg flat" title="그대로">━</span><div class="wt">10월 동행지수 순환변동치<sup class="fn">5</sup> 101.8로 9월보다 0.4 낮음. 실업률(계절조정<sup class="fn">6</sup>) 2.5%로 0.1%p 낮음.</div></div><div class="wrow up"><div class="wn">집</div><span class="sg up" title="오름">▲</span><div class="wt">10월 전세자금대출 금리 4.63%로 0.06%p 오름. COFIX<sup class="fn">7</sup> 3.62%(0.19%p 오름). 11월 아파트 전셋값 1년 전보다 5.39%.</div></div></div>
+  <h2 class="fh">계기판 <span class="fhs">칸은 공개 지표를 미리 정한 규칙으로 읽은 결과</span></h2>
+  <div class="dials"><svg viewBox="0 0 230 150" role="img" aria-label="금리 방향(4주): 오름"><path d="M115 96 L53.0 96.0 A62 62 0 0 1 84.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="50.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="end">내림</text><path d="M115 96 L84.0 42.3 A62 62 0 0 1 146.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="115.0" y="25.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">그대로</text><path d="M115 96 L146.0 42.3 A62 62 0 0 1 177.0 96.0 Z" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="180.0" y="62.5" font-size="12" font-weight="700" fill="#111" text-anchor="start">오름</text><line x1="115" y1="96" x2="161.8" y2="69.0" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="115" cy="96" r="4.5" fill="#111"/><text x="115" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">금리 방향(4주)</text><text x="115" y="138" font-size="11.5" text-anchor="middle" fill="#555">국고채 3년 +0.128%p</text></svg><svg viewBox="0 0 230 150" role="img" aria-label="물가와 목표: 2% 위"><path d="M115 96 L53.0 96.0 A62 62 0 0 1 84.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="50.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="end">2% 아래</text><path d="M115 96 L84.0 42.3 A62 62 0 0 1 146.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="115.0" y="25.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">근처</text><path d="M115 96 L146.0 42.3 A62 62 0 0 1 177.0 96.0 Z" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="180.0" y="62.5" font-size="12" font-weight="700" fill="#111" text-anchor="start">2% 위</text><line x1="115" y1="96" x2="161.8" y2="69.0" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="115" cy="96" r="4.5" fill="#111"/><text x="115" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">물가와 목표</text><text x="115" y="138" font-size="11.5" text-anchor="middle" fill="#555">11월 2.73%</text></svg><svg viewBox="0 0 230 150" role="img" aria-label="환율 방향(4주): 내림"><path d="M115 96 L53.0 96.0 A62 62 0 0 1 84.0 42.3 Z" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="50.0" y="62.5" font-size="12" font-weight="700" fill="#111" text-anchor="end">내림</text><path d="M115 96 L84.0 42.3 A62 62 0 0 1 146.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="115.0" y="25.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">그대로</text><path d="M115 96 L146.0 42.3 A62 62 0 0 1 177.0 96.0 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="180.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="start">오름</text><line x1="115" y1="96" x2="68.2" y2="69.0" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="115" cy="96" r="4.5" fill="#111"/><text x="115" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">환율 방향(4주)</text><text x="115" y="138" font-size="11.5" text-anchor="middle" fill="#555">원/달러 −1.56%</text></svg><svg viewBox="0 0 230 150" role="img" aria-label="경기순환시계 칸: 둔화"><rect x="115.0" y="26" width="54.400000000000006" height="34" fill="#fff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="142.2" y="47.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">상승</text><rect x="60.599999999999994" y="26" width="54.400000000000006" height="34" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="87.8" y="47.0" font-size="12" font-weight="700" fill="#111" text-anchor="middle">둔화</text><rect x="60.599999999999994" y="60" width="54.400000000000006" height="34" fill="#fff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="87.8" y="81.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">하강</text><rect x="115.0" y="60" width="54.400000000000006" height="34" fill="#fff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="142.2" y="81.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">회복</text><text x="115" y="124" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">경기순환시계 칸</text><text x="115" y="142" font-size="11.5" text-anchor="middle" fill="#555">10월 101.8, 9월보다 −0.4</text></svg><svg viewBox="0 0 230 150" role="img" aria-label="실업률 방향: 그대로"><path d="M115 96 L53.0 96.0 A62 62 0 0 1 84.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="50.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="end">내림</text><path d="M115 96 L84.0 42.3 A62 62 0 0 1 146.0 42.3 Z" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="115.0" y="25.0" font-size="12" font-weight="700" fill="#111" text-anchor="middle">그대로</text><path d="M115 96 L146.0 42.3 A62 62 0 0 1 177.0 96.0 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="180.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="start">오름</text><line x1="115" y1="96" x2="115.0" y2="42.0" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="115" cy="96" r="4.5" fill="#111"/><text x="115" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">실업률 방향</text><text x="115" y="138" font-size="11.5" text-anchor="middle" fill="#555">10월 2.5%, −0.1%p</text></svg><svg viewBox="0 0 230 150" role="img" aria-label="대출 금리 방향: 오름"><path d="M115 96 L53.0 96.0 A62 62 0 0 1 84.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="50.0" y="62.5" font-size="12" font-weight="400" fill="#777" text-anchor="end">내림</text><path d="M115 96 L84.0 42.3 A62 62 0 0 1 146.0 42.3 Z" fill="#ffffff" fill-opacity="1" stroke="#111" stroke-width="1.1"/><text x="115.0" y="25.0" font-size="12" font-weight="400" fill="#777" text-anchor="middle">그대로</text><path d="M115 96 L146.0 42.3 A62 62 0 0 1 177.0 96.0 Z" fill="#1f4fa3" fill-opacity="0.22" stroke="#111" stroke-width="1.1"/><text x="180.0" y="62.5" font-size="12" font-weight="700" fill="#111" text-anchor="start">오름</text><line x1="115" y1="96" x2="161.8" y2="69.0" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="115" cy="96" r="4.5" fill="#111"/><text x="115" y="120" font-size="13.5" font-weight="700" text-anchor="middle" fill="#111">대출 금리 방향</text><text x="115" y="138" font-size="11.5" text-anchor="middle" fill="#555">전세대출 10월 +0.06%p</text></svg></div>
+  <div class="ffoot">
+    <p>최근 값은 바뀔 수 있음 (경기순환시계 칸)</p>
+    <p>자료: 한국은행 ECOS, 국가데이터처, 은행연합회 (받은 날 2026년 12월 5일)</p>
+    <p>이 보고서는 지난 한 주의 기록이며 예측이나 매매 신호가 아닙니다.</p>
+  </div>
+  <ol class="notes"><li><b>1) 국고채 3년</b> 나라가 3년 뒤 갚기로 하고 빌린 돈의 금리. 대출 금리의 바탕이 되는 시장금리입니다 (2장)</li><li><b>2) %p</b> 퍼센트포인트. 3.6%에서 3.7%가 되면 0.1%p 오른 것입니다. 금리끼리의 차이에 씁니다 (2장)</li><li><b>3) 기준금리</b> 한국은행이 정하는 정책 금리. 은행끼리 빌리는 하루짜리 돈의 금리를 이 근처로 이끕니다 (2장)</li><li><b>4) 매매기준율</b> 은행이 외화를 사고팔 때 기준으로 삼는 환율. 뉴스의 환율에 가깝습니다 (4장)</li><li><b>5) 순환변동치</b> 경기종합지수에서 긴 추세를 걷어 내고 남은 오르내림. 100이 추세이고, 최근 값은 나중에 고쳐질 수 있습니다 (5장)</li><li><b>6) 계절조정</b> 명절, 졸업 철처럼 해마다 같은 때 되풀이되는 움직임을 걷어 낸 값. 지난달과 바로 비교할 수 있습니다 (5장)</li><li><b>7) COFIX</b> 은행이 새로 모은 돈에 준 금리의 평균. 변동금리 대출 금리가 이 숫자를 따라 바뀝니다 (2장)</li></ol>
+</section>
+<section class="sheet" id="s1">
+  <div class="kicker">꼭지 1 · 금리</div>
+  <h2>우리 전세대출의 바탕 금리는 이번 주 얼마나 움직였나?</h2>
+  <table class="num"><thead><tr><th>지표</th><th>이번 주<br>12월 4일</th><th>지난주<br>11월 27일</th><th>4주 전<br>11월 6일</th><th>지난주 대비</th><th>4주 전 대비</th></tr></thead><tbody><tr><td>기준금리(%)</td><td>3.25</td><td>3.25</td><td>3.00</td><td>0</td><td>+0.25</td></tr><tr><td>국고채 3년(%)</td><td>3.741</td><td>3.685</td><td>3.613</td><td>+0.056%p</td><td>+0.128%p</td></tr></tbody></table><p class="tfoot">기준금리 변경일 11월 26일 (3.00 → 3.25). 차이는 프로그램이 계산했습니다.</p>
+  <figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 398.860234 180.404266" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T01:09:35.314409</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.404266 
+L 398.860234 180.404266 
+L 398.860234 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.140234 162.132 
+L 395.260234 162.132 
+L 395.260234 6.9 
+L 38.140234 6.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 281.485689 162.132 
+L 322.212962 162.132 
+L 322.212962 6.9 
+L 281.485689 6.9 
+z
+" clip-path="url(#p8684d19f06)" style="fill: #f2f2f2; stroke: #f2f2f2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc047b1c624" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc047b1c624" x="51.667507" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="51.667507" y="175.732" transform="rotate(-0 51.667507 175.732)">6월</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc047b1c624" x="95.303871" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="95.303871" y="175.732" transform="rotate(-0 95.303871 175.732)">7월</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc047b1c624" x="140.39478" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="140.39478" y="175.732" transform="rotate(-0 140.39478 175.732)">8월</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc047b1c624" x="185.485689" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="185.485689" y="175.732" transform="rotate(-0 185.485689 175.732)">9월</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc047b1c624" x="229.122053" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="229.122053" y="175.732" transform="rotate(-0 229.122053 175.732)">10월</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc047b1c624" x="274.212962" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="274.212962" y="175.732" transform="rotate(-0 274.212962 175.732)">11월</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc047b1c624" x="317.849325" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="317.849325" y="175.732" transform="rotate(-0 317.849325 175.732)">12월</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc047b1c624" x="362.940234" y="162.132" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="362.940234" y="175.732" transform="rotate(-0 362.940234 175.732)">1월</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 38.140234 153.741081 
+L 395.260234 153.741081 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m7ca9ba5db0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="153.741081" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="157.041081" transform="rotate(-0 31.140234 157.041081)">2.50</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 38.140234 132.763784 
+L 395.260234 132.763784 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="132.763784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="136.063784" transform="rotate(-0 31.140234 136.063784)">2.75</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 38.140234 111.786486 
+L 395.260234 111.786486 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="111.786486" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="115.086486" transform="rotate(-0 31.140234 115.086486)">3.00</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 38.140234 90.809189 
+L 395.260234 90.809189 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="90.809189" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="94.109189" transform="rotate(-0 31.140234 94.109189)">3.25</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 38.140234 69.831892 
+L 395.260234 69.831892 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="69.831892" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="73.131892" transform="rotate(-0 31.140234 73.131892)">3.50</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 38.140234 48.854595 
+L 395.260234 48.854595 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="48.854595" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="52.154595" transform="rotate(-0 31.140234 52.154595)">3.75</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21">
+      <path d="M 38.140234 27.877297 
+L 395.260234 27.877297 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="27.877297" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="31.177297" transform="rotate(-0 31.140234 31.177297)">4.00</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_23">
+      <path d="M 38.140234 6.9 
+L 395.260234 6.9 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="38.140234" y="6.9" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="31.140234" y="10.2" transform="rotate(-0 31.140234 10.2)">4.25</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle" x="10.64" y="84.516" transform="rotate(-90 10.64 84.516)">연 %</text>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 51.667507 153.741081 
+L 117.122053 153.741081 
+L 117.122053 132.763784 
+L 178.212962 132.763784 
+L 178.212962 111.786486 
+L 310.576598 111.786486 
+L 310.576598 90.809189 
+L 322.212962 90.809189 
+L 322.212962 90.809189 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #999999; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 51.667507 45.498227 
+L 53.122053 46.924683 
+L 56.031143 39.792402 
+L 57.485689 37.778582 
+L 61.849325 32.911849 
+L 63.303871 39.960221 
+L 66.212962 35.932579 
+L 67.667507 43.987862 
+L 72.031143 49.35805 
+L 73.485689 51.623598 
+L 74.940234 52.210962 
+L 76.39478 48.854595 
+L 77.849325 46.001682 
+L 82.212962 43.820043 
+L 83.667507 47.176411 
+L 85.122053 47.008592 
+L 86.576598 48.26723 
+L 88.031143 51.204052 
+L 92.39478 50.281051 
+L 93.849325 52.798326 
+L 95.303871 45.414318 
+L 96.758416 49.106322 
+L 98.212962 49.022413 
+L 102.576598 46.672956 
+L 104.031143 46.337319 
+L 105.485689 46.756865 
+L 106.940234 46.505137 
+L 108.39478 47.344229 
+L 112.758416 43.903952 
+L 114.212962 37.359036 
+L 115.667507 39.121129 
+L 117.122053 40.631494 
+L 122.940234 36.687762 
+L 124.39478 39.037219 
+L 125.849325 35.177397 
+L 127.303871 34.84176 
+L 128.758416 31.317574 
+L 133.122053 39.205038 
+L 134.576598 42.225769 
+L 136.031143 44.659135 
+L 137.485689 42.05795 
+L 138.940234 48.183321 
+L 143.303871 49.525868 
+L 144.758416 49.693686 
+L 146.212962 55.651239 
+L 147.667507 49.525868 
+L 149.122053 49.190231 
+L 153.485689 46.505137 
+L 154.940234 43.987862 
+L 156.39478 45.414318 
+L 157.849325 46.25341 
+L 159.303871 44.994772 
+L 165.122053 40.715403 
+L 166.576598 44.826954 
+L 168.031143 43.736134 
+L 169.485689 40.128039 
+L 175.303871 42.141859 
+L 176.758416 43.316588 
+L 178.212962 48.435049 
+L 179.667507 45.666045 
+L 184.031143 41.470586 
+L 185.485689 38.114218 
+L 186.940234 33.750941 
+L 188.39478 37.275126 
+L 189.849325 37.610763 
+L 194.212962 36.268216 
+L 195.667507 36.184307 
+L 197.122053 35.429124 
+L 198.576598 33.750941 
+L 200.031143 26.702569 
+L 204.39478 25.779568 
+L 205.849325 20.241561 
+L 207.303871 23.43011 
+L 208.758416 22.591018 
+L 210.212962 24.940476 
+L 214.576598 23.178383 
+L 216.031143 24.52093 
+L 217.485689 27.373842 
+L 224.758416 17.892104 
+L 226.212962 21.500199 
+L 227.667507 26.954296 
+L 229.122053 27.038205 
+L 230.576598 33.163576 
+L 236.39478 33.499213 
+L 237.849325 31.149756 
+L 239.303871 29.303754 
+L 245.122053 34.506123 
+L 246.576598 39.876311 
+L 248.031143 37.694672 
+L 249.485689 39.037219 
+L 250.940234 40.128039 
+L 255.303871 38.198128 
+L 256.758416 41.302768 
+L 258.212962 42.813133 
+L 259.667507 41.302768 
+L 261.122053 44.407408 
+L 265.485689 45.582136 
+L 266.940234 48.183321 
+L 268.39478 44.743044 
+L 269.849325 47.512048 
+L 271.303871 51.791416 
+L 275.667507 49.693686 
+L 277.122053 50.029323 
+L 278.576598 51.875325 
+L 280.031143 55.651239 
+L 281.485689 60.350154 
+L 285.849325 58.168515 
+L 287.303871 58.67197 
+L 288.758416 50.616688 
+L 290.212962 50.616688 
+L 291.667507 48.099412 
+L 296.031143 49.441959 
+L 297.485689 50.952324 
+L 298.940234 50.029323 
+L 300.39478 51.707507 
+L 301.849325 57.916787 
+L 306.212962 59.511062 
+L 307.667507 58.084605 
+L 309.122053 62.867429 
+L 310.576598 59.594971 
+L 312.031143 54.308692 
+L 316.39478 55.231693 
+L 317.849325 53.637418 
+L 319.303871 49.777596 
+L 320.758416 47.512048 
+L 322.212962 49.609777 
+L 322.212962 49.609777 
+" clip-path="url(#p8684d19f06)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 38.140234 162.132 
+L 38.140234 6.9 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 38.140234 162.132 
+L 395.260234 162.132 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="328.212962" y="45.373644" transform="rotate(-0 328.212962 45.373644)">12월 4일 3.741%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="57.485689" y="143.671978" transform="rotate(-0 57.485689 143.671978)">기준금리</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="57.485689" y="76.544627" transform="rotate(-0 57.485689 76.544627)">국고채 3년</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="281.485689" y="17.808195" transform="rotate(-0 281.485689 17.808195)">최근 4주</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m88dd5bca75" d="M 0 1.870829 
+C 0.49615 1.870829 0.972045 1.673706 1.322876 1.322876 
+C 1.673706 0.972045 1.870829 0.49615 1.870829 0 
+C 1.870829 -0.49615 1.673706 -0.972045 1.322876 -1.322876 
+C 0.972045 -1.673706 0.49615 -1.870829 0 -1.870829 
+C -0.49615 -1.870829 -0.972045 -1.673706 -1.322876 -1.322876 
+C -1.673706 -0.972045 -1.870829 -0.49615 -1.870829 0 
+C -1.870829 0.49615 -1.673706 0.972045 -1.322876 1.322876 
+C -0.972045 1.673706 -0.49615 1.870829 0 1.870829 
+z
+" style="stroke: #1f4fa3"/>
+    </defs>
+    <g clip-path="url(#p8684d19f06)">
+     <use xlink:href="#m88dd5bca75" x="281.485689" y="60.350154" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+     <use xlink:href="#m88dd5bca75" x="291.667507" y="48.099412" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+     <use xlink:href="#m88dd5bca75" x="301.849325" y="57.916787" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+     <use xlink:href="#m88dd5bca75" x="312.031143" y="54.308692" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+     <use xlink:href="#m88dd5bca75" x="322.212962" y="49.609777" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8684d19f06">
+   <rect x="38.140234" y="6.9" width="357.12" height="155.232"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+  <p class="read"><b>그래프 읽기.</b> 옅은 계단이 기준금리, 검은 선이 국고채 3년 금리, 파란 점이 주마다 마지막 거래일의 값입니다. 기준금리는 6월 이후 7월 16일, 8월 27일, 11월 26일 세 번 올라 2.50%에서 3.25%가 되었습니다. 국고채 3년 금리는 같은 기간 계단을 그대로 따라가지 않았습니다. 9월 28일 4.119%로 가장 높았고, 세 번째 인상 바로 전날인 11월 25일 3.583%로 가장 낮았습니다. 음영으로 표시한 최근 4주만 보면 11월 13일 3.759%까지 올랐다가 20일 3.642%로 내려왔고, 다시 올라 12월 3일 3.766%, 4일 3.741%로 한 주를 마쳤습니다. 한 주 안에서도 0.1%p 가까이 오르내리므로, 계기판은 하루치가 아니라 4주 전과 견준 값으로 바늘을 정합니다.</p>
+  <h3>해설</h3>
+  <ol class="expl"><li><span class='lab'>무엇이 바뀌었나</span>기준금리는 3.25%로 지난주와 같았고, 국고채 3년 금리는 3.741%로 한 주를 마쳤습니다(12월 4일).</li><li><span class='lab'>얼마나</span>국고채 3년 금리는 지난주 3.685%보다 0.056%p, 4주 전 3.613%보다 0.128%p 높습니다(11월 27일, 11월 6일, 12월 4일).</li><li><span class='lab'>함께 움직인 숫자</span>같은 4주 동안 기준금리는 11월 26일 3.00%에서 3.25%로 0.25%p 올랐고, 국고채 3년 금리는 그보다 작은 0.128%p 올랐습니다. 시장금리가 기준금리 결정보다 앞서 움직였기 때문일 수 있습니다(11월 6일, 12월 4일).</li></ol>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>우리 전세대출(1억 8천만 원, 6개월 변동)은 지표금리가 0.1%p 바뀔 때마다 한 달 이자가 1만 5천 원 달라집니다. 이번 4주 동안 국고채 3년이 오른 0.128%p는 지표금리가 아니므로 이자에 바로 닿지는 않지만, 다음 변경일까지 대출 금리가 오르는 쪽인지 지켜볼 숫자입니다.</p></div>
+  
+  <p class="src">출처: 한국은행 ECOS, 시장금리(일별) 국고채(3년), 한국은행 기준금리 (받은 날 2026년 12월 5일)</p>
+</section>
+<section class="sheet" id="s2">
+  <div class="kicker">꼭지 2 · 물가</div>
+  <h2>장바구니는 1년 전보다 얼마나 비싸졌나?</h2>
+  <table class="num"><thead><tr><th>지표</th><th>이번 달<br>11월</th><th>지난달<br>10월</th><th>석 달 전<br>8월</th><th>지난달 대비</th></tr></thead><tbody><tr><td>소비자물가 상승률(%)</td><td>2.73</td><td>2.82</td><td>3.09</td><td>−0.09%p</td></tr><tr><td>근원물가<sup class="fn">8</sup> 상승률(%)</td><td>2.88</td><td>2.80</td><td>3.37</td><td>+0.08%p</td></tr><tr><td>소비자물가지수(2020=100)</td><td>120.40</td><td>120.73</td><td>120.05</td><td>−0.27%</td></tr></tbody></table><p class="tfoot">월간 지표입니다. 11월분은 12월 초 국가데이터처 소비자물가동향으로 발표되었습니다. 상승률은 1년 전 같은 달 대비입니다.</p>
+  <figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 398.895933 174.860266" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T01:09:35.361946</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 174.860266 
+L 398.895933 174.860266 
+L 398.895933 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.640234 156.588 
+L 390.760234 156.588 
+L 390.760234 6.9 
+L 33.640234 6.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc047b1c624" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc047b1c624" x="47.167507" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="47.167507" y="170.188" transform="rotate(-0 47.167507 170.188)">24년 1월</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc047b1c624" x="94.741684" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="94.741684" y="170.188" transform="rotate(-0 94.741684 170.188)">24년 7월</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc047b1c624" x="142.838653" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="142.838653" y="170.188" transform="rotate(-0 142.838653 170.188)">25년 1월</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc047b1c624" x="190.151433" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="190.151433" y="170.188" transform="rotate(-0 190.151433 170.188)">25년 7월</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc047b1c624" x="238.248403" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="238.248403" y="170.188" transform="rotate(-0 238.248403 170.188)">26년 1월</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc047b1c624" x="285.561183" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="285.561183" y="170.188" transform="rotate(-0 285.561183 170.188)">26년 7월</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc047b1c624" x="333.658153" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="333.658153" y="170.188" transform="rotate(-0 333.658153 170.188)">27년 1월</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc047b1c624" x="380.970933" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="380.970933" y="170.188" transform="rotate(-0 380.970933 170.188)">27년 7월</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 33.640234 156.588 
+L 390.760234 156.588 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m7ca9ba5db0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="156.588" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="159.888" transform="rotate(-0 26.640234 159.888)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 33.640234 135.204 
+L 390.760234 135.204 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="135.204" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="138.504" transform="rotate(-0 26.640234 138.504)">1.0</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 33.640234 113.82 
+L 390.760234 113.82 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="113.82" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="117.12" transform="rotate(-0 26.640234 117.12)">1.5</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 33.640234 92.436 
+L 390.760234 92.436 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="92.436" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="95.736" transform="rotate(-0 26.640234 95.736)">2.0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 33.640234 71.052 
+L 390.760234 71.052 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="71.052" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="74.352" transform="rotate(-0 26.640234 74.352)">2.5</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 33.640234 49.668 
+L 390.760234 49.668 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="49.668" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="52.968" transform="rotate(-0 26.640234 52.968)">3.0</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21">
+      <path d="M 33.640234 28.284 
+L 390.760234 28.284 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="28.284" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="31.584" transform="rotate(-0 26.640234 31.584)">3.5</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_23">
+      <path d="M 33.640234 6.9 
+L 390.760234 6.9 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="33.640234" y="6.9" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="26.640234" y="10.2" transform="rotate(-0 26.640234 10.2)">4.0</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle" x="10.64" y="81.744" transform="rotate(-90 10.64 81.744)">1년 전보다 %</text>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 33.640234 92.436 
+L 390.760234 92.436 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke-dasharray: 0.9,1.8; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 47.167507 57.520651 
+L 55.270801 44.237204 
+L 62.851302 45.241055 
+L 70.954595 52.876469 
+L 78.796493 63.672567 
+L 86.899786 74.860953 
+L 94.741684 68.832706 
+L 102.844977 91.887497 
+L 110.948271 109.755429 
+L 118.790168 124.35625 
+L 126.893462 112.688933 
+L 134.73536 95.266207 
+L 142.838653 81.983028 
+L 150.941947 91.518845 
+L 158.261051 90.146533 
+L 166.364345 89.067378 
+L 174.206242 96.634086 
+L 182.309536 85.177762 
+L 190.151433 88.411394 
+L 198.254727 106.654661 
+L 206.358021 88.071538 
+L 214.199918 76.170064 
+L 222.303212 73.295077 
+L 230.145109 78.970277 
+L 238.248403 92.221624 
+L 246.351697 92.49495 
+L 253.670801 85.661672 
+L 261.774095 68.093739 
+L 269.615992 43.712776 
+L 277.719286 42.655828 
+L 285.561183 58.682608 
+L 293.664477 45.756629 
+L 301.767771 54.848679 
+L 309.609668 57.41155 
+L 317.712962 61.199304 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 47.167507 69.547207 
+L 55.270801 69.064639 
+L 62.851302 74.43385 
+L 70.954595 77.499636 
+L 78.796493 83.378691 
+L 86.899786 85.82844 
+L 94.741684 85.296874 
+L 102.844977 90.210622 
+L 110.948271 93.236282 
+L 118.790168 100.176461 
+L 126.893462 98.221799 
+L 134.73536 100.318423 
+L 142.838653 95.165128 
+L 150.941947 102.389618 
+L 158.261051 96.634561 
+L 166.364345 90.240787 
+L 174.206242 93.52342 
+L 182.309536 92.397453 
+L 190.151433 93.41228 
+L 198.254727 122.688409 
+L 206.358021 94.113176 
+L 214.199918 85.82441 
+L 222.303212 93.541275 
+L 230.145109 92.121727 
+L 238.248403 91.398645 
+L 246.351697 79.707293 
+L 253.670801 84.469263 
+L 261.774095 85.187443 
+L 269.615992 69.444891 
+L 277.719286 71.779475 
+L 285.561183 66.406582 
+L 293.664477 33.946477 
+L 301.767771 58.375529 
+L 309.609668 58.07577 
+L 317.712962 54.906741 
+" clip-path="url(#p1f5dae06b8)" style="fill: none; stroke-dasharray: 4.8,2.4; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 33.640234 156.588 
+L 33.640234 6.9 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 33.640234 156.588 
+L 390.760234 156.588 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="49.520076" y="89.86992" transform="rotate(-0 49.520076 89.86992)">물가안정목표 2%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="323.712962" y="70.963171" transform="rotate(-0 323.712962 70.963171)">소비자물가 2.73%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="323.712962" y="50.670608" transform="rotate(-0 323.712962 50.670608)">근원물가 2.88%</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m88dd5bca75" d="M 0 1.870829 
+C 0.49615 1.870829 0.972045 1.673706 1.322876 1.322876 
+C 1.673706 0.972045 1.870829 0.49615 1.870829 0 
+C 1.870829 -0.49615 1.673706 -0.972045 1.322876 -1.322876 
+C 0.972045 -1.673706 0.49615 -1.870829 0 -1.870829 
+C -0.49615 -1.870829 -0.972045 -1.673706 -1.322876 -1.322876 
+C -1.673706 -0.972045 -1.870829 -0.49615 -1.870829 0 
+C -1.870829 0.49615 -1.673706 0.972045 -1.322876 1.322876 
+C -0.972045 1.673706 -0.49615 1.870829 0 1.870829 
+z
+" style="stroke: #1f4fa3"/>
+    </defs>
+    <g clip-path="url(#p1f5dae06b8)">
+     <use xlink:href="#m88dd5bca75" x="317.712962" y="61.199304" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1f5dae06b8">
+   <rect x="33.640234" y="6.9" width="357.12" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+  <p class="read"><b>그래프 읽기.</b> 실선은 소비자물가가 1년 전보다 오른 비율, 파선은 식료품과 에너지를 뺀 근원물가의 상승률, 점선은 한국은행의 물가안정목표 2%입니다. 2024년 가을에는 소비자물가 상승률이 1%대 초반까지 내려가 목표 아래에 있었습니다. 2025년부터 다시 높아져 2026년 여름에는 3%를 넘었고, 8월 3.09% 뒤로 9월 2.88%, 10월 2.82%, 11월 2.73%로 석 달째 조금씩 낮아졌습니다. 근원물가는 11월 2.88%로 소비자물가보다 높고 10월보다 오히려 0.08%p 올랐습니다. 두 선 모두 아직 2% 점선 위에 있다는 것이 이 그래프에서 가장 먼저 읽을 점입니다.</p>
+  <h3>해설</h3>
+  <ol class="expl"><li><span class='lab'>무엇이 바뀌었나</span>11월 소비자물가 상승률은 2.73%, 근원물가 상승률은 2.88%였습니다(2026년 11월).</li><li><span class='lab'>얼마나</span>소비자물가 상승률은 10월 2.82%보다 0.09%p 낮아졌고, 근원물가 상승률은 2.80%에서 0.08%p 높아졌습니다(10월, 11월). 상승률이 낮아졌다는 것은 물가가 내렸다는 뜻이 아니라 1년 전보다 오르는 속도가 조금 느려졌다는 뜻입니다.</li><li><span class='lab'>목표와의 거리</span>소비자물가 상승률은 물가안정목표 2%보다 0.73%p, 근원물가 상승률은 0.88%p 높습니다. 한편 소비자물가지수 자체는 120.40으로 10월 120.73보다 0.27% 낮았습니다(11월).</li></ol>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>우리 집 장보기와 관리비처럼 물가를 따라 움직이는 지출은 한 달 약 250만 원입니다. 1년 전보다 2.73% 올랐다는 것은 같은 물건을 사는 데 한 달 약 6만 8천 원이 더 든다는 뜻입니다. 지난달보다 지수가 조금 내린 것은 반가운 일이지만, 1년 전과 견준 부담은 그대로 남아 있습니다.</p></div>
+  <ol class="notes"><li><b>8) 근원물가</b> 날씨나 국제 유가에 크게 흔들리는 식료품과 에너지를 뺀 물가. 물가의 바탕 흐름을 봅니다 (3장)</li></ol>
+  <p class="src">출처: 한국은행 ECOS, 소비자물가지수 총지수, 소비자물가지수(특수분류) 식료품 및 에너지 제외 지수 (원자료 국가데이터처, 받은 날 2026년 12월 5일)</p>
+</section>
+<section class="sheet" id="s3">
+  <div class="kicker">꼭지 3 · 환율</div>
+  <h2>이번 달 해외 결제 금액은 왜 줄었나?</h2>
+  <table class="num"><thead><tr><th>지표</th><th>이번 주<br>12월 4일</th><th>지난주<br>11월 27일</th><th>4주 전<br>11월 6일</th><th>지난주 대비</th><th>4주 전 대비</th></tr></thead><tbody><tr><td>원/달러 매매기준율(원)</td><td>1,321.0</td><td>1,342.7</td><td>1,342.0</td><td>−1.62%</td><td>−1.56%</td></tr></tbody></table><p class="tfoot">변화율은 프로그램이 계산했습니다. 음수는 원/달러 환율이 내렸다는 뜻입니다.</p>
+  <figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 403.360234 171.560266" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T01:09:35.407357</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 171.560266 
+L 403.360234 171.560266 
+L 403.360234 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 42.640234 153.288 
+L 399.760234 153.288 
+L 399.760234 3.6 
+L 42.640234 3.6 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 285.985689 153.288 
+L 326.712962 153.288 
+L 326.712962 3.6 
+L 285.985689 3.6 
+z
+" clip-path="url(#p36d9c478b4)" style="fill: #f2f2f2; stroke: #f2f2f2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc047b1c624" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc047b1c624" x="56.167507" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="56.167507" y="166.888" transform="rotate(-0 56.167507 166.888)">6월</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc047b1c624" x="99.803871" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="99.803871" y="166.888" transform="rotate(-0 99.803871 166.888)">7월</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc047b1c624" x="144.89478" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="144.89478" y="166.888" transform="rotate(-0 144.89478 166.888)">8월</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc047b1c624" x="189.985689" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="189.985689" y="166.888" transform="rotate(-0 189.985689 166.888)">9월</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc047b1c624" x="233.622053" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="233.622053" y="166.888" transform="rotate(-0 233.622053 166.888)">10월</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc047b1c624" x="278.712962" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="278.712962" y="166.888" transform="rotate(-0 278.712962 166.888)">11월</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc047b1c624" x="322.349325" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="322.349325" y="166.888" transform="rotate(-0 322.349325 166.888)">12월</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc047b1c624" x="367.440234" y="153.288" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="367.440234" y="166.888" transform="rotate(-0 367.440234 166.888)">1월</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 42.640234 143.3088 
+L 399.760234 143.3088 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m7ca9ba5db0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="143.3088" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="146.6088" transform="rotate(-0 35.640234 146.6088)">1,300</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 42.640234 118.3608 
+L 399.760234 118.3608 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="118.3608" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="121.6608" transform="rotate(-0 35.640234 121.6608)">1,350</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 42.640234 93.4128 
+L 399.760234 93.4128 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="93.4128" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="96.7128" transform="rotate(-0 35.640234 96.7128)">1,400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 42.640234 68.4648 
+L 399.760234 68.4648 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="68.4648" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="71.7648" transform="rotate(-0 35.640234 71.7648)">1,450</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 42.640234 43.5168 
+L 399.760234 43.5168 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="43.5168" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="46.8168" transform="rotate(-0 35.640234 46.8168)">1,500</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 42.640234 18.5688 
+L 399.760234 18.5688 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="42.640234" y="18.5688" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="35.640234" y="21.8688" transform="rotate(-0 35.640234 21.8688)">1,550</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle" x="10.64" y="78.444" transform="rotate(-90 10.64 78.444)">원</text>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <path d="M 56.167507 41.920128 
+L 57.622053 37.878552 
+L 60.531143 35.733024 
+L 61.985689 29.246544 
+L 66.349325 22.06152 
+L 67.803871 20.31516 
+L 69.258416 34.335936 
+L 70.712962 32.340096 
+L 72.167507 30.04488 
+L 76.531143 33.338016 
+L 77.985689 38.5272 
+L 79.440234 36.78084 
+L 80.89478 37.130112 
+L 82.349325 31.841136 
+L 86.712962 26.0532 
+L 88.167507 25.703928 
+L 89.622053 24.955488 
+L 91.076598 24.406632 
+L 92.531143 20.913912 
+L 96.89478 21.462768 
+L 98.349325 22.80996 
+L 99.803871 19.367136 
+L 101.258416 16.373376 
+L 102.712962 16.523064 
+L 107.076598 23.708088 
+L 108.531143 27.649872 
+L 109.985689 30.244464 
+L 111.440234 38.577096 
+L 112.89478 41.421168 
+L 117.258416 39.974184 
+L 118.712962 41.071896 
+L 120.167507 47.408688 
+L 121.622053 49.105152 
+L 127.440234 51.350472 
+L 128.89478 52.49808 
+L 130.349325 55.691424 
+L 131.803871 53.046936 
+L 133.258416 58.784976 
+L 139.076598 60.780816 
+L 140.531143 60.381648 
+L 141.985689 68.414904 
+L 143.440234 72.905544 
+L 147.803871 76.647744 
+L 149.258416 78.493896 
+L 150.712962 79.342128 
+L 152.167507 81.038592 
+L 153.622053 84.032352 
+L 157.985689 83.383704 
+L 159.440234 85.778712 
+L 160.89478 85.9284 
+L 169.622053 85.828608 
+L 171.076598 87.92424 
+L 172.531143 92.1654 
+L 173.985689 96.90552 
+L 179.803871 103.092624 
+L 181.258416 101.845224 
+L 182.712962 101.096784 
+L 184.167507 103.242312 
+L 188.531143 105.13836 
+L 189.985689 106.585344 
+L 191.440234 108.231912 
+L 192.89478 108.680976 
+L 194.349325 113.62068 
+L 198.712962 115.766208 
+L 200.167507 122.053104 
+L 201.622053 122.801544 
+L 203.076598 124.398216 
+L 204.531143 124.248528 
+L 208.89478 120.157056 
+L 210.349325 120.705912 
+L 211.803871 116.714232 
+L 213.258416 109.229832 
+L 214.712962 103.242312 
+L 219.076598 101.495952 
+L 220.531143 101.246472 
+L 221.985689 113.3712 
+L 229.258416 117.36288 
+L 230.712962 113.3712 
+L 232.167507 114.169536 
+L 233.622053 115.516728 
+L 235.076598 113.570784 
+L 240.89478 114.11964 
+L 242.349325 121.653936 
+L 243.803871 123.749568 
+L 249.622053 124.34832 
+L 251.076598 125.446032 
+L 252.531143 123.10092 
+L 253.985689 124.048944 
+L 255.440234 119.10924 
+L 259.803871 122.152896 
+L 261.258416 127.292184 
+L 262.712962 129.33792 
+L 264.167507 130.58532 
+L 265.622053 131.034384 
+L 269.985689 131.184072 
+L 271.440234 132.032304 
+L 272.89478 131.184072 
+L 274.349325 125.196552 
+L 275.803871 125.695512 
+L 280.167507 124.747488 
+L 281.622053 122.85144 
+L 283.076598 122.751648 
+L 284.531143 123.001128 
+L 285.985689 122.35248 
+L 290.349325 114.419016 
+L 291.803871 115.516728 
+L 293.258416 121.703832 
+L 294.712962 124.996968 
+L 296.167507 127.142496 
+L 300.531143 126.493848 
+L 301.985689 125.8452 
+L 303.440234 123.949152 
+L 304.89478 127.791144 
+L 306.349325 127.940832 
+L 310.712962 124.697592 
+L 312.167507 120.057264 
+L 313.622053 121.554144 
+L 315.076598 121.404456 
+L 316.531143 122.003208 
+L 320.89478 122.801544 
+L 322.349325 126.493848 
+L 323.803871 130.984488 
+L 325.258416 130.285944 
+L 326.712962 132.83064 
+L 326.712962 132.83064 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #999999; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 61.985689 29.246544 
+L 72.167507 30.04488 
+L 82.349325 31.841136 
+L 92.531143 20.913912 
+L 102.712962 16.523064 
+L 112.89478 41.421168 
+L 121.622053 49.105152 
+L 133.258416 58.784976 
+L 143.440234 72.905544 
+L 153.622053 84.032352 
+L 163.803871 85.978296 
+L 173.985689 96.90552 
+L 184.167507 103.242312 
+L 194.349325 113.62068 
+L 204.531143 124.248528 
+L 214.712962 103.242312 
+L 221.985689 113.3712 
+L 235.076598 113.570784 
+L 243.803871 123.749568 
+L 255.440234 119.10924 
+L 265.622053 131.034384 
+L 275.803871 125.695512 
+L 285.985689 122.35248 
+L 296.167507 127.142496 
+L 306.349325 127.940832 
+L 316.531143 122.003208 
+L 326.712962 132.83064 
+" clip-path="url(#p36d9c478b4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 42.640234 153.288 
+L 42.640234 3.6 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 42.640234 153.288 
+L 399.760234 153.288 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="332.712962" y="143.594507" transform="rotate(-0 332.712962 143.594507)">12월 4일 1,321.0원</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="285.985689" y="11.0844" transform="rotate(-0 285.985689 11.0844)">최근 4주</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m846ac63bb6" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #000000"/>
+    </defs>
+    <g clip-path="url(#p36d9c478b4)">
+     <use xlink:href="#m846ac63bb6" x="61.985689" y="29.246544" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="72.167507" y="30.04488" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="82.349325" y="31.841136" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="92.531143" y="20.913912" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="102.712962" y="16.523064" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="112.89478" y="41.421168" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="121.622053" y="49.105152" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="133.258416" y="58.784976" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="143.440234" y="72.905544" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="153.622053" y="84.032352" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="163.803871" y="85.978296" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="173.985689" y="96.90552" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="184.167507" y="103.242312" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="194.349325" y="113.62068" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="204.531143" y="124.248528" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="214.712962" y="103.242312" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="221.985689" y="113.3712" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="235.076598" y="113.570784" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="243.803871" y="123.749568" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="255.440234" y="119.10924" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="265.622053" y="131.034384" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="275.803871" y="125.695512" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="285.985689" y="122.35248" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="296.167507" y="127.142496" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="306.349325" y="127.940832" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="316.531143" y="122.003208" style="stroke: #000000"/>
+     <use xlink:href="#m846ac63bb6" x="326.712962" y="132.83064" style="stroke: #000000"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m35007cd2f3" d="M 0 2.12132 
+C 0.562581 2.12132 1.102195 1.897805 1.5 1.5 
+C 1.897805 1.102195 2.12132 0.562581 2.12132 0 
+C 2.12132 -0.562581 1.897805 -1.102195 1.5 -1.5 
+C 1.102195 -1.897805 0.562581 -2.12132 0 -2.12132 
+C -0.562581 -2.12132 -1.102195 -1.897805 -1.5 -1.5 
+C -1.897805 -1.102195 -2.12132 -0.562581 -2.12132 0 
+C -2.12132 0.562581 -1.897805 1.102195 -1.5 1.5 
+C -1.102195 1.897805 -0.562581 2.12132 0 2.12132 
+z
+" style="stroke: #1f4fa3"/>
+    </defs>
+    <g clip-path="url(#p36d9c478b4)">
+     <use xlink:href="#m35007cd2f3" x="326.712962" y="132.83064" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p36d9c478b4">
+   <rect x="42.640234" y="3.6" width="357.12" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+  <p class="read"><b>그래프 읽기.</b> 회색 선은 영업일마다의 원/달러 매매기준율, 검은 점은 그 주 마지막 거래일의 값입니다. 7월 2일 1,554.4원으로 이 기간 가장 높았던 환율은 12월 4일 1,321.0원까지 내려왔고, 이 값이 6월 이후 가장 낮습니다. 7월 2일과 견주면 약 15.0% 낮은 수준입니다. 그러나 점을 하나씩 따라가 보면 내려오는 길이 곧지 않습니다. 최근 4주만 해도 11월 13일 1,332.4원, 20일 1,330.8원으로 내려가다가 27일 1,342.7원으로 다시 올랐고, 이번 주에 1,321.0원으로 내렸습니다. 한 주의 움직임만으로 방향을 말하기 어려운 까닭이 여기에 있습니다.</p>
+  <h3>해설</h3>
+  <ol class="expl"><li><span class='lab'>무엇이 바뀌었나</span>원/달러 매매기준율은 이번 주 1,321.0원으로 마감했습니다(12월 4일).</li><li><span class='lab'>얼마나</span>지난주 1,342.7원보다 1.62%, 4주 전 1,342.0원보다 1.56% 내렸습니다(11월 27일, 11월 6일, 12월 4일).</li><li><span class='lab'>숫자 표 안에서</span>4주 전 1,342.0원과 지난주 1,342.7원은 거의 같아, 4주 동안의 내림 1.56%는 대부분 이번 한 주에 생겼습니다. 환율이 내리면 같은 달러를 결제할 때 드는 원화가 줄어듭니다(11월 6일, 11월 27일, 12월 4일).</li></ol>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>해외 직구로 한 달 150달러쯤 결제한다면 4주 전 환율로는 약 20만 1,300원, 이번 주 환율로는 약 19만 8,150원이 들어 약 3,150원 덜 냅니다. 카드 결제 환율은 매매기준율과 조금 다르므로 실제 청구액은 카드 명세서로 확인합니다.</p></div>
+  
+  <p class="src">출처: 한국은행 ECOS, 주요국 통화의 대원화환율 원/미국달러(매매기준율) 일별 (받은 날 2026년 12월 5일)</p>
+</section>
+<section class="sheet" id="s4">
+  <div class="kicker">꼭지 4 · 경기와 일자리</div>
+  <h2>회사 분위기와 통계는 같은 쪽을 가리키나?</h2>
+  <table class="num"><thead><tr><th>지표</th><th>이번 달<br>10월</th><th>지난달<br>9월</th><th>석 달 전<br>7월</th><th>지난달 대비</th></tr></thead><tbody><tr><td>동행지수 순환변동치</td><td>101.8</td><td>102.2</td><td>101.2</td><td>−0.4</td></tr><tr><td>선행지수 순환변동치</td><td>103.7</td><td>104.1</td><td>104.2</td><td>−0.4</td></tr><tr><td>실업률, 계절조정(%)</td><td>2.5</td><td>2.6</td><td>2.8</td><td>−0.1%p</td></tr><tr><td>경기순환시계<sup class="fn">9</sup> 칸</td><td>둔화</td><td>상승</td><td></td><td></td></tr></tbody></table><p class="tfoot">월간 지표이고 가장 최근 숫자는 10월분입니다. 11월분 실업률은 12월 중순 고용동향, 경기종합지수는 12월 말 산업활동동향으로 나옵니다. 경기순환시계 칸은 아래 '만든 과정'의 설명을 함께 보세요.</p>
+  <figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 399.006115 178.884" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T01:09:35.482598</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 178.884 
+L 399.006115 178.884 
+L 399.006115 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.1 160.784 
+L 204.059686 160.784 
+L 204.059686 16.64 
+L 24.1 16.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc047b1c624" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc047b1c624" x="30.916655" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="30.916655" y="174.384" transform="rotate(-0 30.916655 174.384)">2023</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc047b1c624" x="67.265508" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="67.265508" y="174.384" transform="rotate(-0 67.265508 174.384)">2024</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc047b1c624" x="103.713947" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="103.713947" y="174.384" transform="rotate(-0 103.713947 174.384)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc047b1c624" x="140.0628" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="140.0628" y="174.384" transform="rotate(-0 140.0628 174.384)">2026</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc047b1c624" x="176.411653" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="176.411653" y="174.384" transform="rotate(-0 176.411653 174.384)">2027</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 24.1 156.380197 
+L 204.059686 156.380197 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <defs>
+       <path id="m7ca9ba5db0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="156.380197" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="159.680197" transform="rotate(-0 17.1 159.680197)">98</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 24.1 134.89823 
+L 204.059686 134.89823 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="134.89823" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="138.19823" transform="rotate(-0 17.1 138.19823)">99</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 24.1 113.416262 
+L 204.059686 113.416262 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="113.416262" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="116.716262" transform="rotate(-0 17.1 116.716262)">100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 24.1 91.934295 
+L 204.059686 91.934295 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="91.934295" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="95.234295" transform="rotate(-0 17.1 95.234295)">101</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 24.1 70.452328 
+L 204.059686 70.452328 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="70.452328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="73.752328" transform="rotate(-0 17.1 73.752328)">102</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16">
+      <path d="M 24.1 48.970361 
+L 204.059686 48.970361 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="48.970361" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="52.270361" transform="rotate(-0 17.1 52.270361)">103</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_18">
+      <path d="M 24.1 27.488393 
+L 204.059686 27.488393 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="24.1" y="27.488393" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="17.1" y="30.788393" transform="rotate(-0 17.1 30.788393)">104</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <path d="M 24.1 113.416262 
+L 204.059686 113.416262 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke-dasharray: 0.9,1.8; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 30.916655 137.046426 
+L 34.003818 145.639213 
+L 36.792223 147.78741 
+L 39.879386 154.232 
+L 42.866963 149.935607 
+L 45.954126 143.491016 
+L 48.941703 137.046426 
+L 52.028865 139.194623 
+L 55.116028 139.194623 
+L 58.103605 134.89823 
+L 61.190768 132.750033 
+L 64.178345 128.453639 
+L 67.265508 128.453639 
+L 70.352671 126.305443 
+L 73.240662 126.305443 
+L 76.327825 122.009049 
+L 79.315402 122.009049 
+L 82.402565 119.860852 
+L 85.390142 124.157246 
+L 88.477304 126.305443 
+L 91.564467 128.453639 
+L 94.552044 130.601836 
+L 97.639207 130.601836 
+L 100.626784 137.046426 
+L 103.713947 145.639213 
+L 106.80111 145.639213 
+L 109.589515 141.34282 
+L 112.676678 139.194623 
+L 115.664255 137.046426 
+L 118.751418 134.89823 
+L 121.738995 126.305443 
+L 124.826158 117.712656 
+L 127.91332 119.860852 
+L 130.900897 122.009049 
+L 133.98806 117.712656 
+L 136.975637 109.119869 
+L 140.0628 98.378885 
+L 143.149963 87.637902 
+L 145.938368 74.748721 
+L 149.025531 64.007738 
+L 152.013108 51.118557 
+L 155.100271 31.784787 
+L 158.087848 23.192 
+L 161.175011 23.192 
+L 164.262174 25.340197 
+L 167.249751 33.932984 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke-dasharray: 4.4,2.2; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 30.916655 109.119869 
+L 34.003818 106.971672 
+L 36.792223 98.378885 
+L 39.879386 96.230689 
+L 42.866963 91.934295 
+L 45.954126 91.934295 
+L 48.941703 98.378885 
+L 52.028865 100.527082 
+L 55.116028 102.675279 
+L 58.103605 98.378885 
+L 61.190768 94.082492 
+L 64.178345 100.527082 
+L 67.265508 96.230689 
+L 70.352671 96.230689 
+L 73.240662 100.527082 
+L 76.327825 104.823475 
+L 79.315402 111.268066 
+L 82.402565 111.268066 
+L 85.390142 119.860852 
+L 88.477304 122.009049 
+L 91.564467 119.860852 
+L 94.552044 111.268066 
+L 97.639207 117.712656 
+L 100.626784 119.860852 
+L 103.713947 126.305443 
+L 106.80111 126.305443 
+L 109.589515 119.860852 
+L 112.676678 117.712656 
+L 115.664255 124.157246 
+L 118.751418 119.860852 
+L 121.738995 119.860852 
+L 124.826158 115.564459 
+L 127.91332 115.564459 
+L 130.900897 124.157246 
+L 133.98806 128.453639 
+L 136.975637 132.750033 
+L 140.0628 132.750033 
+L 143.149963 119.860852 
+L 145.938368 111.268066 
+L 149.025531 106.971672 
+L 152.013108 115.564459 
+L 155.100271 104.823475 
+L 158.087848 87.637902 
+L 161.175011 76.896918 
+L 164.262174 66.155934 
+L 167.249751 74.748721 
+" clip-path="url(#p99caee338d)" style="fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 24.1 160.784 
+L 24.1 16.64 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 24.1 160.784 
+L 204.059686 160.784 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="30.916655" y="110.193967" transform="rotate(-0 30.916655 110.193967)">추세 100</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="173.249751" y="84.475088" transform="rotate(-0 173.249751 84.475088)">동행 101.8</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="173.249751" y="32.666968" transform="rotate(-0 173.249751 32.666968)">선행 103.7</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="24.1" y="10.64" transform="rotate(-0 24.1 10.64)">경기종합지수 순환변동치</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m88dd5bca75" d="M 0 1.870829 
+C 0.49615 1.870829 0.972045 1.673706 1.322876 1.322876 
+C 1.673706 0.972045 1.870829 0.49615 1.870829 0 
+C 1.870829 -0.49615 1.673706 -0.972045 1.322876 -1.322876 
+C 0.972045 -1.673706 0.49615 -1.870829 0 -1.870829 
+C -0.49615 -1.870829 -0.972045 -1.673706 -1.322876 -1.322876 
+C -1.673706 -0.972045 -1.870829 -0.49615 -1.870829 0 
+C -1.870829 0.49615 -1.673706 0.972045 -1.322876 1.322876 
+C -0.972045 1.673706 -0.49615 1.870829 0 1.870829 
+z
+" style="stroke: #1f4fa3"/>
+    </defs>
+    <g clip-path="url(#p99caee338d)">
+     <use xlink:href="#m88dd5bca75" x="167.249751" y="74.748721" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 247.916529 160.784 
+L 381.22 160.784 
+L 381.22 16.64 
+L 247.916529 16.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mc047b1c624" x="252.965902" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="252.965902" y="174.384" transform="rotate(-0 252.965902 174.384)">2023</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mc047b1c624" x="279.890979" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="279.890979" y="174.384" transform="rotate(-0 279.890979 174.384)">2024</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mc047b1c624" x="306.889823" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="306.889823" y="174.384" transform="rotate(-0 306.889823 174.384)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mc047b1c624" x="333.814899" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="333.814899" y="174.384" transform="rotate(-0 333.814899 174.384)">2026</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#mc047b1c624" x="360.739975" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="360.739975" y="174.384" transform="rotate(-0 360.739975 174.384)">2027</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_8">
+     <g id="line2d_28">
+      <path d="M 247.916529 160.784 
+L 381.22 160.784 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="160.784" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="164.084" transform="rotate(-0 240.916529 164.084)">2.0</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_30">
+      <path d="M 247.916529 142.766 
+L 381.22 142.766 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="142.766" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="146.066" transform="rotate(-0 240.916529 146.066)">2.2</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_32">
+      <path d="M 247.916529 124.748 
+L 381.22 124.748 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="124.748" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="128.048" transform="rotate(-0 240.916529 128.048)">2.4</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_34">
+      <path d="M 247.916529 106.73 
+L 381.22 106.73 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="106.73" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="110.03" transform="rotate(-0 240.916529 110.03)">2.6</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_36">
+      <path d="M 247.916529 88.712 
+L 381.22 88.712 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="88.712" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="92.012" transform="rotate(-0 240.916529 92.012)">2.8</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_38">
+      <path d="M 247.916529 70.694 
+L 381.22 70.694 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="70.694" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="73.994" transform="rotate(-0 240.916529 73.994)">3.0</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_40">
+      <path d="M 247.916529 52.676 
+L 381.22 52.676 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="52.676" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="55.976" transform="rotate(-0 240.916529 55.976)">3.2</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_42">
+      <path d="M 247.916529 34.658 
+L 381.22 34.658 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="34.658" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="37.958" transform="rotate(-0 240.916529 37.958)">3.4</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_44">
+      <path d="M 247.916529 16.64 
+L 381.22 16.64 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="247.916529" y="16.64" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="240.916529" y="19.94" transform="rotate(-0 240.916529 19.94)">3.6</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_46">
+    <path d="M 252.965902 97.721 
+L 255.25269 97.721 
+L 257.318175 97.721 
+L 259.604962 106.73 
+L 261.817982 115.739 
+L 264.10477 106.73 
+L 266.31779 79.703 
+L 268.604577 97.721 
+L 270.891364 88.712 
+L 273.104384 106.73 
+L 275.391172 88.712 
+L 277.604192 88.712 
+L 279.890979 88.712 
+L 282.177766 97.721 
+L 284.317019 88.712 
+L 286.603806 88.712 
+L 288.816826 88.712 
+L 291.103613 88.712 
+L 293.316633 97.721 
+L 295.603421 106.73 
+L 297.890208 106.73 
+L 300.103228 88.712 
+L 302.390015 88.712 
+L 304.603035 61.685 
+L 306.889823 88.712 
+L 309.17661 88.712 
+L 311.242095 88.712 
+L 313.528883 97.721 
+L 315.741903 97.721 
+L 318.02869 97.721 
+L 320.24171 97.721 
+L 322.528497 88.712 
+L 324.815284 97.721 
+L 327.028304 97.721 
+L 329.315092 88.712 
+L 331.528112 43.667 
+L 333.814899 70.694 
+L 336.101686 79.703 
+L 338.167172 97.721 
+L 340.453959 88.712 
+L 342.666979 88.712 
+L 344.953766 97.721 
+L 347.166786 88.712 
+L 349.453574 97.721 
+L 351.740361 106.73 
+L 353.953381 115.739 
+" clip-path="url(#p03057aec55)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 247.916529 160.784 
+L 247.916529 16.64 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 247.916529 160.784 
+L 381.22 160.784 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="359.953381" y="125.502867" transform="rotate(-0 359.953381 125.502867)">10월 2.5%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="247.916529" y="10.64" transform="rotate(-0 247.916529 10.64)">실업률(계절조정, %)</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p03057aec55)">
+     <use xlink:href="#m88dd5bca75" x="353.953381" y="115.739" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p99caee338d">
+   <rect x="24.1" y="16.64" width="179.959686" height="144.144"/>
+  </clipPath>
+  <clipPath id="p03057aec55">
+   <rect x="247.916529" y="16.64" width="133.303471" height="144.144"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+  <p class="read"><b>그래프 읽기.</b> 왼쪽 실선은 동행지수 순환변동치, 파선은 선행지수 순환변동치, 점선은 추세를 뜻하는 100입니다. 동행지수 순환변동치는 2025년 말 99 근처에서 2026년 9월 102.2까지 올라 추세선 위로 올라섰고, 10월에는 101.8로 0.4 낮아졌습니다. 선행지수도 7월 104.2를 지나 10월 103.7이 되었습니다. 오른쪽 실업률은 2023년 이후 2.5%에서 3.3% 사이를 오르내렸습니다. 2025년 12월 3.3%로 가장 높았고, 10월 2.5%는 2023년 5월과 같은 이 기간 가장 낮은 값입니다. 두 그래프를 나란히 놓으면, 생산과 소비를 묶은 경기 숫자는 한 달 쉬어 갔지만 일자리 숫자는 아직 같은 쪽으로 움직이지 않았다는 것을 볼 수 있습니다.</p>
+  <h3>해설</h3>
+  <ol class="expl"><li><span class='lab'>동행지수</span>10월 동행지수 순환변동치는 101.8로 9월 102.2보다 0.4 낮아졌습니다(10월). 이 값은 다음 달 자료가 들어오면 고쳐질 수 있습니다.</li><li><span class='lab'>실업률</span>10월 실업률(계절조정)은 2.5%로 9월 2.6%보다 0.1%p 낮아졌습니다(10월).</li><li><span class='lab'>경기순환시계 칸</span>숫자 표에 적힌 대로 10월은 '둔화' 칸입니다. 순환변동치가 추세 100보다 위에 있으면서 지난달보다 줄었기 때문입니다(10월).</li></ol>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>실업률이 낮은 쪽에 있어 지금 우리 집이 미리 할 일은 없습니다. 한 사람의 소득이 끊겨도 필수 지출 220만 원은 낼 수 있다는 10장의 계산이 그대로이므로, 비상금 개월 수(꼭지 6)만 계속 지켜봅니다.</p></div>
+  <ol class="notes"><li><b>9) 경기순환시계</b> 순환변동치가 추세(100) 위인지 아래인지, 지난달보다 늘었는지 줄었는지로 상승, 둔화, 하강, 회복 네 칸에 점을 찍는 그림 (5장)</li></ol>
+  <p class="src">출처: 한국은행 ECOS, 경기종합지수 동행지수순환변동치와 선행지수순환변동치, 경제활동인구 실업률(계절조정) (원자료 국가데이터처, 받은 날 2026년 12월 5일)</p>
+</section>
+<section class="sheet" id="s5">
+  <div class="kicker">꼭지 5 · 집</div>
+  <h2>전세 만기 전에 무엇이 바뀌었나?</h2>
+  <table class="num"><thead><tr><th>지표</th><th>가장 최근</th><th>그 전 달</th><th>1년 전</th><th>지난달 대비</th></tr></thead><tbody><tr><td>전세자금대출 금리(%)</td><td>4.63 (10월)</td><td>4.57</td><td></td><td>+0.06%p</td></tr><tr><td>주택담보대출 금리(%)</td><td>4.98 (10월)</td><td>4.88</td><td></td><td>+0.10%p</td></tr><tr><td>COFIX 신규취급액 기준<sup class="fn">10</sup>(%)</td><td>3.62 (10월)</td><td>3.43</td><td>2.57</td><td>+0.19%p</td></tr><tr><td>아파트 전세가격지수<sup class="fn">11</sup>, 1년 전보다(%)</td><td>5.39 (11월)</td><td>5.16</td><td></td><td>+0.23%p</td></tr><tr><td>아파트 매매가격지수, 1년 전보다(%)</td><td>4.46 (11월)</td><td>4.43</td><td></td><td>+0.03%p</td></tr></tbody></table><p class="tfoot">모두 월간 지표입니다. 대출 금리는 예금은행 신규취급액 기준입니다. COFIX는 은행연합회가 11월 16일 공시한 10월분이고, 11월분은 12월 15일 무렵 나옵니다.</p>
+  <figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 392.459207 184.428" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T01:09:35.582747</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 184.428 
+L 392.459207 184.428 
+L 392.459207 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.640234 166.328 
+L 178.271813 166.328 
+L 178.271813 16.64 
+L 21.640234 16.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc047b1c624" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc047b1c624" x="27.573249" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="27.573249" y="179.928" transform="rotate(-0 27.573249 179.928)">24.1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc047b1c624" x="47.832322" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="47.832322" y="179.928" transform="rotate(-0 47.832322 179.928)">24.7</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc047b1c624" x="68.314023" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="68.314023" y="179.928" transform="rotate(-0 68.314023 179.928)">25.1</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc047b1c624" x="88.461783" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="88.461783" y="179.928" transform="rotate(-0 88.461783 179.928)">25.7</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc047b1c624" x="108.943483" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="108.943483" y="179.928" transform="rotate(-0 108.943483 179.928)">26.1</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc047b1c624" x="129.091243" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="129.091243" y="179.928" transform="rotate(-0 129.091243 179.928)">26.7</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc047b1c624" x="149.572944" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="149.572944" y="179.928" transform="rotate(-0 149.572944 179.928)">27.1</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc047b1c624" x="169.720703" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="169.720703" y="179.928" transform="rotate(-0 169.720703 179.928)">27.7</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 21.640234 156.3488 
+L 178.271813 156.3488 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m7ca9ba5db0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4d4d4d; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="156.3488" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="159.6488" transform="rotate(-0 14.640234 159.6488)">2.5</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 21.640234 131.4008 
+L 178.271813 131.4008 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="131.4008" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="134.7008" transform="rotate(-0 14.640234 134.7008)">3.0</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 21.640234 106.4528 
+L 178.271813 106.4528 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="106.4528" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="109.7528" transform="rotate(-0 14.640234 109.7528)">3.5</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 21.640234 81.5048 
+L 178.271813 81.5048 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="81.5048" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="84.8048" transform="rotate(-0 14.640234 84.8048)">4.0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 21.640234 56.5568 
+L 178.271813 56.5568 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="56.5568" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="59.8568" transform="rotate(-0 14.640234 59.8568)">4.5</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 21.640234 31.6088 
+L 178.271813 31.6088 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="21.640234" y="31.6088" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="14.640234" y="34.9088" transform="rotate(-0 14.640234 34.9088)">5.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <path d="M 27.573249 106.4528 
+L 59.186308 106.4528 
+L 59.186308 118.9268 
+L 64.529361 118.9268 
+L 64.529361 131.4008 
+L 74.43627 131.4008 
+L 74.43627 143.8748 
+L 84.788434 143.8748 
+L 84.788434 156.3488 
+L 130.760947 156.3488 
+L 130.760947 143.8748 
+L 135.436118 143.8748 
+L 135.436118 131.4008 
+L 145.565654 131.4008 
+L 145.565654 118.9268 
+L 146.233536 118.9268 
+L 146.233536 118.9268 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #999999; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 27.573249 82.00376 
+L 31.02397 83.50064 
+L 34.252064 84.49856 
+L 37.702785 84.99752 
+L 41.042193 85.99544 
+L 44.492914 95.97464 
+L 47.832322 106.4528 
+L 51.283043 105.95384 
+L 54.733765 94.47776 
+L 58.073172 79.01 
+L 61.523894 66.536 
+L 64.863301 69.0308 
+L 68.314023 68.03288 
+L 71.764744 70.02872 
+L 74.881525 73.02248 
+L 78.332246 82.50272 
+L 81.671654 87.99128 
+L 85.122375 84.99752 
+L 88.461783 83.50064 
+L 91.912504 83.50064 
+L 95.363225 83.50064 
+L 98.702633 82.50272 
+L 102.153354 73.02248 
+L 105.492762 70.02872 
+L 108.943483 67.03496 
+L 112.394204 65.53808 
+L 115.510985 64.54016 
+L 118.961706 66.03704 
+L 122.301114 65.53808 
+L 125.751835 63.54224 
+L 129.091243 57.55472 
+L 132.541964 48.57344 
+L 135.992686 37.59632 
+L 139.332093 32.60672 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 27.573249 77.01416 
+L 31.02397 80.50688 
+L 34.252064 84.49856 
+L 37.702785 85.99544 
+L 41.042193 86.4944 
+L 44.492914 89.48816 
+L 47.832322 92.48192 
+L 51.283043 90.48608 
+L 54.733765 79.01 
+L 58.073172 68.53184 
+L 61.523894 60.04952 
+L 64.863301 64.54016 
+L 68.314023 73.52144 
+L 71.764744 77.01416 
+L 74.881525 82.00376 
+L 78.332246 90.98504 
+L 81.671654 96.4736 
+L 85.122375 95.97464 
+L 88.461783 93.9788 
+L 91.912504 92.48192 
+L 95.363225 93.47984 
+L 98.702633 92.48192 
+L 102.153354 86.4944 
+L 105.492762 82.00376 
+L 108.943483 78.51104 
+L 112.394204 78.51104 
+L 115.510985 78.01208 
+L 118.961706 81.00584 
+L 122.301114 83.00168 
+L 125.751835 78.01208 
+L 129.091243 72.02456 
+L 132.541964 64.0412 
+L 135.992686 53.06408 
+L 139.332093 50.07032 
+" clip-path="url(#pe2b50bd670)" style="fill: none; stroke-dasharray: 5.2,2.6; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.3"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 21.640234 166.328 
+L 21.640234 16.64 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 21.640234 166.328 
+L 178.271813 166.328 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.2px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="145.332093" y="59.723632" transform="rotate(-0 145.332093 59.723632)">전세대출 4.63</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.2px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="145.332093" y="32.28872" transform="rotate(-0 145.332093 32.28872)">주담대 4.98</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #4d4d4d" x="31.02397" y="150.36128" transform="rotate(-0 31.02397 150.36128)">기준금리</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="21.640234" y="10.64" transform="rotate(-0 21.640234 10.64)">예금은행 대출금리(신규, 연 %)</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m88dd5bca75" d="M 0 1.870829 
+C 0.49615 1.870829 0.972045 1.673706 1.322876 1.322876 
+C 1.673706 0.972045 1.870829 0.49615 1.870829 0 
+C 1.870829 -0.49615 1.673706 -0.972045 1.322876 -1.322876 
+C 0.972045 -1.673706 0.49615 -1.870829 0 -1.870829 
+C -0.49615 -1.870829 -0.972045 -1.673706 -1.322876 -1.322876 
+C -1.673706 -0.972045 -1.870829 -0.49615 -1.870829 0 
+C -1.870829 0.49615 -1.673706 0.972045 -1.322876 1.322876 
+C -0.972045 1.673706 -0.49615 1.870829 0 1.870829 
+z
+" style="stroke: #1f4fa3"/>
+    </defs>
+    <g clip-path="url(#pe2b50bd670)">
+     <use xlink:href="#m88dd5bca75" x="139.332093" y="50.07032" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 222.128655 166.328 
+L 378.760234 166.328 
+L 378.760234 16.64 
+L 222.128655 16.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_9">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mc047b1c624" x="228.06167" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="228.06167" y="179.928" transform="rotate(-0 228.06167 179.928)">24.1</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mc047b1c624" x="248.927537" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="248.927537" y="179.928" transform="rotate(-0 248.927537 179.928)">24.7</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mc047b1c624" x="270.022699" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="270.022699" y="179.928" transform="rotate(-0 270.022699 179.928)">25.1</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#mc047b1c624" x="290.773918" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="290.773918" y="179.928" transform="rotate(-0 290.773918 179.928)">25.7</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#mc047b1c624" x="311.86908" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="311.86908" y="179.928" transform="rotate(-0 311.86908 179.928)">26.1</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#mc047b1c624" x="332.6203" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="332.6203" y="179.928" transform="rotate(-0 332.6203 179.928)">26.7</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#mc047b1c624" x="353.715462" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="353.715462" y="179.928" transform="rotate(-0 353.715462 179.928)">27.1</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#mc047b1c624" x="374.466681" y="166.328" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: middle; fill: #4d4d4d" x="374.466681" y="179.928" transform="rotate(-0 374.466681 179.928)">27.7</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_32">
+      <path d="M 222.128655 145.829233 
+L 378.760234 145.829233 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="222.128655" y="145.829233" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="215.128655" y="149.129233" transform="rotate(-0 215.128655 149.129233)">-4</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_34">
+      <path d="M 222.128655 119.752173 
+L 378.760234 119.752173 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="222.128655" y="119.752173" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="215.128655" y="123.052173" transform="rotate(-0 215.128655 123.052173)">-2</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_36">
+      <path d="M 222.128655 93.675112 
+L 378.760234 93.675112 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="222.128655" y="93.675112" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="215.128655" y="96.975112" transform="rotate(-0 215.128655 96.975112)">0</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_38">
+      <path d="M 222.128655 67.598052 
+L 378.760234 67.598052 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="222.128655" y="67.598052" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="215.128655" y="70.898052" transform="rotate(-0 215.128655 70.898052)">2</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_40">
+      <path d="M 222.128655 41.520992 
+L 378.760234 41.520992 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #d9d9d9; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m7ca9ba5db0" x="222.128655" y="41.520992" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 7.5px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: end; fill: #4d4d4d" x="215.128655" y="44.820992" transform="rotate(-0 215.128655 44.820992)">4</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_42">
+    <path d="M 222.128655 93.675112 
+L 378.760234 93.675112 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 228.06167 159.524 
+L 231.615746 146.372025 
+L 234.940527 132.927568 
+L 238.494603 121.079347 
+L 241.934032 111.796167 
+L 245.488108 108.501166 
+L 248.927537 105.093956 
+L 252.481613 102.457262 
+L 256.035689 101.226359 
+L 259.475118 101.07478 
+L 263.029194 101.06119 
+L 266.468623 100.911285 
+L 270.022699 100.81713 
+L 273.576775 101.22068 
+L 276.786908 99.726578 
+L 280.340985 96.588247 
+L 283.780413 94.682768 
+L 287.33449 91.405719 
+L 290.773918 88.645184 
+L 294.327994 89.791126 
+L 297.882071 90.777279 
+L 301.321499 88.453884 
+L 304.875575 83.233397 
+L 308.315004 77.81222 
+L 311.86908 72.555041 
+L 315.423157 65.320675 
+L 318.63329 58.896141 
+L 322.187366 54.97637 
+L 325.626795 51.864878 
+L 329.180871 49.545192 
+L 332.6203 46.781724 
+L 336.174376 41.694393 
+L 339.728452 36.401485 
+L 343.167881 35.944053 
+L 346.721957 35.548053 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke: #000000; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_44">
+    <path d="M 228.06167 157.211742 
+L 231.615746 128.662247 
+L 234.940527 108.815099 
+L 238.494603 93.203332 
+L 241.934032 81.667173 
+L 245.488108 75.716868 
+L 248.927537 69.141677 
+L 252.481613 64.726746 
+L 256.035689 63.677782 
+L 259.475118 64.513025 
+L 263.029194 64.851455 
+L 266.468623 65.15248 
+L 270.022699 66.750097 
+L 273.576775 68.364142 
+L 276.786908 70.529633 
+L 280.340985 72.021483 
+L 283.780413 72.974119 
+L 287.33449 73.676006 
+L 290.773918 74.491334 
+L 294.327994 76.677993 
+L 297.882071 78.419828 
+L 301.321499 79.399738 
+L 304.875575 78.930753 
+L 308.315004 75.142262 
+L 311.86908 71.220728 
+L 315.423157 66.273044 
+L 318.63329 60.775784 
+L 322.187366 55.568583 
+L 325.626795 50.628049 
+L 329.180871 44.035534 
+L 332.6203 38.62407 
+L 336.174376 33.418216 
+L 339.728452 28.742351 
+L 343.167881 26.403863 
+L 346.721957 23.444 
+" clip-path="url(#pbd049feb19)" style="fill: none; stroke-dasharray: 5.2,2.6; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.3"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 222.128655 166.328 
+L 222.128655 16.64 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 222.128655 166.328 
+L 378.760234 166.328 
+" style="fill: none; stroke: #4d4d4d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.2px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start; fill: #1f4fa3" x="352.721957" y="23.18" transform="rotate(-0 352.721957 23.18)">전세 5.39%</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.2px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="352.721957" y="45.284053" transform="rotate(-0 352.721957 45.284053)">매매 4.46%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8px; font-family: 'Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif'; text-anchor: start" x="222.128655" y="10.64" transform="rotate(-0 222.128655 10.64)">아파트 가격지수, 1년 전보다(%)</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pbd049feb19)">
+     <use xlink:href="#m88dd5bca75" x="346.721957" y="23.444" style="fill: #1f4fa3; stroke: #1f4fa3"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe2b50bd670">
+   <rect x="21.640234" y="16.64" width="156.631579" height="149.688"/>
+  </clipPath>
+  <clipPath id="pbd049feb19">
+   <rect x="222.128655" y="16.64" width="156.631579" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+  <p class="read"><b>그래프 읽기.</b> 왼쪽은 은행이 새로 내준 대출의 평균 금리입니다. 주택담보대출(실선)과 전세자금대출(파선)은 2025년 봄 3%대 후반으로 가장 낮았다가 2025년 가을부터 다시 올라 2026년 10월 각각 4.98%, 4.63%가 되었습니다. 기준금리 계단은 2026년 7월에야 오르기 시작했는데 대출 금리는 그보다 먼저 올랐습니다. 오른쪽은 KB 전국 아파트 가격지수가 1년 전보다 바뀐 비율입니다. 전셋값(파선)은 11월 5.39%, 집값(실선)은 4.46%로 둘 다 오르고 있고, 전셋값 쪽이 더 빠릅니다. 두 선의 차이는 10월 0.73%p에서 11월 0.93%p로 벌어졌습니다.</p>
+  <h3>해설</h3>
+  <ol class="expl"><li><span class='lab'>대출 금리</span>가장 최근 발표된 전세자금대출 금리는 4.63%로 9월보다 0.06%p, COFIX(신규취급액 기준)는 3.62%로 9월보다 0.19%p 높습니다(10월).</li><li><span class='lab'>집값과 전셋값</span>아파트 전세가격지수는 1년 전보다 5.39%, 매매가격지수는 4.46% 올랐습니다(11월).</li><li><span class='lab'>함께 움직인 숫자</span>같은 기간 주택담보대출 금리도 4.88%에서 4.98%로 0.10%p 올랐습니다(9월, 10월). 은행이 새로 모은 돈에 주는 금리(COFIX)가 오른 것이 대출 금리를 끌어올렸기 때문일 수 있습니다.</li></ol>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>우리 전세대출은 COFIX를 따라 6개월마다 금리가 바뀝니다. 10월 COFIX가 오른 0.19%p가 다음 변경일에 그대로 반영되면 한 달 이자는 약 2만 8,500원 늘어납니다. 지난 1년 동안 오른 전셋값 5.39%를 우리 보증금 3억 원에 대 보면 약 1,617만 원으로, 재계약 때 올려 줄 돈을 미리 모으는 계획(매달 따로 모으기)을 그대로 이어 갑니다.</p></div>
+  <ol class="notes"><li><b>10) 신규취급액 기준</b> 그달에 새로 나간 대출(또는 새로 받은 예금)만 모아 낸 평균 금리 (2장)</li><li><b>11) 전세가격지수</b> 기준 시점의 전셋값을 100으로 놓고 지금 전셋값을 견준 숫자. 1년 전 대비로 읽습니다 (10장)</li></ol>
+  <p class="src">출처: 한국은행 ECOS, 예금은행 대출금리(신규취급액 기준) 전세자금대출과 주택담보대출, 주택매매가격지수(KB)와 주택전세가격지수(KB) 전국 아파트; 은행연합회 COFIX 공시(2026년 11월 16일) (받은 날 2026년 12월 5일)</p>
+</section>
+<section class="sheet" id="s6">
+  <div class="kicker">꼭지 6 · 우리 집 점검</div>
+  <h2>이번 달 우리 집 숫자는 계획대로인가?</h2>
+  <p class="virt">이 꼭지는 가계부와 대출 서류로 사람이 직접 채웁니다. 아래는 책 10장에 나오는 현우와 수아의 가상 숫자입니다.</p>
+  <table class="num"><thead><tr><th>항목</th><th>이번 달(11월)</th><th>비교</th></tr></thead><tbody><tr><td>대출 이자</td><td>60만 원</td><td>지난달 60만 원</td></tr><tr><td>저축</td><td>330만 원</td><td>계획 330만 원</td></tr><tr><td>비상금(바로 쓸 수 있는 돈)</td><td>6,300만 원</td><td></td></tr><tr><td>비상금 개월 수</td><td>약 28.6개월</td><td>6,300 ÷ 필수 지출 220 (6개월 아래면 먼저 채움)</td></tr><tr><td>이번 주 투자 관련 행동</td><td>없음</td><td></td></tr></tbody></table>
+  <h3>매달 볼 지표 세 개 (10장)</h3>
+  <table class="num"><thead><tr><th>지표</th><th>이번 달 숫자</th><th>우리 집 계산</th></tr></thead><tbody><tr><td>우리 대출의 금리</td><td>COFIX 3.62%(+0.19%p), 전세대출 4.63%(+0.06%p)</td><td>0.1%p마다 한 달 1만 5천 원</td></tr><tr><td>전셋값과 집값</td><td>전세 +5.39%, 매매 +4.46% (1년 전보다)</td><td>차이 0.93%p, 벌어지는 중</td></tr><tr><td>비상금 개월 수</td><td>약 28.6개월</td><td>6개월보다 넉넉함</td></tr></tbody></table>
+  <div class="home"><div class="hl">우리 집에 주는 뜻</div><p>이자와 저축은 계획대로입니다. 비상금도 넉넉하지만, 보증금 인상분을 예적금에서 낸다면 비상금 개월 수가 크게 줄어드므로(10장) 재계약 전까지 따로 모으는 돈을 비상금과 섞지 않습니다.</p></div>
+</section>
+<section class="sheet" id="verdict">
+  <div class="kicker">판정표</div>
+  <h2>이번 주 판정과 최근 4주</h2>
+  <table class="vt">
+    <thead><tr><th>꼭지</th><th>이번 주 판정</th><th>판정 근거</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td>금리</td><td><span class="sg up" title="오름">▲</span> 오름</td><td>국고채 3년 지난주보다 +0.056%p (기준 ±0.05%p)</td></tr>
+      <tr><td>물가</td><td><span class="sg flat" title="그대로">━</span> 그대로<span class="vn">11월분</span></td><td>상승률 지난달보다 −0.09%p (기준 ±0.2%p*)</td></tr>
+      <tr class="chg"><td>환율</td><td><span class="sg down" title="내림">▽</span> 내림</td><td>원/달러 지난주보다 −1.62% (기준 ±0.5%)</td></tr>
+      <tr><td>경기와 일자리</td><td><span class="sg flat" title="그대로">━</span> 그대로<span class="vn">10월분</span></td><td>실업률 지난달보다 −0.1%p (기준 ±0.2%p)</td></tr>
+      <tr><td>집</td><td><span class="sg up" title="오름">▲</span> 오름<span class="vn">10월분</span></td><td>전세대출 금리 지난달보다 +0.06%p (기준 ±0.05%p)</td></tr>
+      <tr><td>우리 집 점검</td><td><span class="sg flat" title="그대로">━</span> 그대로</td><td>이자, 저축 모두 계획대로</td></tr>
+    </tbody>
+  </table>
+  <p class="tfoot">음영 칸은 지난주와 판정이 바뀐 곳입니다. *월간 꼭지의 판정 기준은 책이 따로 정하지 않아, 이 호에서 계기판 규칙에 맞추어 정했습니다(물가 ±0.2%p, 경기와 일자리는 실업률 ±0.2%p, 집은 전세대출 금리 ±0.05%p). 한 번 정했으니 몇 달은 바꾸지 않습니다.</p>
+  <h3>매일 나오는 숫자의 4주 판정</h3>
+  <table class="num four">
+    <thead><tr><th>지표</th><th>11월 13일</th><th>11월 20일</th><th>11월 27일</th><th>12월 4일</th></tr></thead>
+    <tbody>
+      <tr><td>원/달러 환율(원)</td><td>1,332.4</td><td>1,330.8</td><td>1,342.7</td><td>1,321.0</td></tr>
+      <tr class="sm"><td>지난주 대비</td><td>−0.72%</td><td>−0.12%</td><td>+0.89%</td><td>−1.62%</td></tr>
+      <tr class="vrow"><td>판정</td><td><span class="sg down" title="내림">▽</span> 내림</td><td class="c"><span class="sg flat" title="그대로">━</span> 그대로</td><td class="c"><span class="sg up" title="오름">▲</span> 오름</td><td class="c"><span class="sg down" title="내림">▽</span> 내림</td></tr>
+      <tr><td>국고채 3년(%)</td><td>3.759</td><td>3.642</td><td>3.685</td><td>3.741</td></tr>
+      <tr class="sm"><td>지난주 대비</td><td>+0.146%p</td><td>−0.117%p</td><td>+0.043%p</td><td>+0.056%p</td></tr>
+      <tr class="vrow"><td>판정</td><td><span class="sg up" title="오름">▲</span> 오름</td><td class="c"><span class="sg down" title="내림">▽</span> 내림</td><td class="c"><span class="sg flat" title="그대로">━</span> 그대로</td><td class="c"><span class="sg up" title="오름">▲</span> 오름</td></tr>
+      <tr><td>기준금리(%)</td><td>3.00</td><td>3.00</td><td>3.25</td><td>3.25</td></tr>
+    </tbody>
+  </table>
+  <p class="tfoot">음영 칸은 지난주와 판정이 바뀐 곳입니다. 4주 동안 환율은 판정이 세 번, 국고채 3년은 세 번 바뀌었습니다. 판정표의 화살표는 지난 몇 주의 사실일 뿐, 다음 주에 대한 정보가 아닙니다.</p>
+</section>
+<section class="sheet" id="process">
+  <div class="kicker">만든 과정</div>
+  <h2>이 호는 어떻게 만들었나</h2>
+  <p>책 11장의 분업을 그대로 따랐습니다. <b>프로그램</b>이 한국은행 ECOS에서 13개 통계를 받아 이번 주, 지난주, 4주 전 값과 차이를 계산하고, 그래프와 계기판을 그리고, 판정 규칙을 적용했습니다. ECOS에 없는 COFIX는 은행연합회가 11월 16일 공시한 숫자를 옮겼습니다. <b>AI</b>는 부록 C의 지시문(역할, 자료, 할 일, 지킬 것, 형식)에 숫자 표만 넣고 꼭지마다 해설 세 문장과 그래프 읽기를 썼습니다. '우리 집에 주는 뜻'과 우리 집 점검은 원래 사람이 쓰는 칸이라, 이번 호에서는 책 속 현우와 수아의 가상 숫자로 채웠습니다.</p>
+  <h3>AI 글 검증 점검표 (부록 C)</h3>
+  <table class="num chk">
+    <thead><tr><th>묶음</th><th>확인한 것</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>숫자 대조</td><td>해설의 숫자가 모두 숫자 표에 있는가, 단위(%와 %p), 방향, 비교 기간</td><td>✓ 통과</td></tr>
+      <tr><td>출처 확인</td><td>기관과 기준 날짜가 숫자 표와 같은가, 표에 없는 기관이나 기사</td><td>✓ 통과</td></tr>
+      <tr><td>지어낸 사실</td><td>사람 이름과 발언, 원인 단정 (원인은 "~때문일 수 있습니다"로만)</td><td>✓ 통과</td></tr>
+      <tr><td>선을 넘는 말</td><td>전망, 사고팔라는 권유</td><td>✓ 없음</td></tr>
+    </tbody>
+  </table>
+  <h3>책과 다른 점, 확인할 점</h3>
+  <ul class="diff">
+    <li><b>국고채 3년의 이번 주 값.</b> 책 11장은 원고를 쓸 때 4일 값이 아직 올라오지 않아 3일 값(3.766%)을 썼습니다. 이 호는 4일 값 3.741%가 들어온 뒤라 4일 값을 썼고, 그래서 4주 전 대비가 0.153%p가 아니라 0.128%p, 지난주 대비가 0.081%p가 아니라 0.056%p입니다. 바늘과 판정(오름)은 같습니다.</li>
+    <li><b>경기순환시계 칸.</b> 책은 국가데이터처 경기순환시계 화면의 칸을 옮겨 적으라고 합니다. 이번에는 화면을 자동으로 읽을 수 없어, ECOS의 동행지수 순환변동치에 화면과 같은 규칙(추세 100 위아래, 지난달보다 늘었나 줄었나)을 적용해 '둔화'로 적었습니다. KOSIS 화면에서 한 번 대조해 보시길 권합니다.</li>
+    <li><b>월간 꼭지의 판정 기준.</b> 책이 정하지 않은 부분이라 판정표 아래에 이 호의 기준을 적었습니다.</li>
+    <li><b>집값 지수.</b> 아파트 전세와 매매 지수는 ECOS에 실린 KB 주택가격지수(전국 아파트)를 썼습니다.</li>
+  </ul>
+</section>
+</body></html>

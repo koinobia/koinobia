@@ -21,7 +21,8 @@
   function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
   function okCover(u) { return typeof u === 'string' && /^(\/books\/covers\/[\w.-]+|https:\/\/[^\s"'<>]+)$/.test(u); }
   function okBuy(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u); }
-  function okFile(u) { return typeof u === 'string' && /^(\/books\/files\/[\w.-]+|https:\/\/[^\s"'<>]+)$/.test(u); }
+  // 사이트 안 주소(/로 시작, .. 없음)나 https 주소만 받아요. 자료실 웹 쪽(/weekly-report/ 등)도 여기에 들어요
+  function okFile(u) { return typeof u === 'string' && (/^\/(?!.*\.\.)[\w./-]+$/.test(u) || /^https:\/\/[^\s"'<>]+$/.test(u)); }
   function mailto(subject, body) {
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   }
@@ -162,7 +163,9 @@
     ok.forEach(function (f) {
       var li = el('li');
       var a = el('a', null, f[0]);
-      a.href = f[1]; a.setAttribute('download', '');
+      a.href = f[1];
+      // 파일(PDF·txt 등)은 내려받기, 웹 쪽(.html이나 /로 끝나는 주소)은 그냥 열어요
+      if (!/(\.html|\/)$/.test(f[1])) a.setAttribute('download', ''); else a.className = 'is-page';
       li.appendChild(a);
       if (typeof f[2] === 'string' && f[2]) li.appendChild(el('span', null, f[2]));
       ul.appendChild(li);

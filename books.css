@@ -104,4 +104,5 @@
 .bk-files li:first-child { border-top: 0; }
 .bk-files a { color: var(--link); font-weight: 500; }
 .bk-files a::after { content: " ↓"; }
+.bk-files a.is-page::after { content: " →"; }
 .bk-files span { color: var(--ink-2); font-size: .88rem; }
