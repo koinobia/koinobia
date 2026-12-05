@@ -39,6 +39,9 @@ async function open(browser, app, viewport, scale) {
   await page.waitForTimeout(1500);
   await app.enter(page);
   await page.waitForTimeout(2000);
+  // 데모에 뜨는 '교회에서 설문을 열었어요' 안내는 [나중에]로 접고 찍어요(2026-12-05)
+  await page.getByRole('button', { name: '나중에', exact: true }).first().click({ timeout: 1500 }).catch(() => {});
+  await page.waitForTimeout(500);
   await page.addStyleTag({ content: app.hide });
   return page;
 }

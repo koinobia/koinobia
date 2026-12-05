@@ -16,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261204a">
-<link rel="stylesheet" href="/tabs.css?v=20261204a">
-<link rel="stylesheet" href="/books.css?v=20261204a">
+<link rel="stylesheet" href="/page.css?v=20261205a">
+<link rel="stylesheet" href="/tabs.css?v=20261205a">
+<link rel="stylesheet" href="/books.css?v=20261205a">
 </head>
 <body data-tab="books">
 <header class="nav gut">
@@ -54,7 +54,17 @@
     </div>
   </section>
 
-  <section class="sec gut cream rule" aria-labelledby="bk-form-t">
+  <!-- 자료실: site.js books에서 files를 적은 책만 books.js가 그려요(책마다 실습 데이터·코드 같은 내려받기 자료). 그런 책이 없으면 이 칸은 숨어 있어요 -->
+  <section class="sec gut cream rule" id="library" aria-labelledby="bk-lib-t" hidden>
+    <div class="box">
+      <p class="eyebrow">자료실</p>
+      <h2 class="sec-title" id="bk-lib-t">책과 함께 쓰는 자료</h2>
+      <p class="lead">책에서 쓰는 실습 데이터와 코드를 여기서 내려받으실 수 있습니다.</p>
+      <div class="bk-lib" id="libList"></div>
+    </div>
+  </section>
+
+  <section class="sec gut paper rule" aria-labelledby="bk-form-t">
     <div class="box bk-print">
       <div>
         <p class="eyebrow">종이책</p>
@@ -69,7 +79,7 @@
     </div>
   </section>
 
-  <section class="sec gut paper rule" aria-labelledby="bk-faq-t">
+  <section class="sec gut cream rule" aria-labelledby="bk-faq-t">
     <div class="box">
       <p class="eyebrow">자주 묻는 질문</p>
       <h2 class="sec-title" id="bk-faq-t">미리 답해 드립니다</h2>
@@ -97,8 +107,8 @@
     <span class="foot-links" id="foot"></span>
   </div>
 </footer>
-<script src="/site.js?v=20261204a"></script>
-<script src="/tabs.js?v=20261204a"></script>
-<script src="/books.js?v=20261204a"></script>
+<script src="/site.js?v=20261205a"></script>
+<script src="/tabs.js?v=20261205a"></script>
+<script src="/books.js?v=20261205a"></script>
 </body>
 </html>

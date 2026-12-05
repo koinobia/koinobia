@@ -50,7 +50,7 @@
   function tile(b) {
     var a = el('a', 'bk-tile' + (b.app === 'didako' ? ' bk-didako' : ''));
     a.href = '/books/' + b.id + '/';
-    a.appendChild(cover(b, 'bk-cover'));
+    a.appendChild(cover(b, 'bk-cover book'));
     var t = el('div', 'bk-tile-t');
     if (b.status === 'soon') t.appendChild(el('span', 'soon', '준비 중'));
     t.appendChild(el('h3', 'bk-tile-title', b.title));
@@ -150,6 +150,49 @@
       });
     }
     if (empty) empty.hidden = true;
+    drawLibrary();
+  }
+
+  // ---- 자료실 ----
+  // 책 하나의 자료 목록(files: [['이름', '주소', '한 줄 설명'], ...]). 비어 있으면 '자료 준비 중'
+  function fileList(b) {
+    var ok = (b.files || []).filter(function (f) { return Array.isArray(f) && typeof f[0] === 'string' && f[0] && okFile(f[1]); });
+    if (!ok.length) return el('p', 'bk-lib-none', '자료 준비 중');
+    var ul = el('ul', 'bk-files');
+    ok.forEach(function (f) {
+      var li = el('li');
+      var a = el('a', null, f[0]);
+      a.href = f[1]; a.setAttribute('download', '');
+      li.appendChild(a);
+      if (typeof f[2] === 'string' && f[2]) li.appendChild(el('span', null, f[2]));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function drawLibrary() {
+    var sec = document.getElementById('library'), host = document.getElementById('libList');
+    if (!sec || !host) return;
+    var withFiles = books.filter(function (b) { return Array.isArray(b.files); });
+    if (!withFiles.length) return;
+    withFiles.forEach(function (b) {
+      var row = el('article', 'bk-lib-row');
+      var link = el('a', 'bk-lib-cv');
+      link.href = '/books/' + b.id + '/';
+      link.appendChild(cover(b, 'bk-cover book'));
+      row.appendChild(link);
+      var body = el('div', 'bk-lib-b');
+      var t = el('h3', 'bk-lib-t');
+      var ta = el('a', null, b.title);
+      ta.href = '/books/' + b.id + '/';
+      t.appendChild(ta);
+      body.appendChild(t);
+      body.appendChild(fileList(b));
+      row.appendChild(body);
+      host.appendChild(row);
+    });
+    sec.hidden = false;
+    var nav = document.getElementById('bookJump');
+    if (nav) { var a = el('a', null, '자료실'); a.href = '#library'; nav.appendChild(a); nav.hidden = false; }
   }
 
   // ---- 상세 ----
@@ -178,7 +221,7 @@
     document.title = b.title + ' · 교재 · 코이노비아';
     var soon = b.status === 'soon';
     var card = el('article', 'card bk' + (b.app === 'didako' ? ' bk-didako' : ''));
-    card.appendChild(cover(b, 'bk-cover'));
+    card.appendChild(cover(b, 'bk-cover book'));
 
     var main = el('div', 'bk-main');
     if (soon) main.appendChild(el('span', 'soon', '준비 중'));
@@ -230,6 +273,14 @@
       b.toc.forEach(function (t) { if (typeof t === 'string' && t) ol.appendChild(el('li', null, t)); });
       sec.appendChild(ol);
       host.appendChild(sec);
+    }
+
+    // 자료실: files를 적은 책만
+    if (Array.isArray(b.files)) {
+      var lib = el('section', 'bk-sec');
+      lib.appendChild(el('p', 'eyebrow', '자료실'));
+      lib.appendChild(fileList(b));
+      host.appendChild(lib);
     }
 
     // 다른 교재: 같은 분류의 다른 책 가운데 네 권까지. 같은 분류가 없으면 다른 책 네 권
