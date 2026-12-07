@@ -1,7 +1,9 @@
 """「교육 데이터 분석」 자료실의 실습 코드 압축 파일을 만들어요.
 
 책 원고(비공개 저장소 kwjgl/icando-efficacy의 book/)의 장마다 R 코드 상자를 순서대로 모아
-장별 .R 파일을 만들고, 1권(1~10장)과 2권(11~20장) 압축 파일로 묶어 books/files/에 둬요.
+장별 .R 파일을 만들고, 1권(1~11장)과 2권(12~21장) 압축 파일로 묶어 books/files/에 둬요.
+장 번호는 파일 이름이 아니라 책의 _quarto.yml 장 순서로 매겨요(2026-12-07 4장 카이제곱검정과 비모수 통계를
+03b_ 파일로 끼워 넣어서, 그 뒤 장은 파일 번호보다 1 큽니다).
 정답 코드(ans), 책 안에서만 쓰는 설정은 빼요. helpers.R과 00_install_packages.R은 tools/edu-data-code/에 있어요.
 
 쓰는 법(저장소 맨 위에서):  python3 tools/make-edu-data-code.py ../icando-efficacy/book
@@ -12,11 +14,11 @@ src = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/edu-data-code'
 os.makedirs(out, exist_ok=True)
-files = sorted(glob.glob(f'{src}/chapters/*.qmd'))
+# 책에 실리는 순서대로(_quarto.yml) 장 파일을 읽고, 그 순서로 장 번호를 매긴다
+files = [f'{src}/' + m for m in re.findall(r'^\s*- (chapters/[\w]+\.qmd)', open(f'{src}/_quarto.yml', encoding='utf-8').read(), re.M)]
 index = []
-for f in files:
+for num, f in enumerate(files, 1):
     t = open(f, encoding='utf-8').read()
-    num = int(os.path.basename(f)[:2])
     title = re.search(r'^# (.+?) \{#sec', t, re.M).group(1)
     # 본문 순서대로 절 제목과 코드 상자를 훑는다
     tokens = re.finditer(r'^(#{2,3}) ([^\n{]+?)(?: \{[^\n]*\})?$|```\{r\}\n(.*?)```', t, re.M | re.S)
@@ -72,7 +74,7 @@ for f in files:
         '# 마무리 퀴즈의 정답과 해설은 책에 있습니다.',
         '',
     ]
-    name = f'{num:02d}_' + re.sub(r'^\d+_', '', os.path.basename(f)[:-4]) + '.R'
+    name = f'{num:02d}_' + re.sub(r'^\d+[a-z]?_', '', os.path.basename(f)[:-4]) + '.R'
     with open(f'{out}/{name}', 'w', encoding='utf-8') as fh:
         text = '\n'.join(header + lines).rstrip() + '\n'
         text = text.replace('#  (', '# (').replace('.  (책에는', '. (책에는')
@@ -83,7 +85,7 @@ for f in files:
 import shutil, zipfile
 for f in ('helpers.R', '00_install_packages.R'):
     shutil.copy(os.path.join(here, 'edu-data-code', f), out)
-for vol, rng in ((1, range(1, 11)), (2, range(11, 21))):
+for vol, rng in ((1, range(1, 12)), (2, range(12, 22))):
     d = f'edu-data-{vol}-code'
     files = ['00_install_packages.R', 'helpers.R'] + [i[2] for i in index if i[0] in rng]
     chap = '\n'.join(f'  {i[2]:<34} {i[0]}장 {i[1]}' for i in index if i[0] in rng)
