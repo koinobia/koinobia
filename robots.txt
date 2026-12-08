@@ -1,0 +1,5 @@
+# 모든 검색 로봇과 AI 수집 로봇에게 열려 있어요. 책 소개가 검색과 AI 답변에 인용되는 것을 바랍니다.
+User-agent: *
+Allow: /
+
+Sitemap: https://koinobia.com/sitemap.xml

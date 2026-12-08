@@ -4,6 +4,9 @@ window.KOINOBIA = {
   // 소식 글 가져오기. 운영자 사이트(admin.koinobia.com)의 '소식'에서 올린 글을 서버에서 읽어 와요(blog.js).
   // 둘 다 공개 값이에요(읽기만 되고, 공개된 글만 와요). 서버가 바뀌면 여기만 고쳐요. 비우면 news.js의 글만 보여요.
   newsApi: { url: 'https://knzibzjnpkcpelwfqdvx.supabase.co', key: 'sb_publishable_zWrybkJVwpzQ04XnUoxnSA_keakooJI' },
+  // 방문 수 세기. 쿠키 없이 어느 쪽을 몇 번 봤는지만 세는 GoatCounter(goatcounter.com)의 계정 이름을 적으면 켜져요.
+  // 예: 'koinobia' (주소가 koinobia.goatcounter.com일 때). 비우면 꺼져 있어요. 켜기 전에 개인정보 처리방침(privacy/index.html)에 먼저 밝혀요(README '방문 통계 켜기').
+  analytics: { goatcounter: '' },
   // 문의 받을 이메일 주소. 예: 'hello@example.com'. 비우면 문의 칸이 숨겨집니다.
   contactEmail: 'koinobia.admin@gmail.com',
   // 후원 안내 페이지(/support/)의 [후원하기] 버튼 주소(https://로 시작). 아래 donate를 채우면 거기서 바로 후원하니 비워 둬도 돼요.
