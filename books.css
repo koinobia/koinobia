@@ -154,3 +154,45 @@
 .pv-table th, .pv-table td { padding: .55em .7em; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .pv-table th { background: var(--surface-2); font-weight: 600; }
 .pv-notelist { font-size: .85rem; color: var(--ink-2); }
+
+/* e-book처럼 한 쪽씩 읽기(preview.js) ─ 화면 가득한 읽기 창. 색은 사이트 색 변수 그대로, 어두운 화면은 사이트의 어두운 색을 같은 값으로 */
+.pv-open { margin-top: 1.2em; }
+.pv-open[hidden], .rd[hidden] { display: none; }
+.rd:focus { outline: none; }
+html.rd-lock, html.rd-lock body { overflow: hidden; }
+.rd { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--page); color: var(--ink); }
+.rd[data-rd="dark"] { --page: #10151B; --surface: #18202A; --surface-2: #141B23; --ink: #ECE6D8; --ink-2: #ABA597; --line: #2A3441; --link: #E7B49B; --accent: #ECE6D8; color-scheme: dark; }
+.rd[data-rd="light"] { --page: #F4EFE4; --surface: #FFFFFF; --surface-2: #FBF8F1; --ink: #1D1D1B; --ink-2: #5A574F; --line: #E2DACA; --link: #9C4A2F; --accent: #142230; }
+.rd-top { display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; border-bottom: 1px solid var(--line); }
+.rd-title { flex: 1; min-width: 0; font-family: var(--f-display); font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-btn { min-height: 40px; min-width: 40px; padding: 0 .9em; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; }
+.rd-close { font-size: 1.3rem; padding: 0; }
+.rd-btn:focus-visible, .rd-nav:focus-visible, .rd-menu-i:focus-visible, .rd-slider:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.rd-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.rd-view { position: absolute; top: 12px; overflow: hidden; }
+.rd-pages { column-fill: auto; transition: transform .22s ease; position: relative; }
+@media (prefers-reduced-motion: reduce) { .rd-pages { transition: none; } }
+.rd-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 64px; border: 0; background: none; color: var(--ink-2); font-size: 2rem; cursor: pointer; opacity: .55; }
+.rd-prev { left: 0; } .rd-next { right: 0; }
+@media (max-width: 760px) { .rd-nav { display: none; } }
+.rd-bottom { display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.rd-slider { flex: 1; accent-color: var(--link); }
+.rd-count { font-size: .85rem; color: var(--ink-2); min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.rd-menu { position: absolute; top: calc(56px + env(safe-area-inset-top, 0px)); right: 12px; width: min(300px, calc(100% - 24px)); max-height: 60%; overflow: auto; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.rd-menu-t { margin: 4px 6px 6px !important; font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+.rd-menu-i { display: block; width: 100%; padding: .7em .8em; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.rd-menu-i:hover { background: var(--surface-2); }
+.rd-row { display: flex; align-items: center; gap: 8px; padding: 6px; }
+.rd-row > span { flex: 1; font-size: .9rem; }
+/* 읽기 창 안의 글: 카드 모양을 걷어 내고, 쪽이 넘어가도 끊기면 안 되는 것(그림, 질문, 제목)은 한 쪽에 모아요 */
+.rd .pv { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; font-size: 1em; line-height: 1.8; }
+.rd .pv-title { font-size: 1.5em; }
+.rd .pv-lesson { font-size: 1.15em; }
+.rd .pv-ref, .rd .pv-hint, .rd .pv-fig figcaption, .rd .pv-notelist { font-size: .85em; }
+.rd .pv-table { font-size: .8em; min-width: 0; table-layout: auto; }
+.rd .pv-table th, .rd .pv-table td { padding: .4em .5em; }
+.rd .pv-stage { margin-top: 1.4em; border-top: 0; padding-top: 0; font-size: .95em; break-before: column; break-after: avoid; }
+.rd .pv-read h3, .rd .pv-wrap h3, .rd .pv-notes h3 { break-after: avoid; }
+.rd .pv-q, .rd .pv-fig, .rd .pv-tablewrap, .rd .pv-tablewrap table { break-inside: avoid; }
+.rd .pv-fig img { max-height: 55vh; width: auto; max-width: 100%; margin: 0 auto; }
+.rd .pv-open { display: none; }
