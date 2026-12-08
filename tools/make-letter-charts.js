@@ -198,10 +198,10 @@ function practiceHtml(k) {
     const model = k === 'he' && FINAL[l.name] ? one + ' ' + FINAL[l.name] : l.g;
     const faint = (n, cls) => Array.from({ length: n }, () => '<span class="tr ' + cls + '">' + esc(one) + '</span>').join('');
     return '<tr><td class="n">' + (L.indexOf(l) + 1) + '</td><th>' + esc(l.name) + '<small>' + esc(soundText(l)) + '</small></th><td class="mo G" lang="' + b.lang + '" dir="ltr">' + esc(model) + '</td>' +
-      '<td class="wr G" lang="' + b.lang + '" dir="' + b.dir + '">' + faint(3, 'f') + '<span class="bx"></span><span class="bx"></span><span class="bx"></span></td></tr>';
+      '<td class="wr G" lang="' + b.lang + '" dir="ltr">' + faint(3, 'f') + '<span class="bx"></span><span class="bx"></span><span class="bx"></span></td></tr>';
   };
-  const p1 = '<h1>' + esc(b.title) + ' 글자 쓰기 연습</h1><p class="sub">' + (rtl ? '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요. 히브리어는 오른쪽에서 왼쪽으로 써요.' : '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요. 대문자와 소문자를 함께 써요.') + '</p>' +
-    '<table class="tt"><thead><tr><th>순서</th><th>이름</th><th>글자</th><th>따라 쓰기 · 혼자 쓰기</th></tr></thead><tbody>' + L.map(trace).join('') + '</tbody></table>';
+  const p1 = '<h1>' + esc(b.title) + ' 글자 쓰기 연습</h1><p class="sub">' + (rtl ? '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요.' : '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요. 대문자와 소문자를 함께 써요.') + '</p>' +
+    '<table class="tt"><thead><tr><th class="nw">순서</th><th>이름</th><th>글자</th><th>따라 쓰기 다음 혼자 쓰기</th></tr></thead><tbody>' + L.map(trace).join('') + '</tbody></table>';
   // 쪽 2: 글자 읽기(섞은 차례)
   const order = shuffled(L, 20261208);
   const cell = l => '<div class="rc"><span class="rg G" lang="' + b.lang + '" dir="ltr">' + esc(l.g.split(' ').slice(0, k === 'he' ? 1 : 2).join(' ')) + '</span><span class="rl">이름 <i></i></span><span class="rl">소리 <i></i></span></div>';
@@ -211,11 +211,11 @@ function practiceHtml(k) {
     '<table class="tt"><thead><tr><th>번호</th><th>낱말</th><th>' + (rtl ? '글자 이름(오른쪽부터)' : '한글 소리') + '</th></tr></thead><tbody>' +
     W.map((w, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="wd G" lang="' + b.lang + '" dir="ltr">' + esc(w.w) + '</td><td class="bl"></td></tr>').join('') + '</tbody></table></div>';
   // 쪽 4: 정답
-  const ans = '<div class="pb ans"><h1>정답</h1><h2>글자 읽기</h2><div class="an">' + order.map((l, i) => '<div><span class="G" lang="' + b.lang + '" dir="ltr">' + esc(l.g.split(' ').slice(0, k === 'he' ? 1 : 2).join(' ')) + '</span> ' + esc(l.name) + ' · ' + esc(soundFull(l)) + '</div>').join('') + '</div>' +
+  const ans = '<div class="pb ans"><h1>정답</h1><h2>글자 읽기</h2><div class="an">' + order.map((l, i) => '<div><span class="G" lang="' + b.lang + '" dir="ltr">' + esc(l.g.split(' ').slice(0, k === 'he' ? 1 : 2).join(' ')) + '</span> ' + '<b>' + esc(l.name) + '</b> ' + esc(soundFull(l)) + '</div>').join('') + '</div>' +
     '<h2>낱말 읽기</h2><table class="tt"><tbody>' + W.map((w, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="wd2 G" lang="' + b.lang + '" dir="ltr">' + esc(w.w) + '</td><td>' + esc(rtl ? w.names : w.sound) + '</td><td>' + esc(w.mean) + '</td></tr>').join('') + '</tbody></table>' +
-    '<p class="foot">코이노비아 koinobia.com/books/' + b.id + '/letters/ · 낱말은 「' + esc(b.title) + '」 ' + (rtl ? '2~4과' : '2~3과') + '에서 만나는 것들이에요.</p></div>';
+    '<p class="foot">코이노비아 koinobia.com/books/' + b.id + '/letters/ 낱말은 「' + esc(b.title) + '」 ' + (rtl ? '2~4과' : '2~3과') + '에서 만나는 것들이에요.</p></div>';
   return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(b.title) + ' 연습지</title>' + FONTS + '<style>' + printBase(b) +
-    '.tt td.n{text-align:center;color:#5a574f;width:10mm}.tt th small{display:block;font-weight:400;font-size:8.5pt;color:#5a574f;white-space:nowrap}.tt th,.tt td{padding:.3mm 1.6mm}.tt tbody tr{height:' + (rtl ? '10.6mm' : '9.8mm') + '}.tt tbody th{white-space:nowrap;line-height:1.15}' +
+    '.tt th,.tt td{text-align:center}.tt th.nw{white-space:nowrap}.tt td.n{color:#5a574f;width:12mm}.tt th small{display:block;font-weight:400;font-size:8.5pt;color:#5a574f;white-space:nowrap}.tt th,.tt td{padding:.3mm 1.6mm}.tt tbody tr{height:' + (rtl ? '10.6mm' : '9.8mm') + '}.tt tbody th{white-space:nowrap;line-height:1.15}' +
     '.mo{font-size:19pt;text-align:center;width:24mm;line-height:1.2;white-space:nowrap}.wr{font-size:19pt;line-height:1.2;white-space:nowrap;padding:.6mm 2mm}.tr.f{color:#cfc8b8;display:inline-block;width:' + (rtl ? '15mm' : '19mm') + ';text-align:center}' +
     '.bx{display:inline-block;width:' + (rtl ? '15mm' : '19mm') + ';height:7mm;border:.35mm dashed #cfc8b8;vertical-align:middle;margin:0 .6mm}' +
     '.rg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}.rc{display:grid;grid-template-columns:20mm 1fr;grid-template-rows:1fr 1fr;align-items:center;border:.4mm solid #cfc8b8;border-radius:2.5mm;padding:1.5mm 2mm;height:27mm}' +
