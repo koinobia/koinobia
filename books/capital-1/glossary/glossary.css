@@ -1,0 +1,103 @@
+/* 『자본』 용어집 쪽 전용 꾸밈(tools/make-capital-glossary.js가 복사해요). 사이트 색 이름표만 쓰고, 그림에 쓰는 여섯 색만 새로 둬요(검사한 값). */
+.gl-page { --gl-c: #257de0; --gl-v: #00b894; --gl-s: #f2a600; --gl-p: #6a4ce2; --gl-i: #ec4647; --gl-r: #f47230; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gl-page { --gl-c: #338ced; --gl-v: #00a888; --gl-s: #d28e05; --gl-p: #9887ef; --gl-i: #eb6263; --gl-r: #e76624; } }
+:root[data-theme="dark"] .gl-page { --gl-c: #338ced; --gl-v: #00a888; --gl-s: #d28e05; --gl-p: #9887ef; --gl-i: #eb6263; --gl-r: #e76624; }
+
+.pv.gl-page { max-width: 980px; }
+.gl-figs { display: grid; gap: 14px; margin-top: 1.2em; }
+.gl-fig { padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); scroll-margin-top: 80px; }
+.gl-fig h3 { display: flex; align-items: center; gap: .6em; margin: 0; font-family: var(--f-display); font-size: 1.15rem; line-height: 1.4; }
+.gl-fn { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--f-body); font-size: .82rem; font-weight: 700; flex: none; }
+.gl-cap { margin: .35em 0 0; color: var(--ink-2); font-size: .92rem; }
+.gl-body { margin-top: 1em; }
+.gl-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .45em; vertical-align: -1px; flex: none; }
+.gl-sw.c { background: var(--gl-c); } .gl-sw.v { background: var(--gl-v); } .gl-sw.s { background: var(--gl-s); } .gl-sw.p { background: var(--gl-p); } .gl-sw.i { background: var(--gl-i); } .gl-sw.r { background: var(--gl-r); }
+
+/* 막대 */
+.gl-bar { display: flex; gap: 2px; height: 38px; }
+.gl-seg { display: block; min-width: 0; border-radius: 4px; transition: flex-grow .25s, width .25s; }
+.gl-seg.c { background: var(--gl-c); } .gl-seg.v { background: var(--gl-v); } .gl-seg.s { background: var(--gl-s); } .gl-seg.p { background: var(--gl-p); } .gl-seg.i { background: var(--gl-i); } .gl-seg.r { background: var(--gl-r); }
+.gl-lbls { display: flex; flex-wrap: wrap; gap: .2em 1.2em; margin: .55em 0 0; padding: 0; list-style: none; font-size: .88rem; }
+.gl-lbls li { display: flex; align-items: center; margin: 0; padding: 0; }
+.gl-lbls b { font-variant-numeric: tabular-nums; margin-left: .35em; }
+.gl-page .gl-lbls, .gl-page .gl-lbls li { margin-left: 0; padding-left: 0; }
+.gl-axis { position: relative; height: 18px; margin-top: 4px; font-size: .72rem; color: var(--ink-2); }
+.gl-axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.gl-axis span::before { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 4px; background: var(--line-strong); }
+
+/* 그림 A: 상품의 두 얼굴 */
+.gl-a { display: grid; gap: 8px; }
+.gl-a-top { padding: .7em 1em; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); text-align: center; }
+.gl-a-top b { font-family: var(--f-display); font-size: 1.1rem; margin-left: .4em; }
+.gl-a-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gl-a-col { padding: .7em .9em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.gl-a-col h4 { margin: 0; font-size: 1rem; }
+.gl-a-col p { margin: .15em 0 0; font-size: .88rem; color: var(--ink-2); }
+.gl-a-up { position: relative; padding-top: 1.1em; }
+.gl-a-up > div { position: relative; padding: .55em .9em; border: 1px dashed var(--line-strong); border-radius: 12px; font-size: .9rem; }
+.gl-a-up > div::before { content: "↑"; position: absolute; left: 50%; top: -1.35em; transform: translateX(-50%); font-size: 1.1rem; color: var(--ink-2); }
+.gl-a-up b { display: block; }
+
+/* 그림 B: 돈이 도는 길 */
+.gl-b { display: grid; gap: 14px; }
+.gl-b-row { padding: .8em 1em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.gl-b-row h4 { margin: 0 0 .5em; font-size: .95rem; }
+.gl-b-row h4 span { margin-left: .5em; font-weight: 400; color: var(--ink-2); font-size: .85rem; }
+.gl-flow { display: flex; align-items: stretch; gap: 6px; }
+.gl-node { flex: 1 1 0; min-width: 0; padding: .55em .5em; border: 1px solid var(--line-strong); border-radius: 10px; text-align: center; font-size: .86rem; line-height: 1.45; background: var(--surface-2); }
+.gl-node b { display: block; font-size: 1rem; }
+.gl-node.hot { border-color: var(--gl-s); box-shadow: inset 0 0 0 1px var(--gl-s); }
+.gl-arrow { display: grid; place-items: center; color: var(--ink-2); font-size: 1.1rem; flex: none; }
+.gl-plus { display: inline-block; margin-top: .25em; padding: 0 .6em; border-radius: 999px; background: var(--gl-s); color: #1d1d1b; font-weight: 700; font-size: .78rem; }
+
+/* 조절 칸 */
+.gl-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: .9em; }
+.gl-presets button { min-height: 36px; padding: 0 .95em; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .86rem; cursor: pointer; }
+.gl-presets button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); font-weight: 600; }
+.gl-ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; margin-top: 1em; }
+.gl-ctl label { display: block; font-size: .86rem; color: var(--ink-2); }
+.gl-ctl label b { color: var(--ink); font-variant-numeric: tabular-nums; margin-left: .3em; }
+.gl-ctl input[type=range] { display: block; width: 100%; margin: .35em 0 0; accent-color: var(--accent); min-height: 28px; }
+.gl-out { margin: .9em 0 0; padding: .65em .9em; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.gl-out b { font-family: var(--f-display); font-size: 1.15rem; }
+.gl-note { min-height: 1.6em; margin: .5em 0 0; font-size: .88rem; color: var(--ink-2); }
+
+/* 그림 D: 곡선 */
+.gl-chart { display: block; width: 100%; max-width: 480px; height: auto; margin: 1em auto 0; }
+.gl-chart text { fill: var(--ink-2); font-family: var(--f-body); font-size: 10.5px; }
+.gl-chart .ax { stroke: var(--line-strong); stroke-width: 1; }
+.gl-chart .gd { stroke: var(--line); stroke-width: 1; }
+.gl-chart .cv { fill: none; stroke: var(--gl-s); stroke-width: 2.5; stroke-linejoin: round; }
+.gl-chart .pt { fill: var(--gl-s); stroke: var(--surface-2); stroke-width: 2; }
+.gl-chart .lbl { fill: var(--ink); font-weight: 600; }
+.gl-chart .hl { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* 그림 E */
+.gl-e-flow { display: flex; align-items: stretch; gap: 6px; }
+.gl-e-flow .gl-node small { display: block; margin-top: .2em; color: var(--ink-2); font-size: .76rem; line-height: 1.4; }
+.gl-back { margin: .5em 0 0; text-align: center; font-size: .84rem; color: var(--ink-2); }
+.gl-e-forms { margin-top: 1em; }
+.gl-e-forms td:nth-child(2) { white-space: nowrap; }
+.gl-sub { margin: 1.4em 0 .4em; font-size: .95rem; font-weight: 600; }
+
+/* 용어 찾기 */
+.gl-find { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 1em; }
+.gl-find input[type=search] { flex: 1 1 14em; min-width: 0; box-sizing: border-box; min-height: 44px; padding: 0 1em; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; }
+.gl-find button { min-height: 44px; padding: 0 1em; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; }
+.gl-find button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); font-weight: 600; }
+.gl-count { margin: .6em 0 0; font-size: .85rem; color: var(--ink-2); }
+.gl-t { min-width: 560px; }
+.gl-t th[scope=row] { width: 11em; font-weight: 600; }
+.gl-t th[scope=row] small { display: block; margin-top: .15em; font-weight: 400; font-size: .74rem; line-height: 1.4; color: var(--ink-2); word-break: break-word; }
+.gl-t td.pt { width: 8.5em; font-size: .84rem; color: var(--ink-2); white-space: nowrap; }
+.gl-t td.fg { width: 4.5em; text-align: center; }
+.gl-t tr[hidden] { display: none; }
+.gl-ref { display: inline-block; padding: 0 .6em; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: .8rem; font-weight: 600; text-decoration: none; }
+.gl-empty { margin: 1em 0 0; color: var(--ink-2); }
+
+@media (max-width: 640px) {
+  .gl-a-cols, .gl-ctl { grid-template-columns: 1fr; }
+  .gl-flow, .gl-e-flow { flex-direction: column; }
+  .gl-arrow { transform: rotate(90deg); height: 1.2em; }
+  .gl-ctl { gap: 10px; }
+}

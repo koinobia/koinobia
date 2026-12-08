@@ -235,6 +235,8 @@ books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview',
 books.forEach(b => ['calendar', 'compare', 'letters'].forEach(d => { if (fs.existsSync(path.join(ROOT, 'books', b.id, d, 'index.html'))) urls.push('/books/' + b.id + '/' + d + '/'); }));
 // 「한 교회의 길」 다섯 권이 함께 쓰는 연표와 지도 쪽(tools/make-church-timeline.js)
 if (fs.existsSync(path.join(ROOT, 'books/church-path/timeline/index.html'))) urls.push('/books/church-path/timeline/');
+// 『자본』 강의 1·2권이 함께 쓰는 용어집 쪽(tools/make-capital-glossary.js)
+if (fs.existsSync(path.join(ROOT, 'books/capital-1/glossary/index.html'))) urls.push('/books/capital-1/glossary/');
 // 소식 글 쪽(tools/make-news-seo.js가 만들어요)이 있으면 같이 넣어요
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
