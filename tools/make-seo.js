@@ -229,6 +229,8 @@ PAGES.forEach(([url, rel]) => {
 
 // ── 4) sitemap.xml, robots.txt, llms.txt ──
 const urls = PAGES.map(p => p[0]).concat(books.map(b => '/books/' + b.id + '/'));
+// 첫 과 미리보기 쪽(tools/make-preview.js가 만들어요)
+books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) urls.push('/books/' + b.id + '/preview/'); });
 // 소식 글 쪽(tools/make-news-seo.js가 만들어요)이 있으면 같이 넣어요
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
@@ -259,6 +261,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     if (s.desc) l.push(s.desc, '');
     list.forEach(b => {
       l.push('- [' + b.title + '](' + ORIGIN + '/books/' + b.id + '/)' + (b.sub ? ': ' + b.sub : ''));
+      if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) l.push('  - 미리보기: [1과 전체 읽기](' + ORIGIN + '/books/' + b.id + '/preview/)');
       (b.files || []).filter(f => Array.isArray(f) && f[0] && f[1]).forEach(f =>
         l.push('  - 자료: [' + f[0] + '](' + (/^https?:/.test(f[1]) ? f[1] : ORIGIN + f[1]) + ')' + (f[2] ? ': ' + f[2] : '')));
     });

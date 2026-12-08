@@ -44,11 +44,14 @@
 - [복음](https://koinobia.com/books/gospel/): 새가족과 성경공부가 처음인 분을 위한, 하나님에서 교회와 나라까지 복음의 큰 줄기
 - [주기도문](https://koinobia.com/books/lords-prayer/): 예수님이 가르쳐 주신 기도를, 초기 교회에서 종교개혁까지의 풀이와 함께 한 줄씩 따라 드리는 기도
 - [4대 신경](https://koinobia.com/books/creeds/): 교회가 함께 고백해 온 네 개의 믿음의 글, 그 글이 생긴 자리로 따라가는 길
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/creeds/preview/)
 - [헤르만 바빙크의 삼위일체 하나님](https://koinobia.com/books/trinity/): 헤르만 바빙크 『하나님의 큰 일』 10장을 따라, 교회가 삼위일체를 고백하는 까닭을 묻는 공부
 - [믿음의 뼈대, 어긋난 길](https://koinobia.com/books/heresy/): 교회가 지켜 온 믿음의 뼈대와, 거기서 어긋난 대표 사례를 함께 살펴보는 길잡이
 - [히브리인의 눈으로 성경 읽기](https://koinobia.com/books/hebrew-eyes/): 성경이 처음 들렸던 세계의 눈으로 구약 본문을 다시 읽기
 - [두 성전 사이](https://koinobia.com/books/second-temple/): 기원전 538년 고레스 칙령부터 기원후 70년 성전 파괴까지, 구약과 신약 사이 600년의 이야기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/second-temple/preview/)
 - [성경의 절기](https://koinobia.com/books/feasts/): 안식일에서 초막절까지, 레위기 23장의 절기를 이스라엘의 자리와 그리스도 안에서 읽는 한 해
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/feasts/preview/)
 - [히브리어 기초](https://koinobia.com/books/hebrew-basics/): 글자와 모음 점을 읽는 데서 시작해, 창세기 1장을 원문으로 따라 읽기까지
 - [헬라어 기초](https://koinobia.com/books/greek-basics/): 글자와 숨표, 악센트를 읽는 데서 시작해, 요한복음 1장을 원문으로 따라 읽기까지
 - [첫 천 년, 한 교회](https://koinobia.com/books/church-path-1/): 오순절부터 1054년까지, 동쪽과 서쪽이 한 교회로 걷던 천 년

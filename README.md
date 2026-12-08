@@ -57,6 +57,11 @@
 - 화면에서는 `books.js`가 접속하면 미리 써 둔 글을 지우고 같은 모양으로 다시 그려요(보이는 모습은 같아요).
 - 구글에게 '대표 주소'를 알리는 `canonical`, 홈의 단체 정보(Organization·WebSite)도 이 도구가 넣어요.
 
+## 첫 과 미리보기(웹으로 읽기, 2026-12-08)
+- 「성경의 절기」「4대 신경」「두 성전 사이」는 1과 전체를 `/books/<id>/preview/`에서 웹으로 읽을 수 있어요(사용자가 이 세 권의 공개를 정했어요). 책 상세의 [무료 미리보기] 단추가 여기로 이어져요.
+- 쪽은 `node tools/make-preview.js <책 파일.json> <그림 폴더>`가 만들어요(책 파일은 관리자 사이트 [교재]에서 받은 `<id>.book.json`). 읽을 글·질문·그림·각주·마무리를 싣고, 모임 리더용 안내는 싣지 않아요. 만든 뒤 `site.js`의 그 책에 `preview`를 적고 `node tools/make-seo.js`를 돌려요.
+- 다른 책의 미리보기를 더하려면 먼저 사용자가 공개할 책과 분량을 정해요.
+
 ## 방문 통계(쿠키 없는 GoatCounter, 2026-12-08부터 켜짐: 이름 `koinobia`, 통계 화면 koinobia.goatcounter.com)
 1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
 2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
