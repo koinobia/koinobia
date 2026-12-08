@@ -135,6 +135,10 @@ window.KOINOBIA = {
       toc: ['여호와의 절기: 한 해의 순서와 일곱', '안식일', '유월절과 무교절', '유월절과 주의 만찬', '초실절과 부활', '칠칠절과 오순절', '나팔절과 속죄일', '속죄일과 큰 대제사장', '초막절: 광야를 기억하다', '초막절의 물과 빛', '안식년과 희년', '나중에 생긴 절기와 마지막 잔치: 부림절·봉헌절, 그리고 주의 날'],
       pages: 88, cover: '/books/covers/feasts.webp',
       preview: '/books/feasts/preview/', // 1과 전체를 웹으로 읽는 쪽(tools/make-preview.js)
+      // 해마다 날짜표(2026-12-08). 매년 1월에 `node tools/make-feasts-calendar.js`로 한 해를 더해요(README 참고)
+      files: [['절기 날짜표', '/books/feasts/calendar/', '유월절, 칠칠절, 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력 몇 월 며칠인지 해마다 정리한 표입니다.', '웹 페이지 · 매년 갱신'],
+              ['절기 달력 파일', '/books/files/feasts-calendar.ics', '아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.', 'ICS'],
+              ['절기 날짜표 엑셀', '/books/files/feasts-calendar.csv', '날짜표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     },
     {

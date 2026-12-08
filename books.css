@@ -211,3 +211,16 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rb-stage.rb-zoomed.rb-two .rb-page { width: min(95vw, 760px); }
 .rb-count { min-width: 8em; }
 .rd-nav:disabled { opacity: .15; cursor: default; }
+
+/* 절기 날짜표 쪽(tools/make-feasts-calendar.js): 해마다 작은 표 하나, 위쪽에 연도 바로가기 */
+.fc .pv-open .btn { margin: 0 .4em .4em 0; }
+.fc-jump { display: flex; flex-wrap: wrap; gap: .5em .9em; margin: 1.2em 0 0; }
+.fc-jump a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.fc-jump a:hover { text-decoration: underline; }
+.fc-year { margin-top: 1.8em; scroll-margin-top: 5em; }
+.fc-year h2 { margin: 0; }
+.fc-church { margin: .7em 0 0; font-size: .9rem; color: var(--ink-2); }
+.fc .pv-table td:last-child { white-space: nowrap; }
+@media (max-width: 520px) { .fc .pv-table td:last-child { white-space: normal; } }
+.fc .prose a.btn.btn-ghost, .prose.fc a.btn.btn-ghost { color: var(--ink); }
+.prose.fc a.btn.btn-ghost:hover { color: var(--link); }

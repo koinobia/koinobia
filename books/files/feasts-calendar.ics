@@ -1,0 +1,658 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//koinobia.com//feasts-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:성경의 절기
+X-WR-CALDESC:코이노비아 「성경의 절기」 날짜표(2026~2031). 
+ 유대 달력(랍비 전통의 셈) 기준이에요. koinobia.com/books/fe
+ asts/calendar/
+BEGIN:VEVENT
+UID:feasts-2026-f11-20260303@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f02-20260401@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260401
+DTEND;VALUE=DATE:20260402
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f03-20260402@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260402
+DTEND;VALUE=DATE:20260409
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f04-20260403@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f05-20260522@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260523
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f06-20260912@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f07-20260921@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260921
+DTEND;VALUE=DATE:20260922
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f08-20260926@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20261003
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f08-20261003@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261003
+DTEND;VALUE=DATE:20261004
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2026-f12-20261205@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261213
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f11-20270323@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f02-20270421@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f03-20270422@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270429
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f04-20270423@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f05-20270611@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f06-20271002@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f07-20271011@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f08-20271016@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271023
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f08-20271023@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2027-f12-20271225@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20280102
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f11-20280312@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280312
+DTEND;VALUE=DATE:20280313
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f02-20280410@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280410
+DTEND;VALUE=DATE:20280411
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f03-20280411@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280411
+DTEND;VALUE=DATE:20280418
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f04-20280412@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280412
+DTEND;VALUE=DATE:20280413
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f05-20280531@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280531
+DTEND;VALUE=DATE:20280601
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f06-20280921@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280921
+DTEND;VALUE=DATE:20280922
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f07-20280930@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280930
+DTEND;VALUE=DATE:20281001
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f08-20281005@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20281005
+DTEND;VALUE=DATE:20281012
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f08-20281012@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20281012
+DTEND;VALUE=DATE:20281013
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2028-f12-20281213@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20281213
+DTEND;VALUE=DATE:20281221
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f11-20290301@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290301
+DTEND;VALUE=DATE:20290302
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f02-20290330@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290330
+DTEND;VALUE=DATE:20290331
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f03-20290331@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290331
+DTEND;VALUE=DATE:20290407
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f04-20290401@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290401
+DTEND;VALUE=DATE:20290402
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f05-20290520@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290520
+DTEND;VALUE=DATE:20290521
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f06-20290910@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290910
+DTEND;VALUE=DATE:20290911
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f07-20290919@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290919
+DTEND;VALUE=DATE:20290920
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f08-20290924@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20290924
+DTEND;VALUE=DATE:20291001
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f08-20291001@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20291001
+DTEND;VALUE=DATE:20291002
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2029-f12-20291202@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20291202
+DTEND;VALUE=DATE:20291210
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f11-20300319@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300319
+DTEND;VALUE=DATE:20300320
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f02-20300417@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300417
+DTEND;VALUE=DATE:20300418
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f03-20300418@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300418
+DTEND;VALUE=DATE:20300425
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f04-20300419@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300419
+DTEND;VALUE=DATE:20300420
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f05-20300607@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300607
+DTEND;VALUE=DATE:20300608
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f06-20300928@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20300928
+DTEND;VALUE=DATE:20300929
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f07-20301007@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20301007
+DTEND;VALUE=DATE:20301008
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f08-20301012@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20301012
+DTEND;VALUE=DATE:20301019
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f08-20301019@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20301019
+DTEND;VALUE=DATE:20301020
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2030-f12-20301221@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20301221
+DTEND;VALUE=DATE:20301229
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f11-20310309@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310309
+DTEND;VALUE=DATE:20310310
+SUMMARY:부림절
+DESCRIPTION:열두째 달(아달월) 14일. 성곽 도시(수사 등)는 
+ 하루 뒤인 15일. 전날 저녁부터 시작해요. 자세한 설명: h
+ ttps://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f02-20310407@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310407
+DTEND;VALUE=DATE:20310408
+SUMMARY:유월절
+DESCRIPTION:첫째 달(니산월) 14일 저녁. 이날 저녁에 유월절 
+ 식사를 해요. 유대식으로는 그 저녁부터 15일이에요. 자
+ 세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f03-20310408@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310408
+DTEND;VALUE=DATE:20310415
+SUMMARY:무교절
+DESCRIPTION:첫째 달 15~21일. 14일 저녁부터 이레 동안 누룩 
+ 없는 빵을 먹어요. 자세한 설명: https://koinobia.com/books/feas
+ ts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f04-20310409@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310409
+DTEND;VALUE=DATE:20310410
+SUMMARY:초실절(첫 열매 단)
+DESCRIPTION:첫째 달 16일(랍비 전통의 셈). 레위기 23:11 '안식
+ 일 이튿날'의 읽기가 갈려요. 이 표는 랍비 전통의 날짜
+ 예요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f05-20310528@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310528
+DTEND;VALUE=DATE:20310529
+SUMMARY:칠칠절(오순절)
+DESCRIPTION:셋째 달(시완월) 6일. 초실절 다음 날부터 50일째
+ (랍비 전통). 전날 저녁부터 시작해요. 자세한 설명: https
+ ://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f06-20310918@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310918
+DTEND;VALUE=DATE:20310919
+SUMMARY:나팔절
+DESCRIPTION:일곱째 달(티슈리월) 1일. 유대 달력의 새해 첫
+ 날(로쉬 하샤나)이에요. 전날 저녁부터 시작해요. 자세
+ 한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f07-20310927@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20310927
+DTEND;VALUE=DATE:20310928
+SUMMARY:속죄일
+DESCRIPTION:일곱째 달 10일. 전날 저녁부터 하루 동안 금식
+ 해요. 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f08-20311002@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20311002
+DTEND;VALUE=DATE:20311009
+SUMMARY:초막절
+DESCRIPTION:일곱째 달 15~21일. 전날 저녁부터 이레 동안 초
+ 막에서 지내요. 자세한 설명: https://koinobia.com/books/feasts/c
+ alendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f08-20311009@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20311009
+DTEND;VALUE=DATE:20311010
+SUMMARY:초막절 여덟째 날
+DESCRIPTION:일곱째 달 22일. 초막절 끝의 거룩한 모임이에요
+ . 자세한 설명: https://koinobia.com/books/feasts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feasts-2031-f12-20311210@koinobia.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20311210
+DTEND;VALUE=DATE:20311218
+SUMMARY:봉헌절(하누카)
+DESCRIPTION:아홉째 달(기슬르월) 25일부터 여드레. 전날 저
+ 녁에 첫 불을 켜요. 자세한 설명: https://koinobia.com/books/fea
+ sts/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

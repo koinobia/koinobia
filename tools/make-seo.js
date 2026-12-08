@@ -231,6 +231,8 @@ PAGES.forEach(([url, rel]) => {
 const urls = PAGES.map(p => p[0]).concat(books.map(b => '/books/' + b.id + '/'));
 // 첫 과 미리보기 쪽(tools/make-preview.js가 만들어요)
 books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) urls.push('/books/' + b.id + '/preview/'); });
+// 절기 날짜표 쪽(tools/make-feasts-calendar.js가 만들어요)
+books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'calendar', 'index.html'))) urls.push('/books/' + b.id + '/calendar/'); });
 // 소식 글 쪽(tools/make-news-seo.js가 만들어요)이 있으면 같이 넣어요
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
