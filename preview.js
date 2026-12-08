@@ -1,4 +1,7 @@
-// 첫 과 미리보기를 e-book처럼 한 쪽씩 넘기며 읽게 해 주는 코드예요(2026-12-08).
+// 첫 과 미리보기를 e-book처럼 넘기며 읽게 해 주는 코드예요(2026-12-08). 읽는 방법이 둘이에요.
+//  1) 책 모양 그대로 보기: 실제 책 PDF의 쪽을 그림으로 만든 것(tools/make-preview-pages.py)을 한 쪽씩, 넓은 화면에서는 펼친 두 쪽으로 넘겨 봐요(파일 맨 아래).
+//  2) 글자 크기 바꿔 읽기: 아래 설명처럼 글을 가로 단으로 흘려 넣어요.
+// 아래부터는 2)번 설명이에요.
 //  - 글 쪽(books/<id>/preview/)의 글은 그대로 HTML에 있어요(검색 로봇은 그걸 읽어요). 이 코드는 [e-book처럼 한 쪽씩 읽기]를 누르면
 //    같은 글을 복사해 화면 가득한 읽기 창에 가로 단으로 흘려 넣고, 쪽을 넘겨 보여 줘요. 끄면 원래 글 쪽으로 돌아와요.
 //  - 쪽 넘기기: 화면 양옆 누르기, 밀기(스와이프), 방향키·스페이스, 아래 슬라이더. 글자 크기와 어두운 화면은 [Aa]에서 바꿔요.
@@ -7,7 +10,7 @@
   'use strict';
   var art = document.querySelector('article.pv');
   var openBtn = document.getElementById('pvOpen');
-  if (!art || !openBtn || !window.CSS || !CSS.supports('column-width', '10px')) return;
+  if (!art || !openBtn || !window.CSS || !CSS.supports('column-width', '10px')) return;  // (글자 크기 바꿔 읽기)
   var bookId = document.body.getAttribute('data-preview') || 'book';
   var KEY = 'koinobia-reader';
 
@@ -190,4 +193,138 @@
 
   openBtn.hidden = false;
   openBtn.addEventListener('click', open);
+})();
+
+// ── 책 모양 그대로 보기 ──
+// 단추(#pvBook)의 data-pages에 적힌 그림 목록(맨 앞이 표지, 그다음이 책의 1쪽, 2쪽, …)을 보여 줘요.
+// 휴대폰·좁은 화면은 한 쪽씩, 넓은 화면은 실제 책처럼 펼친 두 쪽씩(표지와 1쪽은 혼자, 그다음은 2·3쪽, 4·5쪽, …) 넘겨요.
+(function () {
+  'use strict';
+  var b = document.getElementById('pvBook');
+  if (!b) return;
+  var list;
+  try { list = JSON.parse(b.getAttribute('data-pages') || '[]'); } catch (e) { list = []; }
+  list = list.filter(function (u) { return typeof u === 'string' && /^\/books\/[\w./-]+\.webp$/.test(u); });
+  if (!list.length) return;
+  var bookId = document.body.getAttribute('data-preview') || 'book';
+  var KEY = 'koinobia-reader';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(k, v) { var s = load(); s[k] = v; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* 저장이 안 되어도 읽는 데는 문제없어요 */ } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(label, text, cls) { var x = el('button', cls || 'rd-btn', text); x.type = 'button'; x.setAttribute('aria-label', label); return x; }
+
+  var root, stage, spreadEl, slider, counter, closeBtn, zoomBtn, prevBtn, nextBtn, lastFocus;
+  var spreads = [], cur = 0, wide = false, zoom = false, built = false;
+  var dark = (load().dark != null) ? !!load().dark : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.getAttribute('data-theme') !== 'light');
+
+  // 펼침 만들기: 좁은 화면은 쪽마다 하나, 넓은 화면은 [표지] [1쪽] [2,3] [4,5] …
+  function makeSpreads() {
+    wide = window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.05;
+    spreads = [];
+    if (!wide) { list.forEach(function (u, i) { spreads.push([i]); }); return; }
+    spreads.push([0]); if (list.length > 1) spreads.push([1]);
+    for (var i = 2; i < list.length; i += 2) spreads.push(i + 1 < list.length ? [i, i + 1] : [i]);
+  }
+  function label(sp) {
+    function n(i) { return i === 0 ? '표지' : i + '쪽'; }
+    return sp.length === 2 ? n(sp[0]) + '·' + n(sp[1]) : n(sp[0]);
+  }
+  function pageAt(n) { return Math.max(0, Math.min(list.length - 1, n)); }
+  function show() {
+    var sp = spreads[cur];
+    spreadEl.textContent = '';
+    spreadEl.className = 'rb-spread' + (sp.length === 2 ? ' rb-two' : '');
+    sp.forEach(function (i) {
+      var img = el('img', 'rb-page');
+      img.src = list[i]; img.alt = i === 0 ? '책 표지' : '책 ' + i + '쪽'; img.decoding = 'async';
+      spreadEl.appendChild(img);
+    });
+    // 앞뒤 펼침을 미리 받아 두면 넘길 때 바로 보여요
+    [cur - 1, cur + 1].forEach(function (k) { if (spreads[k]) spreads[k].forEach(function (i) { var im = new Image(); im.src = list[i]; }); });
+    slider.max = spreads.length - 1; slider.value = cur;
+    counter.textContent = label(sp) + ' / ' + (list.length - 1) + '쪽';
+    save('bookpos-' + bookId, sp[0]);
+    prevBtn.disabled = cur === 0; nextBtn.disabled = cur === spreads.length - 1;
+    stage.scrollLeft = 0; stage.scrollTop = 0;
+  }
+  function go(n) { if (zoom) return; cur = Math.max(0, Math.min(spreads.length - 1, n)); show(); }
+  function setZoom(z) {
+    zoom = z; stage.classList.toggle('rb-zoomed', z);
+    zoomBtn.textContent = z ? '줄이기' : '확대';
+    zoomBtn.setAttribute('aria-pressed', z ? 'true' : 'false');
+  }
+  function relayout() {
+    var at = spreads[cur] ? spreads[cur][0] : 0;
+    makeSpreads();
+    cur = 0;
+    for (var k = 0; k < spreads.length; k++) if (spreads[k].indexOf(pageAt(at)) >= 0) { cur = k; break; }
+    show();
+  }
+
+  function build() {
+    root = el('div', 'rd rb');
+    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '책 모양 그대로 보기'); root.tabIndex = -1;
+    var top = el('div', 'rd-top');
+    closeBtn = btn('닫기', '×', 'rd-btn rd-close');
+    var title = el('span', 'rd-title', (document.querySelector('.pv-title') || {}).textContent || '미리보기');
+    zoomBtn = btn('쪽 확대', '확대'); zoomBtn.setAttribute('aria-pressed', 'false');
+    var night = btn('화면 밝기 바꾸기', '밝기');
+    top.appendChild(closeBtn); top.appendChild(title); top.appendChild(zoomBtn); top.appendChild(night);
+    stage = el('div', 'rd-stage rb-stage');
+    spreadEl = el('div', 'rb-spread');
+    stage.appendChild(spreadEl);
+    prevBtn = btn('앞 쪽', '‹', 'rd-nav rd-prev'); nextBtn = btn('다음 쪽', '›', 'rd-nav rd-next');
+    stage.appendChild(prevBtn); stage.appendChild(nextBtn);
+    var bar = el('div', 'rd-bottom');
+    slider = el('input', 'rd-slider'); slider.type = 'range'; slider.min = 0; slider.max = 0; slider.value = 0; slider.step = 1; slider.setAttribute('aria-label', '쪽 이동');
+    counter = el('span', 'rd-count rb-count'); counter.setAttribute('aria-live', 'polite');
+    bar.appendChild(slider); bar.appendChild(counter);
+    root.appendChild(top); root.appendChild(stage); root.appendChild(bar);
+    document.body.appendChild(root);
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { go(cur - 1); });
+    nextBtn.addEventListener('click', function () { go(cur + 1); });
+    slider.addEventListener('input', function () { go(+slider.value); });
+    zoomBtn.addEventListener('click', function () { setZoom(!zoom); });
+    night.addEventListener('click', function () { dark = !dark; root.setAttribute('data-rd', dark ? 'dark' : 'light'); save('dark', dark); });
+    stage.addEventListener('click', function (e) {
+      if (zoom || e.target.closest('button')) return;
+      var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+      if (x < 0.25) go(cur - 1); else if (x > 0.75) go(cur + 1);
+    });
+    var sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('touchstart', function (e) { tracking = !zoom && e.touches.length === 1; if (tracking) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!tracking) return; tracking = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (!root || root.hidden) return;
+      if (e.key === 'Escape') { if (zoom) setZoom(false); else close(); }
+      else if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.target.closest('button, input'))) { e.preventDefault(); go(cur + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    });
+    var rt = 0;
+    window.addEventListener('resize', function () { if (root && !root.hidden) { clearTimeout(rt); rt = setTimeout(relayout, 120); } });
+    built = true;
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    if (!built) build();
+    root.hidden = false; root.setAttribute('data-rd', dark ? 'dark' : 'light');
+    document.documentElement.classList.add('rd-lock');
+    setZoom(false);
+    var start = +(load()['bookpos-' + bookId] || 0);
+    makeSpreads(); cur = 0;
+    for (var k = 0; k < spreads.length; k++) if (spreads[k].indexOf(pageAt(start)) >= 0) { cur = k; break; }
+    show(); root.focus();
+  }
+  function close() {
+    root.hidden = true; document.documentElement.classList.remove('rd-lock');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  b.hidden = false;
+  b.addEventListener('click', open);
 })();

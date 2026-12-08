@@ -113,6 +113,10 @@ const HEAD_LINKS = [
 const SCRIPTS = [/<script src="\/site\.js[^>]*><\/script>/, /<script src="\/tabs\.js[^>]*><\/script>/].map(pick).join('\n');
 
 const VER = (/books\.css\?v=([0-9a-z]+)/.exec(idx) || [])[1] || '1'; // preview.js 파일 버전은 books.css 번호를 따라가요
+// 책 모양 그대로 보기: tools/make-preview-pages.py가 만든 쪽 그림(books/<id>/preview/pages/NN.webp)이 있으면 단추를 더해요. 맨 앞에 표지를 붙여요.
+const pagesDir = path.join(outDir, 'pages');
+const pageFiles = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter(f => /^\d+\.webp$/.test(f)).sort() : [];
+const bookPages = pageFiles.length ? [siteBook.cover].concat(pageFiles.map(f => '/books/' + id + '/preview/pages/' + f)) : [];
 const url = ORIGIN + '/books/' + id + '/preview/';
 const bookUrl = ORIGIN + '/books/' + id + '/';
 const title = siteBook.title + ' 1과 미리보기 · 코이노비아';
@@ -141,7 +145,9 @@ const html = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\
   '    <article class="card prose pv">\n      <p class="eyebrow">무료 미리보기 · 1과 전체</p>\n      <h1 class="pv-title">' + esc(siteBook.title) + '</h1>\n' +
   '      <p class="pv-lesson">1과. ' + esc(lesson.name) + '</p>\n      <p class="pv-ref">본문: ' + esc(lesson.ref) + '</p>\n' +
   (lesson.intro ? '      <p class="pv-intro">' + esc(lesson.intro) + '</p>\n' : '') +
-  '      <p class="pv-open"><button type="button" class="btn" id="pvOpen" hidden>e-book처럼 한 쪽씩 읽기</button></p>\n' + body.join('\n') + '\n    </article>\n' +
+  '      <p class="pv-open">' +
+  (bookPages.length ? '<button type="button" class="btn" id="pvBook" hidden data-pages="' + esc(JSON.stringify(bookPages)) + '">책 모양 그대로 보기</button> ' : '') +
+  '<button type="button" class="btn btn-ghost" id="pvOpen" hidden>글자 크기 바꿔 읽기</button></p>\n' + body.join('\n') + '\n    </article>\n' +
   '    <section class="bk-sec"><p class="eyebrow">이 책의 차례</p><ol class="bk-toc">' + toc + '</ol>\n' +
   '      <div class="row bk-act"><a class="btn" href="/books/' + id + '/">책 소개로 가기</a></div></section>\n  </div>\n</main>\n' +
   '<footer class="foot gut">\n  <div class="foot-in box">\n    <span class="foot-brand" id="footBrand"></span>\n    <span class="foot-links" id="foot"></span>\n  </div>\n</footer>\n' +

@@ -196,3 +196,18 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rd .pv-q, .rd .pv-fig, .rd .pv-tablewrap, .rd .pv-tablewrap table { break-inside: avoid; }
 .rd .pv-fig img { max-height: 55vh; width: auto; max-width: 100%; margin: 0 auto; }
 .rd .pv-open { display: none; }
+
+/* 책 모양 그대로 보기(preview.js의 두 번째 읽기 창): 실제 책 PDF 쪽 그림을 한 쪽씩, 넓은 화면은 펼친 두 쪽씩 */
+.rb .rd-stage { background: var(--surface-3, var(--page)); }
+.rb[data-rd="dark"] .rd-stage { background: #0A0F14; }
+.rb-stage { display: flex; align-items: center; justify-content: center; padding: 12px; }
+.rb-spread { display: flex; justify-content: center; align-items: center; gap: 0; width: 100%; height: 100%; }
+.rb-page { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #fff; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .55); }
+.rb-two .rb-page { max-width: 50%; }
+.rb[data-rd="dark"] .rb-page { filter: invert(.9) hue-rotate(180deg); box-shadow: none; }
+.rb-stage.rb-zoomed { display: block; overflow: auto; -webkit-overflow-scrolling: touch; }
+.rb-stage.rb-zoomed .rb-spread { width: max-content; min-width: 100%; height: auto; }
+.rb-stage.rb-zoomed .rb-page { max-width: none; max-height: none; width: min(190vw, 1400px); }
+.rb-stage.rb-zoomed.rb-two .rb-page { width: min(95vw, 760px); }
+.rb-count { min-width: 8em; }
+.rd-nav:disabled { opacity: .15; cursor: default; }
