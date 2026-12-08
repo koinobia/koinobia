@@ -74,6 +74,19 @@ html { scroll-behavior: smooth; }
 .hbook .book { --book-sh: 0 0 0 1px rgba(244, 239, 228, .42), 3px 3px 0 -1px #E9E2D2, 3px 3px 0 0 rgba(0, 0, 0, .3), 5px 5px 0 -1px #D9D1BF, 5px 5px 0 0 rgba(0, 0, 0, .3), 0 16px 30px -10px rgba(0, 0, 0, .6); }
 .hbook:hover .book { transform: translateY(-4px); }
 .hbook .frame { box-shadow: none; border: 1px dashed rgba(244, 239, 228, .35); display: grid; place-items: center; font-size: .82rem; color: var(--on-navy-2); }
+/* 책이 넷보다 많은 책장은 맨 끝에 '더 보기' 칸(공방의 그 책장으로 가요). 휴대폰에서는 한 줄 가득한 띠 모양 */
+.hmore { color: var(--navy-link); }
+.hmore .frame { gap: .3em; align-content: center; justify-items: center; border-style: solid; transition: background .2s, border-color .2s; }
+.hmore .frame b { font-family: var(--f-display); font-weight: 400; font-size: 1.9rem; line-height: 1; }
+.hmore .frame span { font-size: .9rem; color: var(--on-navy); }
+.hmore:hover .frame { background: rgba(244, 239, 228, .08); border-color: var(--navy-link); }
+.hmore > span:last-child { color: var(--navy-link); }
+@media (max-width: 899px) {
+  .hmore { grid-column: 1 / -1; }
+  .hbook.hmore .frame { aspect-ratio: auto; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: .7em; min-height: 56px; padding: 12px 16px; }
+  .hmore .frame b { font-size: 1.3rem; }
+  .hmore > span:last-child { display: none; }
+}
 .navy .more-link { color: var(--navy-link); margin-top: 40px; }
 
 /* ───── 3. 우리가 바라는 사람 ───── */
@@ -362,10 +375,15 @@ html { scroll-behavior: smooth; }
     }
     function okCover(u) { return typeof u === 'string' && /^\/books\/covers\/[\w.-]+$/.test(u); }
     $('#homeShelves').innerHTML = shelves.map(function (s, i) {
-      var mine = books.filter(function (b) { return shelfOf(b) === i; }).slice(0, 4);
+      var all = books.filter(function (b) { return shelfOf(b) === i; });
+      var mine = all.slice(0, 4);
       var tiles = mine.map(function (b) {
         return '<a class="hbook" href="/books/' + esc(b.id) + '/">' + (okCover(b.cover) ? '<span class="book"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 표지" loading="lazy" width="900" height="1268"></span>' : '<span class="frame">' + esc(b.title) + '</span>') + '<span>' + esc(b.title) + '</span></a>';
       });
+      // 넷보다 많으면 끝에 '더 보기' 칸. 공방 쪽의 같은 책장(#shelf-번호)으로 이어 줘요
+      if (all.length > 4) {
+        tiles.push('<a class="hbook hmore" href="/books/#shelf-' + i + '" aria-label="' + esc(s.name) + ' ' + (all.length - 4) + '권 더 보기"><span class="frame"><b aria-hidden="true">→</b><span>' + (all.length - 4) + '권 더 보기</span></span><span>공방에서 이어 보기</span></a>');
+      }
       (s.soon || []).slice(0, Math.max(0, 4 - mine.length)).forEach(function (t) {
         tiles.push('<div class="hbook"><span class="frame">준비 중</span><span>' + esc(t) + '</span></div>');
       });
