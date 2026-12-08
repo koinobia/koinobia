@@ -1,0 +1,29 @@
+/* 히브리어·헬라어 글자표 쪽 꾸밈(tools/make-letter-charts.js가 books/letters.css로 복사해요). 사이트 색 이름표만 써요. */
+.lc-page { --lc-font-he: 'Noto Serif Hebrew', 'Times New Roman', serif; --lc-font-el: 'Noto Serif', 'Times New Roman', serif; }
+.lc-page .lc-grid { padding: 0; margin-left: 0; margin-right: 0; }
+.lc-page .lc-grid > li { margin: 0; padding-left: 0; padding-right: 0; }
+.lc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; margin: 1em 0 0; padding: 0; list-style: none; }
+.lc-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1em; padding: 1.7em .6em .8em; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; direction: ltr; line-height: 1.4; }
+.lc-no { position: absolute; top: .55em; left: .75em; font-size: .75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lc-les { position: absolute; top: .45em; right: .6em; padding: .05em .55em; border-radius: 999px; background: var(--accent-soft); color: var(--ink-2); font-size: .72rem; }
+.lc-g { font-size: 2.7rem; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.lc-he .lc-g { font-family: var(--lc-font-he); }
+.lc-gr .lc-g { font-family: var(--lc-font-el); font-size: 2.3rem; }
+.lc-name { font-size: 1rem; }
+.lc-snd { display: flex; flex-direction: column; align-items: center; font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.lc-snd small { font-size: .74rem; font-weight: 400; color: var(--ink-2); }
+.lc-pic { margin-top: .35em; font-size: .86rem; color: var(--link); }
+.lc-tip { font-size: .78rem; color: var(--ink-2); line-height: 1.5; }
+.lc-gl { font-size: 1.6rem; line-height: 1.3; white-space: nowrap; }
+.lc-he .lc-gl, .lc-he .lc-ex { font-family: var(--lc-font-he); }
+.lc-gr .lc-gl, .lc-gr .lc-ex { font-family: var(--lc-font-el); }
+.lc-ex { font-size: 1.15rem; margin-right: .3em; white-space: nowrap; }
+.lc-t { min-width: 520px; }
+.lc-t tbody th { width: 9em; }
+.lc-fin tbody th, .lc-vow tbody th, .lc-dip tbody th, .lc-mark tbody th, .lc-conf tbody th { width: 6.5em; }
+.lc-page .cc-wrap { margin-top: .8em; }
+@media (max-width: 780px) {
+  .lc-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .lc-g { font-size: 2.3rem; }
+  .lc-tip { font-size: .76rem; }
+}
