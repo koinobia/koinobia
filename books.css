@@ -236,5 +236,4 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .fc-table td { font-variant-numeric: tabular-nums; }
 .fc-table .nb { white-space: nowrap; }
 .fc-church th, .fc-church td { background: var(--surface-2); }
-.fc-note { margin: 1.4em 0 0; font-size: .85rem; line-height: 1.65; color: var(--ink-2); }
 .fc-back { margin: 1.4em 0 0; }

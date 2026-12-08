@@ -117,6 +117,9 @@ function feastsOf(Y) {
   add('F08', '초막절 여덟째 날', '일곱째 달 22일', H(ha, 'tishri', 22), null, '초막절 끝의 거룩한 모임이에요.');
   add('F12', '봉헌절(하누카)', '아홉째 달(기슬르월) 25일부터 여드레', H(ha, 'kislev', 25), H(ha, 'kislev', 25) + 7, '전날 저녁에 첫 불을 켜요.');
   rows.sort((a, b) => a.from - b.from);
+  // 안식년은 그 해 가을에 시작하는 해라서 표 맨 아래에 둬요
+  sabbaticalIn(Y, Y).forEach(x => rows.push({ no: 'F09', name: '안식년', hebrew: '히브리력 ' + x.hebrewYear + '년', from: x.from, to: x.to,
+    note: '땅을 쉬게 하고 빚을 풀어 주는 해예요(레위기 25:1~7, 신명기 15:1~11). 미쉬나 전통의 셈이에요.' }));
   return rows;
 }
 
@@ -209,14 +212,9 @@ const desc = '유월절, 칠칠절(오순절), 나팔절, 속죄일, 초막절, 
 const tables = all.map(({ Y, rows, easter: e }, i) =>
   '<details class="fc-year" id="y' + Y + '"' + (i === 0 ? ' open' : '') + '><summary>' + Y + '년</summary>' +
   '<table class="fc-table"><tbody>' +
-  rows.map(r => '<tr><th scope="row">' + esc(r.name) + '<small>' + esc(r.hebrew.replace(/ 저녁$/, '')) + '</small></th><td>' + esc(span(r)).split(' ~ ').map(x => '<span class="nb">' + x + '</span>').join(' ~ ') + '</td></tr>').join('') +
+  rows.map(r => '<tr><th scope="row">' + esc(r.name) + '<small>' + esc(r.hebrew.replace(/ 저녁$/, ', 저녁에 식사')) + '</small></th><td>' + esc(span(r)).split(' ~ ').map(x => '<span class="nb">' + x + '</span>').join(' ~ ') + '</td></tr>').join('') +
   '<tr class="fc-church"><th scope="row">교회력<small>서방교회</small></th><td>부활절 ' + esc(ko(e)) + '<br>성령강림주일 ' + esc(ko(e + 49)) + '</td></tr>' +
   '</tbody></table></details>').join('\n');
-
-const sab = sabbaticalIn(years[0], years[years.length - 1]);
-const sabText = sab.length
-  ? '안식년: 히브리력 ' + sab.map(x => x.hebrewYear + '년(' + ko(x.from, true) + ' ~ ' + ko(x.to, true) + ')').join(', ') + '. 미쉬나 전통의 셈이에요. 희년은 오늘 지키는 해가 없어 적지 않았어요.'
-  : '';
 
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: '성경의 절기 날짜표 ' + rangeLabel, description: desc, inLanguage: 'ko', url: url, mainEntityOfPage: url,
@@ -241,13 +239,12 @@ const html = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\
   '    <nav class="toplinks" id="toplinks" aria-label="메뉴"></nav>\n  </div>\n</header>\n<main class="gut">\n  <div class="box bk-detail">\n' +
   '    <a class="bk-back" href="/books/feasts/">← 성경의 절기 소개</a>\n' +
   '    <article class="card prose pv fc">\n      <p class="eyebrow">성경의 절기</p>\n      <h1 class="pv-title">절기 날짜표</h1>\n' +
-  '      <p class="pv-intro">' + rangeLabel + ' 양력 날짜예요. 유대 달력을 따랐어요.</p>\n' +
+  '      <p class="pv-intro">' + rangeLabel + ' 양력 날짜예요. 유대의 하루는 저녁에 시작해서, 절기는 표 날짜의 전날 저녁부터 지켜요.</p>\n' +
   '      <p class="fc-dl"><a class="btn" href="/books/files/feasts-calendar.ics" download>달력에 넣기</a><a class="btn btn-ghost" href="/books/files/feasts-calendar.csv" download>엑셀로 받기</a></p>\n' +
   '      <figure class="fc-ring"><a href="/books/feasts/preview/fe01-year.jpg" target="_blank" rel="noopener"><img src="/books/feasts/preview/fe01-year.jpg" width="2000" height="1800" loading="lazy" decoding="async" ' +
   'alt="한 해의 절기를 둥글게 그린 달력. 가운데는 매주 일곱째 날 안식일이고, 둘레의 열두 달 가운데 첫째 달에 유월절·무교절·초실절, 셋째 달에 칠칠절, 일곱째 달에 나팔절·속죄일·초막절이 있으며, 나중에 생긴 부림절은 열두째 달, 봉헌절은 아홉째 달에 있습니다."></a>' +
   '<figcaption>한 해의 절기. 눌러서 크게 볼 수 있어요.</figcaption></figure>\n' +
   tables + '\n' +
-  '      <p class="fc-note">유대의 하루는 전날 저녁에 시작해서, 절기는 표의 날짜 전날 저녁부터예요(유월절은 그날 저녁에 식사해요). 초실절과 칠칠절은 레위기 23:11 \'안식일 이튿날\'을 읽는 법이 갈려서 랍비 전통의 날짜를 적었어요. 이스라엘 기준이에요.' + (sabText ? ' ' + esc(sabText) : '') + '</p>\n' +
   '    </article>\n' +
   '    <p class="fc-back"><a class="btn btn-ghost" href="/books/feasts/">책 소개로 가기</a></p>\n  </div>\n</main>\n' +
   '<footer class="foot gut">\n  <div class="foot-in box">\n    <span class="foot-brand" id="footBrand"></span>\n    <span class="foot-links" id="foot"></span>\n  </div>\n</footer>\n' +

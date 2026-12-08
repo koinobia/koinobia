@@ -27,6 +27,7 @@ def want(Y, name):
         '속죄일': (greg(ha, 7, 10), None),
         '초막절': (greg(ha, 7, 15), greg(ha, 7, 21)),
         '초막절 여덟째 날': (greg(ha, 7, 22), None),
+        '안식년': (greg(ha, 7, 1), greg(ha + 1, 7, 1) - datetime.timedelta(days=1)),
         '봉헌절(하누카)': (greg(ha, 9, 25), greg(ha, 9, 25) + datetime.timedelta(days=7)),
     }[name]
 
