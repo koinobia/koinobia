@@ -181,7 +181,7 @@ function printHtml(k) {
     'td.g2{font-size:16pt;line-height:1.15;text-align:center;width:28mm}.g3{font-size:12pt}.p3 table{font-size:9.5pt}.p3 th,.p3 td{padding:.6mm 1.8mm}.p3 h2{margin:3.5mm 0 1.5mm;font-size:12pt}tbody th{font-weight:600;white-space:nowrap}</style></head><body>' +
     '<h1>' + esc(b.page) + '</h1><p class="sub">' + esc(b.intro) + ' ' + esc(b.gridNote) + '</p>' + printCards(k, 0, 12) +
     '<div class="pb">' + printCards(k, 12, D[k].letters.length) + '</div>' +
-    '<div class="pb p3">' + p3 + '<p class="foot">코이노비아 koinobia.com/books/' + b.id + '/letters/ · 「' + esc(b.title) + '」에서 읽은 내용을 정리한 표예요.</p></div></body></html>';
+    '<div class="pb p3">' + p3 + '<p class="foot">출처: 코이노비아(koinobia.com) 「' + esc(b.title) + '」</p></div></body></html>';
 }
 
 // ── 연습지(A4 4쪽: 따라 쓰기, 글자 읽기, 낱말 읽기, 정답) ──
@@ -201,7 +201,7 @@ function practiceHtml(k) {
       '<td class="wr G" lang="' + b.lang + '" dir="ltr">' + faint(3, 'f') + '<span class="bx"></span><span class="bx"></span><span class="bx"></span></td></tr>';
   };
   const p1 = '<h1>' + esc(b.title) + ' 글자 쓰기 연습</h1><p class="sub">' + (rtl ? '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요.' : '연한 글자를 따라 쓰고, 빈 칸에는 혼자 써 보세요. 대문자와 소문자를 함께 써요.') + '</p>' +
-    '<table class="tt"><thead><tr><th class="nw">순서</th><th>이름</th><th>글자</th><th>따라 쓰기 다음 혼자 쓰기</th></tr></thead><tbody>' + L.map(trace).join('') + '</tbody></table>';
+    '<table class="tt"><thead><tr><th class="nw">순서</th><th>이름</th><th>글자</th><th>따라 쓰기 / 혼자 쓰기</th></tr></thead><tbody>' + L.map(trace).join('') + '</tbody></table>';
   // 쪽 2: 글자 읽기(섞은 차례)
   const order = shuffled(L, 20261208);
   const cell = l => '<div class="rc"><span class="rg G" lang="' + b.lang + '" dir="ltr">' + esc(l.g.split(' ').slice(0, k === 'he' ? 1 : 2).join(' ')) + '</span><span class="rl">이름 <i></i></span><span class="rl">소리 <i></i></span></div>';
@@ -213,7 +213,7 @@ function practiceHtml(k) {
   // 쪽 4: 정답
   const ans = '<div class="pb ans"><h1>정답</h1><h2>글자 읽기</h2><div class="an">' + order.map((l, i) => '<div><span class="G" lang="' + b.lang + '" dir="ltr">' + esc(l.g.split(' ').slice(0, k === 'he' ? 1 : 2).join(' ')) + '</span> ' + '<b>' + esc(l.name) + '</b> ' + esc(soundFull(l)) + '</div>').join('') + '</div>' +
     '<h2>낱말 읽기</h2><table class="tt"><tbody>' + W.map((w, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="wd2 G" lang="' + b.lang + '" dir="ltr">' + esc(w.w) + '</td><td>' + esc(rtl ? w.names : w.sound) + '</td><td>' + esc(w.mean) + '</td></tr>').join('') + '</tbody></table>' +
-    '<p class="foot">코이노비아 koinobia.com/books/' + b.id + '/letters/ 낱말은 「' + esc(b.title) + '」 ' + (rtl ? '2~4과' : '2~3과') + '에서 만나는 것들이에요.</p></div>';
+    '<p class="foot">출처: 코이노비아(koinobia.com) 「' + esc(b.title) + '」</p></div>';
   return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(b.title) + ' 연습지</title>' + FONTS + '<style>' + printBase(b) +
     '.tt th,.tt td{text-align:center}.tt th.nw{white-space:nowrap}.tt td.n{color:#5a574f;width:12mm}.tt th small{display:block;font-weight:400;font-size:8.5pt;color:#5a574f;white-space:nowrap}.tt th,.tt td{padding:.3mm 1.6mm}.tt tbody tr{height:' + (rtl ? '10.6mm' : '9.8mm') + '}.tt tbody th{white-space:nowrap;line-height:1.15}' +
     '.mo{font-size:19pt;text-align:center;width:24mm;line-height:1.2;white-space:nowrap}.wr{font-size:19pt;line-height:1.2;white-space:nowrap;padding:.6mm 2mm}.tr.f{color:#cfc8b8;display:inline-block;width:' + (rtl ? '15mm' : '19mm') + ';text-align:center}' +
