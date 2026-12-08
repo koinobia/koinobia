@@ -40,17 +40,24 @@
 디다코 앱과 이어지는 성경공부 교재입니다. 모임에서 펼쳐 놓고 함께 읽고, 생긴 질문은 앱에 이어서 남깁니다.
 
 - [가정예배 첫걸음](https://koinobia.com/books/family/): 창세기에서 요한계시록까지, 성경 전체의 이야기를 온 가족이 열두 걸음으로 걷는 가정예배
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/family/preview/)
 - [예수님과 함께 걷기](https://koinobia.com/books/jesus-walk/): 누가복음 열두 장면으로 드리는 가정예배 교재
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/jesus-walk/preview/)
 - [복음](https://koinobia.com/books/gospel/): 새가족과 성경공부가 처음인 분을 위한, 하나님에서 교회와 나라까지 복음의 큰 줄기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/gospel/preview/)
 - [주기도문](https://koinobia.com/books/lords-prayer/): 예수님이 가르쳐 주신 기도를, 초기 교회에서 종교개혁까지의 풀이와 함께 한 줄씩 따라 드리는 기도
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/lords-prayer/preview/)
 - [4대 신경](https://koinobia.com/books/creeds/): 교회가 함께 고백해 온 네 개의 믿음의 글, 그 글이 생긴 자리로 따라가는 길
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/creeds/preview/)
   - 자료: [4대 신경 비교표](https://koinobia.com/books/creeds/compare/): 네 신경이 아버지와 아들, 성령, 교회에 대해 무엇을 말하는지, 325년과 381년 본은 어떻게 다른지 나란히 놓은 표입니다.
   - 자료: [4대 신경 비교표 인쇄본](https://koinobia.com/books/files/creeds-compare.pdf): A4 가로 두 쪽으로 인쇄해 모임에서 나눠 쓰는 비교표입니다.
   - 자료: [4대 신경 비교표 엑셀](https://koinobia.com/books/files/creeds-compare.csv): 비교표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [헤르만 바빙크의 삼위일체 하나님](https://koinobia.com/books/trinity/): 헤르만 바빙크 『하나님의 큰 일』 10장을 따라, 교회가 삼위일체를 고백하는 까닭을 묻는 공부
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/trinity/preview/)
 - [믿음의 뼈대, 어긋난 길](https://koinobia.com/books/heresy/): 교회가 지켜 온 믿음의 뼈대와, 거기서 어긋난 대표 사례를 함께 살펴보는 길잡이
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/heresy/preview/)
 - [히브리인의 눈으로 성경 읽기](https://koinobia.com/books/hebrew-eyes/): 성경이 처음 들렸던 세계의 눈으로 구약 본문을 다시 읽기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/hebrew-eyes/preview/)
 - [두 성전 사이](https://koinobia.com/books/second-temple/): 기원전 538년 고레스 칙령부터 기원후 70년 성전 파괴까지, 구약과 신약 사이 600년의 이야기
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/second-temple/preview/)
 - [성경의 절기](https://koinobia.com/books/feasts/): 안식일에서 초막절까지, 레위기 23장의 절기를 이스라엘의 자리와 그리스도 안에서 읽는 한 해
@@ -59,28 +66,35 @@
   - 자료: [절기 달력 파일](https://koinobia.com/books/files/feasts-calendar.ics): 아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.
   - 자료: [절기 날짜표 엑셀](https://koinobia.com/books/files/feasts-calendar.csv): 날짜표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [히브리어 기초](https://koinobia.com/books/hebrew-basics/): 글자와 모음 점을 읽는 데서 시작해, 창세기 1장을 원문으로 따라 읽기까지
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/hebrew-basics/preview/)
   - 자료: [히브리어 글자표](https://koinobia.com/books/hebrew-basics/letters/): 스물두 글자의 이름과 한글 소리, 외우는 그림, 끝 모양 글자와 모음 점을 한 장에 정리한 표입니다.
   - 자료: [히브리어 글자표 인쇄본](https://koinobia.com/books/files/hebrew-letters.pdf): A4 세 쪽으로 인쇄해 책 곁에 두고 보는 표입니다. 글자를 크게 키웠습니다.
   - 자료: [히브리어 연습지](https://koinobia.com/books/files/hebrew-practice.pdf): 글자 따라 쓰기, 글자 읽기, 낱말 읽기에 정답까지 담은 연습지입니다.
   - 자료: [히브리어 글자표 엑셀](https://koinobia.com/books/files/hebrew-letters.csv): 글자표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [헬라어 기초](https://koinobia.com/books/greek-basics/): 글자와 숨표, 악센트를 읽는 데서 시작해, 요한복음 1장을 원문으로 따라 읽기까지
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/greek-basics/preview/)
   - 자료: [헬라어 글자표](https://koinobia.com/books/greek-basics/letters/): 스물네 글자의 대문자와 소문자, 이름과 한글 소리, 외우는 그림, 겹모음과 숨표를 한 장에 정리한 표입니다.
   - 자료: [헬라어 글자표 인쇄본](https://koinobia.com/books/files/greek-letters.pdf): A4 세 쪽으로 인쇄해 책 곁에 두고 보는 표입니다. 글자를 크게 키웠습니다.
   - 자료: [헬라어 연습지](https://koinobia.com/books/files/greek-practice.pdf): 글자 따라 쓰기, 글자 읽기, 낱말 읽기에 정답까지 담은 연습지입니다.
   - 자료: [헬라어 글자표 엑셀](https://koinobia.com/books/files/greek-letters.csv): 글자표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [첫 천 년, 한 교회](https://koinobia.com/books/church-path-1/): 오순절부터 1054년까지, 동쪽과 서쪽이 한 교회로 걷던 천 년
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-1/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
 - [두 갈래 길, 중세 교회 이야기](https://koinobia.com/books/church-path-2/): 1054년부터 1517년 직전까지, 동쪽과 서쪽이 다른 길을 걷게 된 이야기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-2/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
 - [여러 갈래의 길, 종교개혁의 시대](https://koinobia.com/books/church-path-3/): 1517년부터 1750년 무렵까지, 개혁의 목소리가 여러 갈래로 흐른 이야기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-3/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
 - [다양한 스펙트럼, 오늘날의 교회](https://koinobia.com/books/church-path-4/): 오늘의 교회 가족을 한 집씩 찾아가 그 집의 설명을 듣는 탐방
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-4/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
 - [이 땅에서 걸어온 길, 한국 교회 이야기](https://koinobia.com/books/church-path-5/): 1784년 첫 세례부터 오늘까지, 한국 교회가 걸어온 이야기
+  - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-5/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
 
