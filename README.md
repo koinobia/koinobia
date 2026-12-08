@@ -73,6 +73,12 @@
 - 날짜를 믿어도 되는지 맞춰 보는 도구: `tools/check-feasts-calendar.py`(외부 달력 프로그램 pyluach와 하루도 어긋나지 않는지 비교해요. `python3 -m venv /tmp/hv && /tmp/hv/bin/pip install pyluach` 뒤 `/tmp/hv/bin/python tools/check-feasts-calendar.py`). 1950~2149년 2000줄이 모두 같음을 확인했어요.
 - `node tools/make-feasts-calendar.js --check`로 파일이 지금 계산과 같은지만 볼 수 있어요.
 
+## 교회사 연표와 지도(2026-12-08)
+- 「한 교회의 길」 1~5권 책 쪽 자료실에 [교회사 연표와 지도](`/books/church-path/timeline/`)와 엑셀 표(`books/files/church-timeline.csv`)가 있어요. 권마다 갈래별 연대 띠와 지도를 나란히 놓고, 연도를 끌거나 재생을 누르면 사건이 쌓여요. 자바스크립트가 없어도 쪽 아래의 표로 같은 내용을 읽어요.
+- 쪽·그림 스크립트·꾸밈·지도 파일은 모두 `node tools/make-church-timeline.js`가 만들어요(`--check`는 낡았는지만 봐요). 만든 뒤 `node tools/make-seo.js`도 돌려요(sitemap·llms.txt).
+- 사건은 `tools/church-timeline/events.psv`(권|번호|시작해|끝해|사건|갈래|곳|위도|경도|연대 글|과)에 있어요. 연대와 사건 이름은 교재 원고(gbs 저장소 `docs/basic-books/church-path-N.md`)의 "기준표 ①"을 따르고, 곳과 좌표는 사건마다 대표하는 한 곳이에요. 줄을 더하거나 고치고 도구를 다시 돌리면 돼요. 그림 스크립트와 꾸밈은 `tools/church-timeline/client.js`, `client.css`(쪽이 이 파일을 복사해서 써요. `books.css`·`site.js`는 건드리지 않아요).
+- 지도 땅 모양은 `tools/church-timeline/maps.json`에 들어 있고 평소에는 다시 만들 필요가 없어요. 다시 만들 때는 `make-maps.js` 머리말의 순서를 따라요(Natural Earth 퍼블릭 도메인, 출처는 `/credits/`).
+
 ## 방문 통계(쿠키 없는 GoatCounter, 2026-12-08부터 켜짐: 이름 `koinobia`, 통계 화면 koinobia.goatcounter.com)
 1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
 2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
