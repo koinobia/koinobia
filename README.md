@@ -80,7 +80,7 @@
 - 지도 땅 모양은 `tools/church-timeline/maps.json`에 들어 있고 평소에는 다시 만들 필요가 없어요. 다시 만들 때는 `make-maps.js` 머리말의 순서를 따라요(Natural Earth 퍼블릭 도메인, 출처는 `/credits/`).
 
 ## 히브리어·헬라어 글자표(2026-12-08)
-- 「히브리어 기초」「헬라어 기초」 책 쪽 자료실에 글자표 웹 쪽(`/books/hebrew-basics/letters/`, `/books/greek-basics/letters/`), 인쇄용 PDF(A4 두 쪽, `books/files/hebrew-letters.pdf`, `greek-letters.pdf`), 엑셀 표(`*.csv`)가 있어요.
+- 「히브리어 기초」「헬라어 기초」 책 쪽 자료실에 글자표 웹 쪽(`/books/hebrew-basics/letters/`, `/books/greek-basics/letters/`), 인쇄용 PDF(A4 세 쪽, `books/files/hebrew-letters.pdf`, `greek-letters.pdf`), 연습지 PDF(A4 네 쪽: 따라 쓰기·글자 읽기·낱말 읽기·정답, `hebrew-practice.pdf`, `greek-practice.pdf`; 낱말은 `tools/letter-charts/data.json`의 `words`), 엑셀 표(`*.csv`)가 있어요.
 - 모두 `node tools/make-letter-charts.js`(PDF까지는 `--pdf`, `--check`는 낡았는지만 봐요)가 만들어요. 만든 뒤 `node tools/make-seo.js`도 돌려요.
 - 글자 이름·한글 소리·그림·외우는 요령은 교재 원고(gbs 저장소 `docs/basic-books/hebrew-basics.md`, `greek-basics.md`)의 표를 그대로 옮긴 `tools/letter-charts/data.json`에 있어요. 교재의 표기가 바뀌면 이 파일을 먼저 고치고 도구를 다시 돌려요. 꾸밈은 `tools/letter-charts/letters.css`(`books/letters.css`로 복사돼요). 글자 글꼴은 Google Fonts의 Noto Serif Hebrew·Noto Serif예요(출처는 `/credits/`).
 

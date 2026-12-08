@@ -154,7 +154,8 @@ window.KOINOBIA = {
       cover: '/books/covers/hebrew-basics.webp',
       // 글자표(2026-12-08, tools/make-letter-charts.js)
       files: [['히브리어 글자표', '/books/hebrew-basics/letters/', '스물두 글자의 이름과 한글 소리, 외우는 그림, 끝 모양 글자와 모음 점을 한 장에 정리한 표입니다.', '웹 페이지'],
-              ['히브리어 글자표 인쇄본', '/books/files/hebrew-letters.pdf', 'A4 두 쪽으로 인쇄해 책 곁에 두고 보는 표입니다.', 'A4 2쪽 · PDF'],
+              ['히브리어 글자표 인쇄본', '/books/files/hebrew-letters.pdf', 'A4 세 쪽으로 인쇄해 책 곁에 두고 보는 표입니다. 글자를 크게 키웠습니다.', 'A4 3쪽 · PDF'],
+              ['히브리어 연습지', '/books/files/hebrew-practice.pdf', '글자 따라 쓰기, 글자 읽기, 낱말 읽기에 정답까지 담은 연습지입니다.', 'A4 4쪽 · PDF'],
               ['히브리어 글자표 엑셀', '/books/files/hebrew-letters.csv', '글자표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     },
@@ -166,7 +167,8 @@ window.KOINOBIA = {
       cover: '/books/covers/greek-basics.webp',
       // 글자표(2026-12-08, tools/make-letter-charts.js)
       files: [['헬라어 글자표', '/books/greek-basics/letters/', '스물네 글자의 대문자와 소문자, 이름과 한글 소리, 외우는 그림, 겹모음과 숨표를 한 장에 정리한 표입니다.', '웹 페이지'],
-              ['헬라어 글자표 인쇄본', '/books/files/greek-letters.pdf', 'A4 두 쪽으로 인쇄해 책 곁에 두고 보는 표입니다.', 'A4 2쪽 · PDF'],
+              ['헬라어 글자표 인쇄본', '/books/files/greek-letters.pdf', 'A4 세 쪽으로 인쇄해 책 곁에 두고 보는 표입니다. 글자를 크게 키웠습니다.', 'A4 3쪽 · PDF'],
+              ['헬라어 연습지', '/books/files/greek-practice.pdf', '글자 따라 쓰기, 글자 읽기, 낱말 읽기에 정답까지 담은 연습지입니다.', 'A4 4쪽 · PDF'],
               ['헬라어 글자표 엑셀', '/books/files/greek-letters.csv', '글자표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     },
