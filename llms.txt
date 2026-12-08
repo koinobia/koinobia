@@ -29,6 +29,7 @@
   - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.pdf): 본문 찾아보기 용어 가운데 영어 원어가 있는 296개를 영어 순과 가나다 순으로 정리했습니다.
   - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.xlsx): 같은 대조표의 엑셀판입니다.
   - 자료: [교육공학 연표](https://koinobia.com/books/files/isd-timeline.pdf): 본문에 나온 사건, 이론, 모형 73개를 연도순으로 정리했습니다.
+- [배움의 과학](https://koinobia.com/books/science-of-learning/): 실험으로 보는 마음과 뇌, 그리고 교실
 - [살림의 경제학](https://koinobia.com/books/salim-economics/): 금리와 환율, 경기로 읽는 두 사람의 첫 10년
   - 자료: [주간 보고서 자료실](https://koinobia.com/weekly-report/): 양식과 지시문, 예시 보고서를 웹에서 보고 복사합니다.
   - 자료: [양식과 지시문 전체](https://koinobia.com/weekly-report/guide.pdf): 인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.
