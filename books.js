@@ -257,6 +257,15 @@
       var n = Array.isArray(b.toc) && b.toc.length ? ' · ' + b.toc.length + '과' : '';
       main.appendChild(el('p', 'bk-spec', '크라운판 · 약 ' + b.pages + '쪽' + n));
     }
+    // 함께 받는 자료가 있으면 한 줄로 알리고, 아래 자료실로 이어 줘요
+    var nFiles = Array.isArray(b.files) ? b.files.filter(function (f) { return Array.isArray(f) && f[0] && okFile(f[1]); }).length : 0;
+    if (nFiles) {
+      var fp = el('p', 'bk-spec');
+      var fa = el('a', null, '함께 받는 자료 ' + nFiles + '개 ↓');
+      fa.href = '#bk-library';
+      fp.appendChild(fa);
+      main.appendChild(fp);
+    }
     if (b.desc) main.appendChild(el('p', 'bk-desc', b.desc));
     if (Array.isArray(b.points) && b.points.length) {
       var ul = el('ul', 'bk-points');
@@ -303,6 +312,7 @@
     // 자료실: files를 적은 책만
     if (Array.isArray(b.files)) {
       var lib = el('section', 'bk-sec');
+      lib.id = 'bk-library';
       lib.appendChild(el('p', 'eyebrow', '자료실'));
       lib.appendChild(fileList(b));
       host.appendChild(lib);
