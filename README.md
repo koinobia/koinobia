@@ -50,7 +50,7 @@
 | `sitemap.xml` | 사이트의 모든 쪽 목록(검색엔진에 제출해요) | 같은 도구 |
 | `robots.txt` | 모든 로봇에게 열려 있다는 안내와 sitemap 주소 | 같은 도구 |
 | `llms.txt` | 사이트 주요 쪽을 글로 모은 안내(AI용). 구글은 쓰지 않는다고 밝혔고, 쓰는 AI는 아직 적어요. 비용이 거의 없어서 두었어요 | 같은 도구 |
-| `news/<글 이름>/index.html`, `news/feed.xml` | 운영자 사이트에서 올린 소식 글을 쪽마다 HTML로(검색용), RSS | `node tools/make-news-seo.js` (서버에 닿아야 해서 GitHub에서 돌리는 방법은 PR 설명 참고) |
+| `news/<글 이름>/index.html`, `news/feed.xml` | 운영자 사이트에서 올린 소식 글을 쪽마다 HTML로(검색용), RSS | `node tools/make-news-seo.js` (서버에 닿아야 해서 GitHub Actions `news-seo`가 하루 한 번 돌려요. 바로 반영하려면 [Actions] 탭 → news-seo → Run workflow) |
 
 - **책을 더하거나 `site.js`의 책 글을 고친 뒤에는 `node tools/make-seo.js`를 한 번 돌려요.** 안 돌려도 화면은 그대로지만 검색 로봇이 보는 글이 옛것으로 남아요. `node tools/make-seo.js --check`로 최신인지만 볼 수 있어요.
 - 책 쪽(`books/<id>/index.html`)을 새로 만들면 그 안에 `<div id="bookDetail"></div>`가 있어야 도구가 글을 채워 넣어요. 새 쪽(책이 아닌 쪽)을 만들면 `tools/make-seo.js`의 `PAGES`에 한 줄을 더해요.
