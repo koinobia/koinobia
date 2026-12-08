@@ -52,6 +52,9 @@
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/second-temple/preview/)
 - [성경의 절기](https://koinobia.com/books/feasts/): 안식일에서 초막절까지, 레위기 23장의 절기를 이스라엘의 자리와 그리스도 안에서 읽는 한 해
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/feasts/preview/)
+  - 자료: [절기 날짜표](https://koinobia.com/books/feasts/calendar/): 유월절, 칠칠절, 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력 몇 월 며칠인지 해마다 정리한 표입니다.
+  - 자료: [절기 달력 파일](https://koinobia.com/books/files/feasts-calendar.ics): 아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.
+  - 자료: [절기 날짜표 엑셀](https://koinobia.com/books/files/feasts-calendar.csv): 날짜표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [히브리어 기초](https://koinobia.com/books/hebrew-basics/): 글자와 모음 점을 읽는 데서 시작해, 창세기 1장을 원문으로 따라 읽기까지
 - [헬라어 기초](https://koinobia.com/books/greek-basics/): 글자와 숨표, 악센트를 읽는 데서 시작해, 요한복음 1장을 원문으로 따라 읽기까지
 - [첫 천 년, 한 교회](https://koinobia.com/books/church-path-1/): 오순절부터 1054년까지, 동쪽과 서쪽이 한 교회로 걷던 천 년
