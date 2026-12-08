@@ -41,6 +41,28 @@
 - 개발 노트에 사진을 붙이려면 `images: [['/screens/notes/사진.jpg', '사진 설명']]`처럼 적어요. 노트용 사진은 `screens/notes/`에 있고, 앱 화면이 바뀌면 `node tools/make-note-screens.js`로 다시 찍어요. GitHub 웹에서 연필(✏️) 버튼으로 고치고 저장(Commit)하면 1~2분 뒤 사이트에 보여요.
 - 서버로 옮긴 글(2026-11-30 이후)에는 운영자 사이트에서 사진을 바꾸는 칸이 아직 없어서, 글의 사진 칸(`images`)은 서버 SQL로만 바꿔요. 2026-12-01에 더한 사진 8장(`didako-books-*`, `admin-*`, `didako-vine`, `didako-meditate`, `didako-walk-list`)은 `node tools/make-note-screens-2.js 디다코주소 운영자주소 대문주소`로 다시 찍어요(운영자 화면은 `?demo` 가짜 데이터).
 
+## 검색과 AI 답변에 잘 읽히게 하는 파일(2026-12-08)
+사람들이 구글·네이버뿐 아니라 AI에게도 묻기 때문에, 로봇이 읽기 쉽게 만든 파일이 있어요. 자바스크립트를 실행하지 않는 로봇이 많아서, 접속할 때 그려지는 글(책 소개·차례·소식)은 HTML에 미리 써 두는 방식을 써요.
+
+| 파일 | 하는 일 | 만드는 곳 |
+|---|---|---|
+| `books/<id>/index.html` 안의 `<!-- seo:... -->` 구간 | 책 소개·차례·자료 목록(HTML)과 대표 주소, 책 정보(구조화 데이터 Book) | `node tools/make-seo.js` |
+| `sitemap.xml` | 사이트의 모든 쪽 목록(검색엔진에 제출해요) | 같은 도구 |
+| `robots.txt` | 모든 로봇에게 열려 있다는 안내와 sitemap 주소 | 같은 도구 |
+| `llms.txt` | 사이트 주요 쪽을 글로 모은 안내(AI용). 구글은 쓰지 않는다고 밝혔고, 쓰는 AI는 아직 적어요. 비용이 거의 없어서 두었어요 | 같은 도구 |
+| `news/<글 이름>/index.html`, `news/feed.xml` | 운영자 사이트에서 올린 소식 글을 쪽마다 HTML로(검색용), RSS | `node tools/make-news-seo.js` (서버에 닿아야 해서 GitHub Actions `news-seo`가 하루 한 번 돌려요. 바로 반영하려면 [Actions] 탭 → news-seo → Run workflow) |
+
+- **책을 더하거나 `site.js`의 책 글을 고친 뒤에는 `node tools/make-seo.js`를 한 번 돌려요.** 안 돌려도 화면은 그대로지만 검색 로봇이 보는 글이 옛것으로 남아요. `node tools/make-seo.js --check`로 최신인지만 볼 수 있어요.
+- 책 쪽(`books/<id>/index.html`)을 새로 만들면 그 안에 `<div id="bookDetail"></div>`가 있어야 도구가 글을 채워 넣어요. 새 쪽(책이 아닌 쪽)을 만들면 `tools/make-seo.js`의 `PAGES`에 한 줄을 더해요.
+- 화면에서는 `books.js`가 접속하면 미리 써 둔 글을 지우고 같은 모양으로 다시 그려요(보이는 모습은 같아요).
+- 구글에게 '대표 주소'를 알리는 `canonical`, 홈의 단체 정보(Organization·WebSite)도 이 도구가 넣어요.
+
+## 방문 통계 켜기(쿠키 없는 GoatCounter)
+1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
+2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
+3. 켜기 전에 개인정보 처리방침(`privacy/index.html` 9장)에 한 줄을 먼저 더하고 시행일을 바꿔요. 이름·내용은 모으지 않고, 쿠키 없이 어느 쪽을 몇 번 봤는지만 세요.
+4. `site.js`를 고쳤으니 모든 쪽의 `site.js?v=` 번호를 오늘 날짜로 바꿔요(위 '파일 버전 번호').
+
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
 - 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.

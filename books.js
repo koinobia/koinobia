@@ -106,10 +106,14 @@
     return 0;
   }
   function drawList() {
-    if (!books.length) return;
     var list = document.getElementById('bookList');
     var empty = document.getElementById('bookEmpty');
+    // 책이 하나도 없을 때만 '첫 교재 준비 중' 카드를 보여요(HTML에서는 숨겨 둬요)
+    if (!books.length) { if (empty) empty.hidden = false; return; }
     if (!list) return;
+    // HTML에 미리 써 둔 책 링크(tools/make-seo.js가 넣어요. 자바스크립트가 없는 검색 로봇용)는 지우고 새로 그려요
+    var pre = list.querySelector('[data-seo-static]');
+    if (pre) pre.remove();
     var shelves = shelfList();
     var parts = shelves.map(function () { return []; });
     if (shelves.length) books.forEach(function (b) { parts[shelfOf(shelves, b)].push(b); });
@@ -225,6 +229,8 @@
   function drawDetail(id) {
     var host = document.getElementById('bookDetail');
     if (!host) return;
+    // HTML에 미리 써 둔 같은 내용(tools/make-seo.js가 넣어요. 자바스크립트가 없는 검색 로봇용)을 지우고 새로 그려요
+    host.textContent = '';
     var b = books.filter(function (x) { return x.id === id; })[0];
     if (!b) {
       var none = el('article', 'card bk-empty');

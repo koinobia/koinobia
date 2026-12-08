@@ -1,0 +1,46 @@
+# 검색 로봇과 AI 수집 로봇이 읽을 파일(책 쪽, 소식 쪽, sitemap.xml 등)을 자동으로 새로 만들어 올려요.
+# 설명은 tools/make-seo.js, tools/make-news-seo.js 맨 위에 있어요. (2026-12-08, 사용자가 '하루 한 번 자동으로'를 골랐어요)
+#  - 하루에 한 번(한국 시간 아침 6시 무렵): 운영자 사이트에서 올린 소식 글을 가져와 소식 쪽을 만들어요.
+#  - site.js·blog.js·이 도구를 고쳐 main에 합칠 때: 책 쪽을 새로 만들어요.
+#  - [Actions] 탭 → news-seo → Run workflow 로 손으로도 돌릴 수 있어요.
+# 바뀐 파일(news/, books/, sitemap.xml 등)만 main에 올려요. 서버에 닿지 못하거나 글이 없으면 아무것도 지우지 않아요.
+name: news-seo
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  push:
+    branches: [main]
+    paths: ['site.js', 'blog.js', 'tools/make-seo.js', 'tools/make-news-seo.js']
+  workflow_dispatch:
+concurrency:
+  group: news-seo
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 소식 쪽 만들기
+        run: node tools/make-news-seo.js
+      - name: 책 쪽과 sitemap 만들기
+        run: node tools/make-seo.js
+      - name: 바뀐 것이 있으면 main에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "바뀐 것이 없어요."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "검색용 쪽 자동 갱신(소식·책·sitemap)"
+          git push origin HEAD:main
+          # 이 도구가 올린 글이 GitHub Pages 배포를 저절로 깨우지 못할 수 있어서 한 번 깨워 줘요(실패해도 괜찮아요)
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

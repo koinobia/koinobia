@@ -59,6 +59,17 @@
     window.addEventListener('scroll', solid, { passive: true });
   }
 
+  // 방문 수 세기(쿠키 없는 가벼운 분석 도구 GoatCounter). site.js의 analytics.goatcounter에 계정 이름을 적어야 켜져요. 비어 있으면 아무것도 하지 않아요.
+  // 이름·내용·로그인 정보는 보내지 않고, 어느 쪽을 몇 번 봤는지만 세요. 켜기 전에 개인정보 처리방침에 먼저 밝혀요(README '방문 통계 켜기').
+  var gc = (C.analytics || {}).goatcounter;
+  if (gc && /^[a-z0-9-]+$/.test(gc) && !/^(localhost|127\.)/.test(location.hostname)) {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://gc.zgo.at/count.js';
+    gs.setAttribute('data-goatcounter', 'https://' + gc + '.goatcounter.com/count');
+    document.head.appendChild(gs);
+  }
+
   // 아래부터는 홈이 아닌 페이지(이야기·앱·소식)에서만 해요. 홈(index.html)은 자기 코드로 같은 일을 해요
   if (cur === 'home') return;
   var brand = document.getElementById('brand');
