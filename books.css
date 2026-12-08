@@ -238,3 +238,24 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .fc-table .nb { white-space: nowrap; }
 .fc-church th, .fc-church td { background: var(--surface-2); }
 .fc-back { margin: 1.4em 0 0; }
+
+/* 4대 신경 비교표 쪽(tools/make-creeds-compare.js): 넓은 표는 휴대폰에서 옆으로 밀어 보고 첫 칸은 붙어 있어요 */
+.pv.cc-page { max-width: 1080px; }
+.cc-h { margin: 1.9em 0 0; font-size: 1.15rem; }
+.cc-sub { margin: .7em 0 0; font-size: .86rem; line-height: 1.65; color: var(--ink-2); }
+.cc-hint { display: none; margin: .3em 0 0; font-size: .8rem; color: var(--ink-2); }
+.cc-wrap { margin-top: .8em; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; }
+.cc { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .86rem; line-height: 1.6; }
+.cc th, .cc td { padding: .6em .75em; border-top: 1px solid var(--line); border-left: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cc thead th { background: var(--surface-2); font-weight: 600; border-top: 0; }
+.cc tr > :first-child { border-left: 0; }
+.cc tbody th { width: 11%; font-weight: 600; background: var(--surface); position: sticky; left: 0; z-index: 1; }
+.cc-glance, .cc-matrix { min-width: 820px; }
+.cc-three tbody th { width: 17%; }
+.cc-none { color: var(--ink-2); }
+@media (max-width: 780px) {
+  .cc-hint { display: block; }
+  .cc-three { font-size: .82rem; }
+  .cc-three th, .cc-three td { padding: .5em .6em; }
+  .cc-glance tbody th, .cc-matrix tbody th { width: 6.5em; }
+}

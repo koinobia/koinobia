@@ -94,6 +94,10 @@ window.KOINOBIA = {
       toc: ['교회는 왜 믿음을 짧은 글로 고백해 왔을까', '사도신경 ① 세례받는 사람이 대답한 세 물음: 아버지와 아들', '사도신경 ② 성령과 교회와 마지막 소망', '니케아: 아들은 아버지와 같은 본질이신가 (325)', '콘스탄티노플: 성령도 하나님이신가 (381)', '칼케돈: 하나님이시며 사람이신 한 분 (451)', '아타나시우스 신경: 삼위일체와 그리스도를 한 편에 담은 고백', '신경으로 믿고 신경으로 살기'],
       pages: 64, cover: '/books/covers/creeds.webp',
       preview: '/books/creeds/preview/', // 1과 전체를 웹으로 읽는 쪽(tools/make-preview.js)
+      // 네 신경 비교표(2026-12-08, tools/make-creeds-compare.js)
+      files: [['4대 신경 비교표', '/books/creeds/compare/', '네 신경이 아버지와 아들, 성령, 교회에 대해 무엇을 말하는지, 325년과 381년 본은 어떻게 다른지 나란히 놓은 표입니다.', '웹 페이지'],
+              ['4대 신경 비교표 인쇄본', '/books/files/creeds-compare.pdf', 'A4 가로 두 쪽으로 인쇄해 모임에서 나눠 쓰는 비교표입니다.', 'A4 2쪽 · PDF'],
+              ['4대 신경 비교표 엑셀', '/books/files/creeds-compare.csv', '비교표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     },
     {
