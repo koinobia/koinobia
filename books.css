@@ -68,6 +68,7 @@
 .bk-detail { padding-top: clamp(20px, 4vw, 36px); }
 
 .bk-spec { margin: .5em 0 0; color: var(--ink-2); font-size: .9rem; }
+.bk-spec a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
 .bk-soon-note { margin: 1em 0 0; color: var(--ink-2); font-size: .94rem; word-break: keep-all; }
 /* 공방 목록의 책장(칼로스 총서 / 디다코 교재): 넓은 화면은 왼쪽에 이름·설명, 오른쪽에 책 */
 .bk-list:has(.bk-shelf) { gap: clamp(64px, 8vw, 96px); }
@@ -130,3 +131,83 @@
   .is-page .bk-file-go::before { content: "→"; }
 }
 
+
+/* 첫 과 미리보기(웹으로 읽기) ─ tools/make-preview.js가 만든 쪽(books/<id>/preview/)이 써요 */
+.pv { max-width: 760px; margin: 0 auto; padding: clamp(22px, 5vw, 44px); }
+.pv-title { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.5rem, 4.4vw, 2rem); line-height: 1.35; margin: .2em 0 0; word-break: keep-all; }
+.pv-lesson { font-family: var(--f-display); font-size: 1.2rem; margin: .6em 0 0; color: var(--ink); }
+.pv-ref { margin: .4em 0 0; font-size: .88rem; color: var(--ink-2); }
+.pv-intro { margin: 1em 0 0; color: var(--ink-2); }
+.pv-stage { font-family: var(--f-display); font-size: .95rem; letter-spacing: .04em; color: var(--accent); margin: 2.4em 0 0; padding-top: 1em; border-top: 1px solid var(--line); }
+.pv-read h3 { margin-top: 1.2em; }
+.pv-q { margin-top: 1.2em; padding: 1em 1.1em; background: var(--surface-2); border-radius: 12px; }
+.pv-qlabel { margin: 0 !important; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.pv-qt { margin-top: .3em !important; font-weight: 500; }
+.pv-hint { margin-top: .4em !important; font-size: .9rem; color: var(--ink-2); }
+.pv-triple { margin-top: .5em !important; }
+.pv-wrap h3, .pv-notes h3 { margin-top: 2em; }
+.pv-fig { margin: 1.4em 0 0; }
+.pv-fig img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.pv-fig figcaption { margin-top: .45em; font-size: .84rem; color: var(--ink-2); }
+.pv-tablewrap { margin-top: 1em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .9rem; line-height: 1.55; }
+.pv-table th, .pv-table td { padding: .55em .7em; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pv-table th { background: var(--surface-2); font-weight: 600; }
+.pv-notelist { font-size: .85rem; color: var(--ink-2); }
+
+/* e-book처럼 한 쪽씩 읽기(preview.js) ─ 화면 가득한 읽기 창. 색은 사이트 색 변수 그대로, 어두운 화면은 사이트의 어두운 색을 같은 값으로 */
+.pv-open { margin-top: 1.2em; }
+.pv-open[hidden], .rd[hidden] { display: none; }
+.rd:focus { outline: none; }
+html.rd-lock, html.rd-lock body { overflow: hidden; }
+.rd { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--page); color: var(--ink); }
+.rd[data-rd="dark"] { --page: #10151B; --surface: #18202A; --surface-2: #141B23; --ink: #ECE6D8; --ink-2: #ABA597; --line: #2A3441; --link: #E7B49B; --accent: #ECE6D8; color-scheme: dark; }
+.rd[data-rd="light"] { --page: #F4EFE4; --surface: #FFFFFF; --surface-2: #FBF8F1; --ink: #1D1D1B; --ink-2: #5A574F; --line: #E2DACA; --link: #9C4A2F; --accent: #142230; }
+.rd-top { display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; border-bottom: 1px solid var(--line); }
+.rd-title { flex: 1; min-width: 0; font-family: var(--f-display); font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-btn { min-height: 40px; min-width: 40px; padding: 0 .9em; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; }
+.rd-close { font-size: 1.3rem; padding: 0; }
+.rd-btn:focus-visible, .rd-nav:focus-visible, .rd-menu-i:focus-visible, .rd-slider:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.rd-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.rd-view { position: absolute; top: 12px; overflow: hidden; }
+.rd-pages { column-fill: auto; transition: transform .22s ease; position: relative; }
+@media (prefers-reduced-motion: reduce) { .rd-pages { transition: none; } }
+.rd-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 64px; border: 0; background: none; color: var(--ink-2); font-size: 2rem; cursor: pointer; opacity: .55; }
+.rd-prev { left: 0; } .rd-next { right: 0; }
+@media (max-width: 760px) { .rd-nav { display: none; } }
+.rd-bottom { display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.rd-slider { flex: 1; accent-color: var(--link); }
+.rd-count { font-size: .85rem; color: var(--ink-2); min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.rd-menu { position: absolute; top: calc(56px + env(safe-area-inset-top, 0px)); right: 12px; width: min(300px, calc(100% - 24px)); max-height: 60%; overflow: auto; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.rd-menu-t { margin: 4px 6px 6px !important; font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+.rd-menu-i { display: block; width: 100%; padding: .7em .8em; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.rd-menu-i:hover { background: var(--surface-2); }
+.rd-row { display: flex; align-items: center; gap: 8px; padding: 6px; }
+.rd-row > span { flex: 1; font-size: .9rem; }
+/* 읽기 창 안의 글: 카드 모양을 걷어 내고, 쪽이 넘어가도 끊기면 안 되는 것(그림, 질문, 제목)은 한 쪽에 모아요 */
+.rd .pv { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; font-size: 1em; line-height: 1.8; }
+.rd .pv-title { font-size: 1.5em; }
+.rd .pv-lesson { font-size: 1.15em; }
+.rd .pv-ref, .rd .pv-hint, .rd .pv-fig figcaption, .rd .pv-notelist { font-size: .85em; }
+.rd .pv-table { font-size: .8em; min-width: 0; table-layout: auto; }
+.rd .pv-table th, .rd .pv-table td { padding: .4em .5em; }
+.rd .pv-stage { margin-top: 1.4em; border-top: 0; padding-top: 0; font-size: .95em; break-before: column; break-after: avoid; }
+.rd .pv-read h3, .rd .pv-wrap h3, .rd .pv-notes h3 { break-after: avoid; }
+.rd .pv-q, .rd .pv-fig, .rd .pv-tablewrap, .rd .pv-tablewrap table { break-inside: avoid; }
+.rd .pv-fig img { max-height: 55vh; width: auto; max-width: 100%; margin: 0 auto; }
+.rd .pv-open { display: none; }
+
+/* 책 모양 그대로 보기(preview.js의 두 번째 읽기 창): 실제 책 PDF 쪽 그림을 한 쪽씩, 넓은 화면은 펼친 두 쪽씩 */
+.rb .rd-stage { background: var(--surface-3, var(--page)); }
+.rb[data-rd="dark"] .rd-stage { background: #0A0F14; }
+.rb-stage { display: flex; align-items: center; justify-content: center; padding: 12px; }
+.rb-spread { display: flex; justify-content: center; align-items: center; gap: 0; width: 100%; height: 100%; }
+.rb-page { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #fff; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .55); }
+.rb-two .rb-page { max-width: 50%; }
+.rb[data-rd="dark"] .rb-page { filter: invert(.9) hue-rotate(180deg); box-shadow: none; }
+.rb-stage.rb-zoomed { display: block; overflow: auto; -webkit-overflow-scrolling: touch; }
+.rb-stage.rb-zoomed .rb-spread { width: max-content; min-width: 100%; height: auto; }
+.rb-stage.rb-zoomed .rb-page { max-width: none; max-height: none; width: min(190vw, 1400px); }
+.rb-stage.rb-zoomed.rb-two .rb-page { width: min(95vw, 760px); }
+.rb-count { min-width: 8em; }
+.rd-nav:disabled { opacity: .15; cursor: default; }

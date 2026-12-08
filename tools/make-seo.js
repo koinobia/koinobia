@@ -87,6 +87,8 @@ function bookStatic(b) {
     const n = Array.isArray(b.toc) && b.toc.length ? ' · ' + b.toc.length + '과' : '';
     o.push('<p class="bk-spec">크라운판 · 약 ' + b.pages + '쪽' + n + '</p>');
   }
+  const nFiles = Array.isArray(b.files) ? b.files.filter(f => Array.isArray(f) && f[0] && f[1]).length : 0;
+  if (nFiles) o.push('<p class="bk-spec"><a href="#bk-library">함께 받는 자료 ' + nFiles + '개 ↓</a></p>');
   if (b.desc) o.push('<p class="bk-desc">' + esc(b.desc) + '</p>');
   if (Array.isArray(b.points) && b.points.length) o.push('<ul class="bk-points">' + b.points.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>');
   if (!soon && b.print) {
@@ -111,7 +113,7 @@ function bookStatic(b) {
         (f[2] ? '<span class="bk-file-d">' + esc(f[2]) + '</span>' : '') + (f[3] ? '<span class="bk-file-m">' + esc(f[3]) + '</span>' : '') +
         '</span><span class="bk-file-go">' + (page ? '열기 →' : '내려받기 ↓') + '</span></a></li>';
     });
-    o.push('<section class="bk-sec"><p class="eyebrow">자료실</p><ul class="bk-files">' + lis.join('') + '</ul></section>');
+    o.push('<section class="bk-sec" id="bk-library"><p class="eyebrow">자료실</p><ul class="bk-files">' + lis.join('') + '</ul></section>');
   }
   return o.join('\n');
 }
@@ -137,6 +139,14 @@ function bookLd(b) {
   if (b.kind) book.genre = b.kind;
   if (typeof b.pages === 'number' && b.pages > 0) book.numberOfPages = b.pages;
   if (Array.isArray(b.toc) && b.toc.length) book.abstract = '차례: ' + b.toc.join(' / ');
+  // 함께 받는 자료(실습 코드, 양식 등). 로봇이 '이 책에는 받을 자료가 있다'를 알 수 있게 적어요
+  if (Array.isArray(b.files) && b.files.length) {
+    book.associatedMedia = b.files.filter(f => Array.isArray(f) && f[0] && f[1]).map(f => {
+      const m = { '@type': 'MediaObject', name: f[0], contentUrl: /^https?:/.test(f[1]) ? f[1] : ORIGIN + f[1] };
+      if (f[2]) m.description = f[2];
+      return m;
+    });
+  }
   // 종이책 판. 가격이 정해졌을 때만 offers를 적어요(가격을 지어내지 않아요)
   if (b.status !== 'soon' && b.print) {
     const ex = { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', inLanguage: 'ko', name: b.title };
@@ -219,6 +229,8 @@ PAGES.forEach(([url, rel]) => {
 
 // ── 4) sitemap.xml, robots.txt, llms.txt ──
 const urls = PAGES.map(p => p[0]).concat(books.map(b => '/books/' + b.id + '/'));
+// 첫 과 미리보기 쪽(tools/make-preview.js가 만들어요)
+books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) urls.push('/books/' + b.id + '/preview/'); });
 // 소식 글 쪽(tools/make-news-seo.js가 만들어요)이 있으면 같이 넣어요
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
@@ -247,7 +259,12 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     if (!list.length) return;
     l.push('## ' + s.name, '');
     if (s.desc) l.push(s.desc, '');
-    list.forEach(b => l.push('- [' + b.title + '](' + ORIGIN + '/books/' + b.id + '/)' + (b.sub ? ': ' + b.sub : '')));
+    list.forEach(b => {
+      l.push('- [' + b.title + '](' + ORIGIN + '/books/' + b.id + '/)' + (b.sub ? ': ' + b.sub : ''));
+      if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) l.push('  - 미리보기: [1과 전체 읽기](' + ORIGIN + '/books/' + b.id + '/preview/)');
+      (b.files || []).filter(f => Array.isArray(f) && f[0] && f[1]).forEach(f =>
+        l.push('  - 자료: [' + f[0] + '](' + (/^https?:/.test(f[1]) ? f[1] : ORIGIN + f[1]) + ')' + (f[2] ? ': ' + f[2] : '')));
+    });
     (s.soon || []).filter(Boolean).forEach(x => l.push('- ' + x + ' (준비 중)'));
     l.push('');
   });
