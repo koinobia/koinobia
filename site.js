@@ -282,7 +282,7 @@ window.KOINOBIA = {
       points: ['대학생이 혼자 읽어도 따라올 수 있는 해설서입니다', '평가에 앞서 먼저 정확하게 읽습니다', '이 책이 나온 시대와 논쟁 속에서 읽고, 그리스도인의 눈으로 분별합니다'],
       cover: '/books/covers/capital-1.webp',
       // 용어집(2026-12-08, tools/make-capital-glossary.js)
-      files: [['『자본』 용어집', '/books/capital-1/glossary/', '『자본』에 나오는 낱말 50개를 한 줄씩 풀고, 노동일과 이윤율, 자본의 순환 같은 핵심 개념은 움직이는 그림으로 보여 줍니다.', '웹 페이지'],
+      files: [['『자본』 용어집', '/books/capital-1/glossary/', '『자본』에 나오는 낱말 73개를 한 줄씩 풀고, 노동일과 이윤율, 자본의 순환 같은 핵심 개념은 움직이는 그림으로 보여 줍니다.', '웹 페이지'],
               ['『자본』 용어집 엑셀', '/books/files/capital-glossary.csv', '용어집의 낱말과 풀이, 독일어와 영어 원어를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     },
@@ -292,7 +292,7 @@ window.KOINOBIA = {
       points: ['1권을 읽지 않은 분도 따라올 수 있게, 앞에서 쓴 개념은 다시 풀어 줍니다', '대학생이 혼자 읽어도 이해할 수 있는 해설서입니다', '평가에 앞서 먼저 정확하게 읽습니다'],
       cover: '/books/covers/capital-2.webp',
       // 용어집(2026-12-08, tools/make-capital-glossary.js)
-      files: [['『자본』 용어집', '/books/capital-1/glossary/', '『자본』에 나오는 낱말 50개를 한 줄씩 풀고, 노동일과 이윤율, 자본의 순환 같은 핵심 개념은 움직이는 그림으로 보여 줍니다.', '웹 페이지'],
+      files: [['『자본』 용어집', '/books/capital-1/glossary/', '『자본』에 나오는 낱말 73개를 한 줄씩 풀고, 노동일과 이윤율, 자본의 순환 같은 핵심 개념은 움직이는 그림으로 보여 줍니다.', '웹 페이지'],
               ['『자본』 용어집 엑셀', '/books/files/capital-glossary.csv', '용어집의 낱말과 풀이, 독일어와 영어 원어를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
       print: { price: null }, status: 'open'
     }

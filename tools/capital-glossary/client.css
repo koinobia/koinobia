@@ -89,7 +89,8 @@
 .gl-t { min-width: 560px; }
 .gl-t th[scope=row] { width: 11em; font-weight: 600; }
 .gl-t th[scope=row] small { display: block; margin-top: .15em; font-weight: 400; font-size: .74rem; line-height: 1.4; color: var(--ink-2); word-break: break-word; }
-.gl-t td.pt { width: 8.5em; font-size: .84rem; color: var(--ink-2); white-space: nowrap; }
+.gl-t td.pt { width: 10em; font-size: .8rem; line-height: 1.45; color: var(--ink-2); word-break: keep-all; }
+.gl-t td.pt small { display: block; margin-top: .35em; font-size: .74rem; color: var(--ink); }
 .gl-t td.fg { width: 4.5em; text-align: center; }
 .gl-t tr[hidden] { display: none; }
 .gl-ref { display: inline-block; padding: 0 .6em; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: .8rem; font-weight: 600; text-decoration: none; }

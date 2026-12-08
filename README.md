@@ -181,6 +181,6 @@
   - 「교육 데이터 분석」 1·2권의 실습 코드(`edu-data-1-code.zip`, `edu-data-2-code.zip`)는 `python3 tools/make-edu-data-code.py ../icando-efficacy/book`으로 책 원고에서 다시 만들어요. 책의 R 코드가 바뀌면 다시 만들어 올리고, 각 .R 파일을 R에서 실행해 오류가 없는지 확인해요. 예제 데이터는 코드가 `set.seed()`로 직접 만들어서 데이터 파일은 따로 없어요.
 
 ## 『자본』 용어집(2026-12-08)
-- 「그리스도인을 위한 『자본』 강의」 1·2권 책 쪽 자료실에 [용어집](`/books/capital-1/glossary/`)과 엑셀 표(`books/files/capital-glossary.csv`)가 있어요. 낱말 50개(1권 32, 2권 7, 3권 11)를 풀고, 그림 A~F(상품의 두 얼굴, 돈이 도는 길, 노동일 막대, 유기적 구성과 이윤율 곡선, 순환과 회전, 잉여가치가 나뉘는 길)를 보여 줘요. C·D·E는 막대를 움직이는 그림이에요.
+- 「그리스도인을 위한 『자본』 강의」 1·2권 책 쪽 자료실에 [용어집](`/books/capital-1/glossary/`)과 엑셀 표(`books/files/capital-glossary.csv`)가 있어요. 낱말 73개(『자본』 1권 43, 2권 10, 3권 20)를 풀고, 낱말마다 강의 몇 권 몇 장에서 다루는지 적어요. 번역어와 표기는 강의 원고의 찾아보기 표시를 따라요(2026-12-08 대조). 그림 A~F(상품의 두 얼굴, 돈이 도는 길, 노동일 막대, 유기적 구성과 이윤율 곡선, 순환과 회전, 잉여가치가 나뉘는 길)를 보여 줘요. C·D·E는 막대를 움직이는 그림이에요.
 - 도구는 `node tools/make-capital-glossary.js`(`--check`로 낡았는지만 봐요). 낱말과 풀이는 `tools/capital-glossary/terms.psv`, 그림 글은 도구 안 `FIGS`, 움직임과 꾸밈은 `tools/capital-glossary/client.{js,css}`예요. 책 원고의 표기가 정해지면 `terms.psv`를 먼저 맞춰요.
 - 그림 색은 불변자본 파랑, 가변자본 초록, 잉여가치 노랑, 이자 빨강, 이윤 보라, 지대 주황이에요(검사한 값).

@@ -2,7 +2,8 @@
 // 『자본』 용어집(웹 쪽, 움직이는 그림 여섯 장, 엑셀 표)을 만들어요(2026-12-08).
 //   node tools/make-capital-glossary.js          웹 쪽·CSS·JS·CSV를 만들어요
 //   node tools/make-capital-glossary.js --check  저장소의 결과가 낡았는지만 봐요
-// 낱말과 풀이는 tools/capital-glossary/terms.psv(권|부|용어|독일어|영어|풀이|그림)에 있어요. 책 표기가 바뀌면 이 파일부터 고쳐요.
+// 낱말과 풀이는 tools/capital-glossary/terms.psv(권|편|용어|독일어|영어|풀이|그림|강의)에 있어요. 권과 편은 『자본』의 권과 편(독일어판), 강의는 「그리스도인을 위한 『자본』 강의」에서 다루는 권과 장이에요.
+// 낱말과 번역어는 강의 원고의 찾아보기 표시([낱말]{.idx term="낱말(독일어)"})를 따라요. 책 표기가 바뀌면 이 파일부터 고쳐요.
 // 그림 A~F의 글은 아래 FIGS에 있어요. 그림 C·D·E의 움직임은 tools/capital-glossary/client.js가 맡아요.
 // 쪽은 『자본』 강의 1·2권이 함께 써요: /books/capital-1/glossary/
 'use strict';
@@ -23,7 +24,7 @@ const toCsv = rows => '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n
 const ver = s => require('crypto').createHash('md5').update(s).digest('hex').slice(0, 8);
 
 const lines = fs.readFileSync(path.join(DIR, 'terms.psv'), 'utf8').split('\n').filter(Boolean).slice(1);
-const T = lines.map(l => { const c = l.split('|'); if (c.length !== 7) throw new Error('칸 수가 달라요: ' + l); return { v: c[0], bu: c[1], name: c[2], de: c[3], en: c[4], def: c[5], fig: c[6] }; });
+const T = lines.map(l => { const c = l.split('|'); if (c.length !== 8) throw new Error('칸 수가 달라요: ' + l); return { v: c[0], bu: c[1], name: c[2], de: c[3], en: c[4], def: c[5], fig: c[6], lec: c[7] }; });
 
 const VOL = { 1: ['1권', '상품에서 시초 축적까지'], 2: ['2권', '자본의 순환과 회전, 사회 전체의 재생산'], 3: ['3권', '이윤과 이자, 지대, 삼위일체 정식'] };
 const FIGS = {
@@ -32,7 +33,7 @@ const FIGS = {
   C: ['노동일을 막대로 보기', '잉여노동을 늘리는 길은 두 가지입니다. 막대를 움직여 보세요.'],
   D: ['기계가 늘면 이윤율은 어떻게 될까', '잉여가치율이 그대로여도 불변자본의 몫이 커지면 이윤율은 내려갑니다. 이 경향이 맞는지는 지금도 논쟁합니다.'],
   E: ['자본의 순환과 회전', '돈이 생산을 거쳐 더 큰 돈으로 돌아오는 한 바퀴, 그리고 그 바퀴를 얼마나 빨리 도는가.'],
-  F: ['잉여가치가 나뉘어 가는 길', '3권에서 하나의 잉여가치는 기업자 이득, 이자, 지대로 갈라집니다. 숫자는 이해를 돕는 예시입니다.']
+  F: ['잉여가치가 나뉘어 가는 길', '3권에서 하나의 잉여가치는 기업가 수익, 이자, 지대로 갈라집니다. 숫자는 이해를 돕는 예시입니다.']
 };
 
 const node = (b, s, cls) => '<div class="gl-node' + (cls ? ' ' + cls : '') + '"><b>' + b + '</b>' + (s || '') + '</div>';
@@ -42,14 +43,14 @@ const slider = (label, name, min, max, step, val, vcls, unit) =>
   '<label>' + label + '<b class="' + vcls + '">' + val + (unit || '') + '</b><input type="range" name="' + name + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
 
 function figA() {
-  return '<div class="gl-a"><div class="gl-a-top">상품<b>겉옷 한 벌 = 아마포 20야드</b></div>' +
+  return '<div class="gl-a"><div class="gl-a-top">상품<b>저고리 한 벌 = 아마포 20엘레</b></div>' +
     '<div class="gl-a-cols"><div class="gl-a-col"><h4>사용가치</h4><p>몸을 가려 준다. 쓸모는 쓰는 사람에게 있다.</p></div>' +
-    '<div class="gl-a-col"><h4>가치</h4><p>아마포 20야드와 바뀐다. 이 비율이 교환가치다.</p></div></div>' +
+    '<div class="gl-a-col"><h4>가치</h4><p>아마포 20엘레와 바뀐다. 이 비율이 교환가치다.</p></div></div>' +
     '<div class="gl-a-cols gl-a-up"><div><b>구체노동</b>재단과 바느질처럼 쓸모를 만드는 노동</div><div><b>추상노동</b>사회적으로 필요한 노동시간으로 재는 노동</div></div></div>';
 }
 function figB() {
   return '<div class="gl-b"><div class="gl-b-row"><h4>W-G-W<span>쓸모를 얻으려고 팔고 삼</span></h4><div class="gl-flow">' +
-    node('상품 W', '내가 만든 아마포') + arrow + node('돈 G', '100') + arrow + node('상품 W', '필요한 겉옷') + '</div></div>' +
+    node('상품 W', '내가 만든 아마포') + arrow + node('돈 G', '100') + arrow + node('상품 W', '필요한 저고리') + '</div></div>' +
     '<div class="gl-b-row"><h4>G-W-G′<span>불어나려고 사고팖</span></h4><div class="gl-flow">' +
     node('돈 G', '100') + arrow + node('상품 W', '원료와 노동력') + arrow + node('돈 G′', '120<br><span class="gl-plus">+20 잉여가치</span>', 'hot') + '</div></div></div>';
 }
@@ -89,8 +90,8 @@ function figF() {
     '<div class="gl-bar" role="img" aria-label="상품 가치 600: 불변자본 400, 가변자본 100, 잉여가치 100"><span class="gl-seg c" style="flex-grow:400"></span><span class="gl-seg v" style="flex-grow:100"></span><span class="gl-seg s" style="flex-grow:100"></span></div>' +
     '<p class="gl-back" style="text-align:left;margin-top:.6em">비용가격 500 = c + v, 상품 가치 600 = 비용가격 + 잉여가치 100</p>' +
     '<p class="gl-sub" style="margin-top:1em">잉여가치 100이 이렇게 나뉘어 간다(예시)</p>' +
-    '<div class="gl-bar" role="img" aria-label="잉여가치 100이 이자 30, 기업자 이득과 상업이윤 50, 지대 20으로 나뉨"><span class="gl-seg i" style="flex-grow:30"></span><span class="gl-seg p" style="flex-grow:50"></span><span class="gl-seg r" style="flex-grow:20"></span></div>' +
-    '<ul class="gl-lbls">' + lbl('i', '이자', 30) + lbl('p', '기업자 이득과 상업이윤', 50) + lbl('r', '지대', 20) + '</ul>';
+    '<div class="gl-bar" role="img" aria-label="잉여가치 100이 이자 30, 기업가 수익과 상업이윤 50, 지대 20으로 나뉨"><span class="gl-seg i" style="flex-grow:30"></span><span class="gl-seg p" style="flex-grow:50"></span><span class="gl-seg r" style="flex-grow:20"></span></div>' +
+    '<ul class="gl-lbls">' + lbl('i', '이자', 30) + lbl('p', '기업가 수익과 상업이윤', 50) + lbl('r', '지대', 20) + '</ul>';
 }
 const FIG_BODY = { A: figA, B: figB, C: figC, D: figD, E: figE, F: figF };
 
@@ -103,14 +104,14 @@ function terms() {
   [1, 2, 3].forEach(v => {
     const rows = T.filter(t => +t.v === v);
     parts.push('<div class="gl-grp"><h3 class="gl-sub" style="font-size:1.05rem">' + VOL[v][0] + ' <span style="font-weight:400;color:var(--ink-2)">' + esc(VOL[v][1]) + '</span></h3><div class="cc-wrap"><table class="cc gl-t"><thead><tr><th scope="col">낱말</th><th scope="col">풀이</th><th scope="col">어디서</th><th scope="col">그림</th></tr></thead><tbody>' +
-      rows.map(t => '<tr data-v="' + v + '"><th scope="row">' + esc(t.name) + '<small>' + esc(t.de) + ' · ' + esc(t.en) + '</small></th><td>' + esc(t.def) + '</td><td class="pt">' + v + '권 ' + esc(t.bu) + '</td><td class="fg">' +
+      rows.map(t => '<tr data-v="' + v + '"><th scope="row">' + esc(t.name) + '<small>' + esc(t.de) + ' · ' + esc(t.en) + '</small></th><td>' + esc(t.def) + '</td><td class="pt">『자본』 ' + v + '권 ' + esc(t.bu) + (t.lec ? '<small>강의 ' + esc(t.lec) + '</small>' : '') + '</td><td class="fg">' +
         (t.fig ? '<a class="gl-ref" href="#fig-' + t.fig.toLowerCase() + '">' + t.fig + '</a>' : '') + '</td></tr>').join('') + '</tbody></table></div></div>');
   });
   return parts.join('\n      ');
 }
 function csv() {
-  const rows = [['낱말', '독일어', '영어', '풀이', '권', '부', '관련 그림']];
-  T.forEach(t => rows.push([t.name, t.de, t.en, t.def, t.v + '권', t.bu, t.fig]));
+  const rows = [['낱말', '독일어', '영어', '풀이', '『자본』 권', '『자본』 편', '관련 그림', '강의에서 다루는 곳']];
+  T.forEach(t => rows.push([t.name, t.de, t.en, t.def, t.v + '권', t.bu, t.fig, t.lec]));
   return toCsv(rows);
 }
 
