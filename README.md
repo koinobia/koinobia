@@ -101,7 +101,7 @@
 포트원 콘솔의 결제 내역과, 정산은 결제 회사 콘솔에서 봐요. 이 사이트에는 후원자 정보도 금액도 남지 않아요.
 
 ### 매달 후원(서버가 필요해요)
-카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 하고, **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해요.** 서버는 코이데 저장소(`kwjgl/pray-for`)의 `supabase/047_donation_monthly.sql`(표와 함수)과 `supabase/functions/donate-monthly`(Edge Function)이고, 켜는 순서는 그 저장소 `docs/setup.md` 50장이에요. 서버를 켜기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택과 "매달 후원 멈추기"가 보이지 않아요). 켜면 `monthly.endpoint`에 함수 주소(`https://프로젝트ref.supabase.co/functions/v1/donate-monthly`)와 `billingChannelKey`를 넣어요.
+카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 하고, **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해요.** 서버는 코이데 저장소(`koinobia/pray-for`)의 `supabase/047_donation_monthly.sql`(표와 함수)과 `supabase/functions/donate-monthly`(Edge Function)이고, 켜는 순서는 그 저장소 `docs/setup.md` 50장이에요. 서버를 켜기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택과 "매달 후원 멈추기"가 보이지 않아요). 켜면 `monthly.endpoint`에 함수 주소(`https://프로젝트ref.supabase.co/functions/v1/donate-monthly`)와 `billingChannelKey`를 넣어요.
 
 서버와 이 페이지의 약속(JSON, `POST endpoint`):
 - 시작 `{ "action": "start", "billingKey": "…", "amount": 30000, "issueId": "…" }` → 서버가 카드를 확인하고 **첫 결제를 바로 하고** 성공하면 `{ "ok": true, "code": "XXXX-XXXX-XXXX" }`. 이 **후원 번호**를 페이지가 한 번 보여 줘요(서버에는 번호의 해시만 있어서 다시 알려 줄 수 없어요). 실패하면 `ok: false`와 한국어 `message`.
@@ -116,14 +116,14 @@
 ## 도메인
 - `koinobia.com`은 가비아에서 관리해요. 자동 연장이 켜져 있는지 가끔 확인해 주세요.
 - 이 저장소에 연결한 도메인은 Settings → Pages의 Custom domain에서 정해요. 그러면 저장소 맨 위에 `CNAME` 파일이 생기는데, **지우지 마세요.** 지우면 도메인 연결이 풀려요.
-- 코이데는 따로 `kwjgl/koide` 저장소에서 https://koide.koinobia.com/app/ 로 열려요.
+- 코이데는 따로 `koinobia/koide` 저장소에서 https://koide.koinobia.com/app/ 로 열려요.
 
 ## 아이콘과 링크 미리보기 그림
 - 대문은 앱이 아니라서 휴대폰 홈 화면 아이콘은 두지 않아요. 로고(엮인 세 고리 매듭)는 브라우저 탭 아이콘(`icons/favicon.svg`, `icons/favicon-32.png`)과 카카오톡 같은 링크 미리보기 그림(`og.png`)에만 작게 써요.
 - 대문 첫 화면의 큰 매듭과 "우리 앱" 카드 구석의 작은 매듭도 이 로고와 같은 모양·방향이에요(고리 하나가 위로. 왼쪽 아래가 기도, 오른쪽 아래가 말씀, 위 가운데가 자람). 로고를 바꾸면 `index.html`의 `Knot`도 같이 맞춰 주세요.
 - 앱 아이콘(`icons/app-koide.svg`, `icons/app-didako.svg`, `icons/app-telio.svg`)은 홈의 앱 탭·카드, "기도와 말씀" 카드, "앱" 탭에 같이 쓰여요. 코이데(pray-for)·디다코(gbs)·텔리오(prokope) 저장소의 앱 아이콘이 바뀌면 이 파일도 같은 그림으로 바꿔요. SVG 주석 안에는 `--`를 쓰지 마세요(그림이 깨져요).
 - 그림을 다시 만들려면 저장소 맨 위에서 `node tools/make-images.js`를 실행해요(Playwright가 있는 곳에서).
-- 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `kwjgl/koinobia-content`의 `docs/brand/`에 있어요).
+- 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `koinobia/koinobia-content`의 `docs/brand/`에 있어요).
 - 이야기·앱·소식 페이지도 같은 미리보기 그림(`og.png`)을 써요. 각 페이지 `<head>`의 `og:url`은 그 페이지 주소예요.
 - `index.html`의 `og:image`와 `og:url`은 새 도메인(https://koinobia.com/)으로 맞춰 두었어요. 도메인을 또 바꾸면 이 두 주소도 같이 바꿔 주세요. 안 바꾸면 미리보기 그림이 안 나올 수 있어요.
 
