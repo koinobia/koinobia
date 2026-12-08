@@ -233,6 +233,8 @@ const urls = PAGES.map(p => p[0]).concat(books.map(b => '/books/' + b.id + '/'))
 books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) urls.push('/books/' + b.id + '/preview/'); });
 // 절기 날짜표(calendar)와 4대 신경 비교표(compare) 같은 책 곁 자료 쪽(tools/make-feasts-calendar.js, tools/make-creeds-compare.js)
 books.forEach(b => ['calendar', 'compare'].forEach(d => { if (fs.existsSync(path.join(ROOT, 'books', b.id, d, 'index.html'))) urls.push('/books/' + b.id + '/' + d + '/'); }));
+// 「한 교회의 길」 다섯 권이 함께 쓰는 연표와 지도 쪽(tools/make-church-timeline.js)
+if (fs.existsSync(path.join(ROOT, 'books/church-path/timeline/index.html'))) urls.push('/books/church-path/timeline/');
 // 소식 글 쪽(tools/make-news-seo.js가 만들어요)이 있으면 같이 넣어요
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
