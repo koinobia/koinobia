@@ -66,6 +66,13 @@
   - 글 쪽의 HTML은 그대로라 검색에는 영향이 없어요. `preview.js`·`books.css`를 고치면 `make-preview.js`로 미리보기 쪽을 다시 만들거나 쪽의 `?v=` 번호를 바꿔요.
 - 다른 책의 미리보기를 더하려면 먼저 사용자가 공개할 책과 분량을 정해요.
 
+## 절기 날짜표(해마다 갱신, 2026-12-08)
+- 「성경의 절기」 책 쪽 자료실에 [절기 날짜표](`/books/feasts/calendar/`), 달력 파일(`books/files/feasts-calendar.ics`), 엑셀 표(`feasts-calendar.csv`)가 있어요. 유월절·칠칠절·나팔절·속죄일·초막절·부림절·봉헌절의 양력 날짜를 해마다 정리하고, 부활절·성령강림주일(서방교회)과 안식년도 곁들여요.
+- 세 파일은 `node tools/make-feasts-calendar.js`가 한꺼번에 만들어요(유대 달력의 고정된 계산 규칙, Node만 있으면 돼요). **해마다 1월에 한 번** 돌리면 올해부터 6년치로 바뀌어요(`node tools/make-feasts-calendar.js 2027 6`처럼 시작 해를 줄 수도 있어요). 돌린 뒤 `node tools/make-seo.js`도 돌려요(sitemap·llms.txt).
+- 기준은 책의 절기 달력표와 같아요. 초실절은 랍비 전통의 첫째 달 16일, 칠칠절은 거기서 50일째(셋째 달 6일)로 셈하고, 책이 소개하는 다른 읽기는 따르지 않는다고 쪽에 적었어요. 유대의 하루는 전날 저녁에 시작해서 표의 날짜는 '낮이 속한 날'이에요.
+- 날짜를 믿어도 되는지 맞춰 보는 도구: `tools/check-feasts-calendar.py`(외부 달력 프로그램 pyluach와 하루도 어긋나지 않는지 비교해요. `python3 -m venv /tmp/hv && /tmp/hv/bin/pip install pyluach` 뒤 `/tmp/hv/bin/python tools/check-feasts-calendar.py`). 1950~2149년 2000줄이 모두 같음을 확인했어요.
+- `node tools/make-feasts-calendar.js --check`로 파일이 지금 계산과 같은지만 볼 수 있어요.
+
 ## 방문 통계(쿠키 없는 GoatCounter, 2026-12-08부터 켜짐: 이름 `koinobia`, 통계 화면 koinobia.goatcounter.com)
 1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
 2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
