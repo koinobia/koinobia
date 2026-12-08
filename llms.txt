@@ -45,6 +45,9 @@
 - [주기도문](https://koinobia.com/books/lords-prayer/): 예수님이 가르쳐 주신 기도를, 초기 교회에서 종교개혁까지의 풀이와 함께 한 줄씩 따라 드리는 기도
 - [4대 신경](https://koinobia.com/books/creeds/): 교회가 함께 고백해 온 네 개의 믿음의 글, 그 글이 생긴 자리로 따라가는 길
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/creeds/preview/)
+  - 자료: [4대 신경 비교표](https://koinobia.com/books/creeds/compare/): 네 신경이 아버지와 아들, 성령, 교회에 대해 무엇을 말하는지, 325년과 381년 본은 어떻게 다른지 나란히 놓은 표입니다.
+  - 자료: [4대 신경 비교표 인쇄본](https://koinobia.com/books/files/creeds-compare.pdf): A4 가로 두 쪽으로 인쇄해 모임에서 나눠 쓰는 비교표입니다.
+  - 자료: [4대 신경 비교표 엑셀](https://koinobia.com/books/files/creeds-compare.csv): 비교표를 엑셀이나 구글 시트에서 여는 표입니다.
 - [헤르만 바빙크의 삼위일체 하나님](https://koinobia.com/books/trinity/): 헤르만 바빙크 『하나님의 큰 일』 10장을 따라, 교회가 삼위일체를 고백하는 까닭을 묻는 공부
 - [믿음의 뼈대, 어긋난 길](https://koinobia.com/books/heresy/): 교회가 지켜 온 믿음의 뼈대와, 거기서 어긋난 대표 사례를 함께 살펴보는 길잡이
 - [히브리인의 눈으로 성경 읽기](https://koinobia.com/books/hebrew-eyes/): 성경이 처음 들렸던 세계의 눈으로 구약 본문을 다시 읽기
