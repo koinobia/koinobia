@@ -106,10 +106,14 @@
     return 0;
   }
   function drawList() {
-    if (!books.length) return;
     var list = document.getElementById('bookList');
     var empty = document.getElementById('bookEmpty');
+    // 책이 하나도 없을 때만 '첫 교재 준비 중' 카드를 보여요(HTML에서는 숨겨 둬요)
+    if (!books.length) { if (empty) empty.hidden = false; return; }
     if (!list) return;
+    // HTML에 미리 써 둔 책 링크(tools/make-seo.js가 넣어요. 자바스크립트가 없는 검색 로봇용)는 지우고 새로 그려요
+    var pre = list.querySelector('[data-seo-static]');
+    if (pre) pre.remove();
     var shelves = shelfList();
     var parts = shelves.map(function () { return []; });
     if (shelves.length) books.forEach(function (b) { parts[shelfOf(shelves, b)].push(b); });
@@ -225,6 +229,8 @@
   function drawDetail(id) {
     var host = document.getElementById('bookDetail');
     if (!host) return;
+    // HTML에 미리 써 둔 같은 내용(tools/make-seo.js가 넣어요. 자바스크립트가 없는 검색 로봇용)을 지우고 새로 그려요
+    host.textContent = '';
     var b = books.filter(function (x) { return x.id === id; })[0];
     if (!b) {
       var none = el('article', 'card bk-empty');
@@ -250,6 +256,15 @@
     if (typeof b.pages === 'number' && b.pages > 0) {
       var n = Array.isArray(b.toc) && b.toc.length ? ' · ' + b.toc.length + '과' : '';
       main.appendChild(el('p', 'bk-spec', '크라운판 · 약 ' + b.pages + '쪽' + n));
+    }
+    // 함께 받는 자료가 있으면 한 줄로 알리고, 아래 자료실로 이어 줘요
+    var nFiles = Array.isArray(b.files) ? b.files.filter(function (f) { return Array.isArray(f) && f[0] && okFile(f[1]); }).length : 0;
+    if (nFiles) {
+      var fp = el('p', 'bk-spec');
+      var fa = el('a', null, '함께 받는 자료 ' + nFiles + '개 ↓');
+      fa.href = '#bk-library';
+      fp.appendChild(fa);
+      main.appendChild(fp);
     }
     if (b.desc) main.appendChild(el('p', 'bk-desc', b.desc));
     if (Array.isArray(b.points) && b.points.length) {
@@ -297,6 +312,7 @@
     // 자료실: files를 적은 책만
     if (Array.isArray(b.files)) {
       var lib = el('section', 'bk-sec');
+      lib.id = 'bk-library';
       lib.appendChild(el('p', 'eyebrow', '자료실'));
       lib.appendChild(fileList(b));
       host.appendChild(lib);

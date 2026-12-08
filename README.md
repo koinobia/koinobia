@@ -41,6 +41,37 @@
 - 개발 노트에 사진을 붙이려면 `images: [['/screens/notes/사진.jpg', '사진 설명']]`처럼 적어요. 노트용 사진은 `screens/notes/`에 있고, 앱 화면이 바뀌면 `node tools/make-note-screens.js`로 다시 찍어요. GitHub 웹에서 연필(✏️) 버튼으로 고치고 저장(Commit)하면 1~2분 뒤 사이트에 보여요.
 - 서버로 옮긴 글(2026-11-30 이후)에는 운영자 사이트에서 사진을 바꾸는 칸이 아직 없어서, 글의 사진 칸(`images`)은 서버 SQL로만 바꿔요. 2026-12-01에 더한 사진 8장(`didako-books-*`, `admin-*`, `didako-vine`, `didako-meditate`, `didako-walk-list`)은 `node tools/make-note-screens-2.js 디다코주소 운영자주소 대문주소`로 다시 찍어요(운영자 화면은 `?demo` 가짜 데이터).
 
+## 검색과 AI 답변에 잘 읽히게 하는 파일(2026-12-08)
+사람들이 구글·네이버뿐 아니라 AI에게도 묻기 때문에, 로봇이 읽기 쉽게 만든 파일이 있어요. 자바스크립트를 실행하지 않는 로봇이 많아서, 접속할 때 그려지는 글(책 소개·차례·소식)은 HTML에 미리 써 두는 방식을 써요.
+
+| 파일 | 하는 일 | 만드는 곳 |
+|---|---|---|
+| `books/<id>/index.html` 안의 `<!-- seo:... -->` 구간 | 책 소개·차례·자료 목록(HTML)과 대표 주소, 책 정보(구조화 데이터 Book) | `node tools/make-seo.js` |
+| `sitemap.xml` | 사이트의 모든 쪽 목록(검색엔진에 제출해요) | 같은 도구 |
+| `robots.txt` | 모든 로봇에게 열려 있다는 안내와 sitemap 주소 | 같은 도구 |
+| `llms.txt` | 사이트 주요 쪽을 글로 모은 안내(AI용). 구글은 쓰지 않는다고 밝혔고, 쓰는 AI는 아직 적어요. 비용이 거의 없어서 두었어요 | 같은 도구 |
+| `news/<글 이름>/index.html`, `news/feed.xml` | 운영자 사이트에서 올린 소식 글을 쪽마다 HTML로(검색용), RSS | `node tools/make-news-seo.js` (서버에 닿아야 해서 GitHub Actions `news-seo`가 하루 한 번 돌려요. 바로 반영하려면 [Actions] 탭 → news-seo → Run workflow) |
+
+- **책을 더하거나 `site.js`의 책 글을 고친 뒤에는 `node tools/make-seo.js`를 한 번 돌려요.** 안 돌려도 화면은 그대로지만 검색 로봇이 보는 글이 옛것으로 남아요. `node tools/make-seo.js --check`로 최신인지만 볼 수 있어요.
+- 책 쪽(`books/<id>/index.html`)을 새로 만들면 그 안에 `<div id="bookDetail"></div>`가 있어야 도구가 글을 채워 넣어요. 새 쪽(책이 아닌 쪽)을 만들면 `tools/make-seo.js`의 `PAGES`에 한 줄을 더해요.
+- 화면에서는 `books.js`가 접속하면 미리 써 둔 글을 지우고 같은 모양으로 다시 그려요(보이는 모습은 같아요).
+- 구글에게 '대표 주소'를 알리는 `canonical`, 홈의 단체 정보(Organization·WebSite)도 이 도구가 넣어요.
+
+## 첫 과 미리보기(웹으로 읽기, 2026-12-08)
+- 「성경의 절기」「4대 신경」「두 성전 사이」는 1과 전체를 `/books/<id>/preview/`에서 웹으로 읽을 수 있어요(사용자가 이 세 권의 공개를 정했어요). 책 상세의 [무료 미리보기] 단추가 여기로 이어져요.
+- 쪽은 `node tools/make-preview.js <책 파일.json> <그림 폴더>`가 만들어요(책 파일은 관리자 사이트 [교재]에서 받은 `<id>.book.json`). 읽을 글·질문·그림·각주·마무리를 싣고, 모임 리더용 안내는 싣지 않아요. 만든 뒤 `site.js`의 그 책에 `preview`를 적고 `node tools/make-seo.js`를 돌려요.
+- 미리보기 쪽에는 읽기 단추가 둘 있어요. 둘 다 `preview.js`가 화면 가득한 읽기 창으로 보여 줘요(읽던 곳·글자 크기·어두운 화면은 이 기기에만 저장).
+  - **[책 모양 그대로 보기]**: 실제 책 PDF(퍼플 본문 PDF)의 표지와 첫 과 쪽을 그림으로 만든 것을 넘겨 봐요(`books/<id>/preview/pages/NN.webp`, 표지는 `books/covers/<id>.webp`). 휴대폰은 한 쪽씩, 넓은 화면은 펼친 두 쪽씩 보이고, 밀기·양옆 누르기·방향키·아래 막대로 넘기며 [확대]도 돼요. 쪽 그림은 `python3 tools/make-preview-pages.py <본문 PDF> <책 id> <마지막 쪽>`으로 만들고(pdftoppm과 Pillow 필요), 책 PDF 원본은 올리지 않아요. 책 쪽수나 편집이 바뀌면 다시 만들어요.
+  - **[글자 크기 바꿔 읽기]**: 같은 글을 가로 단으로 흘려 넣어 글자 크기를 바꿔 읽어요(목차 이동 포함).
+  - 글 쪽의 HTML은 그대로라 검색에는 영향이 없어요. `preview.js`·`books.css`를 고치면 `make-preview.js`로 미리보기 쪽을 다시 만들거나 쪽의 `?v=` 번호를 바꿔요.
+- 다른 책의 미리보기를 더하려면 먼저 사용자가 공개할 책과 분량을 정해요.
+
+## 방문 통계(쿠키 없는 GoatCounter, 2026-12-08부터 켜짐: 이름 `koinobia`, 통계 화면 koinobia.goatcounter.com)
+1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
+2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
+3. 켜기 전에 개인정보 처리방침(`privacy/index.html` 9장)에 한 줄을 먼저 더하고 시행일을 바꿔요. 이름·내용은 모으지 않고, 쿠키 없이 어느 쪽을 몇 번 봤는지만 세요.
+4. `site.js`를 고쳤으니 모든 쪽의 `site.js?v=` 번호를 오늘 날짜로 바꿔요(위 '파일 버전 번호').
+
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
 - 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.
@@ -101,7 +132,7 @@
 포트원 콘솔의 결제 내역과, 정산은 결제 회사 콘솔에서 봐요. 이 사이트에는 후원자 정보도 금액도 남지 않아요.
 
 ### 매달 후원(서버가 필요해요)
-카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 하고, **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해요.** 서버는 코이데 저장소(`kwjgl/pray-for`)의 `supabase/047_donation_monthly.sql`(표와 함수)과 `supabase/functions/donate-monthly`(Edge Function)이고, 켜는 순서는 그 저장소 `docs/setup.md` 50장이에요. 서버를 켜기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택과 "매달 후원 멈추기"가 보이지 않아요). 켜면 `monthly.endpoint`에 함수 주소(`https://프로젝트ref.supabase.co/functions/v1/donate-monthly`)와 `billingChannelKey`를 넣어요.
+카드를 등록하는 것(빌링키 발급)까지는 이 페이지가 하고, **매달 같은 날 카드를 결제하는 일은 비밀 키가 있는 서버가 해요.** 서버는 코이데 저장소(`koinobia/pray-for`)의 `supabase/047_donation_monthly.sql`(표와 함수)과 `supabase/functions/donate-monthly`(Edge Function)이고, 켜는 순서는 그 저장소 `docs/setup.md` 50장이에요. 서버를 켜기 전에는 `monthly`를 비워 두세요(비어 있으면 "매달" 선택과 "매달 후원 멈추기"가 보이지 않아요). 켜면 `monthly.endpoint`에 함수 주소(`https://프로젝트ref.supabase.co/functions/v1/donate-monthly`)와 `billingChannelKey`를 넣어요.
 
 서버와 이 페이지의 약속(JSON, `POST endpoint`):
 - 시작 `{ "action": "start", "billingKey": "…", "amount": 30000, "issueId": "…" }` → 서버가 카드를 확인하고 **첫 결제를 바로 하고** 성공하면 `{ "ok": true, "code": "XXXX-XXXX-XXXX" }`. 이 **후원 번호**를 페이지가 한 번 보여 줘요(서버에는 번호의 해시만 있어서 다시 알려 줄 수 없어요). 실패하면 `ok: false`와 한국어 `message`.
@@ -116,14 +147,14 @@
 ## 도메인
 - `koinobia.com`은 가비아에서 관리해요. 자동 연장이 켜져 있는지 가끔 확인해 주세요.
 - 이 저장소에 연결한 도메인은 Settings → Pages의 Custom domain에서 정해요. 그러면 저장소 맨 위에 `CNAME` 파일이 생기는데, **지우지 마세요.** 지우면 도메인 연결이 풀려요.
-- 코이데는 따로 `kwjgl/koide` 저장소에서 https://koide.koinobia.com/app/ 로 열려요.
+- 코이데는 따로 `koinobia/koide` 저장소에서 https://koide.koinobia.com/app/ 로 열려요.
 
 ## 아이콘과 링크 미리보기 그림
 - 대문은 앱이 아니라서 휴대폰 홈 화면 아이콘은 두지 않아요. 로고(엮인 세 고리 매듭)는 브라우저 탭 아이콘(`icons/favicon.svg`, `icons/favicon-32.png`)과 카카오톡 같은 링크 미리보기 그림(`og.png`)에만 작게 써요.
 - 대문 첫 화면의 큰 매듭과 "우리 앱" 카드 구석의 작은 매듭도 이 로고와 같은 모양·방향이에요(고리 하나가 위로. 왼쪽 아래가 기도, 오른쪽 아래가 말씀, 위 가운데가 자람). 로고를 바꾸면 `index.html`의 `Knot`도 같이 맞춰 주세요.
 - 앱 아이콘(`icons/app-koide.svg`, `icons/app-didako.svg`, `icons/app-telio.svg`)은 홈의 앱 탭·카드, "기도와 말씀" 카드, "앱" 탭에 같이 쓰여요. 코이데(pray-for)·디다코(gbs)·텔리오(prokope) 저장소의 앱 아이콘이 바뀌면 이 파일도 같은 그림으로 바꿔요. SVG 주석 안에는 `--`를 쓰지 마세요(그림이 깨져요).
 - 그림을 다시 만들려면 저장소 맨 위에서 `node tools/make-images.js`를 실행해요(Playwright가 있는 곳에서).
-- 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `kwjgl/koinobia-content`의 `docs/brand/`에 있어요).
+- 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `koinobia/koinobia-content`의 `docs/brand/`에 있어요).
 - 이야기·앱·소식 페이지도 같은 미리보기 그림(`og.png`)을 써요. 각 페이지 `<head>`의 `og:url`은 그 페이지 주소예요.
 - `index.html`의 `og:image`와 `og:url`은 새 도메인(https://koinobia.com/)으로 맞춰 두었어요. 도메인을 또 바꾸면 이 두 주소도 같이 바꿔 주세요. 안 바꾸면 미리보기 그림이 안 나올 수 있어요.
 
