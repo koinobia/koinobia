@@ -212,15 +212,29 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rb-count { min-width: 8em; }
 .rd-nav:disabled { opacity: .15; cursor: default; }
 
-/* 절기 날짜표 쪽(tools/make-feasts-calendar.js): 해마다 작은 표 하나, 위쪽에 연도 바로가기 */
-.fc .pv-open .btn { margin: 0 .4em .4em 0; }
-.fc-jump { display: flex; flex-wrap: wrap; gap: .5em .9em; margin: 1.2em 0 0; }
-.fc-jump a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.fc-jump a:hover { text-decoration: underline; }
-.fc-year { margin-top: 1.8em; scroll-margin-top: 5em; }
-.fc-year h2 { margin: 0; }
-.fc-church { margin: .7em 0 0; font-size: .9rem; color: var(--ink-2); }
-.fc .pv-table td:last-child { white-space: nowrap; }
-@media (max-width: 520px) { .fc .pv-table td:last-child { white-space: normal; } }
-.fc .prose a.btn.btn-ghost, .prose.fc a.btn.btn-ghost { color: var(--ink); }
+/* 절기 날짜표 쪽(tools/make-feasts-calendar.js): 받기 단추 한 줄, 둥근 달력 그림, 연도별로 접는 표 */
+.fc .pv-intro { margin-top: .5em; }
+.fc-dl { display: flex; flex-wrap: wrap; gap: .5em; margin: 1.1em 0 0; }
+.prose.fc a.btn { margin: 0; }
+.prose.fc a.btn.btn-ghost { color: var(--ink); }
 .prose.fc a.btn.btn-ghost:hover { color: var(--link); }
+.fc-ring { margin: 1.6em auto 0; max-width: 520px; }
+.fc-ring a { display: block; }
+.fc-ring img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.fc-ring figcaption { margin-top: .5em; font-size: .84rem; color: var(--ink-2); text-align: center; }
+.fc-year { margin-top: .8em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.fc-year:first-of-type { margin-top: 1.6em; }
+.fc-year summary { cursor: pointer; list-style: none; padding: .8em 1em; font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+.fc-year summary::-webkit-details-marker { display: none; }
+.fc-year summary::after { content: '+'; font-weight: 400; font-size: 1.3rem; line-height: 1; color: var(--ink-2); }
+.fc-year[open] summary::after { content: '\2212'; }
+.fc-year summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.fc-table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.5; }
+.fc-table th, .fc-table td { padding: .6em 1em; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.fc-table th { font-weight: 600; width: 46%; }
+.fc-table th small { display: block; margin-top: .1em; font-weight: 400; font-size: .8rem; color: var(--ink-2); }
+.fc-table td { font-variant-numeric: tabular-nums; }
+.fc-table .nb { white-space: nowrap; }
+.fc-church th, .fc-church td { background: var(--surface-2); }
+.fc-note { margin: 1.4em 0 0; font-size: .85rem; line-height: 1.65; color: var(--ink-2); }
+.fc-back { margin: 1.4em 0 0; }

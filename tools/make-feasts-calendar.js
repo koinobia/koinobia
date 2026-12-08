@@ -205,23 +205,19 @@ const rangeLabel = years[0] + '~' + years[years.length - 1] + '년';
 const title = '성경의 절기 날짜표 ' + rangeLabel + ' · 코이노비아';
 const desc = '유월절, 칠칠절(오순절), 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 ' + rangeLabel + ' 양력 몇 월 며칠인지 정리한 날짜표입니다. 엑셀 표(CSV)와 달력 파일(ICS)을 내려받을 수 있습니다.';
 
-const jump = years.map(Y => '<a href="#y' + Y + '">' + Y + '년</a>').join(' ');
-const tables = all.map(({ Y, rows, easter: e }) =>
-  '<section class="fc-year" id="y' + Y + '"><h2>' + Y + '년</h2><div class="pv-tablewrap"><table class="pv-table"><thead><tr><th>절기</th><th>성경의 달과 날</th><th>양력 날짜</th></tr></thead><tbody>' +
-  rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.hebrew) + '</td><td>' + esc(span(r)) + '</td></tr>').join('') +
-  '</tbody></table></div>' +
-  '<p class="fc-church">교회력(서방교회): 부활절 ' + esc(ko(e)) + ' · 성령강림주일(부활절 후 50일째) ' + esc(ko(e + 49)) + '</p></section>').join('\n');
+// 연도별로 접는 표: 첫 해만 펼쳐 두어요(접힌 내용도 쪽 안에 그대로 있어서 검색 로봇이 읽어요)
+const tables = all.map(({ Y, rows, easter: e }, i) =>
+  '<details class="fc-year" id="y' + Y + '"' + (i === 0 ? ' open' : '') + '><summary>' + Y + '년</summary>' +
+  '<table class="fc-table"><tbody>' +
+  rows.map(r => '<tr><th scope="row">' + esc(r.name) + '<small>' + esc(r.hebrew.replace(/ 저녁$/, '')) + '</small></th><td>' + esc(span(r)).split(' ~ ').map(x => '<span class="nb">' + x + '</span>').join(' ~ ') + '</td></tr>').join('') +
+  '<tr class="fc-church"><th scope="row">교회력<small>서방교회</small></th><td>부활절 ' + esc(ko(e)) + '<br>성령강림주일 ' + esc(ko(e + 49)) + '</td></tr>' +
+  '</tbody></table></details>').join('\n');
 
 const sab = sabbaticalIn(years[0], years[years.length - 1]);
 const sabText = sab.length
-  ? sab.map(s => '히브리력 ' + s.hebrewYear + '년(' + ko(s.from, true) + ' ~ ' + ko(s.to, true) + ')').join(', ') + '이 안식년에 해당합니다. 땅을 쉬게 하고 빚을 풀어 주는 해입니다(레위기 25:1~7; 신명기 15:1~11).'
-  : '이 기간에는 안식년으로 셈하는 해가 없습니다.';
+  ? '안식년: 히브리력 ' + sab.map(x => x.hebrewYear + '년(' + ko(x.from, true) + ' ~ ' + ko(x.to, true) + ')').join(', ') + '. 미쉬나 전통의 셈이에요. 희년은 오늘 지키는 해가 없어 적지 않았어요.'
+  : '';
 
-const faq = [
-  ['절기 날짜가 해마다 양력으로 달라지는 까닭은 무엇인가요?', '유대 달력은 달의 모양을 따라 달을 세고 윤달로 해를 맞춥니다. 그래서 같은 절기도 양력으로는 해마다 며칠에서 한 달 가까이 옮겨 다닙니다.'],
-  ['날짜 앞에 \'전날 저녁부터\'라는 말이 붙는 까닭은 무엇인가요?', '유대의 하루는 해질 때 시작해 다음 날 해질 때까지입니다(레위기 23:32). 그래서 표의 양력 날짜는 그 날의 낮이 속한 날이고, 절기는 그 전날 저녁부터 시작됩니다.'],
-  ['초실절과 칠칠절 날짜는 어떻게 정했나요?', '레위기 23:11의 \'안식일 이튿날\'을 어느 안식일로 읽는지가 갈립니다. 이 표는 오늘 유대 달력이 쓰는 랍비 전통의 셈(첫째 달 16일, 그날부터 50일째인 셋째 달 6일)을 따랐습니다. 다른 읽기를 따르면 날짜가 달라집니다.']
-];
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: '성경의 절기 날짜표 ' + rangeLabel, description: desc, inLanguage: 'ko', url: url, mainEntityOfPage: url,
   isPartOf: { '@type': 'Book', '@id': bookUrl + '#book', name: '성경의 절기', url: bookUrl }, publisher: { '@type': 'Organization', name: '코이노비아', url: ORIGIN + '/' },
@@ -229,8 +225,6 @@ const ld = [{
     { '@type': 'MediaObject', name: '성경의 절기 날짜표(CSV)', contentUrl: ORIGIN + '/books/files/feasts-calendar.csv', encodingFormat: 'text/csv' },
     { '@type': 'MediaObject', name: '성경의 절기 달력 파일(ICS)', contentUrl: ORIGIN + '/books/files/feasts-calendar.ics', encodingFormat: 'text/calendar' }
   ]
-}, {
-  '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '공방', item: ORIGIN + '/books/' },
@@ -246,23 +240,16 @@ const html = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\
   '<body data-tab="books">\n<header class="nav gut">\n  <div class="nav-in box">\n    <a class="brand" href="/" id="brand" aria-label="코이노비아 홈"></a>\n' +
   '    <nav class="toplinks" id="toplinks" aria-label="메뉴"></nav>\n  </div>\n</header>\n<main class="gut">\n  <div class="box bk-detail">\n' +
   '    <a class="bk-back" href="/books/feasts/">← 성경의 절기 소개</a>\n' +
-  '    <article class="card prose pv fc">\n      <p class="eyebrow">「성경의 절기」 함께 받는 자료</p>\n      <h1 class="pv-title">성경의 절기 날짜표 ' + rangeLabel + '</h1>\n' +
-  '      <p class="pv-intro">유월절, 칠칠절(오순절), 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력으로 언제인지 해마다 정리했습니다. 안식일은 매주 토요일이고, 금요일 저녁부터 시작합니다.</p>\n' +
-  '      <p class="pv-open"><a class="btn" href="/books/files/feasts-calendar.ics" download>달력 파일(ICS) 받기</a> <a class="btn btn-ghost" href="/books/files/feasts-calendar.csv" download>엑셀 표(CSV) 받기</a></p>\n' +
-  '      <p class="pv-ref">달력 파일은 아이폰 달력, 구글 달력, 아웃룩에 불러올 수 있습니다. 모든 일정은 종일 일정으로 들어가고, 시간을 차지하지 않는 일정으로 표시됩니다.</p>\n' +
-  '      <p class="fc-jump">' + jump + '</p>\n' +
-  '      <section><h2>읽는 방법</h2>\n' +
-  '        <ul><li>유대의 하루는 해질 때 시작합니다. 표의 양력 날짜는 그 달·날의 낮이 속한 날이고, 절기는 대부분 그 전날 저녁부터 시작합니다.</li>\n' +
-  '        <li>날짜는 오늘 쓰는 유대 달력(랍비 전통의 셈) 기준입니다. 성경 본문에는 양력 날짜가 없고, 달과 날만 있습니다.</li>\n' +
-  '        <li>초실절과 칠칠절은 레위기 23:11 \'안식일 이튿날\'의 읽기가 갈립니다. 이 표는 랍비 전통(첫째 달 16일, 거기서 50일째)을 따랐고, 책 5과에서 다른 읽기도 소개합니다.</li>\n' +
-  '        <li>지역에 따라 같은 절기를 하루 늦게 지키는 공동체도 있습니다. 이 표는 이스라엘 기준입니다.</li></ul></section>\n' +
+  '    <article class="card prose pv fc">\n      <p class="eyebrow">성경의 절기</p>\n      <h1 class="pv-title">절기 날짜표</h1>\n' +
+  '      <p class="pv-intro">' + rangeLabel + ' 양력 날짜예요. 유대 달력을 따랐어요.</p>\n' +
+  '      <p class="fc-dl"><a class="btn" href="/books/files/feasts-calendar.ics" download>달력에 넣기</a><a class="btn btn-ghost" href="/books/files/feasts-calendar.csv" download>엑셀로 받기</a></p>\n' +
+  '      <figure class="fc-ring"><a href="/books/feasts/preview/fe01-year.jpg" target="_blank" rel="noopener"><img src="/books/feasts/preview/fe01-year.jpg" width="2000" height="1800" loading="lazy" decoding="async" ' +
+  'alt="한 해의 절기를 둥글게 그린 달력. 가운데는 매주 일곱째 날 안식일이고, 둘레의 열두 달 가운데 첫째 달에 유월절·무교절·초실절, 셋째 달에 칠칠절, 일곱째 달에 나팔절·속죄일·초막절이 있으며, 나중에 생긴 부림절은 열두째 달, 봉헌절은 아홉째 달에 있습니다."></a>' +
+  '<figcaption>한 해의 절기. 눌러서 크게 볼 수 있어요.</figcaption></figure>\n' +
   tables + '\n' +
-  '      <section><h2>안식년과 희년</h2><p>' + esc(sabText) + ' 안식년을 해마다 어떻게 세는지는 학자들이 갈리는 문제이고, 여기서는 미쉬나 전통의 셈(히브리력 연도가 7로 나누어떨어지는 해)을 따랐습니다. 희년은 오늘 이스라엘이 지키는 해가 없어 날짜를 적지 않았습니다.</p></section>\n' +
-  '      <section><h2>자주 묻는 것</h2>' + faq.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('') + '</section>\n' +
-  '      <section><h2>어떻게 계산했나요</h2><p>유대 달력은 정해진 계산 규칙으로 돌아가는 달력이어서, 같은 규칙으로 누구나 같은 날짜를 얻습니다. 이 표는 그 규칙(Reingold와 Dershowitz의 『Calendrical Calculations』에 실린 히브리력 계산)으로 셈했고, 별도로 만들어진 달력 프로그램(pyluach)의 결과와 하루도 어긋나지 않는지 맞춰 보았습니다. 교회력의 부활절은 서방교회가 쓰는 그레고리력 계산(가우스 방식)입니다. 동방정교회는 율리우스력으로 따로 셉니다.</p>\n' +
-  '      <p class="pv-ref">이 표는 해마다 한 해씩 더하며 갱신합니다.</p></section>\n' +
+  '      <p class="fc-note">유대의 하루는 전날 저녁에 시작해서, 절기는 표의 날짜 전날 저녁부터예요(유월절은 그날 저녁에 식사해요). 초실절과 칠칠절은 레위기 23:11 \'안식일 이튿날\'을 읽는 법이 갈려서 랍비 전통의 날짜를 적었어요. 이스라엘 기준이에요.' + (sabText ? ' ' + esc(sabText) : '') + '</p>\n' +
   '    </article>\n' +
-  '    <section class="bk-sec"><div class="row bk-act"><a class="btn" href="/books/feasts/">책 소개로 가기</a><a class="btn btn-ghost" href="/books/feasts/preview/">1과 미리보기</a></div></section>\n  </div>\n</main>\n' +
+  '    <p class="fc-back"><a class="btn btn-ghost" href="/books/feasts/">책 소개로 가기</a></p>\n  </div>\n</main>\n' +
   '<footer class="foot gut">\n  <div class="foot-in box">\n    <span class="foot-brand" id="footBrand"></span>\n    <span class="foot-links" id="foot"></span>\n  </div>\n</footer>\n' +
   SCRIPTS + '\n</body>\n</html>\n';
 
