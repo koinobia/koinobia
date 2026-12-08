@@ -4,13 +4,15 @@
 
 install.packages(c(
   "tidyverse",          # 1장부터 모든 장
-  "sandwich", "lmtest", # 강건 표준오차와 군집 표준오차(10~12, 19장)
-  "lme4",               # 다층모형(13장)
-  "eRm",                # 라쉬 모형(15~16장)
-  "MatchIt",            # 성향점수 매칭(19장)
-  "rpart", "pROC",      # 의사결정나무와 ROC 곡선(20장)
-  "glmnet", "cluster"   # 라쏘와 군집 분석(20장)
+  "sandwich", "lmtest", # 강건 표준오차와 군집 표준오차(11~13, 22장)
+  "lme4",               # 다층모형(14장)
+  "psych",              # 신뢰도와 요인분석(15~16장)
+  "lavaan",             # 확인적 요인분석, 구조방정식(16, 19장)
+  "eRm",                # 라쉬 모형(17~18장)
+  "MatchIt",            # 성향점수 매칭(22장)
+  "rpart", "pROC",      # 의사결정나무와 ROC 곡선(23장)
+  "glmnet", "cluster"   # 라쏘와 군집 분석(23장)
 ))
 
 # 책에서 "실행하지 않는 예시"로만 보여 준 패키지입니다. 직접 해 보고 싶을 때 설치하세요.
-# install.packages(c("emmeans", "fixest", "car", "psych"))
+# install.packages(c("emmeans", "fixest", "car"))
