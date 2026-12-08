@@ -282,6 +282,13 @@ window.KOINOBIA = {
       desc: '열심히 공부한 것과 오래 남는 것은 다릅니다. 사람이 어떻게 배우는지에 대한 연구는 지난 수십 년 동안 크게 자랐습니다. 이 책은 인지심리학과 신경과학, 교육 연구가 밝혀 온 학습의 원리를 대표 실험으로 하나씩 펼쳐 보이고, 그 결과가 교실에서 무엇을 바꾸는지 한 중학교 교사들의 이야기로 따라갑니다.',
       points: ['실험마다 절차와 자료, 원 논문의 수치로 다시 그린 결과 그래프를 실험 카드로 보여 줍니다', '마음의 구조와 학습하는 뇌에서 시작해 기억에 남는 학습 전략, 교과 학습, 정서까지 다룹니다', '인공지능과 함께 배우는 학습자까지 이야기합니다'],
       cover: '/books/covers/science-of-learning.webp',
+      // 자료실(2026-12-08). 원고 kwjgl/learning-science-book의 book/resources/에서 만든 것(book/tools/resources/build_all.py)
+      files: [['실험 카드 모음', '/books/files/science-of-learning-cards.pdf', '책에 실린 실험 카드 72장을 장 순서대로 모았습니다. 카드마다 원 논문의 서지 정보와 DOI 주소를 붙였습니다.', 'A4 40쪽, PDF 3.7MB'],
+              ['실험 카드 원 논문 목록', '/books/files/science-of-learning-studies.xlsx', '카드마다 실험 이름, 수치를 가져온 곳, 원 논문과 DOI 링크를 담은 표입니다.', '엑셀, 23KB'],
+              ['장별 활동지', '/books/files/science-of-learning-workbook.pdf', '각 장 끝의 적용 과제와 토론 질문을 장 정리 표와 함께, 직접 써 넣는 칸이 있는 활동지로 옮겼습니다. 교사 학습공동체나 독서 모임에서 쓰기 좋습니다.', 'A4 49쪽, PDF 1.0MB'],
+              ['장별 활동지', '/books/files/science-of-learning-workbook.docx', '같은 활동지의 워드판입니다. 내 수업에 맞게 고쳐 쓸 수 있습니다.', '워드, 62KB'],
+              ['영한 용어 대조표', '/books/files/science-of-learning-glossary.pdf', '찾아보기 용어 가운데 영어 원어가 있는 161개를 영어 순과 가나다 순으로 정리했습니다.', 'A4 11쪽, PDF 162KB'],
+              ['영한 용어 대조표', '/books/files/science-of-learning-glossary.xlsx', '같은 대조표의 엑셀판입니다.', '엑셀, 17KB']],
       print: { price: null }, status: 'open'
     },
     {
