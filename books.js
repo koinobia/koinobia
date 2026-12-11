@@ -219,11 +219,11 @@
   }
 
   // ---- 상세 ----
-  function form(label, spec) {
+  function form(label, spec, buyUrl) {
     var p = el('p', 'bk-form');
     p.appendChild(el('b', null, label));
     p.appendChild(document.createTextNode(' '));
-    p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : '주문 방법과 가격은 곧 알려 드립니다'));
+    p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : (okBuy(buyUrl) ? '교보문고에서 주문하실 수 있습니다' : '주문 방법과 가격은 곧 알려 드립니다')));
     return p;
   }
   function drawDetail(id) {
@@ -274,7 +274,7 @@
     }
     if (!soon && b.print) {
       var forms = el('div', 'bk-forms-row');
-      forms.appendChild(form('종이책', b.print));
+      forms.appendChild(form('종이책', b.print, b.buy));
       main.appendChild(forms);
     }
     if (soon) main.appendChild(el('p', 'bk-soon-note', '교역자 감수를 마치는 대로 판매를 시작합니다. 소식은 문의로 먼저 받으실 수 있습니다.'));
