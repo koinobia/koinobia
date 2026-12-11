@@ -92,7 +92,7 @@ function bookStatic(b) {
   if (b.desc) o.push('<p class="bk-desc">' + esc(b.desc) + '</p>');
   if (Array.isArray(b.points) && b.points.length) o.push('<ul class="bk-points">' + b.points.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>');
   if (!soon && b.print) {
-    const price = typeof b.print.price === 'number' ? won(b.print.price) : '주문 방법과 가격은 곧 알려 드립니다';
+    const price = typeof b.print.price === 'number' ? won(b.print.price) : (/^https:\/\//.test(b.buy || '') ? '교보문고에서 주문하실 수 있습니다' : '주문 방법과 가격은 곧 알려 드립니다');
     o.push('<div class="bk-forms-row"><p class="bk-form"><b>종이책</b> <span>' + esc(price) + '</span></p></div>');
   }
   if (soon) o.push('<p class="bk-soon-note">교역자 감수를 마치는 대로 판매를 시작합니다. 소식은 문의로 먼저 받으실 수 있습니다.</p>');

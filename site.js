@@ -138,7 +138,7 @@ window.KOINOBIA = {
       toc: ['두 성전 사이: 이 시대를 어떻게 아는가', '고레스와 돌아옴', '두 번째 성전을 세우다', '에스라와 느헤미야', '흩어진 사람들', '알렉산더와 헬레니즘', '두 왕국 사이에서, 그리고 칠십인역', '안티오코스 4세와 성전 더럽힘', '마카베오 항쟁과 봉헌절', '하스몬 왕조: 해방이 또 하나의 권력이 되다', '바리새인·사두개인·에세네, 그리고 사마리아', '사해 두루마리와 광야의 소리', '로마와 헤롯', '헤롯 성전', '회당과 메시아를 기다림', '70년: 성전이 무너지고'],
       pages: 100, cover: '/books/covers/second-temple.webp',
       preview: '/books/second-temple/preview/', // 1과 전체를 웹으로 읽는 쪽(tools/make-preview.js)
-      print: { price: null }, status: 'open'
+      print: { price: null }, buy: 'https://product.kyobobook.co.kr/detail/S000222180479', status: 'open'
     },
     {
       id: 'feasts', app: 'didako', kind: '성경과 역사', title: '성경의 절기', sub: '안식일에서 초막절까지, 레위기 23장의 절기를 이스라엘의 자리와 그리스도 안에서 읽는 한 해',
@@ -151,7 +151,7 @@ window.KOINOBIA = {
       files: [['절기 날짜표', '/books/feasts/calendar/', '유월절, 칠칠절, 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력 몇 월 며칠인지 해마다 정리한 표입니다.', '웹 페이지 · 매년 갱신'],
               ['절기 달력 파일', '/books/files/feasts-calendar.ics', '아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.', 'ICS'],
               ['절기 날짜표 엑셀', '/books/files/feasts-calendar.csv', '날짜표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
-      print: { price: null }, status: 'open'
+      print: { price: null }, buy: 'https://product.kyobobook.co.kr/detail/S000222180480', status: 'open'
     },
     {
       id: 'hebrew-basics', app: 'didako', kind: '성경과 역사', title: '히브리어 기초', sub: '글자와 모음 점을 읽는 데서 시작해, 창세기 1장을 원문으로 따라 읽기까지',
@@ -302,7 +302,7 @@ window.KOINOBIA = {
               ['양식과 지시문 전체', '/weekly-report/guide.pdf', '인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.', 'A4 24쪽 · PDF 741KB'],
               ['지시문 모음', '/weekly-report/prompts.txt', '대화형 AI 창에 붙여 쓰기 좋은 지시문 16개입니다.', 'TXT 6KB'],
               ['예시 보고서 제1호', '/weekly-report/example/weekly-report-001.pdf', '2026년 12월 4일 기준으로 쓴 예시 보고서입니다.', 'A4 9쪽 · PDF 592KB']],
-      print: { price: null }, status: 'open'
+      print: { price: null }, buy: 'https://product.kyobobook.co.kr/detail/S000222180295', status: 'open'
     },
     {
       // 파레시아 총서 첫 시리즈(2026-12-08): 「자본」 해설. 책 이름은 사용자가 정한 정식 제목. 3권은 bookShelves의 soon 자리
