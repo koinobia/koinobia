@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>코이노비아 책 고치기</title>
+<!--
+  책 고치기 웹앱(지은이 전용). 원고(.qmd)를 워드처럼 고치고, GitHub Actions로 최종본(내지·표지)을 만든다.
+  - 서버가 없다. 브라우저가 지은이의 GitHub 열쇠(토큰)로 GitHub API를 직접 부른다. 열쇠는 이 브라우저(localStorage)에만 둔다.
+  - 고친 글은 각 책 저장소의 edit 브랜치(고치는 중 사본)에 저장한다. "확정"을 눌러야 main(본 원고)에 들어간다.
+  - PDF 만들기 = book-final.yml, Claude 제안 = book-claude.yml(제안은 edit-suggest 브랜치, 결과는 book-final 브랜치).
+  - 그림·표·코드 상자·표식(:::)은 잠근다. 그림은 말로 부탁한다(Claude가 그림 코드를 고침).
+-->
+<style>
+:root{--ink:#1F2328;--sub:#57606A;--line:#E2DED5;--bg:#F7F5F0;--card:#FFFFFF;--acc:#1F5F5B;--acc-bg:#E6F0EF;--warn:#B45309;--warn-bg:#FBF3E6;--bad:#9A2A1A;--bad-bg:#FBE9E7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px}
+button,input,textarea,select{font:inherit}
+a{color:var(--acc)}
+header.top{height:60px;padding:0 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px}
+.brand i{width:24px;height:24px;border-radius:6px;background:var(--acc);display:inline-block}
+.grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;height:40px;padding:0 16px;border:1px solid #D0CBC0;background:var(--card);border-radius:8px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F3F1EC}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.pri:hover{background:#163F3C}
+.btn.line{border-color:var(--acc);color:var(--acc);font-weight:700}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--sub);font-size:13px}
+.pill{font-size:12px;padding:3px 8px;border-radius:999px;white-space:nowrap;background:#EFEDE8;color:#3D444D}
+.pill.ok{background:var(--acc-bg);color:var(--acc)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+main.page{max-width:1200px;margin:0 auto;padding:28px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.bookcard{cursor:pointer;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bookcard:hover{border-color:#BFB8AA}
+.serif{font-family:"Noto Serif KR","AppleMyungjo","Batang",serif}
+.note{border-radius:12px;padding:14px 18px;line-height:1.6;font-size:14px}
+.note.warn{background:var(--warn-bg);border:1px solid #EBD9BC;color:#5C3D0E}
+.note.bad{background:var(--bad-bg);border:1px solid #F0C4BC;color:#7A1F12}
+.note.info{background:var(--card);border:1px dashed #D0CBC0;color:var(--sub)}
+/* 편집 화면 */
+.ed{display:flex;min-height:calc(100vh - 60px);flex-wrap:wrap}
+.ed nav{width:250px;border-right:1px solid var(--line);background:#FBFAF7;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.ed nav button{text-align:left;border:0;border-radius:8px;padding:9px 10px;background:transparent;cursor:pointer;display:flex;justify-content:space-between;gap:6px;color:#3D444D}
+.ed nav button.on{background:var(--acc-bg);color:var(--acc);font-weight:700}
+.ed nav .part{font-size:12px;color:var(--sub);padding:12px 10px 4px}
+.ed section.mid{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.tools{height:48px;border-bottom:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:4px;padding:0 16px;position:sticky;top:60px;z-index:4;flex-wrap:wrap}
+.tools button{height:32px;border:0;background:transparent;border-radius:6px;padding:0 10px;cursor:pointer}
+.tools button:hover{background:#F0EEE8}
+.paper{width:calc(100% - 40px);max-width:680px;margin:28px auto 80px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:40px 52px;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:16.5px;line-height:1.9}
+.blk{position:relative;border-radius:3px;margin:0 0 14px;outline:none;padding:1px 3px}
+.blk[contenteditable=true]:hover{background:#FBFAF5}
+.blk[contenteditable=true]:focus{background:#FFFBEE;box-shadow:0 0 0 2px #E8C46A}
+.blk.dirty{box-shadow:inset 3px 0 0 #E8C46A}
+.blk.h1{font-size:25px;font-weight:700;margin-top:10px}.blk.h2{font-size:20px;font-weight:700;margin-top:18px}.blk.h3{font-size:17.5px;font-weight:700}
+.blk.li{padding-left:22px}
+.blk.li::before{content:attr(data-mark);position:absolute;left:0;color:var(--sub)}
+.blk.quote{border-left:3px solid #D8D2C6;padding-left:14px;color:#3D444D}
+.lock{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--sub);border:1px dashed #C9C3B6;border-radius:6px;padding:10px 12px;margin:0 0 14px;background:#FBFAF7}
+.lock.fig{border-style:solid;background:#F8F6F1}
+.lock .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.lock input{flex:1;min-width:200px;height:34px;border:1px solid #D0CBC0;border-radius:6px;padding:0 10px;font-size:13px}
+.lock .cap{font-family:"Noto Serif KR",serif;font-size:14.5px;color:var(--ink);margin-top:6px}
+.marker{font-family:"Noto Sans KR",sans-serif;font-size:11px;color:#A39C8E;margin:-6px 0 8px}
+.chip{font-family:"Noto Sans KR",sans-serif;font-size:12px;background:#EEF2F1;color:var(--acc);border-radius:4px;padding:0 4px;margin:0 1px;cursor:pointer;user-select:all;white-space:nowrap}
+.ed aside{width:320px;border-left:1px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.chg{border:1px solid #EEEAE2;border-radius:8px;padding:10px 12px;line-height:1.6;font-size:13.5px}
+.old{color:var(--bad);text-decoration:line-through}.new{color:var(--acc)}
+.add{background:var(--acc-bg);color:var(--acc)}
+/* 결과 화면 */
+.two{display:flex;gap:24px;flex-wrap:wrap}
+.two>.l{flex:1 1 340px;max-width:420px}.two>.r{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.dot{width:24px;height:24px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#EFEDE8;color:var(--sub)}
+.dot.done{background:var(--acc-bg);color:var(--acc)}.dot.run{background:var(--warn-bg);color:var(--warn)}.dot.fail{background:var(--bad-bg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.big{font-size:24px;font-weight:700;margin-top:4px}
+.hunk{border:1px solid #EEEAE2;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;line-height:1.7}
+.hunk .txt{font-family:"Noto Serif KR",serif;font-size:14.5px;white-space:pre-wrap}
+.hunk textarea{width:100%;min-height:110px;border:1px solid #D0CBC0;border-radius:6px;padding:8px;font-family:"Noto Serif KR",serif;font-size:14.5px;line-height:1.7}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2328;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:20;max-width:90vw}
+.login{max-width:640px;margin:60px auto;display:flex;flex-direction:column;gap:16px}
+.login input{height:44px;border:1px solid #D0CBC0;border-radius:8px;padding:0 12px;width:100%}
+.login ol{line-height:1.9;padding-left:20px;margin:0}
+.hide{display:none!important}
+@media (max-width:900px){.ed nav,.ed aside{width:100%;border:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+// ───────────── 설정 ─────────────
+const OWNER = "kwjgl";
+// 고칠 수 있는 책(Quarto 책 저장소). 디다코 교재는 디다코 앱이 내지를 만들어서 여기 없다.
+const DEFAULT_BOOKS = ["learning-science-book", "isd-book", "parresia-capital-1", "parresia-capital-2", "parresia-capital-3",
+  "parresia-levinas-1", "church-edu-book", "finance-book", "book-template"];
+const EDIT = "edit", SUGGEST = "edit-suggest", FINAL = "book-final";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const S = { token: localStorage.getItem("kbe_token") || "", repo: null, title: "", chapters: [], files: {}, cur: null, saveTimer: null, poll: null };
+
+function toast(msg, ms = 2600) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms); }
+
+// ───────────── GitHub API ─────────────
+async function gh(path, opt = {}) {
+  const r = await fetch("https://api.github.com" + path, {
+    method: opt.method || "GET",
+    headers: Object.assign({ "Authorization": "Bearer " + S.token, "Accept": opt.accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opt.body ? { "Content-Type": "application/json" } : {}),
+    body: opt.body ? JSON.stringify(opt.body) : undefined, cache: "no-store"
+  });
+  if (opt.raw) { if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status }); return r; }
+  if (r.status === 204) return null;
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw Object.assign(new Error((j && j.message) || ("GitHub " + r.status)), { status: r.status });
+  return j;
+}
+const R = p => `/repos/${OWNER}/${S.repo}${p}`;
+function b64dec(b) { const bin = atob(b.replace(/\n/g, "")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+function b64enc(s) { const u = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); }
+async function getFile(path, ref) { const j = await gh(R(`/contents/${encodeURI(path)}?ref=${ref}`)); return { text: b64dec(j.content), sha: j.sha }; }
+async function putFile(path, text, sha, msg, branch = EDIT) {
+  return gh(R(`/contents/${encodeURI(path)}`), { method: "PUT", body: { message: msg, content: b64enc(text), sha, branch } });
+}
+async function branchSha(b) { try { return (await gh(R(`/git/ref/heads/${b}`))).object.sha; } catch (e) { if (e.status === 404) return null; throw e; } }
+
+// 고치는 중 사본(edit)을 준비한다. 없으면 main에서 만들고, main이 앞서 있으면 따라잡는다.
+async function ensureEdit() {
+  const main = await branchSha("main");
+  let ed = await branchSha(EDIT);
+  if (!ed) { await gh(R("/git/refs"), { method: "POST", body: { ref: "refs/heads/" + EDIT, sha: main } }); return; }
+  const c = await gh(R(`/compare/${EDIT}...main`));
+  if (c.ahead_by > 0) {
+    try { await gh(R("/merges"), { method: "POST", body: { base: EDIT, head: "main", commit_message: "본 원고(main)의 새 내용을 고치는 중 사본에 합침" } }); }
+    catch (e) { toast("본 원고와 고치는 중 사본이 같은 곳을 다르게 고쳤어요. Claude에게 합쳐 달라고 하세요.", 6000); }
+  }
+}
+
+// ───────────── 원고(.qmd)를 덩어리로 나누기 ─────────────
+// 덩어리마다 raw(원래 글)와 sep(뒤에 오는 빈 줄)를 둔다. 고치지 않은 덩어리는 raw 그대로 다시 붙이므로 파일이 바뀌지 않는다.
+function parseQmd(text) {
+  const L = text.split("\n"), out = [];
+  let i = 0;
+  const push = (type, lines, extra = {}) => out.push(Object.assign({ type, raw: lines.join("\n"), sep: "" }, extra));
+  if (L[0] === "---") { let j = 1; while (j < L.length && L[j] !== "---") j++; push("yaml", L.slice(0, j + 1)); i = j + 1; }
+  while (i < L.length) {
+    const ln = L[i];
+    if (ln.trim() === "") { if (out.length) out[out.length - 1].sep += "\n"; else out.push({ type: "blank", raw: "", sep: "" }); i++; continue; }
+    const f = ln.match(/^(\s*)(`{3,}|~{3,})/);
+    if (f) { const fence = f[2]; let j = i + 1; while (j < L.length && !L[j].trim().startsWith(fence)) j++; const lines = L.slice(i, j + 1); push("code", lines, { fig: /#\|\s*label:\s*fig-/.test(lines.join("\n")) || /fig-cap/.test(lines.join("\n")) }); i = j + 1; continue; }
+    if (/^\s*<!--/.test(ln)) { let j = i; while (j < L.length && !L[j].includes("-->")) j++; push("lock", L.slice(i, j + 1), { label: "메모(주석)" }); i = j + 1; continue; }
+    if (/^:::/.test(ln)) { push("div", [ln], { fig: /#fig-/.test(ln) }); i++; continue; }
+    if (/^#{1,6}\s/.test(ln)) { push("heading", [ln], { level: ln.match(/^#+/)[0].length }); i++; continue; }
+    if (/^\s*\|/.test(ln)) { let j = i; while (j < L.length && /^\s*\|/.test(L[j])) j++; if (j < L.length && /^:\s/.test(L[j])) j++; push("lock", L.slice(i, j), { label: "표", table: true }); i = j; continue; }
+    const im = ln.match(/^!\[(.*)\]\((.*?)\)(\{.*\})?\s*$/);
+    if (im) { push("image", [ln], { cap: im[1], src: im[2], attr: im[3] || "" }); i++; continue; }
+    if (/^\s*(?:[-*+]|\d+[.)])\s/.test(ln)) {
+      // 목록: 항목마다 따로 고칠 수 있게 나눈다(이어지는 들여쓴 줄은 그 항목에 붙인다)
+      const items = []; let j = i;
+      while (j < L.length && L[j].trim() !== "" && !/^(`{3,}|~{3,}|:::)/.test(L[j].trim())) {
+        const m = L[j].match(/^(\s*(?:[-*+]|\d+[.)])\s+)(.*)$/);
+        if (m) items.push({ mark: m[1], lines: [m[2]] }); else if (items.length) items[items.length - 1].lines.push(L[j].trim()); else break;
+        j++;
+      }
+      items.forEach(it => out.push({ type: "li", mark: it.mark, raw: it.mark + it.lines.join("\n" + " ".repeat(it.mark.length)), sep: "", text: it.lines.join(" ") }));
+      i = j; continue;
+    }
+    if (/^>\s?/.test(ln)) { let j = i; while (j < L.length && /^>/.test(L[j])) j++; const lines = L.slice(i, j); push("quote", lines, { text: lines.map(x => x.replace(/^>\s?/, "")).join(" ") }); i = j; continue; }
+    if (/^\s*(\\newpage|\{\{<|<[a-zA-Z/])/.test(ln)) { push("lock", [ln], { label: "특수 줄" }); i++; continue; }
+    // 문단: 빈 줄이나 특수 줄이 나올 때까지
+    let j = i + 1;
+    while (j < L.length && L[j].trim() !== "" && !/^(\s*(`{3,}|~{3,})|:::|#{1,6}\s|!\[)/.test(L[j])) j++;
+    const lines = L.slice(i, j);
+    const fn = ln.match(/^(\[\^[^\]]+\]:\s*)(.*)$/);
+    if (fn) push("para", lines, { prefix: fn[1], text: [fn[2], ...lines.slice(1).map(x => x.trim())].join(" "), label: "각주" });
+    else push("para", lines, { prefix: "", text: lines.map(x => x.trim()).join(" ") });
+    i = j;
+  }
+  return out;
+}
+// 덩어리 k와 k+1 사이는 "\n" + sep(빈 줄 수만큼 "\n"). 고치지 않은 덩어리는 원래 글과 똑같이 다시 붙는다.
+function serialize(bl, endNL) {
+  return bl.map((b, k) => b.raw + (k < bl.length - 1 ? "\n" + b.sep : b.sep)).join("") + (endNL ? "\n" : "");
+}
+
+// ───────────── 글 안의 표식(참조·각주·수식 등)을 칩으로 ─────────────
+const PROT = /(\[@[^\]]+\]|@(?:fig|tbl|sec|eq|lst|thm)-[\w-]+|\[\^[^\]]+\]|\^\[(?:[^\[\]]|\[[^\]]*\])*\]|`[^`]+`|\$[^$]+\$|<[^>]+>|\[[^\]]*\]\{[^}]*\}|\[[^\]]*\]\([^)]*\)|\{[^}]*\}|\\[a-zA-Z]+)/g;
+function chipLabel(raw) {
+  if (/^\[?@fig-/.test(raw)) return "그림 " + raw.replace(/[\[\]@]/g, "").replace(/^fig-/, "");
+  if (/^\[?@tbl-/.test(raw)) return "표 " + raw.replace(/[\[\]@]/g, "").replace(/^tbl-/, "");
+  if (/^\[?@sec-/.test(raw)) return "절 " + raw.replace(/[\[\]@]/g, "").replace(/^sec-/, "");
+  if (/^\[@/.test(raw)) return "인용 " + raw.slice(2, -1);
+  if (/^\[\^/.test(raw)) return "각주 " + raw.slice(2, -1);
+  if (/^\^\[/.test(raw)) return "각주";
+  if (/^\$/.test(raw)) return "수식";
+  if (/^`/.test(raw)) return raw.slice(1, -1);
+  const sp = raw.match(/^\[([^\]]*)\]\{/); if (sp) return sp[1] || "표식";
+  const lk = raw.match(/^\[([^\]]*)\]\(/); if (lk) return lk[1] + " ↗";
+  if (/^\{/.test(raw)) return "설정";
+  return raw;
+}
+function mdToHtml(t) {
+  const parts = t.split(PROT); let h = "";
+  parts.forEach((p, k) => {
+    if (k % 2) { h += `<span class="chip" contenteditable="false" data-raw="${esc(p)}" title="${esc(p)}">${esc(chipLabel(p))}</span>`; return; }
+    let x = esc(p);
+    x = x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<i>$2</i>");
+    h += x;
+  });
+  return h;
+}
+// 둥근 따옴표(규칙집): 여는 자리(줄 첫머리, 빈칸, 여는 괄호 뒤)는 “ ‘, 나머지는 ” ’
+function curly(s, prevCh = "") {
+  const OPEN = " \t([{“‘「『<—-/"; let out = "", prev = prevCh;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '"' || ch === "'") {
+      const nx = s[i + 1] || "";
+      if (ch === "'" && /[A-Za-z]/.test(prev) && /[A-Za-z]/.test(nx)) out += "’";
+      else { const op = prev === "" || OPEN.includes(prev); out += ch === '"' ? (op ? "“" : "”") : (op ? "‘" : "’"); }
+    } else out += ch;
+    prev = ch;
+  }
+  return out;
+}
+function htmlToMd(el) {
+  let s = "";
+  const walk = n => {
+    if (n.nodeType === 3) { s += curly(n.nodeValue.replace(/ /g, " "), s.slice(-1)); return; }
+    if (n.nodeType !== 1) return;
+    if (n.classList && n.classList.contains("chip")) { s += n.dataset.raw; return; }
+    const tag = n.tagName;
+    if (tag === "BR") { s += " "; return; }
+    const w = (tag === "B" || tag === "STRONG") ? "**" : (tag === "I" || tag === "EM") ? "*" : "";
+    if ((tag === "DIV" || tag === "P") && s && !s.endsWith(" ")) s += " ";
+    s += w; n.childNodes.forEach(walk); s += w;
+  };
+  el.childNodes.forEach(walk);
+  return s.replace(/\s+/g, " ").replace(/\*\*\*\*/g, "").trim();
+}
+
+// ───────────── 화면: 들어가기 ─────────────
+function viewLogin(msg) {
+  $("#app").innerHTML = `
+  <header class="top"><div class="brand"><i></i>코이노비아 책 고치기</div></header>
+  <main class="login">
+    <h1 style="margin:0;font-size:26px">GitHub 열쇠로 들어가기</h1>
+    ${msg ? `<div class="note bad">${esc(msg)}</div>` : ""}
+    <div class="card" style="line-height:1.7">
+      <b>처음 한 번만 하면 돼요.</b> 열쇠(토큰)는 이 브라우저에만 저장되고 다른 곳으로 보내지 않아요.
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 열쇠 만들기 화면</a>을 엽니다.</li>
+        <li>이름은 "책 고치기", 기간(Expiration)은 1년으로 합니다.</li>
+        <li>Repository access에서 <b>Only select repositories</b>를 고르고 책 저장소들을 고릅니다.</li>
+        <li>Permissions에서 <b>Contents</b>, <b>Actions</b>, <b>Workflows</b>를 Read and write로 바꿉니다.</li>
+        <li>맨 아래 Generate token을 누르고, 나온 열쇠(github_pat_로 시작)를 아래 칸에 붙여 넣습니다.</li>
+      </ol>
+    </div>
+    <input id="tok" type="password" placeholder="github_pat_…" aria-label="GitHub 열쇠">
+    <button class="btn pri" id="go">들어가기</button>
+  </main>`;
+  $("#go").onclick = async () => {
+    S.token = $("#tok").value.trim();
+    try { const u = await gh("/user"); localStorage.setItem("kbe_token", S.token); toast(u.login + " 계정으로 들어왔어요"); viewBooks(); }
+    catch (e) { viewLogin("열쇠가 맞지 않아요. 다시 확인해 주세요. (" + e.message + ")"); }
+  };
+}
+
+// ───────────── 화면: 책 고르기 ─────────────
+function topbar(right = "") {
+  return `<header class="top"><div class="brand"><i></i>코이노비아 책 고치기</div><span class="grow"></span>${right}
+  <button class="btn sm" onclick="localStorage.removeItem('kbe_token');S.token='';viewLogin()">나가기</button></header>`;
+}
+async function viewBooks() {
+  S.repo = null; stopPoll();
+  const books = JSON.parse(localStorage.getItem("kbe_books") || "null") || DEFAULT_BOOKS;
+  $("#app").innerHTML = topbar() + `<main class="page">
+    <h1 style="margin:0 0 6px;font-size:26px">어느 책을 고칠까요?</h1>
+    <p class="muted" style="margin:0 0 20px;font-size:15px">고친 글은 '고치는 중 사본'에 저장돼요. 확정하기 전에는 본 원고가 바뀌지 않아요.</p>
+    <div class="grid" id="books"></div>
+    <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap">
+      <div class="note warn" style="flex:1 1 320px"><b>퍼플 승인이 난 책</b>은 쪽 수가 바뀌면 안 돼요. 저장소의 book/publish.yml에 쪽 수가 적힌 책은, 쪽 수가 달라지면 확정 단추가 막혀요.</div>
+      <div class="note info" style="flex:1 1 320px"><b style="color:var(--ink)">디다코 교재</b>는 이 목록에 없어요. 디다코 앱이 교재 내지를 따로 만들어서 고치는 곳이 달라요.</div>
+    </div></main>`;
+  const box = $("#books");
+  for (const repo of books) {
+    const el = document.createElement("button"); el.className = "card bookcard";
+    el.innerHTML = `<div class="muted">${esc(repo)}</div><div class="serif" style="font-size:18px;font-weight:700">불러오는 중…</div>`;
+    box.appendChild(el);
+    (async () => {
+      let title = repo, pages = "—", spine = "—", tag = `<span class="pill">본 원고</span>`, when = "아직 최종본 없음";
+      try { const q = await getFileRaw(repo, "book/_quarto.yml", "main"); title = (q.match(/^\s*title:\s*"?([^"\n]+)"?/m) || [])[1] || repo; }
+      catch (e) { el.innerHTML = `<div class="muted">${esc(repo)}</div><div>열 수 없어요(열쇠에 이 저장소가 빠졌을 수 있어요)</div>`; el.disabled = true; return; }
+      try { const rep = JSON.parse(await getFileRaw(repo, "report.json", FINAL)); const v = rep.volumes || [];
+        pages = v.map(x => x.pages + "쪽").join(" · "); spine = v.map(x => x.spine_mm + "mm").join(" · "); when = "마지막 최종본 " + fmtTime(rep.time); } catch (e) {}
+      try { await getFileRaw(repo, "book/publish.yml", "main").then(t => { if (/locked_pages/.test(t)) tag = `<span class="pill bad">승인됨 · 쪽 수 고정</span>`; }); } catch (e) {}
+      try { const c = await ghRepo(repo, `/compare/main...${EDIT}`); if (c.ahead_by > 0) tag = tag.includes("고정") ? tag : `<span class="pill ok">고치는 중 사본 있음</span>`; } catch (e) {}
+      el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="muted">${esc(repo)}</div>
+        <div class="serif" style="font-size:18px;font-weight:700;margin-top:2px">${esc(title)}</div></div>${tag}</div>
+        <div style="display:flex;gap:16px;font-size:13px;color:#3D444D"><span>${esc(pages)}</span><span>책등 ${esc(spine)}</span></div>
+        <div class="muted" style="border-top:1px solid #EEEAE2;padding-top:10px">${esc(when)}</div>`;
+      el.onclick = () => openBook(repo, title);
+    })();
+  }
+}
+async function ghRepo(repo, p, opt) { return gh(`/repos/${OWNER}/${repo}${p}`, opt); }
+async function getFileRaw(repo, path, ref) { const j = await ghRepo(repo, `/contents/${encodeURI(path)}?ref=${ref}`); return b64dec(j.content); }
+function fmtTime(t) { if (!t) return ""; const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
+
+// ───────────── 화면: 원고 고치기 ─────────────
+async function openBook(repo, title) {
+  S.repo = repo; S.title = title; S.files = {}; S.cur = null;
+  $("#app").innerHTML = topbar() + `<main class="page"><p>고치는 중 사본을 준비하고 있어요…</p></main>`;
+  try { await ensureEdit(); } catch (e) { toast("사본을 만들지 못했어요: " + e.message, 6000); return viewBooks(); }
+  const q = (await getFile("book/_quarto.yml", EDIT)).text;
+  S.chapters = parseChapters(q);
+  viewEditor();
+}
+function parseChapters(yml) {
+  // book: chapters: 목록에서 .qmd 줄과 part 줄만 읽는다(주석 줄은 뺀다)
+  const out = []; let inCh = false;
+  for (const ln of yml.split("\n")) {
+    if (/^\s*chapters:/.test(ln)) inCh = true;
+    if (!inCh) continue;
+    if (/^(format|bibliography|crossref|lang|execute|project|editor):/.test(ln)) break;
+    if (/^\s*#/.test(ln)) continue;
+    const p = ln.match(/-\s*part:\s*"?([^"#]+)"?/); if (p) { out.push({ part: p[1].trim() }); continue; }
+    const f = ln.match(/-\s*([\w./-]+\.qmd)/); if (f) out.push({ path: "book/" + f[1].replace(/^\.\//, "") });
+  }
+  return out;
+}
+function viewEditor() {
+  $("#app").innerHTML = `<header class="top"><a href="#" id="back">← 책 목록</a><span style="color:#D0CBC0">|</span>
+    <span class="serif" style="font-weight:700;font-size:17px">${esc(S.title)}</span><span class="pill ok">고치는 중 사본</span><span class="grow"></span>
+    <span class="muted" id="saved"></span>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://github.com/${OWNER}/${S.repo}/compare/main...${EDIT}">고친 내역 보기</a>
+    <button class="btn sm" id="sug">Claude 제안 보기</button>
+    <button class="btn pri" id="build">PDF 만들기</button></header>
+  <div class="ed"><nav id="nav"><div class="part">장 목록</div></nav>
+    <section class="mid"><div class="tools">
+      <button onclick="fmt('bold')"><b>굵게</b></button><button onclick="wrapSel('『','』')">『』 책</button><button onclick="wrapSel('「','」')">「」 글</button>
+      <button onclick="addFootnote()">각주 넣기</button><span class="grow"></span>
+      <span class="muted">Enter는 새 문단 · 파란 글씨는 번호·각주 표식(눌러서 고침) · 그림은 말로 부탁</span></div>
+      <div class="paper" id="paper"><p class="muted">왼쪽에서 장을 고르세요.</p></div></section>
+    <aside id="side"><b>이 장에서 고친 곳</b><div id="chg" class="muted">아직 없어요</div></aside></div>`;
+  $("#back").onclick = async e => { e.preventDefault(); await flushSave(); viewBooks(); };
+  $("#build").onclick = async () => { await flushSave(); viewBuild(); };
+  $("#sug").onclick = async () => { await flushSave(); viewBuild(true); };
+  const nav = $("#nav");
+  S.chapters.forEach(c => {
+    if (c.part) { const d = document.createElement("div"); d.className = "part"; d.textContent = c.part; nav.appendChild(d); return; }
+    const b = document.createElement("button"); b.dataset.path = c.path; b.innerHTML = `<span>${esc(c.path.split("/").pop())}</span><span class="muted"></span>`;
+    b.onclick = () => openChapter(c.path); nav.appendChild(b);
+    getFile(c.path, EDIT).then(f => { const h = f.text.match(/^#\s+(.+?)(\s*\{.*\})?\s*$/m); if (h) b.firstChild.textContent = h[1]; }).catch(() => {});
+  });
+  const first = S.chapters.find(c => c.path); if (first) openChapter(first.path);
+}
+async function openChapter(path) {
+  await flushSave();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.path === path));
+  $("#paper").innerHTML = `<p class="muted">불러오는 중…</p>`;
+  let f;
+  try { f = await getFile(path, EDIT); } catch (e) { $("#paper").innerHTML = `<p class="muted">이 장을 열지 못했어요(${esc(e.message)}).</p>`; return; }
+  const blocks = parseQmd(f.text.replace(/\n$/, ""));
+  S.cur = { path, sha: f.sha, blocks, orig: blocks.map(b => b.raw), endNL: f.text.endsWith("\n"), dirty: false };
+  renderPaper();
+}
+function renderPaper() {
+  const P = $("#paper"); P.innerHTML = "";
+  S.cur.blocks.forEach((b, k) => P.appendChild(blockEl(b, k)));
+  renderChanges();
+}
+function blockEl(b, k) {
+  let el;
+  const editable = (cls, html, tag = "div") => { el = document.createElement(tag); el.className = "blk " + cls; el.contentEditable = "true"; el.innerHTML = html; el.dataset.k = k; hookEdit(el); return el; };
+  if (b.type === "para") return editable("", (b.label ? `<span class="chip" contenteditable="false" data-raw="" title="각주 내용">${esc(b.prefix.trim())}</span> ` : "") + mdToHtml(b.text));
+  if (b.type === "li") { const e = editable("li", mdToHtml(b.text)); e.dataset.mark = b.mark.trim().replace(/^[-*+]$/, "•"); return e; }
+  if (b.type === "quote") return editable("quote", mdToHtml(b.text));
+  if (b.type === "heading") { const m = b.raw.match(/^(#+)\s+(.*)$/); return editable("h" + Math.min(b.level, 3), mdToHtml(m[2])); }
+  el = document.createElement("div");
+  if (b.type === "image") {
+    el.className = "lock fig";
+    el.innerHTML = `<div>그림 파일 <code>${esc(b.src)}</code></div><div class="cap blk" contenteditable="true" data-k="${k}" data-cap="1">${mdToHtml(b.cap)}</div>
+      <div class="muted">위 그림 설명은 글처럼 바로 고쳐요.</div>${askRow(b.src)}`;
+    hookEdit($(".cap", el)); return el;
+  }
+  if (b.type === "code") { el.className = "lock" + (b.fig ? " fig" : ""); el.innerHTML = b.fig ? `<div>그림을 그리는 코드 (잠김)</div>${askRow(b.raw.match(/label:\s*(\S+)/)?.[1] || "")}` : `<div>코드 상자 (잠김) · ${esc(b.raw.split("\n")[1] || "").slice(0, 60)}</div>`; return el; }
+  if (b.type === "div") { el.className = "marker"; el.textContent = b.fig ? "▦ 그림 묶음 " + b.raw.replace(/^:::\s*/, "") : "◇ " + (b.raw.replace(/^:::\s*/, "") || "묶음 끝"); return el; }
+  if (b.type === "lock") { el.className = "lock"; el.innerHTML = b.table ? `<div>표 (잠김) · 표 안의 글을 고치려면 말로 부탁하세요</div>${askRow("표")}` : `<div>${esc(b.label)} (잠김)</div>`; return el; }
+  if (b.type === "yaml") { el.className = "marker"; el.textContent = "◇ 장 설정"; return el; }
+  el.className = "hide"; return el;
+}
+function askRow(what) {
+  return `<div class="row"><input placeholder="예: 화살표 위 글씨를 '사기' '팔기'로 바꿔 줘" aria-label="그림 고침 부탁">
+    <button class="btn sm pri" onclick="askClaude(this, '${esc(what)}')">그림 고쳐 달라고 하기</button></div>`;
+}
+function hookEdit(el) {
+  el.addEventListener("input", () => markDirty(el));
+  el.addEventListener("blur", () => { const b = S.cur && S.cur.blocks[+el.dataset.k]; if (b && el.classList.contains("dirty") && !el.dataset.cap) { el.innerHTML = (b.label ? `<span class="chip" contenteditable="false" data-raw="" title="각주 내용">${esc(b.prefix.trim())}</span> ` : "") + mdToHtml(b.text); } });
+  el.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain").replace(/\s*\n\s*/g, " ")); });
+  el.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c && c.dataset.raw) editChip(c, el); });
+  el.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (el.dataset.cap || !["para", "li", "quote"].includes(S.cur.blocks[+el.dataset.k].type)) return;
+    splitBlock(el);
+  });
+}
+function editChip(c, el) {
+  const v = prompt("표식을 그대로 고칠 수 있어요(잘 모르면 취소). 지우려면 칸을 비우세요.", c.dataset.raw);
+  if (v === null) return;
+  if (v === "") c.remove(); else { c.dataset.raw = v; c.textContent = chipLabel(v); }
+  markDirty(el);
+}
+function markDirty(el) {
+  const k = +el.dataset.k, b = S.cur.blocks[k];
+  const md = htmlToMd(el);
+  if (el.dataset.cap) b.raw = `![${md}](${b.src})${b.attr}`;
+  else if (b.type === "para") b.raw = (b.prefix || "") + md;
+  else if (b.type === "li") b.raw = b.mark + md;
+  else if (b.type === "quote") b.raw = "> " + md;
+  else if (b.type === "heading") b.raw = "#".repeat(b.level) + " " + md;
+  b.text = md;
+  el.classList.toggle("dirty", b.raw !== S.cur.orig[k]);
+  S.cur.dirty = true; $("#saved").textContent = "저장 기다리는 중…";
+  clearTimeout(S.saveTimer); S.saveTimer = setTimeout(save, 2500);
+  renderChanges();
+}
+function splitBlock(el) {
+  const sel = getSelection(); if (!sel.rangeCount) return;
+  const r = sel.getRangeAt(0).cloneRange(); r.setEndAfter(el.lastChild || el);
+  const frag = r.extractContents();
+  const k = +el.dataset.k, b = S.cur.blocks[k];
+  const tmp = document.createElement("div"); tmp.appendChild(frag);
+  const after = htmlToMd(tmp);
+  markDirty(el);
+  const nb = b.type === "li" ? { type: "li", mark: b.mark, raw: b.mark + after, text: after, sep: b.sep }
+    : { type: b.type, prefix: "", raw: (b.type === "quote" ? "> " : "") + after, text: after, sep: b.sep };
+  b.sep = b.type === "li" ? "" : "\n";
+  S.cur.blocks.splice(k + 1, 0, nb); S.cur.orig.splice(k + 1, 0, null);
+  renderPaper();
+  const ne = document.querySelector(`#paper [data-k="${k + 1}"]`); if (ne) { ne.focus(); }
+  S.cur.dirty = true; clearTimeout(S.saveTimer); S.saveTimer = setTimeout(save, 2500);
+}
+function renderChanges() {
+  const box = $("#chg"); if (!box || !S.cur) return;
+  const ch = [];
+  S.cur.blocks.forEach((b, k) => { if (b.raw !== S.cur.orig[k]) ch.push([k, S.cur.orig[k], b.raw]); });
+  if (!ch.length) { box.innerHTML = `<span class="muted">아직 없어요</span>`; return; }
+  box.innerHTML = ch.map(([k, o, n]) => `<div class="chg" style="margin-bottom:8px">${o === null ? `<div class="muted">새 문단</div>` : `<div class="old">${esc(o)}</div>`}
+    <div class="new">${esc(n) || "(지움)"}</div>${o !== null ? `<div class="acts"><button class="btn sm" onclick="revert(${k})">되돌리기</button></div>` : ""}</div>`).join("");
+}
+function revert(k) { const b = S.cur.blocks[k]; b.raw = S.cur.orig[k]; const re = parseQmd(b.raw)[0] || {}; Object.assign(b, re, { sep: b.sep }); renderPaper(); S.cur.dirty = true; clearTimeout(S.saveTimer); S.saveTimer = setTimeout(save, 1000); }
+async function save() {
+  if (!S.cur || !S.cur.dirty) return;
+  const c = S.cur; c.dirty = false;
+  // 내용을 모두 지운 문단은 덩어리째 뺀다
+  const kept = c.blocks.filter(b => !(["para", "li", "quote"].includes(b.type) && (b.text ?? "x").trim() === ""));
+  const text = serialize(kept, c.endNL);
+  $("#saved").textContent = "저장하는 중…";
+  try {
+    const r = await putFile(c.path, text, c.sha, `웹앱: ${c.path.split("/").pop()} 고침`);
+    c.sha = r.content.sha; $("#saved").textContent = "방금 저장됨 " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    c.dirty = true;
+    $("#saved").textContent = "저장 못 함";
+    toast(e.status === 409 ? "다른 곳에서 이 장이 바뀌었어요. 장을 다시 열어 주세요." : "저장하지 못했어요: " + e.message, 6000);
+  }
+}
+async function flushSave() { clearTimeout(S.saveTimer); await save(); }
+function fmt(cmd) { document.execCommand(cmd); }
+function wrapSel(a, b) { const s = getSelection(); const t = s.toString(); document.execCommand("insertText", false, a + t + b); }
+function addFootnote() {
+  const t = prompt("각주에 들어갈 글을 쓰세요."); if (!t) return;
+  const sel = getSelection(); if (!sel.rangeCount) return;
+  const blk = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement).closest(".blk"); if (!blk) return toast("각주를 넣을 문장 끝을 먼저 누르세요.");
+  const c = document.createElement("span"); c.className = "chip"; c.contentEditable = "false"; c.dataset.raw = "^[" + t + "]"; c.textContent = "각주";
+  const r = sel.getRangeAt(0); r.collapse(false); r.insertNode(c); markDirty(blk);
+}
+
+// ───────────── Claude에게 부탁(그림 등) ─────────────
+async function askClaude(btn, what) {
+  const inp = btn.parentElement.querySelector("input"); const req = inp.value.trim();
+  if (!req) return toast("무엇을 바꿀지 칸에 먼저 써 주세요.");
+  await flushSave();
+  try {
+    await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "ask", request: `[${what}] ${req}`, file: S.cur ? S.cur.path : "", branch: EDIT } } });
+    inp.value = ""; toast("Claude에게 부탁했어요. 몇 분 뒤 'Claude 제안 보기'에서 확인하세요.", 5000);
+  } catch (e) { toast("부탁하지 못했어요: " + e.message, 6000); }
+}
+
+// ───────────── 화면: PDF 만들기 결과와 Claude 제안 ─────────────
+const STEPNAMES = [["조사 맞춤", "글 규칙 맞추기", "그림·표 번호 뒤 은/는 같은 조사를 맞춰요."], ["그림 자리 고정과 렌더", "그림 자리 고정과 PDF 만들기", "그림을 어디에 둘지 재서 고정하고 PDF를 만들어요."],
+  ["두 권으로", "두 권 나누기", "두 권짜리 책만 해요."], ["최종본 만들기", "인쇄용 내지·표지·검사", "흑백, 도련 3mm, 책등 셈, 표지, 빈 여백·그림 위치 검사."], ["결과를 book-final", "결과 올리기", "내려받을 수 있게 올려요."]];
+function stopPoll() { clearInterval(S.poll); S.poll = null; }
+async function viewBuild(showSug) {
+  stopPoll();
+  $("#app").innerHTML = `<header class="top"><a href="#" id="back">← 원고로</a><span style="color:#D0CBC0">|</span>
+    <span class="serif" style="font-weight:700;font-size:17px">${esc(S.title)} · 최종본</span><span class="grow"></span>
+    <button class="btn pri" id="run">PDF 만들기</button></header>
+  <main class="page"><div class="two"><div class="l"><div class="card"><div style="font-weight:700;font-size:16px;margin-bottom:12px">진행 순서 (약 5~15분)</div><div id="steps"></div><div class="muted" id="runinfo"></div></div>
+    <div class="card" style="margin-top:16px"><div style="font-weight:700;margin-bottom:8px">Claude에게 부탁하기</div>
+      <textarea id="askall" style="width:100%;min-height:80px;border:1px solid #D0CBC0;border-radius:8px;padding:8px" placeholder="예: 3장 [그림 3-2]의 가로축 글씨를 '시간(일)'로 바꿔 줘"></textarea>
+      <div class="acts" style="margin-top:8px"><button class="btn sm pri" id="askgo">부탁하기</button></div></div></div>
+    <div class="r" id="res"><div class="card muted">결과를 불러오는 중…</div></div></div></main>`;
+  $("#back").onclick = e => { e.preventDefault(); stopPoll(); viewEditor(); };
+  $("#run").onclick = startBuild;
+  $("#askgo").onclick = async () => { const t = $("#askall").value.trim(); if (!t) return; try { await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "ask", request: t, file: "", branch: EDIT } } }); $("#askall").value = ""; toast("부탁했어요. 몇 분 뒤 아래 'Claude의 고침 제안'에 나와요.", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + e.message, 6000); } };
+  await refreshBuild();
+  watchRuns();
+}
+async function latestRun(wf) { const j = await gh(R(`/actions/workflows/${wf}/runs?per_page=1&branch=${EDIT}`)).catch(() => ({ workflow_runs: [] })); return j.workflow_runs[0]; }
+async function startBuild() {
+  $("#run").disabled = true;
+  try {
+    await gh(R("/actions/workflows/book-final.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { branch: EDIT } } });
+    toast("PDF 만들기를 시작했어요"); S.started = Date.now(); setTimeout(watchRuns, 4000);
+  } catch (e) { toast("시작하지 못했어요: " + e.message + (e.status === 404 ? " (이 책 저장소에 book-final 자동 실행이 아직 없어요)" : ""), 7000); $("#run").disabled = false; }
+}
+function watchRuns() { stopPoll(); const tick = async () => { const done = await drawSteps(); if (done) { stopPoll(); refreshBuild(); } }; tick(); S.poll = setInterval(tick, 8000); }
+async function drawSteps() {
+  const run = await latestRun("book-final.yml");
+  const st = $("#steps"); if (!st) return true;
+  if (!run) { st.innerHTML = `<div class="muted">아직 만든 적이 없어요. 위의 PDF 만들기를 누르세요.</div>`; $("#run").disabled = false; return true; }
+  let steps = [];
+  try { steps = (await gh(R(`/actions/runs/${run.id}/jobs`))).jobs[0]?.steps || []; } catch (e) {}
+  st.innerHTML = STEPNAMES.map(([key, name, desc]) => {
+    const s = steps.find(x => x.name.includes(key));
+    const cls = !s ? "" : s.conclusion === "success" ? "done" : s.conclusion === "failure" ? "fail" : s.status === "in_progress" ? "run" : s.conclusion === "skipped" ? "done" : "";
+    const ic = cls === "done" ? "✓" : cls === "fail" ? "!" : cls === "run" ? "…" : "";
+    return `<div class="step"><div class="dot ${cls}">${ic}</div><div><div style="font-size:14px;font-weight:500">${name}</div><div class="muted">${desc}</div></div></div>`;
+  }).join("");
+  const running = run.status !== "completed";
+  $("#runinfo").innerHTML = running ? `지금 만드는 중이에요 (${fmtTime(run.created_at)} 시작). 이 화면을 닫아도 계속 돌아요.` :
+    run.conclusion === "success" ? `${fmtTime(run.updated_at)}에 끝났어요.` : `${fmtTime(run.updated_at)}에 멈췄어요. <a target="_blank" rel="noopener" href="${run.html_url}">기록</a>을 Claude에게 보여 주세요.`;
+  $("#run").disabled = running;
+  return !running;
+}
+async function refreshBuild() {
+  const res = $("#res"); if (!res) return;
+  let rep = null; try { rep = JSON.parse(b64dec((await gh(R(`/contents/report.json?ref=${FINAL}`))).content)); } catch (e) {}
+  const editHead = await branchSha(EDIT);
+  let html = "";
+  if (!rep) html += `<div class="card muted">아직 최종본이 없어요. 왼쪽 위 PDF 만들기를 누르세요.</div>`;
+  else {
+    const fresh = rep.commit && editHead && (rep.commit === editHead || await isOnlyAuto(rep.commit, editHead));
+    html += `<div class="stats">` + rep.volumes.map(v => `<div class="card"><div class="muted">${rep.volumes.length > 1 ? v.volume + "권 " : ""}쪽 수</div>
+      <div class="big">${v.prev_pages && v.prev_pages !== v.pages ? v.prev_pages + " → " : ""}${v.pages}쪽</div>
+      <div class="muted">책등 ${v.spine_mm}mm (교보 공식) · ${v.cover ? "표지 새로 만듦" : "표지 원본 없음"}</div></div>`).join("") +
+      `<div class="card"><div class="muted">규칙 검사</div><div class="big" style="color:${rep.issues.length ? "var(--warn)" : "var(--acc)"}">${rep.issues.length ? "확인할 곳 " + rep.issues.length : "모두 통과"}</div>
+      <div class="muted">${fmtTime(rep.time)} 만듦</div></div></div>`;
+    if (!fresh) html += `<div class="note warn">이 결과는 지금 원고보다 예전 것이에요. 고친 글이 반영되게 PDF 만들기를 다시 누르세요.</div>`;
+    rep.messages.forEach(m => html += `<div class="note ${rep.status === "blocked" ? "bad" : "warn"}">${esc(m)}</div>`);
+    if (rep.issues.length) html += `<div class="card"><div style="font-weight:700;margin-bottom:8px">검사에 걸린 곳</div>${rep.issues.map(i => `<div style="border-bottom:1px solid #EEEAE2;padding:6px 0">${esc(i.text)}</div>`).join("")}
+      <div class="acts" style="margin-top:10px"><button class="btn pri sm" id="fixgo">Claude에게 고침 제안 받기</button></div></div>`;
+    const files = rep.volumes.flatMap(v => [v.preview && [v.preview, "미리보기"], v.interior && [v.interior, "인쇄용 내지"], v.cover && [v.cover, "인쇄용 표지"]].filter(Boolean));
+    html += `<div class="card"><div style="font-weight:700;margin-bottom:8px">내려받기</div>${files.map(([f, l]) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EEEAE2"><span>${l} · <span class="muted">${esc(f)}</span></span><button class="btn sm line" onclick="dl('${esc(f)}')">받기</button></div>`).join("")}</div>`;
+    const canFinal = fresh && rep.status !== "blocked" && rep.status !== "error";
+    html += `<div class="acts"><button class="btn pri" id="confirm" ${canFinal ? "" : "disabled"}>확정해서 본 원고에 넣기</button></div>
+      <div class="muted" style="text-align:right">${canFinal ? "확정하면 고친 원고가 본 원고(main)에 들어가요. 고친 내역은 남아서 되돌릴 수 있어요." : "최신 PDF가 있고 쪽 수 문제가 없을 때 확정할 수 있어요."}</div>`;
+  }
+  html += `<div id="sugbox"></div>`;
+  res.innerHTML = html;
+  if ($("#fixgo")) $("#fixgo").onclick = async () => { try { await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "fix", request: "", file: "", branch: EDIT } } }); toast("Claude가 고침 제안을 만들고 있어요(5~15분).", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + e.message + (e.status === 404 ? " (이 책 저장소에 Claude 자동 실행이 아직 없어요)" : ""), 7000); } };
+  if ($("#confirm")) $("#confirm").onclick = confirmFinal;
+  loadSuggestions();
+}
+async function isOnlyAuto(a, b) { try { const c = await gh(R(`/compare/${a}...${b}`)); return c.behind_by === 0 && c.commits.every(x => x.commit.message.startsWith("자동:")); } catch (e) { return false; } }
+async function dl(name) {
+  toast("받는 중…");
+  try {
+    const r = await gh(R(`/contents/${encodeURIComponent(name)}?ref=${FINAL}`), { accept: "application/vnd.github.raw", raw: true });
+    const blob = await r.blob(); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (e) { toast("받지 못했어요: " + e.message, 6000); }
+}
+async function confirmFinal() {
+  if (!confirm("고친 원고를 본 원고에 넣을까요?")) return;
+  try { await gh(R("/merges"), { method: "POST", body: { base: "main", head: EDIT, commit_message: "웹앱: 고친 원고 확정" } }); toast("확정했어요. 본 원고에 들어갔어요.", 5000); }
+  catch (e) { toast("확정하지 못했어요: " + e.message, 7000); }
+}
+
+// Claude 제안: edit-suggest 브랜치와 edit 브랜치를 문단 단위로 비교해 하나씩 수락·거절한다
+function watchClaude() { clearInterval(S.cpoll); const tick = async () => { const r = await latestRun("book-claude.yml"); const box = $("#sugstate"); if (box && r) box.textContent = r.status !== "completed" ? "Claude가 일하는 중이에요…" : ""; if (r && r.status === "completed") { clearInterval(S.cpoll); loadSuggestions(); } }; tick(); S.cpoll = setInterval(tick, 10000); }
+function lcs(a, b) { // 덩어리 raw 비교: 같은 것은 =, 다른 구간은 hunk
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const hunks = []; let i = 0, j = 0, cur = null;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { if (cur) { hunks.push(cur); cur = null; } i++; j++; continue; }
+    if (!cur) cur = { a0: i, a1: i, b0: j, b1: j };
+    if (j < m && (i >= n || d[i][j + 1] >= d[i + 1][j])) { j++; cur.b1 = j; } else { i++; cur.a1 = i; }
+  }
+  if (cur) hunks.push(cur); return hunks;
+}
+async function loadSuggestions() {
+  const box = $("#sugbox"); if (!box) return;
+  const sug = await branchSha(SUGGEST);
+  if (!sug) { box.innerHTML = `<div class="card"><b>Claude의 고침 제안</b><div class="muted" id="sugstate">아직 없어요.</div></div>`; return; }
+  const c = await gh(R(`/compare/${EDIT}...${SUGGEST}`));
+  const msg = (await gh(R(`/commits/${sug}`))).commit.message.replace(/^Claude 제안(: 바뀐 것 없음)?\s*/, "");
+  const rejected = JSON.parse(localStorage.getItem("kbe_rej_" + S.repo) || "[]");
+  let html = `<div class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">Claude의 고침 제안</b><span class="muted" id="sugstate"></span></div>
+    ${msg ? `<div class="note info" style="white-space:pre-wrap;color:var(--ink)">${esc(msg)}</div>` : ""}`;
+  let count = 0; S.hunks = [];
+  for (const f of (c.files || [])) {
+    if (f.status === "removed") continue;
+    if (/\.qmd$/.test(f.filename)) {
+      let A = { text: "" }, B;
+      try { A = await getFile(f.filename, EDIT); } catch (e) {}
+      B = await getFile(f.filename, SUGGEST);
+      const ab = parseQmd(A.text.replace(/\n$/, "")), bb = parseQmd(B.text.replace(/\n$/, ""));
+      for (const h of lcs(ab.map(x => x.raw), bb.map(x => x.raw))) {
+        const oldT = ab.slice(h.a0, h.a1).map(x => x.raw).join("\n\n"), newT = bb.slice(h.b0, h.b1).map(x => x.raw).join("\n\n");
+        const key = f.filename + "|" + newT; if (rejected.includes(key)) continue;
+        const id = S.hunks.push({ file: f.filename, h, key, newT }) - 1; count++;
+        html += `<div class="hunk" id="h${id}"><div class="muted">${esc(f.filename.split("/").pop())}</div>
+          ${oldT ? `<div class="txt old">${esc(oldT)}</div>` : ""}<div class="txt ${oldT ? "new" : "add"}">${esc(newT) || "(지움)"}</div>
+          <div class="acts"><button class="btn sm" onclick="editHunk(${id})">고쳐서 수락</button><button class="btn sm" onclick="rejectHunk(${id})">거절</button><button class="btn sm pri" onclick="acceptHunk(${id})">수락</button></div></div>`;
+      }
+    } else if (f.filename.startsWith("book/")) {
+      const id = S.hunks.push({ file: f.filename, bin: f.sha, key: f.filename + "|" + f.sha }) - 1;
+      if (rejected.includes(S.hunks[id].key)) continue; count++;
+      html += `<div class="hunk" id="h${id}"><div>그림·코드 파일 바뀜: <span class="muted">${esc(f.filename)}</span></div>
+        <div class="acts"><a class="btn sm" target="_blank" rel="noopener" href="https://github.com/${OWNER}/${S.repo}/compare/${EDIT}...${SUGGEST}">바뀐 것 보기</a><button class="btn sm" onclick="rejectHunk(${id})">거절</button><button class="btn sm pri" onclick="acceptBin(${id})">수락</button></div></div>`;
+    }
+  }
+  if (!count) html += `<div class="muted">남은 제안이 없어요.</div>`;
+  else html += `<div class="muted">수락한 뒤에는 PDF 만들기를 다시 눌러 쪽을 확인하세요.</div>`;
+  box.innerHTML = html + `</div>`;
+}
+async function applyHunk(id, newText) {
+  const hk = S.hunks[id]; const A = await getFile(hk.file, EDIT).catch(() => ({ text: "", sha: undefined }));
+  const B = await getFile(hk.file, SUGGEST);
+  const ab = parseQmd(A.text.replace(/\n$/, "")), bb = parseQmd(B.text.replace(/\n$/, ""));
+  // 지금 파일로 다시 비교해서 같은 제안(새 글이 같은 것)을 찾는다
+  const h = lcs(ab.map(x => x.raw), bb.map(x => x.raw)).find(x => bb.slice(x.b0, x.b1).map(y => y.raw).join("\n\n") === hk.newT);
+  if (!h) { toast("이 제안은 이미 반영됐거나 원고가 바뀌었어요."); return loadSuggestions(); }
+  const repl = newText === undefined ? bb.slice(h.b0, h.b1) : parseQmd(newText);
+  if (newText !== undefined && repl.length) repl[repl.length - 1].sep = h.b1 > h.b0 ? bb[h.b1 - 1].sep : "\n";
+  if (h.a1 > h.a0 && repl.length) repl[repl.length - 1].sep = ab[h.a1 - 1].sep;
+  const out = ab.slice(0, h.a0).concat(repl, ab.slice(h.a1));
+  await putFile(hk.file, serialize(out, A.text ? A.text.endsWith("\n") : true), A.sha, "Claude 제안 수락: " + hk.file.split("/").pop());
+  toast("수락했어요"); loadSuggestions();
+}
+function acceptHunk(id) { applyHunk(id).catch(e => toast("수락하지 못했어요: " + e.message, 6000)); }
+function editHunk(id) {
+  const el = $("#h" + id); const hk = S.hunks[id];
+  el.querySelector(".acts").innerHTML = `<button class="btn sm pri" id="eh${id}">고친 글로 수락</button>`;
+  const ta = document.createElement("textarea"); ta.value = hk.newT; el.insertBefore(ta, el.querySelector(".acts"));
+  $("#eh" + id).onclick = () => applyHunk(id, curly(ta.value)).catch(e => toast("수락하지 못했어요: " + e.message, 6000));
+}
+function rejectHunk(id) { const k = "kbe_rej_" + S.repo; const r = JSON.parse(localStorage.getItem(k) || "[]"); r.push(S.hunks[id].key); localStorage.setItem(k, JSON.stringify(r.slice(-300))); $("#h" + id).remove(); }
+async function acceptBin(id) {
+  const hk = S.hunks[id];
+  try {
+    const blob = await gh(R(`/git/blobs/${hk.bin}`));
+    let sha; try { sha = (await gh(R(`/contents/${encodeURI(hk.file)}?ref=${EDIT}`))).sha; } catch (e) {}
+    await gh(R(`/contents/${encodeURI(hk.file)}`), { method: "PUT", body: { message: "Claude 제안 수락: " + hk.file.split("/").pop(), content: blob.content.replace(/\n/g, ""), sha, branch: EDIT } });
+    toast("수락했어요"); loadSuggestions();
+  } catch (e) { toast("수락하지 못했어요: " + e.message, 6000); }
+}
+
+// ───────────── 시작 ─────────────
+(async () => {
+  if (!S.token) return viewLogin();
+  try { await gh("/user"); viewBooks(); } catch (e) { viewLogin("열쇠가 만료됐거나 맞지 않아요. 새 열쇠를 넣어 주세요."); }
+})();
+</script>
+</body>
+</html>
