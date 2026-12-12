@@ -103,7 +103,7 @@ main.page{max-width:1200px;margin:0 auto;padding:28px 24px}
 const OWNER = "kwjgl";
 // 고칠 수 있는 책(Quarto 책 저장소). 디다코 교재는 디다코 앱이 내지를 만들어서 여기 없다.
 const DEFAULT_BOOKS = ["learning-science-book", "isd-book", "parresia-capital-1", "parresia-capital-2", "parresia-capital-3",
-  "parresia-levinas-1", "church-edu-book", "finance-book", "book-template"];
+  "parresia-levinas-1", "icando-efficacy", "church-edu-book", "finance-book"];
 const EDIT = "edit", SUGGEST = "edit-suggest", FINAL = "book-final";
 // 자동 실행(최종본 만들기, Claude 제안)은 모두 이 저장소 한 곳에 있다(2026-12-12). 열쇠(비밀값)도 여기에만 둔다.
 const HUB = "book-template";
@@ -311,7 +311,9 @@ async function viewBooks() {
       catch (e) { el.innerHTML = `<div class="muted">${esc(repo)}</div><div>열 수 없어요(열쇠에 이 저장소가 빠졌을 수 있어요)</div>`; el.disabled = true; return; }
       try { const rep = JSON.parse(await getFileRaw(repo, "report.json", FINAL)); const v = rep.volumes || [];
         pages = v.map(x => x.pages + "쪽").join(" · "); spine = v.map(x => x.spine_mm + "mm").join(" · "); when = "마지막 최종본 " + fmtTime(rep.time); } catch (e) {}
-      try { await getFileRaw(repo, "book/publish.yml", "main").then(t => { if (/locked_pages/.test(t)) tag = `<span class="pill bad">승인됨 · 쪽 수 고정</span>`; }); } catch (e) {}
+      try { await getFileRaw(repo, "book/publish.yml", "main").then(t => {
+        const vl = (t.match(/^volume_label:\s*"?([^"\n]+)"?/m) || [])[1]; if (vl) title += " " + vl.trim();   // 시리즈 권 표시(예: 1권)
+        if (/locked_pages/.test(t)) tag = `<span class="pill bad">승인됨 · 쪽 수 고정</span>`; }); } catch (e) {}
       try { const c = await ghRepo(repo, `/compare/main...${EDIT}`); if (c.ahead_by > 0) tag = tag.includes("고정") ? tag : `<span class="pill ok">고치는 중 사본 있음</span>`; } catch (e) {}
       el.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="muted">${esc(repo)}</div>
         <div class="serif" style="font-size:18px;font-weight:700;margin-top:2px">${esc(title)}</div></div>${tag}</div>
