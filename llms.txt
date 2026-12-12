@@ -43,7 +43,7 @@
   - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.docx): 장 끝 적용 과제에 쓰는 빈 양식 6종입니다. 공과 설계안, 교육 진단표와 교육 기초 조사 설문 틀, 교육과정 지도, 수련회 기획표와 만족도 조사, 교사 교육 계획표, 평가 계획과 한 장 보고서를 본문 사례의 표에서 칸만 옮겨 담았습니다.
   - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.xlsx): 같은 양식의 엑셀판입니다. 공과 단계별 시간과 학생이 하는 시간의 비율, 설문 집단별 비율, 수련회 항목별 평균과 전체 만족과 함께 움직이는 정도, 교재 전후 비율을 계산하고, 3명 미만인 칸은 값을 가립니다.
   - 자료: [새빛교회 사례 완성본](https://koinobia.com/books/files/church-edu-cases.docx): 같은 여섯 양식을 본문 새빛교회 사례로 채운 견본입니다. 양식을 처음 채울 때 함께 보세요. 교회와 숫자는 모두 가상입니다.
-  - 자료: [신입 교사 과정 발표 자료](https://koinobia.com/books/files/church-edu-teacher-slides.pptx): 15장의 신입 교사 4주 과정을 그대로 진행할 수 있게 만든 슬라이드 26장입니다. 슬라이드 노트에 진행하는 말과 시간을 적었고, 교회 절차는 빈칸으로 두어 채워 쓰게 했습니다.
+  - 자료: [신입 교사 과정 발표 자료](https://koinobia.com/books/files/church-edu-teacher-slides.pptx): 15장의 신입 교사 4주 과정을 그대로 진행할 수 있게 만든 슬라이드 26장입니다. 슬라이드 노트에 진행하는 말과 시간을 적었고, 교회 절차는 빈칸으로 두어 채워 쓰게 했습니다. 글꼴은 무료 글꼴 Pretendard(프리텐다드)라 발표할 컴퓨터에 설치해 두면 같은 모양으로 보입니다.
 - [살림의 경제학](https://koinobia.com/books/salim-economics/): 금리와 환율, 경기로 읽는 두 사람의 첫 10년
   - 자료: [주간 보고서 자료실](https://koinobia.com/weekly-report/): 양식과 지시문, 예시 보고서를 웹에서 보고 복사합니다.
   - 자료: [양식과 지시문 전체](https://koinobia.com/weekly-report/guide.pdf): 인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.
