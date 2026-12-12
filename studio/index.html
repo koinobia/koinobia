@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>코이노비아 책 고치기</title>
+<script src="sealedbox.js"></script>
 <!--
   책 고치기 웹앱(지은이 전용). 원고(.qmd)를 워드처럼 고치고, GitHub Actions로 최종본(내지·표지)을 만든다.
   - 서버가 없다. 브라우저가 지은이의 GitHub 열쇠(토큰)로 GitHub API를 직접 부른다. 열쇠는 이 브라우저(localStorage)에만 둔다.
   - 고친 글은 각 책 저장소의 edit 브랜치(고치는 중 사본)에 저장한다. "확정"을 눌러야 main(본 원고)에 들어간다.
-  - PDF 만들기 = book-final.yml, Claude 제안 = book-claude.yml(제안은 edit-suggest 브랜치, 결과는 book-final 브랜치).
+  - PDF 만들기 = book-template의 book-final.yml, Claude 제안 = book-template의 book-claude.yml(책 저장소를 입력으로 받는다).
+    결과는 각 책 저장소의 book-final 브랜치, 제안은 edit-suggest 브랜치. 열쇠(BOOKS_TOKEN, CLAUDE_CODE_OAUTH_TOKEN)는 book-template 비밀값.
   - 그림·표·코드 상자·표식(:::)은 잠근다. 그림은 말로 부탁한다(Claude가 그림 코드를 고침).
 -->
 <style>
@@ -103,6 +105,8 @@ const OWNER = "kwjgl";
 const DEFAULT_BOOKS = ["learning-science-book", "isd-book", "parresia-capital-1", "parresia-capital-2", "parresia-capital-3",
   "parresia-levinas-1", "church-edu-book", "finance-book", "book-template"];
 const EDIT = "edit", SUGGEST = "edit-suggest", FINAL = "book-final";
+// 자동 실행(최종본 만들기, Claude 제안)은 모두 이 저장소 한 곳에 있다(2026-12-12). 열쇠(비밀값)도 여기에만 둔다.
+const HUB = "book-template";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const S = { token: localStorage.getItem("kbe_token") || "", repo: null, title: "", chapters: [], files: {}, cur: null, saveTimer: null, poll: null };
@@ -142,6 +146,12 @@ async function ensureEdit() {
     catch (e) { toast("본 원고와 고치는 중 사본이 같은 곳을 다르게 고쳤어요. Claude에게 합쳐 달라고 하세요.", 6000); }
   }
 }
+
+// 모으는 곳(HUB)의 자동 실행을 이 책에 대해 부른다
+async function dispatch(wf, inputs) {
+  return gh(`/repos/${OWNER}/${HUB}/actions/workflows/${wf}/dispatches`, { method: "POST", body: { ref: "main", inputs: Object.assign({ repo: `${OWNER}/${S.repo}`, branch: EDIT }, inputs) } });
+}
+function dispatchErr(e) { return e.message + (e.status === 404 || e.status === 403 ? " (열쇠에 book-template의 Actions 권한이 있는지 확인하세요)" : ""); }
 
 // ───────────── 원고(.qmd)를 덩어리로 나누기 ─────────────
 // 덩어리마다 raw(원래 글)와 sep(뒤에 오는 빈 줄)를 둔다. 고치지 않은 덩어리는 raw 그대로 다시 붙이므로 파일이 바뀌지 않는다.
@@ -258,8 +268,8 @@ function viewLogin(msg) {
       <ol>
         <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 열쇠 만들기 화면</a>을 엽니다.</li>
         <li>이름은 "책 고치기", 기간(Expiration)은 1년으로 합니다.</li>
-        <li>Repository access에서 <b>Only select repositories</b>를 고르고 책 저장소들을 고릅니다.</li>
-        <li>Permissions에서 <b>Contents</b>, <b>Actions</b>, <b>Workflows</b>를 Read and write로 바꿉니다.</li>
+        <li>Repository access에서 <b>All repositories</b>를 고릅니다(새 책을 만들어도 열쇠를 다시 만들지 않게).</li>
+        <li>Permissions에서 <b>Contents</b>, <b>Actions</b>, <b>Workflows</b>, <b>Secrets</b>를 Read and write로 바꿉니다.</li>
         <li>맨 아래 Generate token을 누르고, 나온 열쇠(github_pat_로 시작)를 아래 칸에 붙여 넣습니다.</li>
       </ol>
     </div>
@@ -276,6 +286,7 @@ function viewLogin(msg) {
 // ───────────── 화면: 책 고르기 ─────────────
 function topbar(right = "") {
   return `<header class="top"><div class="brand"><i></i>코이노비아 책 고치기</div><span class="grow"></span>${right}
+  <button class="btn sm" onclick="viewKeys()">열쇠 맡기기</button>
   <button class="btn sm" onclick="localStorage.removeItem('kbe_token');S.token='';viewLogin()">나가기</button></header>`;
 }
 async function viewBooks() {
@@ -491,9 +502,9 @@ async function askClaude(btn, what) {
   if (!req) return toast("무엇을 바꿀지 칸에 먼저 써 주세요.");
   await flushSave();
   try {
-    await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "ask", request: `[${what}] ${req}`, file: S.cur ? S.cur.path : "", branch: EDIT } } });
+    await dispatch("book-claude.yml", { mode: "ask", request: `[${what}] ${req}`, file: S.cur ? S.cur.path : "" });
     inp.value = ""; toast("Claude에게 부탁했어요. 몇 분 뒤 'Claude 제안 보기'에서 확인하세요.", 5000);
-  } catch (e) { toast("부탁하지 못했어요: " + e.message, 6000); }
+  } catch (e) { toast("부탁하지 못했어요: " + dispatchErr(e), 6000); }
 }
 
 // ───────────── 화면: PDF 만들기 결과와 Claude 제안 ─────────────
@@ -512,17 +523,21 @@ async function viewBuild(showSug) {
     <div class="r" id="res"><div class="card muted">결과를 불러오는 중…</div></div></div></main>`;
   $("#back").onclick = e => { e.preventDefault(); stopPoll(); viewEditor(); };
   $("#run").onclick = startBuild;
-  $("#askgo").onclick = async () => { const t = $("#askall").value.trim(); if (!t) return; try { await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "ask", request: t, file: "", branch: EDIT } } }); $("#askall").value = ""; toast("부탁했어요. 몇 분 뒤 아래 'Claude의 고침 제안'에 나와요.", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + e.message, 6000); } };
+  $("#askgo").onclick = async () => { const t = $("#askall").value.trim(); if (!t) return; try { await dispatch("book-claude.yml", { mode: "ask", request: t, file: "" }); $("#askall").value = ""; toast("부탁했어요. 몇 분 뒤 아래 'Claude의 고침 제안'에 나와요.", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + dispatchErr(e), 6000); } };
   await refreshBuild();
   watchRuns();
 }
-async function latestRun(wf) { const j = await gh(R(`/actions/workflows/${wf}/runs?per_page=1&branch=${EDIT}`)).catch(() => ({ workflow_runs: [] })); return j.workflow_runs[0]; }
+async function latestRun(wf) {
+  // 모으는 곳의 실행 가운데 이 책 것(실행 이름이 "kwjgl/책저장소 …")만 고른다
+  const j = await gh(`/repos/${OWNER}/${HUB}/actions/workflows/${wf}/runs?per_page=30&event=workflow_dispatch`).catch(() => ({ workflow_runs: [] }));
+  return j.workflow_runs.find(r => (r.display_title || "").startsWith(`${OWNER}/${S.repo} `));
+}
 async function startBuild() {
   $("#run").disabled = true;
   try {
-    await gh(R("/actions/workflows/book-final.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { branch: EDIT } } });
+    await dispatch("book-final.yml", {});
     toast("PDF 만들기를 시작했어요"); S.started = Date.now(); setTimeout(watchRuns, 4000);
-  } catch (e) { toast("시작하지 못했어요: " + e.message + (e.status === 404 ? " (이 책 저장소에 book-final 자동 실행이 아직 없어요)" : ""), 7000); $("#run").disabled = false; }
+  } catch (e) { toast("시작하지 못했어요: " + dispatchErr(e), 7000); $("#run").disabled = false; }
 }
 function watchRuns() { stopPoll(); const tick = async () => { const done = await drawSteps(); if (done) { stopPoll(); refreshBuild(); } }; tick(); S.poll = setInterval(tick, 8000); }
 async function drawSteps() {
@@ -530,7 +545,7 @@ async function drawSteps() {
   const st = $("#steps"); if (!st) return true;
   if (!run) { st.innerHTML = `<div class="muted">아직 만든 적이 없어요. 위의 PDF 만들기를 누르세요.</div>`; $("#run").disabled = false; return true; }
   let steps = [];
-  try { steps = (await gh(R(`/actions/runs/${run.id}/jobs`))).jobs[0]?.steps || []; } catch (e) {}
+  try { steps = (await gh(`/repos/${OWNER}/${HUB}/actions/runs/${run.id}/jobs`)).jobs[0]?.steps || []; } catch (e) {}
   st.innerHTML = STEPNAMES.map(([key, name, desc]) => {
     const s = steps.find(x => x.name.includes(key));
     const cls = !s ? "" : s.conclusion === "success" ? "done" : s.conclusion === "failure" ? "fail" : s.status === "in_progress" ? "run" : s.conclusion === "skipped" ? "done" : "";
@@ -568,7 +583,7 @@ async function refreshBuild() {
   }
   html += `<div id="sugbox"></div>`;
   res.innerHTML = html;
-  if ($("#fixgo")) $("#fixgo").onclick = async () => { try { await gh(R("/actions/workflows/book-claude.yml/dispatches"), { method: "POST", body: { ref: EDIT, inputs: { mode: "fix", request: "", file: "", branch: EDIT } } }); toast("Claude가 고침 제안을 만들고 있어요(5~15분).", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + e.message + (e.status === 404 ? " (이 책 저장소에 Claude 자동 실행이 아직 없어요)" : ""), 7000); } };
+  if ($("#fixgo")) $("#fixgo").onclick = async () => { try { await dispatch("book-claude.yml", { mode: "fix", request: "", file: "" }); toast("Claude가 고침 제안을 만들고 있어요(5~15분).", 5000); watchClaude(); } catch (e) { toast("부탁하지 못했어요: " + dispatchErr(e), 7000); } };
   if ($("#confirm")) $("#confirm").onclick = confirmFinal;
   loadSuggestions();
 }
@@ -665,6 +680,47 @@ async function acceptBin(id) {
     await gh(R(`/contents/${encodeURI(hk.file)}`), { method: "PUT", body: { message: "Claude 제안 수락: " + hk.file.split("/").pop(), content: blob.content.replace(/\n/g, ""), sha, branch: EDIT } });
     toast("수락했어요"); loadSuggestions();
   } catch (e) { toast("수락하지 못했어요: " + e.message, 6000); }
+}
+
+// ───────────── 화면: 열쇠 맡기기 ─────────────
+// 자동 실행이 쓰는 비밀값 두 개를 모으는 곳(book-template)에 넣는다. GitHub 공개 열쇠로 잠가서 보내므로 GitHub도 내용을 볼 수 없다.
+async function viewKeys() {
+  stopPoll();
+  let names = [];
+  try { names = (await gh(`/repos/${OWNER}/${HUB}/actions/secrets`)).secrets.map(x => x.name); } catch (e) {}
+  const has = n => names.includes(n) ? `<span class="pill ok">넣어 둠</span>` : `<span class="pill warn">아직 없음</span>`;
+  $("#app").innerHTML = topbar() + `<main class="page" style="max-width:760px;display:flex;flex-direction:column;gap:16px">
+    <h1 style="margin:0;font-size:26px">열쇠 맡기기</h1>
+    <p class="muted" style="margin:0;font-size:15px">처음 한 번만 하면 돼요. 열쇠는 잠긴 채로 GitHub에 보관되고, 자동 실행만 꺼내 쓸 수 있어요.</p>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;line-height:1.7">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>1. GitHub 열쇠 (원고를 가져오고 결과를 올릴 때)</b>${has("BOOKS_TOKEN")}</div>
+      <div class="muted">지금 들어올 때 쓴 열쇠를 그대로 맡겨요. 열쇠를 새로 만들었으면 다시 누르세요.</div>
+      <div class="acts"><button class="btn pri sm" id="k1">지금 열쇠 맡기기</button></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;line-height:1.7">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>2. Claude 구독 열쇠 (Claude 제안을 받을 때)</b>${has("CLAUDE_CODE_OAUTH_TOKEN")}</div>
+      <ol style="margin:0;padding-left:20px">
+        <li>컴퓨터의 터미널을 엽니다(맥: 응용 프로그램 › 유틸리티 › 터미널).</li>
+        <li><code>claude setup-token</code> 을 치고 Enter를 누릅니다. Claude Code가 없으면 Claude에게 설치를 부탁하세요.</li>
+        <li>브라우저가 열리면 Claude 계정으로 허락합니다. 터미널에 <code>sk-ant-oat</code>로 시작하는 긴 열쇠가 나옵니다.</li>
+        <li>그 열쇠를 아래 칸에 붙여 넣고 맡기기를 누릅니다.</li>
+      </ol>
+      <input id="ctok" type="password" placeholder="sk-ant-oat…" aria-label="Claude 구독 열쇠" style="height:44px;border:1px solid #D0CBC0;border-radius:8px;padding:0 12px">
+      <div class="acts"><button class="btn pri sm" id="k2">Claude 열쇠 맡기기</button></div>
+    </div>
+    <div class="acts"><button class="btn" onclick="viewBooks()">책 목록으로</button></div></main>`;
+  $("#k1").onclick = () => putSecret("BOOKS_TOKEN", S.token);
+  $("#k2").onclick = () => { const v = $("#ctok").value.trim(); if (!v) return toast("열쇠를 먼저 붙여 넣으세요."); putSecret("CLAUDE_CODE_OAUTH_TOKEN", v); };
+}
+async function putSecret(name, value) {
+  try {
+    const k = await gh(`/repos/${OWNER}/${HUB}/actions/secrets/public-key`);
+    const pk = Uint8Array.from(atob(k.key), c => c.charCodeAt(0));
+    const sealed = window.sealBox(new TextEncoder().encode(value), pk);
+    let bin = ""; sealed.forEach(b => bin += String.fromCharCode(b));
+    await gh(`/repos/${OWNER}/${HUB}/actions/secrets/${name}`, { method: "PUT", body: { encrypted_value: btoa(bin), key_id: k.key_id } });
+    toast("맡겼어요"); viewKeys();
+  } catch (e) { toast("맡기지 못했어요: " + e.message + (e.status === 403 || e.status === 404 ? " (열쇠에 Secrets 권한이 있는지 확인하세요)" : ""), 7000); }
 }
 
 // ───────────── 시작 ─────────────
