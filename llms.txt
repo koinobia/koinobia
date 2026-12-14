@@ -8,7 +8,7 @@
 - [공방](https://koinobia.com/books/): 책 목록과 자료실
 - [앱](https://koinobia.com/apps/): 코이데(기도), 디다코(성경공부), 텔리오(자람)
 - [교회](https://koinobia.com/church/): 교회 단위로 앱을 쓰는 방법과 약속
-- [이야기](https://koinobia.com/about/): 이름과 사명, 지키는 가치
+- [이야기](https://koinobia.com/about/): 시작된 이야기, 이름과 사명, 지키는 가치
 - [소식](https://koinobia.com/news/): 안내와 새 책, 앱 이야기
 - [개인정보 처리방침](https://koinobia.com/privacy/)
 
