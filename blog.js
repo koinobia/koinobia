@@ -10,6 +10,7 @@
 //   빈 줄은 문단 나누기, 줄바꿈은 그 자리에서 줄이 바뀌어요.
 //   #, ##, ### 로 시작하는 줄은 작은 제목, > 는 인용, - 또는 * 는 점 목록, 1. 은 번호 목록.
 //   **굵게**, *기울임*, [글자](https://주소) · [글자](/주소) · [글자](#다른-글-id). HTML은 쓸 수 없고 글자로만 보여요.
+//   사진은 한 줄에 ![설명](/screens/news/이름.jpg)처럼 써요(주소는 /screens/ 아래 .jpg만). 그 자리에 사진이 들어가고, 이어서 쓴 사진 줄은 한 줄에 나란히 놓여요.
 (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // 한 줄 안의 꾸밈: **굵게**, *기울임*, [글자](https://주소 · /주소 · #글id)
@@ -18,8 +19,8 @@
       .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*|#[\w-]+)\)/g, '<a href="$2">$1</a>');
   }
-  var H = /^#{1,3}\s+(.+)$/, UL = /^[-*]\s+(.*)$/, OL = /^\d+[.)]\s+(.*)$/, Q = /^>\s?(.*)$/;
-  function starts(t) { return H.test(t) || UL.test(t) || OL.test(t) || Q.test(t); }
+  var H = /^#{1,3}\s+(.+)$/, UL = /^[-*]\s+(.*)$/, OL = /^\d+[.)]\s+(.*)$/, Q = /^>\s?(.*)$/, IMG = /^!\[([^\]]*)\]\((\/screens\/(?!.*\.\.)[\w\/.-]+\.jpg)\)$/;
+  function starts(t) { return H.test(t) || UL.test(t) || OL.test(t) || Q.test(t) || IMG.test(t); }
   // 본문(마크다운) → 화면용 HTML
   function md(text) {
     var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n'), n = lines.length, i = 0, out = [], m, rows;
@@ -30,6 +31,17 @@
       if ((m = H.exec(t))) { out.push('<h3>' + inline(m[1]) + '</h3>'); i++; continue; }
       if (UL.test(t)) { out.push('<ul>' + take(UL, function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>'); continue; }
       if (OL.test(t)) { out.push('<ol>' + take(OL, function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ol>'); continue; }
+      if (IMG.test(t)) {
+        // 사진 줄: 이어서 쓴 사진 줄은 한 묶음(한 줄에 나란히). 누르면 크게 열려요(소식 쪽 스크립트가 맡아요)
+        rows = [];
+        while (i < n && (m = IMG.exec(lines[i].trim()))) {
+          rows.push('<figure class="body-fig"><button type="button" class="shot-open" data-src="' + esc(m[2]) + '" data-caption="' + esc(m[1]) + '" aria-label="' + esc(m[1]) + ' 크게 보기">' +
+            '<img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" loading="lazy" decoding="async"></button>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>');
+          i++;
+        }
+        out.push('<div class="body-figs">' + rows.join('') + '</div>');
+        continue;
+      }
       if (Q.test(t)) { out.push('<blockquote>' + take(Q, inline).join('<br>') + '</blockquote>'); continue; }
       rows = [];
       while (i < n) { t = lines[i].trim(); if (!t || starts(t)) break; rows.push(inline(t)); i++; }
@@ -42,7 +54,7 @@
     var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n'), i = 0, rows = [];
     while (i < lines.length && (!lines[i].trim() || starts(lines[i].trim()))) {
       // 제목·인용·목록 덩어리는 건너뛰어요
-      if (lines[i].trim()) { var t0 = lines[i].trim(); var re = H.test(t0) ? H : UL.test(t0) ? UL : OL.test(t0) ? OL : Q; while (i < lines.length && re.test(lines[i].trim())) i++; } else i++;
+      if (lines[i].trim()) { var t0 = lines[i].trim(); var re = H.test(t0) ? H : UL.test(t0) ? UL : OL.test(t0) ? OL : IMG.test(t0) ? IMG : Q; while (i < lines.length && re.test(lines[i].trim())) i++; } else i++;
     }
     while (i < lines.length && lines[i].trim() && !starts(lines[i].trim())) { rows.push(lines[i].trim()); i++; }
     var p = rows.join(' ');

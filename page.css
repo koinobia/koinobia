@@ -244,6 +244,13 @@ details.news-item summary::-webkit-details-marker { display: none; }
 .shot-dialog img { display: block; max-width: 100%; max-height: calc(92vh - 115px); object-fit: contain; }
 .shot-dialog p { margin: 0; font-size: .86rem; color: var(--ink-2); text-align: center; }
 @media (max-width: 440px) { .note-shots figure { max-width: 100%; } }
+/* 글 본문 중간에 넣은 사진(![설명](/screens/…jpg) 줄). 이어서 쓴 사진은 한 줄에 나란히 놓이고, 누르면 크게 열립니다. */
+.body-figs { display: flex; gap: 14px; flex-wrap: wrap; margin: 1.4em 0; align-items: flex-start; }
+.body-fig { margin: 0; flex: 0 1 300px; width: min(100%, 300px); }
+.body-fig .shot-open { display: block; width: 100%; padding: 0; cursor: zoom-in; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.body-fig img { display: block; width: 100%; height: auto; }
+.body-fig .shot-open:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.body-fig figcaption { margin-top: .45em; font-size: .82rem; line-height: 1.5; color: var(--ink-2); }
 
 /* 모바일 터치 영역·키보드 탐색·움직임 줄이기 */
 .app-screen-note { margin-top: 1.3em; font-size: .9rem; }
