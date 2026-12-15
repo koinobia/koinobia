@@ -269,3 +269,35 @@
     biz.hidden = false;
   }
 })();
+
+// 함께해 주신 분들(닉네임 명단, 2026-12-15). 서버 함수 didako_support_names(로그인 없이, site.js의 newsApi 주소·공개 키)가
+// { monthly: [닉네임…], once: [닉네임…] }만 돌려줘요(계정·금액·날짜 없음). 가나다순으로 다시 맞춰 textContent로만 넣어요.
+// 이름이 하나도 없거나 서버에 못 닿으면 칸째 숨겨 둬요. 주소 끝 ?names=demo는 지어낸 이름으로 모양만 보여 줘요.
+(function () {
+  'use strict';
+  var box = document.getElementById('supportNames');
+  if (!box) return;
+  function list(id, names) {
+    var g = document.getElementById(id), ul = g && g.querySelector('ul');
+    if (!ul) return 0;
+    var a = (Array.isArray(names) ? names : []).filter(function (x) { return typeof x === 'string' && x.trim(); })
+      .sort(function (x, y) { return x.localeCompare(y, 'ko'); });
+    ul.textContent = '';
+    a.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
+    g.hidden = !a.length;
+    return a.length;
+  }
+  function fill(j) {
+    if (!j) return;
+    var n = list('snMonthly', j.monthly) + list('snOnce', j.once);
+    box.hidden = !n;
+  }
+  if (/[?&]names=demo(&|$)/.test(location.search)) {
+    return fill({ monthly: ['하늘 바라기', '봄비', '가람', '새벽 등불'], once: ['나무', '들꽃', '작은 씨앗', '은혜로', '바람결', '다솜'] });
+  }
+  var api = (window.KOINOBIA || {}).newsApi || {};
+  if (!api.url || !api.key || !window.fetch) return;
+  fetch(api.url.replace(/\/+$/, '') + '/rest/v1/rpc/didako_support_names', {
+    method: 'POST', headers: { apikey: api.key, 'Content-Type': 'application/json' }, body: '{}'
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(fill).catch(function () { /* 못 받으면 칸을 숨긴 채로 둬요 */ });
+})();
