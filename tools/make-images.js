@@ -60,7 +60,7 @@ body{flex-direction:column;gap:56px;}
 .row{display:flex;align-items:center;gap:34px;}
 .m{width:124px;height:124px;} .wm{height:92px;width:auto;display:block;color:${INK};}
 p{font-family:'Gowun Batang',serif;font-weight:700;font-size:46px;margin:0;color:${ACCENT};letter-spacing:.02em;}
-</style></head><body><div class="row"><div class="m">${markOg}</div>${wordmarkInline}</div><p>코이노비아 · 함께 나누는 삶</p></body></html>`;
+</style></head><body><div class="row"><div class="m">${markOg}</div>${wordmarkInline}</div><p>신앙과 지성을 추구하는 그리스도인들을 위하여</p></body></html>`;
 
 (async () => {
   fs.mkdirSync(path.join(root, 'icons'), { recursive: true });
