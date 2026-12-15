@@ -259,3 +259,14 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
   .cc-three th, .cc-three td { padding: .5em .6em; }
   .cc-glance tbody th, .cc-matrix tbody th { width: 6.5em; }
 }
+
+/* 북카드: 정사각 카드를 옆으로 넘겨 봐요(손가락 밀기, 트랙패드, 아래 스크롤바) */
+.bk-cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(320px, 78%); gap: 12px; margin-top: .8em; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.bk-cards img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--surface-3); }
+.bk-cards:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+/* 상세 소개: 길고 가는 그림이라 가운데에 원래 폭으로. 접혀 있으면 위쪽만 보이고 아래가 흐려져요 */
+.bk-detail-img { position: relative; max-width: 500px; margin: .8em auto 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-3); }
+.bk-detail-img img { display: block; width: 100%; height: auto; }
+.bk-detail-img.is-fold { max-height: 760px; }
+.bk-detail-img.is-fold::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, transparent, var(--page)); pointer-events: none; }
+.bk-fold-row { display: flex; justify-content: center; margin-top: 16px; }
