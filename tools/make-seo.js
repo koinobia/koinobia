@@ -101,6 +101,11 @@ function bookStatic(b) {
   if (!soon && /^https:\/\//.test(b.buy || '')) act.push('<a class="btn" href="' + esc(b.buy) + '" target="_blank" rel="noopener">종이책 주문하기</a>');
   if (act.length) o.push('<div class="row bk-act">' + act.join('') + '</div>');
   o.push('</div></article>');
+  if (typeof b.cards === 'number' && b.cards >= 1 && b.cards <= 40 && b.cards % 1 === 0) {
+    const imgs = [];
+    for (let n = 1; n <= b.cards; n++) imgs.push('<img src="/books/cards/' + b.id + '/' + (n < 10 ? '0' : '') + n + '.webp" width="700" height="700" loading="lazy" decoding="async" alt="' + esc(b.title + ' 북카드 ' + n + '/' + b.cards) + '">');
+    o.push('<section class="bk-sec"><p class="eyebrow">북카드</p><div class="bk-cards" tabindex="0" role="group" aria-label="' + esc(b.title + ' 북카드') + '">' + imgs.join('') + '</div></section>');
+  }
   if (Array.isArray(b.toc) && b.toc.length) {
     o.push('<section class="bk-sec"><p class="eyebrow">차례</p><ol class="bk-toc">' + b.toc.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></section>');
   }
@@ -114,6 +119,9 @@ function bookStatic(b) {
         '</span><span class="bk-file-go">' + (page ? '열기 →' : '내려받기 ↓') + '</span></a></li>';
     });
     o.push('<section class="bk-sec" id="bk-library"><p class="eyebrow">자료실</p><ul class="bk-files">' + lis.join('') + '</ul></section>');
+  }
+  if (Array.isArray(b.detail) && b.detail.length === 2 && b.detail[0] > 0 && b.detail[1] > 0 && b.detail[0] % 1 === 0 && b.detail[1] % 1 === 0) {
+    o.push('<section class="bk-sec"><p class="eyebrow">상세 소개</p><div class="bk-detail-img"><img src="/books/detail/' + b.id + '.webp" width="' + b.detail[0] + '" height="' + b.detail[1] + '" loading="lazy" decoding="async" alt="' + esc(b.title + ' 상세 소개 이미지') + '"></div></section>');
   }
   return o.join('\n');
 }

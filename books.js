@@ -300,6 +300,25 @@
     card.appendChild(main);
     host.appendChild(card);
 
+    // 북카드: 교보문고에 올리는 정사각 카드 그림을 옆으로 넘겨 봐요(cards 장수만큼)
+    if (typeof b.cards === 'number' && b.cards >= 1 && b.cards <= 40 && b.cards % 1 === 0) {
+      var cs = el('section', 'bk-sec');
+      cs.appendChild(el('p', 'eyebrow', '북카드'));
+      var row = el('div', 'bk-cards');
+      row.tabIndex = 0;
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', b.title + ' 북카드');
+      for (var n = 1; n <= b.cards; n++) {
+        var ci = el('img');
+        ci.src = '/books/cards/' + b.id + '/' + (n < 10 ? '0' : '') + n + '.webp';
+        ci.width = 700; ci.height = 700; ci.loading = 'lazy'; ci.decoding = 'async';
+        ci.alt = b.title + ' 북카드 ' + n + '/' + b.cards;
+        row.appendChild(ci);
+      }
+      cs.appendChild(row);
+      host.appendChild(cs);
+    }
+
     if (Array.isArray(b.toc) && b.toc.length) {
       var sec = el('section', 'bk-sec');
       sec.appendChild(el('p', 'eyebrow', '차례'));
@@ -316,6 +335,31 @@
       lib.appendChild(el('p', 'eyebrow', '자료실'));
       lib.appendChild(fileList(b));
       host.appendChild(lib);
+    }
+
+    // 상세 소개: 교보문고 상세 이미지. 세로로 아주 길어서 처음에는 위쪽만 보이고 [펼치기]로 전부 봐요
+    if (Array.isArray(b.detail) && b.detail.length === 2 && b.detail[0] > 0 && b.detail[1] > 0 && b.detail[0] % 1 === 0 && b.detail[1] % 1 === 0) {
+      var ds = el('section', 'bk-sec');
+      ds.appendChild(el('p', 'eyebrow', '상세 소개'));
+      var dw = el('div', 'bk-detail-img is-fold');
+      var di = el('img');
+      di.src = '/books/detail/' + b.id + '.webp';
+      di.width = b.detail[0]; di.height = b.detail[1]; di.loading = 'lazy'; di.decoding = 'async';
+      di.alt = b.title + ' 상세 소개 이미지';
+      dw.appendChild(di);
+      ds.appendChild(dw);
+      var fold = el('div', 'bk-fold-row');
+      var fb = el('button', 'btn btn-ghost', '상세 소개 펼치기');
+      fb.type = 'button'; fb.setAttribute('aria-expanded', 'false');
+      fb.addEventListener('click', function () {
+        var open = dw.classList.toggle('is-fold') === false;
+        fb.textContent = open ? '접기' : '상세 소개 펼치기';
+        fb.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) dw.scrollIntoView({ block: 'nearest' });
+      });
+      fold.appendChild(fb);
+      ds.appendChild(fold);
+      host.appendChild(ds);
     }
 
     // 다른 교재: 같은 분류의 다른 책 가운데 네 권까지. 같은 분류가 없으면 다른 책 네 권
