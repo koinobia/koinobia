@@ -60,7 +60,7 @@ function shots(images, ids) {
     if (!src.startsWith('/screens/') || !src.endsWith('.jpg') || src.includes('..')) return '';
     return '<figure><img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(cap) + '</figcaption></figure>';
   }).join('');
-  return f ? '<div class="note-shots" aria-label="앱 화면 사진">' + f + '</div>' : '';
+  return f ? '<div class="note-shots" aria-label="사진">' + f + '</div>' : '';
 }
 function sources(v) {
   if (!v || !v.length) return '';
