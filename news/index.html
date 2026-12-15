@@ -95,7 +95,7 @@
     </div>
   </div>
 </main>
-<dialog class="shot-dialog" id="shotDialog" aria-label="앱 화면 사진 확대">
+<dialog class="shot-dialog" id="shotDialog" aria-label="사진 확대">
   <div class="shot-dialog-in">
     <button type="button" id="shotClose" class="shot-close" aria-label="사진 닫기">닫기 ×</button>
     <img id="shotLarge" alt="">
@@ -124,7 +124,7 @@
   // 글마다 선택한 실제 화면만 보입니다. img 경로는 news.js에서 관리합니다.
   function shots(images) {
     if (!Array.isArray(images) || !images.length) return '';
-    return '<div class="note-shots" aria-label="앱 화면 사진">' + images.map(function (pair) {
+    return '<div class="note-shots" aria-label="사진">' + images.map(function (pair) {
       if (!Array.isArray(pair) || pair.length < 2) return '';
       var path = String(pair[0] || ''), caption = String(pair[1] || '');
       if (!path.startsWith('/screens/') || !path.endsWith('.jpg') || path.includes('..')) return '';
@@ -168,7 +168,7 @@
     // 공지: 노트처럼 제목과 요약만 보이고, 누르면 펼쳐져요. summary가 없으면 본문 첫 문단을 요약으로 써요
     return '<details class="card prose news-item notice"' + (n.id ? ' id="' + esc(n.id) + '"' : '') + ' data-type="' + c + '"><summary>' + top +
       '<h2 class="h2">' + esc(n.title) + '</h2><p class="sum">' + inline(n.summary || lead(n.body)) + '</p>' +
-      '<span class="more" aria-hidden="true"></span></summary>' + body(n.body) + '</details>';
+      '<span class="more" aria-hidden="true"></span></summary>' + body(n.body) + shots(n.images) + '</details>';
   }
   var list = document.getElementById('list');
   var chips = document.getElementById('chips'), appChips = document.getElementById('appChips'), curApp = '';
