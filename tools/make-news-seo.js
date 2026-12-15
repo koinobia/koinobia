@@ -66,6 +66,8 @@ function sources(v) {
   if (!v || !v.length) return '';
   return '<div class="src"><b>참고 자료</b><ul>' + [].concat(v).map(r => '<li>' + B.inline(r) + '</li>').join('') + '</ul></div>';
 }
+// 본문 안의 사진은 /news/ 쪽에서는 눌러서 크게 열리는 단추인데, 이 정적 쪽에는 그 스크립트가 없어서 단추를 벗기고 사진만 남겨요
+function noZoom(html) { return html.replace(/<button type="button" class="shot-open"[^>]*>(<img[^>]*>)<\/button>/g, '$1'); }
 // 본문 안의 [글자](#다른-글) 링크는 그 글의 쪽으로, 없는 글이면 /news/#글 로 보내요
 function fixLinks(html, ids) {
   return html.replace(/href="#([\w-]+)"/g, (m, id) => 'href="' + (ids.has(id) ? '/news/' + id + '/' : '/news/#' + id) + '"');
@@ -112,7 +114,7 @@ function page(n, ids) {
     '<main class="gut">\n  <div class="news-wrap" style="display:block;max-width:760px;padding-top:24px">\n    <div class="news-main">\n' +
     '    <article class="card prose news-item ' + (isNote ? 'note' : 'notice') + '">\n      ' + pill + '\n      <h1 class="h2">' + esc(n.title) + '</h1>\n' +
     (n.summary ? '      <p class="sum">' + B.inline(n.summary) + '</p>\n' : '') +
-    fixLinks(B.md(n.body), ids) + '\n' + shots(n.images) + sources(n.source) + '\n<p><a href="/news/">← 소식 목록으로</a></p>\n    </article>\n    </div>\n  </div>\n</main>\n' +
+    fixLinks(noZoom(B.md(n.body)), ids) + '\n' + shots(n.images) + sources(n.source) + '\n<p><a href="/news/">← 소식 목록으로</a></p>\n    </article>\n    </div>\n  </div>\n</main>\n' +
     '<footer class="foot gut">\n  <div class="foot-in box">\n    <span class="foot-brand" id="footBrand"></span>\n    <span class="foot-links" id="foot"></span>\n  </div>\n</footer>\n' +
     SCRIPTS + '\n</body>\n</html>\n';
 }

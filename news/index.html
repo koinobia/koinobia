@@ -16,8 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css?v=20261208a">
+<link rel="stylesheet" href="/page.css?v=20261215a">
 <link rel="stylesheet" href="/tabs.css?v=20261208a">
+<noscript><style>[data-seo-static]{display:block}</style></noscript>
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/news/">
 <link rel="alternate" type="application/rss+xml" title="코이노비아 소식" href="/news/feed.xml">
@@ -111,7 +112,7 @@
 </footer>
 <script src="/site.js?v=20261215c"></script>
 <script src="/news.js?v=20261130"></script>
-<script src="/blog.js?v=20261127b"></script>
+<script src="/blog.js?v=20261215a"></script>
 <script src="/tabs.js?v=20261208b"></script>
 <script>
 (function () {
@@ -131,7 +132,7 @@
       return '<figure><button type="button" class="shot-open" data-src="' + esc(path) +
         '" data-caption="' + esc(caption) + '" aria-label="' + esc(caption) + ' 크게 보기">' +
         '<img src="' + esc(path) + '" alt="' + esc(caption) + '" loading="lazy" decoding="async"></button>' +
-        '<figcaption>' + esc(caption) + ' · 눌러서 크게 보기</figcaption></figure>';
+        '<figcaption>' + esc(caption) + '</figcaption></figure>';
     }).join('') + '</div>';
   }
   function day(d) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(d || ''); return m ? m[1] + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일' : esc(d || ''); }
@@ -255,6 +256,8 @@
     shotCaption.textContent = b.getAttribute('data-caption') || '';
     shotDialog.showModal();
   });
+  // 미리 써 둔 글 목록([data-seo-static], 검색 로봇용)은 화면에 번쩍 보이지 않게 숨겨 둬요. 5초 안에 글이 그려지지 않으면 예비로 보여 줘요.
+  setTimeout(function () { var pre = list.querySelector('[data-seo-static]'); if (pre) pre.className += ' seo-show'; }, 5000);
   document.getElementById('shotClose').addEventListener('click', function () { shotDialog.close(); });
   shotDialog.addEventListener('click', function (e) { if (e.target === shotDialog) shotDialog.close(); });
   shotDialog.addEventListener('close', function () { shotLarge.removeAttribute('src'); });

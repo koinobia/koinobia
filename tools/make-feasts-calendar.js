@@ -243,7 +243,7 @@ const html = '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\
   '      <p class="fc-dl"><a class="btn" href="/books/files/feasts-calendar.ics" download>달력에 넣기</a><a class="btn btn-ghost" href="/books/files/feasts-calendar.csv" download>엑셀로 받기</a></p>\n' +
   '      <figure class="fc-ring"><a href="/books/feasts/preview/fe01-year.jpg" target="_blank" rel="noopener"><img src="/books/feasts/preview/fe01-year.jpg" width="2000" height="1800" loading="lazy" decoding="async" ' +
   'alt="한 해의 절기를 둥글게 그린 달력. 가운데는 매주 일곱째 날 안식일이고, 둘레의 열두 달 가운데 첫째 달에 유월절·무교절·초실절, 셋째 달에 칠칠절, 일곱째 달에 나팔절·속죄일·초막절이 있으며, 나중에 생긴 부림절은 열두째 달, 봉헌절은 아홉째 달에 있습니다."></a>' +
-  '<figcaption>한 해의 절기. 눌러서 크게 볼 수 있어요.</figcaption></figure>\n' +
+  '<figcaption>한 해의 절기.</figcaption></figure>\n' +
   tables + '\n' +
   '    </article>\n' +
   '    <p class="fc-back"><a class="btn btn-ghost" href="/books/feasts/">책 소개로 가기</a></p>\n  </div>\n</main>\n' +
