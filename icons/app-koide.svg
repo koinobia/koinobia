@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- 브라우저 탭 아이콘: 앱 아이콘(icon.svg)과 같은 그림을 둥근 사각형 안에. 작은 크기에서도 보이게 매듭을 더 크고 굵게 -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32776E"/><stop offset="1" stop-color="#22574F"/></linearGradient>
-    <radialGradient id="lt" cx=".5" cy=".3" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-    <mask id="u" maskUnits="userSpaceOnUse" x="-5" y="-5" width="30" height="30"><rect x="-5" y="-5" width="30" height="30" fill="#FFFFFF"/><path d="M5.6 10.1C7.6 9 9.6 8.5 15.5 8.5" fill="none" stroke="#000000" stroke-width="2.94" stroke-linecap="round"/></mask>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/><rect width="512" height="512" rx="112" fill="url(#lt)"/>
-  <g transform="translate(64 100) scale(24)" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="translate(0 .32)" stroke="#0A2824" opacity=".26"><path d="M.5 8.5h3.8c1.2 0 1.7-1.5 1.7-2.8C6 3.7 7.3 2.5 9 2.5s3 1.2 3 3.1C12 7.5 10.9 8.6 9.4 9.1" mask="url(#u)"/><path d="M5.6 10.1C7.6 9 9.6 8.5 15.5 8.5"/></g>
-    <path d="M.5 8.5h3.8c1.2 0 1.7-1.5 1.7-2.8C6 3.7 7.3 2.5 9 2.5s3 1.2 3 3.1C12 7.5 10.9 8.6 9.4 9.1" stroke="#F7F2E8" mask="url(#u)"/>
-    <path d="M5.6 10.1C7.6 9 9.6 8.5 15.5 8.5" stroke="#F7F2E8"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- 코이데 앱 아이콘(2026-12-16 새 로고, 기도의 끈): 앱(pray-for app/icons/icon.svg)과 같은 그림을 둥근 네모(rx 112) 안에. 앱 아이콘이 바뀌면 이 파일도 같이 바꾼다 -->
+<defs><linearGradient id="bg" x2=".82" y2="1"><stop stop-color="#22746a"/><stop offset="1" stop-color="#004a43"/></linearGradient>
+<filter id="shade" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".15"/></filter><mask id="cord"><path fill="none" stroke="white" stroke-width="36" d="M256 91C142 226 201 418 345 385"/></mask><filter id="soft" filterUnits="userSpaceOnUse" x="120" y="240" width="260" height="200"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="rr"><rect width="512" height="512" rx="112"/></clipPath></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/><g clip-path="url(#rr)">
+<g filter="url(#shade)" fill="none" stroke="#fff3df" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" d="M-20 380C70 380 75 364 167 385C311 418 370 226 256 91C142 226 201 418 345 385C437 364 442 380 532 380"/>
+<g class="over"><g mask="url(#cord)"><path filter="url(#soft)" d="M212 372Q259 360 288 322" stroke="#492c18" opacity=".2" stroke-width="40" stroke-linecap="round"/></g><path d="M167 385C311 418 370 226 256 91"/></g></g></g></svg>
