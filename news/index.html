@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="/page.css?v=20261215a">
 <link rel="stylesheet" href="/tabs.css?v=20261208a">
+<noscript><style>[data-seo-static]{display:block}</style></noscript>
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/news/">
 <link rel="alternate" type="application/rss+xml" title="코이노비아 소식" href="/news/feed.xml">
@@ -255,6 +256,8 @@
     shotCaption.textContent = b.getAttribute('data-caption') || '';
     shotDialog.showModal();
   });
+  // 미리 써 둔 글 목록([data-seo-static], 검색 로봇용)은 화면에 번쩍 보이지 않게 숨겨 둬요. 5초 안에 글이 그려지지 않으면 예비로 보여 줘요.
+  setTimeout(function () { var pre = list.querySelector('[data-seo-static]'); if (pre) pre.className += ' seo-show'; }, 5000);
   document.getElementById('shotClose').addEventListener('click', function () { shotDialog.close(); });
   shotDialog.addEventListener('click', function (e) { if (e.target === shotDialog) shotDialog.close(); });
   shotDialog.addEventListener('close', function () { shotLarge.removeAttribute('src'); });
