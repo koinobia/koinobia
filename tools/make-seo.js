@@ -120,10 +120,26 @@ function bookStatic(b) {
     });
     o.push('<section class="bk-sec" id="bk-library"><p class="eyebrow">자료실</p><ul class="bk-files">' + lis.join('') + '</ul></section>');
   }
-  if (Array.isArray(b.detail) && b.detail.length === 2 && b.detail[0] > 0 && b.detail[1] > 0 && b.detail[0] % 1 === 0 && b.detail[1] % 1 === 0) {
-    o.push('<section class="bk-sec"><p class="eyebrow">상세 소개</p><div class="bk-detail-img"><img src="/books/detail/' + b.id + '.webp" width="' + b.detail[0] + '" height="' + b.detail[1] + '" loading="lazy" decoding="async" alt="' + esc(b.title + ' 상세 소개 이미지') + '"></div></section>');
+  const parts = detailParts(b);
+  if (parts.length) {
+    o.push('<section class="bk-sec"><p class="eyebrow">상세 소개</p><div class="bk-detail-img">' + parts.map((pt, k) =>
+      '<img src="' + pt.src + '" width="' + pt.w + '" height="' + pt.h + '"' + (k ? ' loading="lazy"' : '') + ' decoding="async" alt="' + (k ? '' : esc(b.title + ' 상세 소개 이미지')) + '">').join('') + '</div></section>');
   }
   return o.join('\n');
+}
+
+// 상세 이미지 조각 목록(books.js의 detailParts와 같은 규칙)
+function detailParts(b) {
+  const d = b.detail;
+  const ok = n => typeof n === 'number' && n > 0 && n % 1 === 0;
+  if (!Array.isArray(d) || !ok(d[0]) || !ok(d[1])) return [];
+  if (d.length === 2) return [{ src: '/books/detail/' + b.id + '.webp', w: d[0], h: d[1] }];
+  if (d.length !== 3 || !ok(d[2])) return [];
+  const out = [];
+  for (let y = 0, i = 1; y < d[1] && i <= 40; y += d[2], i++) {
+    out.push({ src: '/books/detail/' + b.id + '-' + String(i).padStart(2, '0') + '.webp', w: d[0], h: Math.min(d[2], d[1] - y) });
+  }
+  return out;
 }
 
 // ── 책 하나의 구조화 데이터 ──
