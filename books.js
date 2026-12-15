@@ -226,6 +226,21 @@
     p.appendChild(el('span', null, spec && typeof spec.price === 'number' ? won(spec.price) : (okBuy(buyUrl) ? '교보문고에서 주문하실 수 있습니다' : '주문 방법과 가격은 곧 알려 드립니다')));
     return p;
   }
+  // 상세 이미지 조각 목록. detail: [가로, 전체 세로, 조각 세로] 픽셀이면 조각 세로마다 나눈 <id>-01.webp, -02.webp ...
+  // (마지막 조각만 짧아요). 세 번째 값이 없으면 예전처럼 <id>.webp 한 장이에요.
+  function detailParts(b) {
+    var d = b.detail;
+    var ok = function (n) { return typeof n === 'number' && n > 0 && n % 1 === 0; };
+    if (!Array.isArray(d) || !ok(d[0]) || !ok(d[1])) return [];
+    if (d.length === 2) return [{ src: '/books/detail/' + b.id + '.webp', w: d[0], h: d[1] }];
+    if (d.length !== 3 || !ok(d[2])) return [];
+    var out = [];
+    for (var y = 0, i = 1; y < d[1] && i <= 40; y += d[2], i++) {
+      out.push({ src: '/books/detail/' + b.id + '-' + (i < 10 ? '0' : '') + i + '.webp', w: d[0], h: Math.min(d[2], d[1] - y) });
+    }
+    return out;
+  }
+
   function drawDetail(id) {
     var host = document.getElementById('bookDetail');
     if (!host) return;
@@ -337,16 +352,21 @@
       host.appendChild(lib);
     }
 
-    // 상세 소개: 교보문고 상세 이미지. 세로로 아주 길어서 처음에는 위쪽만 보이고 [펼치기]로 전부 봐요
-    if (Array.isArray(b.detail) && b.detail.length === 2 && b.detail[0] > 0 && b.detail[1] > 0 && b.detail[0] % 1 === 0 && b.detail[1] % 1 === 0) {
+    // 상세 소개: 웹용 고화질 상세 이미지. 세로로 아주 길어서 여러 조각(/books/detail/<id>-01.webp, -02 ...)으로 나눠 이어 붙여요.
+    // 처음에는 위쪽만 보이고 [펼치기]로 전부 봐요
+    var parts = detailParts(b);
+    if (parts.length) {
       var ds = el('section', 'bk-sec');
       ds.appendChild(el('p', 'eyebrow', '상세 소개'));
       var dw = el('div', 'bk-detail-img is-fold');
-      var di = el('img');
-      di.src = '/books/detail/' + b.id + '.webp';
-      di.width = b.detail[0]; di.height = b.detail[1]; di.loading = 'lazy'; di.decoding = 'async';
-      di.alt = b.title + ' 상세 소개 이미지';
-      dw.appendChild(di);
+      parts.forEach(function (pt, i) {
+        var di = el('img');
+        di.src = pt.src;
+        di.width = pt.w; di.height = pt.h; di.decoding = 'async';
+        if (i > 0) di.loading = 'lazy';
+        di.alt = i === 0 ? b.title + ' 상세 소개 이미지' : '';
+        dw.appendChild(di);
+      });
       ds.appendChild(dw);
       var fold = el('div', 'bk-fold-row');
       var fb = el('button', 'btn btn-ghost', '상세 소개 펼치기');

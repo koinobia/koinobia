@@ -37,7 +37,7 @@ window.KOINOBIA = {
   //   print: 종이책 가격. { price: 숫자(원) } 또는 { price: null }(가격은 곧 알려 드립니다). PDF는 따로 팔지 않아서 pdf 칸은 쓰지 않아요.
   //   buy: 종이책을 주문하는 곳의 주소(https://로 시작). 적으면 상세 페이지에 [종이책 주문하기]가 나오고, 비우면 [종이책 소식 문의]가 나와요.
   //   cards: 북카드(교보문고에 올리는 정사각 카드 그림) 장수. /books/cards/<id>/01.webp부터 차례로 둬요. 책 소개 아래에 옆으로 넘기는 줄로 나와요.
-  //   detail: 상세 이미지(교보문고 상세 이미지) [가로, 세로] 픽셀. /books/detail/<id>.webp. 자료실 다음에 '상세 소개'로 접어서 보여요.
+  //   detail: 상세 이미지(웹용 고화질판) [가로, 전체 세로, 조각 세로] 픽셀. 긴 그림을 조각 세로마다 잘라 /books/detail/<id>-01.webp, -02.webp ...로 둬요(마지막 조각만 짧아요). 자료실 다음에 '상세 소개'로 접어서 보여요. [가로, 세로] 두 값만 적으면 예전처럼 <id>.webp 한 장이에요. 교보문고에 올리는 파일(가로 946px)과 따로, 웹용은 가로 약 1,900px로 만들어요.
   //   status: 'soon'이면 '준비 중' 표시와 함께 문의 단추 대신 '소식 받기'가 나와요.
   //   예) { id: 'didako-1', app: 'didako', title: '교재 이름', sub: '부제', desc: '소개 글', points: ['특징 1', '특징 2'],
   //         cover: '/books/covers/didako-1.webp', preview: '/books/files/didako-1-preview.pdf', print: { price: 18000 }, buy: 'https://주문하는곳/책주소', status: 'open' }
@@ -250,7 +250,7 @@ window.KOINOBIA = {
       toc: ['1부 데이터와 통계의 기초: 데이터와 R, 기술통계와 추론통계, t검정, 카이제곱검정과 비모수 통계', '2부 분산분석: 일원분산분석, 사후검정과 다중비교, 이원분산분석, 반복측정과 혼합 설계, 공분산분석과 다변량분산분석', '3부 회귀분석: 단순회귀와 중다회귀, 일반선형모형(분산분석과 회귀분석의 통합)', '부록: R 설치, 통계표'],
       cover: '/books/covers/edu-data-1.webp',
       files: [['실습 코드 (1~11장)', '/books/files/edu-data-1-code.zip', 'R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.', 'R 파일 13개 · ZIP 44KB']],
-      cards: 12, detail: [492, 8000], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193824', status: 'open'
+      cards: 12, detail: [1892, 30736, 4400], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193824', status: 'open'
     },
     {
       id: 'edu-data-2', shelf: '칼로스 총서', kind: '교육', title: '교육 데이터 분석 2', sub: '회귀의 확장에서 측정과 인과 추론까지, 교육 현장의 질문을 끝까지 따라가는 길',
@@ -259,7 +259,7 @@ window.KOINOBIA = {
       toc: ['4부 회귀의 확장: 이분 결과의 회귀분석(선형확률모형, 로지스틱 회귀), 고정효과 회귀, 다층모형', '5부 측정 이론과 구조방정식: 신뢰도와 문항 분석, 요인분석, 문항반응이론과 라쉬 모형, 차별기능문항과 검사 동등화, 매개분석과 구조방정식', '6부 인과 추론과 예측: 실험 설계, 회귀 불연속 설계, 준실험 설계(이중차분법, 성향점수 매칭), 예측 모형과 군집 분석', '부록: 연구 지도'],
       cover: '/books/covers/edu-data-2.webp',
       files: [['실습 코드 (12~23장)', '/books/files/edu-data-2-code.zip', 'R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.', 'R 파일 14개 · ZIP 50KB']],
-      cards: 11, detail: [485, 8000], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193823', status: 'open'
+      cards: 11, detail: [1892, 31205, 4400], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193823', status: 'open'
     },
     {
       // 교수체제설계(2026-12-06). 원고는 kwjgl/isd-book, 자료실 파일은 그 저장소 book/resources/에서 만든 것
@@ -276,7 +276,7 @@ window.KOINOBIA = {
               ['영한 용어 대조표', '/books/files/isd-glossary.pdf', '본문 찾아보기 용어 가운데 영어 원어가 있는 296개를 영어 순과 가나다 순으로 정리했습니다.', 'A4 16쪽 · PDF 121KB'],
               ['영한 용어 대조표', '/books/files/isd-glossary.xlsx', '같은 대조표의 엑셀판입니다.', '엑셀 · 26KB'],
               ['교육공학 연표', '/books/files/isd-timeline.pdf', '본문에 나온 사건, 이론, 모형 73개를 연도순으로 정리했습니다.', 'A4 2쪽 · PDF 76KB']],
-      cards: 12, detail: [494, 8000], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193916', status: 'open'
+      cards: 12, detail: [1892, 30635, 4400], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222193916', status: 'open'
     },
     {
       // 배움의 과학(2026-12-08). 소개는 뒤표지 글에서 옮김. 쪽수와 가격은 정해지면 채움
@@ -331,7 +331,7 @@ window.KOINOBIA = {
               ['양식과 지시문 전체', '/weekly-report/guide.pdf', '인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.', 'A4 24쪽 · PDF 741KB'],
               ['지시문 모음', '/weekly-report/prompts.txt', '대화형 AI 창에 붙여 쓰기 좋은 지시문 16개입니다.', 'TXT 6KB'],
               ['예시 보고서 제1호', '/weekly-report/example/weekly-report-001.pdf', '2026년 12월 4일 기준으로 쓴 예시 보고서입니다.', 'A4 9쪽 · PDF 592KB']],
-      detail: [499, 8000], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222180295', status: 'open'
+      detail: [1892, 30336, 4400], print: { price: 28000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222180295', status: 'open'
     },
     {
       // 파레시아 총서 첫 시리즈(2026-12-08): 「자본」 해설. 책 이름은 사용자가 정한 정식 제목. 3권은 bookShelves의 soon 자리
