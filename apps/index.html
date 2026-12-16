@@ -93,7 +93,7 @@
   var C = window.KOINOBIA || {}, APPS = C.apps || [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // 앱 아이콘: 대문과 같은 각 앱의 진짜 아이콘(icons/app-*.svg). 코이데(매듭)·디다코(세 겹 책갈피)·텔리오(세 잎 꽃)
-  var ICON = { koide: '/icons/app-koide.svg', didako: '/icons/app-didako.svg', telio: '/icons/app-telio.svg' };
+  var ICON = { koide: '/icons/app-koide.svg?v=20261216b', didako: '/icons/app-didako.svg?v=20261216b', telio: '/icons/app-telio.svg?v=20261216b' };
   function img(src) { return '/' + String(src).replace(/^\//, ''); }
   document.getElementById('list').innerHTML = APPS.map(function (a) {
     var s = a.screens || {}, phone = s.phone || [], pc = s.pc || [];
