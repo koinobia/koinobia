@@ -215,44 +215,13 @@ html { scroll-behavior: smooth; }
     <div class="oil s1" aria-hidden="true"></div><div class="oil s2" aria-hidden="true"></div><div class="oil s3" aria-hidden="true"></div><div class="oil s4" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="hero-in box">
-      <!-- 대문 윗줄(2026-12-15 사용자 수정, 브랜드 정의 "학교"와 함께). 공식 한 줄은 바닥과 이야기 쪽에 있어요 -->
+      <!-- 대문 첫 화면(2026-12-16 사용자: 어떤 사용자의 무엇을 돕는 조력자인지 드러나게). 윗줄=누구를, 큰 제목=가장 잘하는 한 가지, 소개=제품별 역할. 이름 이야기와 사명(배운 것을 함께 나눕니다)은 이야기 쪽에 있어요 -->
       <p class="eyebrow rise" style="--i:0">신앙과 지성을 추구하는 그리스도인들을 위하여</p>
-      <h1 id="h1" class="rise" style="--i:1">배운 것을<br>함께 나눕니다</h1>
-      <p class="hero-lead rise" style="--i:2">코이노비아는 함께 기도하고 함께 배우던 4세기 수도 공동체 ‘코이노비온’에서 이름을 가져왔습니다. 배운 것을 책으로 엮고, 공동체를 돕는 앱을 만듭니다.</p>
+      <h1 id="h1" class="rise" style="--i:1">기도와 배움이<br>일상에서 이어지도록</h1>
+      <p class="hero-lead rise" style="--i:2">기도할 일을 기억하고, 믿음의 물음을 탐구하고, 믿는 바를 살아가도록. 코이노비아는 그 곁에서 앱을 만들고 책을 씁니다.</p>
       <div class="hero-cta rise" style="--i:3">
-        <a class="btn btn-lg" href="#books">공방 둘러보기</a>
-        <a class="line" href="#apps">세 앱 둘러보기</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 공방: site.js의 bookShelves 순서대로 책장마다 책 넷까지(나머지는 공방 쪽에서) -->
-  <section class="sec gut navy" id="books" aria-labelledby="books-t">
-    <div class="box">
-      <div class="sec-top" data-rv>
-        <div><p class="eyebrow">공방</p><h2 class="sec-title" id="books-t">배운 것을 책으로 엮습니다</h2></div>
-      </div>
-      <div id="homeShelves"></div>
-      <a class="more-link" href="/books/">공방 전체 보기 →</a>
-    </div>
-  </section>
-
-  <!-- 우리가 바라는 사람 -->
-  <section class="sec gut paper" id="story" aria-labelledby="story-t">
-    <div class="box">
-      <p class="eyebrow" data-rv>우리가 바라는 사람</p>
-      <div class="story" data-rv>
-        <figure>
-          <span class="q" aria-hidden="true">“</span>
-          <blockquote>다섯 달란트를 남긴 사람도,<br>두 달란트를 남긴 사람도<br>같은 칭찬을 들었습니다.</blockquote>
-          <figcaption>마태복음 25장, 달란트 비유에서</figcaption>
-        </figure>
-        <div class="story-txt">
-          <h2 id="story-t">받은 것을 자라나게 하는 삶</h2>
-          <p>하나님께 받은 재능과 시간을 소중히 여깁니다. 그것을 성실히 길러 곁의 사람과 세상에 보탬이 되는 것. 우리가 생각하는 그리스도인의 모습입니다.</p>
-          <p>다른 사람과 비교하기보다 각자 받은 재능에 충실하기를 바랍니다. 배우는 일에 마음을 다하고, 배운 것은 겸손히 나눕니다.</p>
-          <a class="more-link" href="/about/">코이노비아 이야기 읽기 →</a>
-        </div>
+        <a class="btn btn-lg" href="#apps">세 앱 둘러보기</a>
+        <a class="line" href="#books">공방 둘러보기</a>
       </div>
     </div>
   </section>
@@ -261,7 +230,7 @@ html { scroll-behavior: smooth; }
   <section class="sec gut cream rule" id="apps" aria-labelledby="apps-t">
     <div class="box">
       <div class="sec-top" data-rv>
-        <div><p class="eyebrow">우리 앱</p><h2 class="sec-title" id="apps-t">세 고리가 하나로 엮여 있습니다</h2></div>
+        <div><p class="eyebrow">우리 앱</p><h2 class="sec-title" id="apps-t">기억하고, 탐구하고, 살아가도록</h2></div>
         <p class="side">기도는 말씀으로 이어지고, 말씀은 삶의 자람으로 이어지고, 자라는 삶은 다시 기도로 돌아옵니다.</p>
       </div>
       <div data-rv>
@@ -314,6 +283,37 @@ html { scroll-behavior: smooth; }
           <div class="fbody"><p class="fl">2층 · 공동체</p><h3>함께하는 작은 모임</h3><p class="fd">모임장이 열고 초대 링크로 모입니다. 한 사람은 3곳까지, 한 공동체는 12명까지 함께합니다.</p><span class="pill">초대 링크로 들어옵니다</span></div></article>
         <article class="floor f3" data-rv style="--i:2"><div class="fshot"><div class="ph"><img src="/screens/layers/church.jpg" alt="디다코 교회 화면" width="300" height="649" loading="lazy"></div></div>
           <div class="fbody"><p class="fl">3층 · 교회</p><h3>교역자와 함께하는 교회</h3><p class="fd">교회 코드로 들어옵니다. 교역자와 리더가 사랑방을 돌보고, 교재는 교회가 내려보냅니다.</p><a class="btn btn-sm" href="/church/">교회와 함께 쓰기</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공방: site.js의 bookShelves 순서대로 책장마다 책 넷까지(나머지는 공방 쪽에서) -->
+  <section class="sec gut navy" id="books" aria-labelledby="books-t">
+    <div class="box">
+      <div class="sec-top" data-rv>
+        <div><p class="eyebrow">공방</p><h2 class="sec-title" id="books-t">배운 것을 책으로 엮습니다</h2></div>
+      </div>
+      <div id="homeShelves"></div>
+      <a class="more-link" href="/books/">공방 전체 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 우리가 바라는 사람 -->
+  <section class="sec gut paper" id="story" aria-labelledby="story-t">
+    <div class="box">
+      <p class="eyebrow" data-rv>우리가 바라는 사람</p>
+      <div class="story" data-rv>
+        <figure>
+          <span class="q" aria-hidden="true">“</span>
+          <blockquote>다섯 달란트를 남긴 사람도,<br>두 달란트를 남긴 사람도<br>같은 칭찬을 들었습니다.</blockquote>
+          <figcaption>마태복음 25장, 달란트 비유에서</figcaption>
+        </figure>
+        <div class="story-txt">
+          <h2 id="story-t">받은 것을 자라나게 하는 삶</h2>
+          <p>하나님께 받은 재능과 시간을 소중히 여깁니다. 그것을 성실히 길러 곁의 사람과 세상에 보탬이 되는 것. 우리가 생각하는 그리스도인의 모습입니다.</p>
+          <p>다른 사람과 비교하기보다 각자 받은 재능에 충실하기를 바랍니다. 배우는 일에 마음을 다하고, 배운 것은 겸손히 나눕니다.</p>
+          <a class="more-link" href="/about/">코이노비아 이야기 읽기 →</a>
+        </div>
       </div>
     </div>
   </section>
