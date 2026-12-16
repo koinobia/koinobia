@@ -93,6 +93,7 @@
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
 - 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.
+- 앱 화면(위 막대 등)이 바뀌면 `node tools/make-screens.js 코이데app주소 디다코app주소`(앱 탭 10장) → `python3 tools/make-thumbs.py`(작은 판) → `node tools/make-church-screens.js 코이데app주소 디다코주소`(교회 쪽 세 장, 교회 도구 `screens/insights/` 네 장, 세 층 노트·교회)를 차례로 돌려요. 세 층의 공동체 사진(`layers/comm.jpg`)은 위 막대가 없어 손으로만 바꿔요(2026-12-16).
 - 각 앱의 데모 모드로 다시 찍으려면 저장소 맨 위에서 `node tools/make-screens.js`(Playwright가 있는 곳에서). 찍은 뒤에는 `python3 tools/make-thumbs.py`로 작은 판(-xs 240px, -s 460px)도 같이 만들어요. 큰 사진을 작게 줄여 보이면 글자가 뭉개져서, 화면이 알맞은 판을 골라 써요.
 - 텔리오처럼 `screens`가 없는 앱은 "화면은 준비 중이에요"로 보여요.
 

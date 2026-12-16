@@ -53,6 +53,11 @@ async function open(browser, app, viewport, scale) {
     for (const [name, tab] of app.phone) {
       await phone.click(tab);
       await phone.waitForTimeout(1500);
+      // 탭에 처음 뜨는 작은 도움말(알겠어요)은 접고 찍어요(2026-12-16)
+      if (await phone.getByRole('button', { name: '알겠어요', exact: true }).first().isVisible().catch(() => false)) {
+        await phone.getByRole('button', { name: '알겠어요', exact: true }).first().click().catch(() => {});
+        await phone.waitForTimeout(600);
+      }
       await phone.evaluate(() => window.scrollTo(0, 0));
       await phone.screenshot({ path: path.join(OUT, app.id, name + '.jpg'), type: 'jpeg', quality: 82 });
       console.log('찍음:', app.id, name);
