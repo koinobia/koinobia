@@ -18,7 +18,7 @@
 
 교재 `/books/` ─ 공방 탭이에요(예전에는 바닥글에서 들어갔어요). 교재 목록은 `site.js`의 `books`, 카드 그림은 `books.js`, 모양은 `books.css`예요(아래 '교재 올리기'). 목록은 책장(`site.js`의 `bookShelves`: 칼로스 총서 / 디다코 교재, 2026-12-04)으로 나뉘어요. 책은 `shelf`에 책장 이름을 적거나, 책장의 `app`과 같은 `app`이면 그 책장에 들어가요(디다코 교재는 `app: 'didako'`라 따로 안 적어도 돼요). 아직 안 나온 책의 주제는 책장의 `soon`에 적으면 '준비 중' 자리로 보여요. 홈의 공방 칸도 같은 책장에서 책 넷까지 보여 줘요.
 
-이야기 `/about/`(`about/index.html`의 글, ①~⑥ 표시), 후원 안내 `/support/`, 개인정보 처리방침 `/privacy/`, 이용약관 `/terms/`, 출처 `/credits/` ─ 탭에는 없고 바닥글에서 들어가요. 바닥글 링크는 `tabs.js`의 `KOINOBIA_FOOT` 한 곳에서 두 줄(소개·안내 / 규정)로 만들고 홈도 그걸 써요. 방침 글은 `privacy/index.html`에 있고, 앱이 정보를 저장·공개하는 방식이 바뀌면 이 글도 같이 고치고 맨 아래 시행일을 바꿔 주세요.
+이야기 `/about/`(`about/index.html`의 글, ①~⑥ 표시), 후원 안내 `/support/`(아이폰 앱에서 명단에 올리기를 고른 분의 닉네임이 "함께해 주신 분들"에 서버에서 읽혀 나와요. 이름이 없으면 칸이 숨고, `/support/?names=demo`로 모양만 볼 수 있어요, 2026-12-15), 개인정보 처리방침 `/privacy/`, 이용약관 `/terms/`, 출처 `/credits/` ─ 탭에는 없고 바닥글에서 들어가요. 바닥글 링크는 `tabs.js`의 `KOINOBIA_FOOT` 한 곳에서 두 줄(소개·안내 / 규정)로 만들고 홈도 그걸 써요. 방침 글은 `privacy/index.html`에 있고, 앱이 정보를 저장·공개하는 방식이 바뀌면 이 글도 같이 고치고 맨 아래 시행일을 바꿔 주세요.
 
 같이 쓰는 파일
 - `tabs.js`: 탭 목록(이름·주소·그림). 탭을 더하거나 이름을 바꿀 때 맨 위 `TABS`만 고쳐요.
@@ -93,6 +93,7 @@
 ## 앱 화면 사진 바꾸기
 - 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
 - 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.
+- 앱 화면(위 막대 등)이 바뀌면 `node tools/make-screens.js 코이데app주소 디다코app주소`(앱 탭 10장) → `python3 tools/make-thumbs.py`(작은 판) → `node tools/make-church-screens.js 코이데app주소 디다코주소`(교회 쪽 세 장, 교회 도구 `screens/insights/` 네 장, 세 층 노트·교회)를 차례로 돌려요. 세 층의 공동체 사진(`layers/comm.jpg`)은 위 막대가 없어 손으로만 바꿔요(2026-12-16).
 - 각 앱의 데모 모드로 다시 찍으려면 저장소 맨 위에서 `node tools/make-screens.js`(Playwright가 있는 곳에서). 찍은 뒤에는 `python3 tools/make-thumbs.py`로 작은 판(-xs 240px, -s 460px)도 같이 만들어요. 큰 사진을 작게 줄여 보이면 글자가 뭉개져서, 화면이 알맞은 판을 골라 써요.
 - 텔리오처럼 `screens`가 없는 앱은 "화면은 준비 중이에요"로 보여요.
 

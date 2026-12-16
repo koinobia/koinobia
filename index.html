@@ -357,7 +357,7 @@ html { scroll-behavior: smooth; }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KIND = { koide: 0, didako: 1, telio: 2 };
   function kindOf(a, i) { return KIND.hasOwnProperty(a.id) ? KIND[a.id] : i % 3; }
-  var ICON = { koide: 'icons/app-koide.svg', didako: 'icons/app-didako.svg', telio: 'icons/app-telio.svg' };
+  var ICON = { koide: 'icons/app-koide-small.svg?v=20261216b', didako: 'icons/app-didako-small.svg?v=20261216b', telio: 'icons/app-telio-small.svg?v=20261216b' };
 
   /* ───── 머리글·바닥글 로고: tabs.js의 것(네 곳이 같은 로고) ───── */
   $('#brand').innerHTML = (window.KOINOBIA_LOGO || '') + (window.KOINOBIA_WORDMARK || '');

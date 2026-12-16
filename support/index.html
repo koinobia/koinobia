@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="/page.css?v=20261208a">
 <link rel="stylesheet" href="/tabs.css?v=20261208a">
-<link rel="stylesheet" href="/support.css?v=20261129b">
+<link rel="stylesheet" href="/support.css?v=20261215">
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/support/">
 <!-- seo:head:end -->
@@ -67,7 +67,7 @@
           <li>디다코 교재와 말씀 자료를 만들고 검토하는 일</li>
           <li>도메인과 사이트 운영</li>
         </ul>
-        <p>후원을 받기 시작하면, 받은 금액과 쓴 곳을 정기적으로 <a href="/news/">소식</a>에서 알려 드리겠습니다. 후원하신 분의 이름과 금액은 공개하지 않습니다.</p>
+        <p>후원을 받기 시작하면, 받은 금액과 쓴 곳을 정기적으로 <a href="/news/">소식</a>에서 알려 드리겠습니다. 후원하신 분의 이름과 금액은 공개하지 않습니다. 앱에서 명단에 올리기를 고르신 분만, 직접 정하신 닉네임으로 아래 명단에 올립니다.</p>
       </section>
       <!-- ④ 후원하는 방법 -->
       <section class="card prose">
@@ -80,7 +80,15 @@
           <li><b>가장 큰 도움은 기도입니다</b><p>이 일을 위해, 그리고 이 도구를 쓰는 공동체들을 위해 기도해 주세요.</p></li>
         </ul>
       </section>
-      <!-- ⑤ 감사합니다 -->
+      <!-- ⑤ 함께해 주신 분들(2026-12-15): 아이폰 앱에서 후원한 뒤 명단에 올리기를 고른 분의 닉네임만 서버(didako_support_names)에서 읽어 와요.
+           금액·횟수 없이 가나다순, 두 묶음. 이름이 하나도 없으면 칸째 숨어요. 주소 끝에 ?names=demo를 붙이면 지어낸 이름으로 모양을 볼 수 있어요 -->
+      <section class="card prose" id="supportNames" hidden>
+        <h2 class="h2">함께해 주신 분들</h2>
+        <p>명단에 이름을 올리기로 하신 분들의 닉네임을 가나다순으로 적었습니다. 금액과 횟수는 적지 않습니다.</p>
+        <div class="sn-group" id="snMonthly" hidden><h3 class="sn-h">함께하는 분들</h3><ul class="sn-list"></ul></div>
+        <div class="sn-group" id="snOnce" hidden><h3 class="sn-h">마음을 보태 주신 분들</h3><ul class="sn-list"></ul></div>
+      </section>
+      <!-- ⑥ 감사합니다 -->
       <section class="card prose">
         <h2 class="h2">감사합니다</h2>
         <p>이 일에 마음을 보태 주시는 모든 분께 감사드립니다. 새 소식과 후원금 사용 내역은 <a href="/news/">소식</a>에서 전해 드리겠습니다.</p>
@@ -98,7 +106,7 @@
 </footer>
 <script src="/site.js?v=20261215c"></script>
 <script src="/tabs.js?v=20261208b"></script>
-<script src="/support.js?v=20261129b"></script>
+<script src="/support.js?v=20261215"></script>
 <script>
 (function () {
   var C = window.KOINOBIA || {};
