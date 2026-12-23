@@ -104,7 +104,6 @@
       '<div class="app-act">' + act + '</div></div>' +
       '<p class="desc">' + esc(a.desc) + '</p>';
     if (phone.length) {
-      if (a.id === 'didako') html += '<p class="muted app-screen-note">아래 사진은 공동체 성경공부 시안입니다. 개인 질문 노트는 별도로 준비하고 있습니다.</p>';
       html += '<p class="shots-label">휴대폰</p><div class="shots">' + phone.map(function (p) {
         var src = esc(img(p[0])), set = /\.jpg$/.test(src) ? '" srcset="' + src.replace(/\.jpg$/, '-xs.jpg') + ' 240w, ' + src.replace(/\.jpg$/, '-s.jpg') + ' 460w, ' + src + ' 780w" sizes="(max-width: 500px) 46vw, 230px' : '';
         return '<figure class="shot"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + set +
