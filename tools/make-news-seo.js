@@ -105,9 +105,9 @@ function fromPages() {
   });
 }
 
-// 사진 자리를 미리 잡아 두려고 jpg의 가로와 세로를 읽어 img에 적어요. 사진이 뜰 때 글이 밀리지 않아요. --r(가로÷세로)은 page.css가 사진 크기를 정할 때 써요
+// 사진 자리를 미리 잡아 두려고 jpg의 가로와 세로를 읽어 img에 적어요. 사진이 뜰 때 글이 밀리지 않아요. --r(가로÷세로)과 --w(실제 크기, 두 배로 찍어서 폭의 절반)는 page.css가 사진 크기를 정할 때 써요
 function sized(html) {
-  return html.replace(/(<img src="(\/screens\/[^"]*\.jpg)")(?: width="\d+" height="\d+")?(?: style="--r:[\d.]+")?/g, (m, img, src) => {
+  return html.replace(/(<img src="(\/screens\/[^"]*\.jpg)")(?: width="\d+" height="\d+")?(?: style="--r:[^"]*")?/g, (m, img, src) => {
     const f = path.join(ROOT, src);
     if (!fs.existsSync(f)) return m;
     const b = fs.readFileSync(f);
@@ -115,7 +115,7 @@ function sized(html) {
       if (b[i] !== 0xff) return m;
       if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) {
         const h = b.readUInt16BE(i + 5), w = b.readUInt16BE(i + 7);
-        return img + ' width="' + w + '" height="' + h + '" style="--r:' + +(w / h).toFixed(3) + '"';
+        return img + ' width="' + w + '" height="' + h + '" style="--r:' + +(w / h).toFixed(3) + ';--w:' + Math.round(w / 2) + 'px"';
       }
     }
     return m;

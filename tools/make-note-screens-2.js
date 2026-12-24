@@ -6,6 +6,7 @@
 //   - 운영자주소: admin.koinobia.com 파일을 연 주소. 데모(?demo) 데이터로 찍어서 실제 이름이 나오지 않아요
 //   - 대문주소: 이 저장소를 연 주소(교재 페이지 /books/ 를 찍어요)
 // 어떤 사진이 어느 글에 붙는지는 서버의 글(운영자 사이트 '소식')의 사진 칸을 보세요.
+// 2026-12-25: 소식 글의 사진은 screens/news/에 새로 찍어 본문 속에 넣었어요. 이 도구로 찍은 screens/notes/ 사진은 이제 글에서 쓰지 않아요.
 const { chromium } = require('playwright');
 const path = require('path');
 const OUT = path.join(__dirname, '..', 'screens', 'notes') + '/';
