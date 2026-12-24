@@ -20,13 +20,21 @@
 
   function first(s) { var m = /^.{12,}?[.?!](?=\s|$)/.exec(s); return m ? m[0] : s; }
   function row(n) {
-    var a = D.createElement('a'), c = B.cat(n), p = B.pics(n)[0];
+    var a = D.createElement('a'), c = B.cat(n), ps = B.pics(n).slice(0, 2);
     a.className = 'nw'; a.href = '/news/read/#' + n.id;
     a.setAttribute('data-id', n.id); a.setAttribute('data-c', c);
     [['small', c], ['b', n.title], ['span', first(String(n.summary || B.lead(n.body)).replace(/\*\*|[*_`]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'))]].forEach(function (x) {
       var e = D.createElement(x[0]); e.textContent = x[1]; a.appendChild(e);
     });
-    if (p) { var i = D.createElement('img'); i.src = p; i.alt = ''; a.appendChild(i); }
+    if (ps.length) {
+      var t = D.createElement('i'); t.className = 'np'; a.appendChild(t);
+      ps.forEach(function (p) {
+        var i = D.createElement('img'); i.alt = '';
+        // 두 장이 모두 세로로 길 때만 나란히 둬요(tools/make-small.py와 같은 규칙)
+        i.onload = function () { if (i.naturalHeight <= i.naturalWidth * 1.15 && t.children[1]) t.children[1].remove(); };
+        i.src = p; t.appendChild(i);
+      });
+    }
     return a;
   }
   if (box && B) B.watch(function (posts) {

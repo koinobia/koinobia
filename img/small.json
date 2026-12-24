@@ -138,130 +138,178 @@
 "w": 440
 },
 "news/note-didako-1": {
-"color": "#ebe6d1",
-"h": 180,
-"sha": "7f9854b7de2d9500",
-"w": 240
+"color": "#ede7d2",
+"h": 240,
+"sha": "f99d94fbe0b6bd7c",
+"w": 111
+},
+"news/note-didako-1-2": {
+"color": "#e6e1d2",
+"h": 240,
+"sha": "ce0e134d5b02c77d",
+"w": 111
 },
 "news/note-didako-2": {
-"color": "#f1efe9",
-"h": 180,
-"sha": "3393a106d41b54fd",
-"w": 240
+"color": "#ede9e2",
+"h": 240,
+"sha": "0bbbed12c834bf88",
+"w": 111
 },
 "news/note-didako-3": {
-"color": "#edeae4",
-"h": 180,
-"sha": "8ee1245f87091975",
-"w": 240
+"color": "#e8e5df",
+"h": 240,
+"sha": "9d51059841e3babd",
+"w": 111
 },
 "news/note-didako-4": {
-"color": "#edeae4",
-"h": 180,
-"sha": "d542ae1ad8ee0a54",
-"w": 240
+"color": "#f0eee9",
+"h": 240,
+"sha": "5ee9636d98e5cbd2",
+"w": 111
+},
+"news/note-didako-4-2": {
+"color": "#efece6",
+"h": 240,
+"sha": "6b3143b3f013d732",
+"w": 111
 },
 "news/note-koide-1": {
-"color": "#cdd8d5",
-"h": 180,
-"sha": "c3dc118f4efdddc1",
-"w": 240
+"color": "#e0e5e2",
+"h": 240,
+"sha": "167179b1528752be",
+"w": 111
 },
 "news/note-koide-10": {
-"color": "#edd3b2",
-"h": 180,
-"sha": "25f78bd5e5dd1d7e",
-"w": 240
+"color": "#ecd3b2",
+"h": 240,
+"sha": "c5f131eeb3ccf664",
+"w": 317
 },
 "news/note-koide-11": {
-"color": "#e2dbc6",
-"h": 180,
-"sha": "4fb1d84ba4e65f9e",
-"w": 240
+"color": "#e0ded0",
+"h": 240,
+"sha": "cd590b85418961ec",
+"w": 111
 },
 "news/note-koide-2": {
-"color": "#e2e6e3",
-"h": 180,
-"sha": "dafd8b68140f6377",
-"w": 240
+"color": "#e5e8e5",
+"h": 240,
+"sha": "1a0a7387046b3196",
+"w": 111
 },
 "news/note-koide-3": {
-"color": "#ecedeb",
-"h": 180,
-"sha": "4a144e7dcf3c4895",
-"w": 240
+"color": "#ebeeeb",
+"h": 240,
+"sha": "f101268ebc289bd4",
+"w": 111
+},
+"news/note-koide-3-2": {
+"color": "#edeeeb",
+"h": 240,
+"sha": "98f630210d89b014",
+"w": 111
 },
 "news/note-koide-4": {
-"color": "#d5e1dd",
-"h": 180,
-"sha": "cf91f47df5c9fe5b",
-"w": 240
+"color": "#dae5e1",
+"h": 240,
+"sha": "f2247c64bbf82372",
+"w": 111
 },
 "news/note-koide-5": {
-"color": "#e9ebe8",
-"h": 180,
-"sha": "660b1c54565bdba3",
-"w": 240
+"color": "#e7eae8",
+"h": 240,
+"sha": "78652d2eefb1be5b",
+"w": 111
 },
 "news/note-koide-6": {
-"color": "#e2ebe9",
-"h": 180,
-"sha": "8523eedad12951c4",
-"w": 240
+"color": "#e4ece9",
+"h": 94,
+"sha": "9edb40b053d3bbd7",
+"w": 336
 },
 "news/note-koide-7": {
-"color": "#e9ece9",
-"h": 180,
-"sha": "a16fbd3107862e2d",
-"w": 240
+"color": "#ebedea",
+"h": 240,
+"sha": "cf97df6877fc16d8",
+"w": 111
 },
 "news/note-koide-8": {
-"color": "#d1dcd8",
-"h": 180,
-"sha": "a77141f002c2d8ec",
-"w": 240
+"color": "#e3e8e5",
+"h": 240,
+"sha": "0ecd993e1a4639f7",
+"w": 111
+},
+"news/note-koide-8-2": {
+"color": "#ebeeeb",
+"h": 240,
+"sha": "f101268ebc289bd4",
+"w": 111
 },
 "news/note-koide-9": {
-"color": "#edeeeb",
-"h": 180,
-"sha": "2bbf2703e3d99bb6",
-"w": 240
+"color": "#e9ece9",
+"h": 240,
+"sha": "f74f003ce590c65d",
+"w": 111
 },
 "news/note-koinobia-1": {
-"color": "#d5e1dd",
-"h": 180,
-"sha": "cf91f47df5c9fe5b",
-"w": 240
+"color": "#dae5e1",
+"h": 240,
+"sha": "f2247c64bbf82372",
+"w": 111
+},
+"news/note-koinobia-1-2": {
+"color": "#ede9e2",
+"h": 240,
+"sha": "0bbbed12c834bf88",
+"w": 111
 },
 "news/post-30": {
-"color": "#e9ebe9",
-"h": 180,
-"sha": "253e2b335775015f",
-"w": 240
+"color": "#ebedea",
+"h": 240,
+"sha": "08eb0fa506939c36",
+"w": 111
+},
+"news/post-30-2": {
+"color": "#e3e7e4",
+"h": 240,
+"sha": "00bf5450bb357325",
+"w": 111
 },
 "news/post-31": {
-"color": "#d3ab7b",
-"h": 180,
-"sha": "a31bab84924f5ad3",
-"w": 240
+"color": "#d9bb95",
+"h": 240,
+"sha": "aa7dbe6a256921ef",
+"w": 234
 },
 "news/post-32": {
-"color": "#e6ebf0",
-"h": 180,
-"sha": "ae84334a05138f44",
-"w": 240
+"color": "#e8edf2",
+"h": 240,
+"sha": "47343dbf697e0c43",
+"w": 146
 },
 "news/post-34": {
-"color": "#f6f5f3",
-"h": 180,
-"sha": "f100247250ef8019",
-"w": 240
+"color": "#f4f3f1",
+"h": 240,
+"sha": "38e2e2bfd3eb17e4",
+"w": 180
+},
+"news/post-34-2": {
+"color": "#f3f3ee",
+"h": 240,
+"sha": "e561cb4db4f7c55d",
+"w": 180
 },
 "news/post-35": {
-"color": "#e5e5e5",
-"h": 180,
-"sha": "b8d4afbe9ce5afa7",
-"w": 240
+"color": "#e2e1e1",
+"h": 240,
+"sha": "64982e73ceb09f12",
+"w": 170
+},
+"news/post-35-2": {
+"color": "#e2e1e1",
+"h": 240,
+"sha": "d79f6a4a2938ab89",
+"w": 170
 },
 "news/post-35-a": {
 "color": "#e2e1e1",
