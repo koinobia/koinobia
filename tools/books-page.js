@@ -112,11 +112,12 @@ module.exports = function (C, shelfName) {
     const s = SMALL['news/' + k];
     return s ? '<img decoding="sync" loading="lazy" style="background-color:' + s.color + '" src="/img/news/' + k + '.webp" width="' + s.w + '" height="' + s.h + '" alt="' + esc(alt) + '">' : '';
   }
+  const thumbs = id => { const t = newsPic(id, '') + newsPic(id + '-2', ''); return t && '<i class="np">' + t + '</i>'; };
   function news(posts) {
     const [f, ...rest] = posts;
     const ph = ['a', 'b'].map(k => newsPic(f.id + '-' + k, '').replace('loading="lazy"', 'fetchpriority="high"')).join('');
     const feature = '<a class="feat" data-id="' + f.id + '" href="/news/' + f.id + '/">' + (ph ? '<div class="ph">' + ph + '</div>' : '') + '<div><small>' + f.cat + '</small><h2>' + esc(f.title) + '</h2><p class="s">' + esc(f.sum) + '</p></div></a>';
-    const list = rest.map((p, i) => '<a class="nw" data-id="' + p.id + '" data-c="' + p.cat + '" href="/news/' + p.id + '/"' + (i >= LISTED ? ' hidden' : '') + '><small>' + p.cat + '</small><b>' + esc(p.title) + '</b><span>' + esc(p.sum) + '</span>' + newsPic(p.id, '') + '</a>').join('\n');
+    const list = rest.map((p, i) => '<a class="nw" data-id="' + p.id + '" data-c="' + p.cat + '" href="/news/' + p.id + '/"' + (i >= LISTED ? ' hidden' : '') + '><small>' + p.cat + '</small><b>' + esc(p.title) + '</b><span>' + esc(p.sum) + '</span>' + thumbs(p.id) + '</a>').join('\n');
     return { feature, list: '\n' + list + '\n' + (rest.length > LISTED ? '<button type="button" class="more">더 보기</button>' : '') };
   }
   return { flows, shelves: () => '\n' + shelves().join('\n') + '\n' + library() + '\n', news, WEB };
