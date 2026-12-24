@@ -12,49 +12,6 @@
 - [소식](https://koinobia.com/news/): 안내와 새 책, 앱 이야기
 - [개인정보 처리방침](https://koinobia.com/privacy/)
 
-## 칼로스 총서
-
-세상의 학문을 깊이 배우고, 쉽게 풀어 나눕니다. 배움이 이웃에게 보탬이 되는 선한 일이 되기를 바랍니다.
-
-- [교육 데이터 분석 1](https://koinobia.com/books/edu-data-1/): 반별 성적표 한 장에서 회귀분석까지, 교실의 데이터로 근거 있는 판단을 세우는 첫걸음
-  - 자료: [실습 코드 (1~11장)](https://koinobia.com/books/files/edu-data-1-code.zip): R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.
-- [교육 데이터 분석 2](https://koinobia.com/books/edu-data-2/): 회귀의 확장에서 측정과 인과 추론까지, 교육 현장의 질문을 끝까지 따라가는 길
-  - 자료: [실습 코드 (12~23장)](https://koinobia.com/books/files/edu-data-2-code.zip): R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.
-- [코드 없이 이해하는 교육 데이터 분석과 예측 모델링](https://koinobia.com/books/edu-concepts/)
-  - 자료: [숫자를 읽는 점검표](https://koinobia.com/books/files/edu-concepts-checklist.pdf): 논문이나 보고서, 교육상품의 성과 자료를 읽을 때 옆에 놓고 적는 표입니다. 확인할 물음 13가지와 채워 본 예, AI에게 분석을 맡길 때 적어 줄 것과 이어서 물을 것을 담았습니다.
-  - 자료: [논문과 보고서의 결과 표 읽기](https://koinobia.com/books/files/edu-concepts-table-guide.pdf): 기술통계, t검정, 분산분석, 회귀, 로지스틱 회귀, 다층 모형, 신뢰도, 예측 모형의 표를 어떤 순서로 읽고 어디까지 말할 수 있는지 설명합니다. 끝에 기호를 찾아보는 표가 있습니다.
-  - 자료: [숫자를 바꿔 보는 엑셀](https://koinobia.com/books/files/edu-concepts-workbook.xlsx): 노란 칸의 숫자를 바꾸면 결과가 다시 계산됩니다. 찻잔 실험, 두 집단 비교, 필요한 학생 수, 회귀선, 선별 검사 등 시트 9개가 있습니다.
-- [교수체제설계의 이론과 실제](https://koinobia.com/books/isd/): 신입사원 교육 과정 하나를 분석부터 평가까지 직접 설계하며 배우는 교수체제설계
-  - 자료: [빈 설계 양식 묶음](https://koinobia.com/books/files/isd-templates.docx): 7~15장 사례 절의 표를 빈칸으로 옮긴 설계 양식 32종. 칸마다 쓰는 법을 안내합니다.
-  - 자료: [빈 설계 양식 묶음](https://koinobia.com/books/files/isd-templates.xlsx): 같은 양식의 엑셀판. Borich 요구도와 체크리스트, 루브릭 통과 판정을 자동으로 계산합니다.
-  - 자료: [A사 사례 설계안](https://koinobia.com/books/files/isd-case-design.docx): 서윤 씨가 양식을 실제로 채운 온보딩 과정 설계 산출물 모음입니다.
-  - 자료: [핵심 문헌 해제](https://koinobia.com/books/files/isd-key-readings.pdf): 본문에서 인용한 문헌 가운데 원문으로 읽어 볼 만한 34편을 골라, 무엇을 주장하고 왜 중요한지 풀었습니다.
-  - 자료: [핵심 문헌 해제](https://koinobia.com/books/files/isd-key-readings.docx): 같은 내용의 워드판입니다.
-  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.pdf): 본문 찾아보기 용어 가운데 영어 원어가 있는 296개를 영어 순과 가나다 순으로 정리했습니다.
-  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.xlsx): 같은 대조표의 엑셀판입니다.
-  - 자료: [교육공학 연표](https://koinobia.com/books/files/isd-timeline.pdf): 본문에 나온 사건, 이론, 모형 73개를 연도순으로 정리했습니다.
-- [배움의 과학](https://koinobia.com/books/science-of-learning/): 실험으로 보는 마음과 뇌, 그리고 교실
-  - 자료: [실험 카드 모음](https://koinobia.com/books/files/science-of-learning-cards.pdf): 책에 실린 실험 카드 72장을 장 순서대로 모았습니다. 카드마다 원 논문의 서지 정보와 DOI 주소를 붙였습니다.
-  - 자료: [실험 카드 원 논문 목록](https://koinobia.com/books/files/science-of-learning-studies.xlsx): 카드마다 실험 이름, 수치를 가져온 곳, 원 논문과 DOI 링크를 담은 표입니다.
-  - 자료: [장별 활동지](https://koinobia.com/books/files/science-of-learning-workbook.pdf): 각 장 끝의 적용 과제와 토론 질문을 장 정리 표와 함께, 직접 써 넣는 칸이 있는 활동지로 옮겼습니다. 교사 학습공동체나 독서 모임에서 쓰기 좋습니다.
-  - 자료: [장별 활동지](https://koinobia.com/books/files/science-of-learning-workbook.docx): 같은 활동지의 워드판입니다. 내 수업에 맞게 고쳐 쓸 수 있습니다.
-  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/science-of-learning-glossary.pdf): 찾아보기 용어 가운데 영어 원어가 있는 161개를 영어 순과 가나다 순으로 정리했습니다.
-  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/science-of-learning-glossary.xlsx): 같은 대조표의 엑셀판입니다.
-- [교육상품 기획의 이론과 실제](https://koinobia.com/books/edu-product/): 수요 조사에서 출시 뒤 개선까지
-  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/edu-product-forms.docx): 장 끝 적용 과제에 쓰는 빈 양식 6종입니다. 인터뷰 질문지와 기록지, 한 장 기획서, 원가와 가격표, 제작 범위와 일정표, 검수 점검표, 지표표를 본문 사례의 표에서 칸만 옮겨 담았습니다.
-  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/edu-product-forms.xlsx): 같은 양식의 엑셀판입니다. 원가와 가격 후보의 손익분기와 제작비 회수, 세 점 어림의 기대 시간, 검수 지적의 영역별 집계를 자동으로 계산합니다.
-- [가르치는 교회](https://koinobia.com/books/church-edu/): 교회교육 설계의 이론과 실제
-  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.docx): 장 끝 적용 과제에 쓰는 빈 양식 6종입니다. 공과 설계안, 교육 진단표와 교육 기초 조사 설문 틀, 교육과정 지도, 수련회 기획표와 만족도 조사, 교사 교육 계획표, 평가 계획과 한 장 보고서를 본문 사례의 표에서 칸만 옮겨 담았습니다.
-  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.xlsx): 같은 양식의 엑셀판입니다. 공과 단계별 시간과 학생이 하는 시간의 비율, 설문 집단별 비율, 수련회 항목별 평균과 전체 만족과 함께 움직이는 정도, 교재 전후 비율을 계산하고, 3명 미만인 칸은 값을 가립니다.
-  - 자료: [새빛교회 사례 완성본](https://koinobia.com/books/files/church-edu-cases.docx): 같은 여섯 양식을 본문 새빛교회 사례로 채운 견본입니다. 양식을 처음 채울 때 함께 보세요. 교회와 숫자는 모두 가상입니다.
-  - 자료: [교사 모임 활용 자료](https://koinobia.com/books/files/church-edu-seminar.pdf): 주일학교 교사들이 교사 모임에서 함께 펴 놓고 쓰는 35쪽 자료입니다. 우리 반 아이들과 학기 목표, 공과 30분 다시 짜기, 공과 밖에서 이어 가기의 세 부분으로 되어 있고, 부분마다 다음 주 공과를 직접 고쳐 보는 활동이 있습니다. 하루 2~4시간에 이어서 하거나 교사 모임 세 번에 나누어 쓸 수 있습니다.
-  - 자료: [신입 교사 과정 발표 자료](https://koinobia.com/books/files/church-edu-teacher-slides.pptx): 15장의 신입 교사 4주 과정을 그대로 진행할 수 있게 만든 슬라이드 26장입니다. 슬라이드 노트에 진행하는 말과 시간을 적었고, 교회 절차는 빈칸으로 두어 채워 쓰게 했습니다. 글꼴은 무료 글꼴 Pretendard(프리텐다드)라 발표할 컴퓨터에 설치해 두면 같은 모양으로 보입니다.
-- [살림의 경제학](https://koinobia.com/books/salim-economics/): 금리와 환율, 경기로 읽는 두 사람의 첫 10년
-  - 자료: [주간 보고서 자료실](https://koinobia.com/weekly-report/): 양식과 지시문, 예시 보고서를 웹에서 보고 복사합니다.
-  - 자료: [양식과 지시문 전체](https://koinobia.com/weekly-report/guide.pdf): 인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.
-  - 자료: [지시문 모음](https://koinobia.com/weekly-report/prompts.txt): 대화형 AI 창에 붙여 쓰기 좋은 지시문 16개입니다.
-  - 자료: [예시 보고서 제1호](https://koinobia.com/weekly-report/example/weekly-report-001.pdf): 2026년 12월 4일 기준으로 쓴 예시 보고서입니다.
-
 ## 디다코 교재
 
 디다코 앱과 이어지는 성경공부 교재입니다. 모임에서 펼쳐 놓고 함께 읽고, 생긴 질문은 앱에 이어서 남깁니다.
@@ -117,6 +74,49 @@
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/church-path-5/preview/)
   - 자료: [교회사 연표와 지도](https://koinobia.com/books/church-path/timeline/): 다섯 권에 나오는 사건을 갈래별 연대 띠와 지도에 놓았습니다. 연도를 끌면 사건이 쌓이는 모습을 볼 수 있습니다.
   - 자료: [교회사 연표 엑셀](https://koinobia.com/books/files/church-timeline.csv): 사건 224건의 연대, 갈래, 곳, 위도와 경도를 담은 표입니다. 엑셀이나 구글 시트에서 엽니다.
+
+## 칼로스 총서
+
+세상의 학문을 깊이 배우고, 쉽게 풀어 나눕니다. 배움이 이웃에게 보탬이 되는 선한 일이 되기를 바랍니다.
+
+- [교육 데이터 분석 1](https://koinobia.com/books/edu-data-1/): 반별 성적표 한 장에서 회귀분석까지, 교실의 데이터로 근거 있는 판단을 세우는 첫걸음
+  - 자료: [실습 코드 (1~11장)](https://koinobia.com/books/files/edu-data-1-code.zip): R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.
+- [교육 데이터 분석 2](https://koinobia.com/books/edu-data-2/): 회귀의 확장에서 측정과 인과 추론까지, 교육 현장의 질문을 끝까지 따라가는 길
+  - 자료: [실습 코드 (12~23장)](https://koinobia.com/books/files/edu-data-2-code.zip): R 코드와 패키지 설치 코드. 예제 데이터는 코드가 직접 만들어요.
+- [코드 없이 이해하는 교육 데이터 분석과 예측 모델링](https://koinobia.com/books/edu-concepts/)
+  - 자료: [숫자를 읽는 점검표](https://koinobia.com/books/files/edu-concepts-checklist.pdf): 논문이나 보고서, 교육상품의 성과 자료를 읽을 때 옆에 놓고 적는 표입니다. 확인할 물음 13가지와 채워 본 예, AI에게 분석을 맡길 때 적어 줄 것과 이어서 물을 것을 담았습니다.
+  - 자료: [논문과 보고서의 결과 표 읽기](https://koinobia.com/books/files/edu-concepts-table-guide.pdf): 기술통계, t검정, 분산분석, 회귀, 로지스틱 회귀, 다층 모형, 신뢰도, 예측 모형의 표를 어떤 순서로 읽고 어디까지 말할 수 있는지 설명합니다. 끝에 기호를 찾아보는 표가 있습니다.
+  - 자료: [숫자를 바꿔 보는 엑셀](https://koinobia.com/books/files/edu-concepts-workbook.xlsx): 노란 칸의 숫자를 바꾸면 결과가 다시 계산됩니다. 찻잔 실험, 두 집단 비교, 필요한 학생 수, 회귀선, 선별 검사 등 시트 9개가 있습니다.
+- [교수체제설계의 이론과 실제](https://koinobia.com/books/isd/): 신입사원 교육 과정 하나를 분석부터 평가까지 직접 설계하며 배우는 교수체제설계
+  - 자료: [빈 설계 양식 묶음](https://koinobia.com/books/files/isd-templates.docx): 7~15장 사례 절의 표를 빈칸으로 옮긴 설계 양식 32종. 칸마다 쓰는 법을 안내합니다.
+  - 자료: [빈 설계 양식 묶음](https://koinobia.com/books/files/isd-templates.xlsx): 같은 양식의 엑셀판. Borich 요구도와 체크리스트, 루브릭 통과 판정을 자동으로 계산합니다.
+  - 자료: [A사 사례 설계안](https://koinobia.com/books/files/isd-case-design.docx): 서윤 씨가 양식을 실제로 채운 온보딩 과정 설계 산출물 모음입니다.
+  - 자료: [핵심 문헌 해제](https://koinobia.com/books/files/isd-key-readings.pdf): 본문에서 인용한 문헌 가운데 원문으로 읽어 볼 만한 34편을 골라, 무엇을 주장하고 왜 중요한지 풀었습니다.
+  - 자료: [핵심 문헌 해제](https://koinobia.com/books/files/isd-key-readings.docx): 같은 내용의 워드판입니다.
+  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.pdf): 본문 찾아보기 용어 가운데 영어 원어가 있는 296개를 영어 순과 가나다 순으로 정리했습니다.
+  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/isd-glossary.xlsx): 같은 대조표의 엑셀판입니다.
+  - 자료: [교육공학 연표](https://koinobia.com/books/files/isd-timeline.pdf): 본문에 나온 사건, 이론, 모형 73개를 연도순으로 정리했습니다.
+- [배움의 과학](https://koinobia.com/books/science-of-learning/): 실험으로 보는 마음과 뇌, 그리고 교실
+  - 자료: [실험 카드 모음](https://koinobia.com/books/files/science-of-learning-cards.pdf): 책에 실린 실험 카드 72장을 장 순서대로 모았습니다. 카드마다 원 논문의 서지 정보와 DOI 주소를 붙였습니다.
+  - 자료: [실험 카드 원 논문 목록](https://koinobia.com/books/files/science-of-learning-studies.xlsx): 카드마다 실험 이름, 수치를 가져온 곳, 원 논문과 DOI 링크를 담은 표입니다.
+  - 자료: [장별 활동지](https://koinobia.com/books/files/science-of-learning-workbook.pdf): 각 장 끝의 적용 과제와 토론 질문을 장 정리 표와 함께, 직접 써 넣는 칸이 있는 활동지로 옮겼습니다. 교사 학습공동체나 독서 모임에서 쓰기 좋습니다.
+  - 자료: [장별 활동지](https://koinobia.com/books/files/science-of-learning-workbook.docx): 같은 활동지의 워드판입니다. 내 수업에 맞게 고쳐 쓸 수 있습니다.
+  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/science-of-learning-glossary.pdf): 찾아보기 용어 가운데 영어 원어가 있는 161개를 영어 순과 가나다 순으로 정리했습니다.
+  - 자료: [영한 용어 대조표](https://koinobia.com/books/files/science-of-learning-glossary.xlsx): 같은 대조표의 엑셀판입니다.
+- [교육상품 기획의 이론과 실제](https://koinobia.com/books/edu-product/): 수요 조사에서 출시 뒤 개선까지
+  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/edu-product-forms.docx): 장 끝 적용 과제에 쓰는 빈 양식 6종입니다. 인터뷰 질문지와 기록지, 한 장 기획서, 원가와 가격표, 제작 범위와 일정표, 검수 점검표, 지표표를 본문 사례의 표에서 칸만 옮겨 담았습니다.
+  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/edu-product-forms.xlsx): 같은 양식의 엑셀판입니다. 원가와 가격 후보의 손익분기와 제작비 회수, 세 점 어림의 기대 시간, 검수 지적의 영역별 집계를 자동으로 계산합니다.
+- [가르치는 교회](https://koinobia.com/books/church-edu/): 교회교육 설계의 이론과 실제
+  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.docx): 장 끝 적용 과제에 쓰는 빈 양식 6종입니다. 공과 설계안, 교육 진단표와 교육 기초 조사 설문 틀, 교육과정 지도, 수련회 기획표와 만족도 조사, 교사 교육 계획표, 평가 계획과 한 장 보고서를 본문 사례의 표에서 칸만 옮겨 담았습니다.
+  - 자료: [빈 양식 묶음](https://koinobia.com/books/files/church-edu-forms.xlsx): 같은 양식의 엑셀판입니다. 공과 단계별 시간과 학생이 하는 시간의 비율, 설문 집단별 비율, 수련회 항목별 평균과 전체 만족과 함께 움직이는 정도, 교재 전후 비율을 계산하고, 3명 미만인 칸은 값을 가립니다.
+  - 자료: [새빛교회 사례 완성본](https://koinobia.com/books/files/church-edu-cases.docx): 같은 여섯 양식을 본문 새빛교회 사례로 채운 견본입니다. 양식을 처음 채울 때 함께 보세요. 교회와 숫자는 모두 가상입니다.
+  - 자료: [교사 모임 활용 자료](https://koinobia.com/books/files/church-edu-seminar.pdf): 주일학교 교사들이 교사 모임에서 함께 펴 놓고 쓰는 35쪽 자료입니다. 우리 반 아이들과 학기 목표, 공과 30분 다시 짜기, 공과 밖에서 이어 가기의 세 부분으로 되어 있고, 부분마다 다음 주 공과를 직접 고쳐 보는 활동이 있습니다. 하루 2~4시간에 이어서 하거나 교사 모임 세 번에 나누어 쓸 수 있습니다.
+  - 자료: [신입 교사 과정 발표 자료](https://koinobia.com/books/files/church-edu-teacher-slides.pptx): 15장의 신입 교사 4주 과정을 그대로 진행할 수 있게 만든 슬라이드 26장입니다. 슬라이드 노트에 진행하는 말과 시간을 적었고, 교회 절차는 빈칸으로 두어 채워 쓰게 했습니다. 글꼴은 무료 글꼴 Pretendard(프리텐다드)라 발표할 컴퓨터에 설치해 두면 같은 모양으로 보입니다.
+- [살림의 경제학](https://koinobia.com/books/salim-economics/): 금리와 환율, 경기로 읽는 두 사람의 첫 10년
+  - 자료: [주간 보고서 자료실](https://koinobia.com/weekly-report/): 양식과 지시문, 예시 보고서를 웹에서 보고 복사합니다.
+  - 자료: [양식과 지시문 전체](https://koinobia.com/weekly-report/guide.pdf): 인쇄해서 쓰는 주간 보고서 양식과 지시문입니다.
+  - 자료: [지시문 모음](https://koinobia.com/weekly-report/prompts.txt): 대화형 AI 창에 붙여 쓰기 좋은 지시문 16개입니다.
+  - 자료: [예시 보고서 제1호](https://koinobia.com/weekly-report/example/weekly-report-001.pdf): 2026년 12월 4일 기준으로 쓴 예시 보고서입니다.
 
 ## 파레시아 총서
 
