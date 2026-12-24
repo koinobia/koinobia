@@ -138,166 +138,256 @@
 "w": 440
 },
 "news/note-didako-1": {
-"color": "#ede7d2",
+"color": "#ede7d1",
 "h": 240,
-"sha": "f99d94fbe0b6bd7c",
-"w": 111
-},
-"news/note-didako-1-2": {
-"color": "#e6e1d2",
-"h": 240,
-"sha": "ce0e134d5b02c77d",
-"w": 111
+"sha": "e5cee33da6b890ba",
+"w": 108
 },
 "news/note-didako-2": {
-"color": "#ede9e2",
+"color": "#eae6de",
 "h": 240,
-"sha": "0bbbed12c834bf88",
-"w": 111
+"sha": "180299c3293aad94",
+"w": 121
+},
+"news/note-didako-2-2": {
+"color": "#0d1110",
+"h": 240,
+"sha": "58838b5ac01c9e7c",
+"w": 121
 },
 "news/note-didako-3": {
-"color": "#e8e5df",
+"color": "#f0eee8",
 "h": 240,
-"sha": "9d51059841e3babd",
-"w": 111
+"sha": "5006b70deea9ffe4",
+"w": 121
 },
 "news/note-didako-4": {
-"color": "#f0eee9",
+"color": "#f1f0eb",
 "h": 240,
-"sha": "5ee9636d98e5cbd2",
-"w": 111
+"sha": "51fc62fa149c9740",
+"w": 229
 },
-"news/note-didako-4-2": {
-"color": "#efece6",
-"h": 240,
-"sha": "6b3143b3f013d732",
-"w": 111
-},
-"news/note-koide-1": {
-"color": "#e0e5e2",
-"h": 240,
-"sha": "167179b1528752be",
-"w": 111
-},
-"news/note-koide-10": {
-"color": "#ecd3b2",
-"h": 240,
-"sha": "c5f131eeb3ccf664",
-"w": 317
-},
-"news/note-koide-11": {
-"color": "#e0ded0",
-"h": 240,
-"sha": "cd590b85418961ec",
-"w": 111
-},
-"news/note-koide-2": {
-"color": "#e5e8e5",
-"h": 240,
-"sha": "1a0a7387046b3196",
-"w": 111
-},
-"news/note-koide-3": {
-"color": "#ebeeeb",
-"h": 240,
-"sha": "f101268ebc289bd4",
-"w": 111
-},
-"news/note-koide-3-2": {
-"color": "#edeeeb",
-"h": 240,
-"sha": "98f630210d89b014",
-"w": 111
-},
-"news/note-koide-4": {
-"color": "#dae5e1",
-"h": 240,
-"sha": "f2247c64bbf82372",
-"w": 111
-},
-"news/note-koide-5": {
-"color": "#e7eae8",
-"h": 240,
-"sha": "78652d2eefb1be5b",
-"w": 111
-},
-"news/note-koide-6": {
-"color": "#e4ece9",
-"h": 94,
-"sha": "9edb40b053d3bbd7",
+"news/note-didako-books-2026": {
+"color": "#d4cdc7",
+"h": 126,
+"sha": "898581be9ac873be",
 "w": 336
 },
-"news/note-koide-7": {
-"color": "#ebedea",
+"news/note-didako-church-2026": {
+"color": "#e5dfd5",
 "h": 240,
-"sha": "cf97df6877fc16d8",
-"w": 111
+"sha": "460284a4c652f3ef",
+"w": 268
+},
+"news/note-didako-ecumenical-bible-2026": {
+"color": "#e6e1da",
+"h": 240,
+"sha": "cbc45aebbbaec10b",
+"w": 121
+},
+"news/note-didako-family-2026": {
+"color": "#edc994",
+"h": 240,
+"sha": "e7425a9bcc14c051",
+"w": 170
+},
+"news/note-didako-family-2026-2": {
+"color": "#f8f8f8",
+"h": 240,
+"sha": "00eb2571e9909ada",
+"w": 172
+},
+"news/note-didako-liturgical-2026": {
+"color": "#edebe6",
+"h": 240,
+"sha": "ffb44b943f8aa349",
+"w": 148
+},
+"news/note-didako-liturgical-2026-2": {
+"color": "#e4ded6",
+"h": 240,
+"sha": "823df492907cb7d9",
+"w": 114
+},
+"news/note-didako-origin-2026": {
+"color": "#f4f1e8",
+"h": 240,
+"sha": "f6b3312892cfbcbe",
+"w": 211
+},
+"news/note-didako-print-2026": {
+"color": "#ececec",
+"h": 234,
+"sha": "965d49ae8c77c506",
+"w": 336
+},
+"news/note-didako-question-design-2026": {
+"color": "#e4ded6",
+"h": 240,
+"sha": "823df492907cb7d9",
+"w": 114
+},
+"news/note-didako-question-design-2026-2": {
+"color": "#e0d0c0",
+"h": 240,
+"sha": "5b044a593b4051e1",
+"w": 200
+},
+"news/note-koide-1": {
+"color": "#c7d4d1",
+"h": 230,
+"sha": "3ed16c636c8a0cc7",
+"w": 336
+},
+"news/note-koide-10": {
+"color": "#bab9cb",
+"h": 240,
+"sha": "a3d557d5bb02eee1",
+"w": 315
+},
+"news/note-koide-11": {
+"color": "#ddd5ba",
+"h": 240,
+"sha": "f321d8375a385a7a",
+"w": 121
+},
+"news/note-koide-2": {
+"color": "#e5e7e4",
+"h": 240,
+"sha": "38b733f45bc805e8",
+"w": 121
+},
+"news/note-koide-3": {
+"color": "#eef0ed",
+"h": 240,
+"sha": "1b8088820963df93",
+"w": 187
+},
+"news/note-koide-4": {
+"color": "#d8e4e0",
+"h": 240,
+"sha": "3a3ec187ee7c6427",
+"w": 121
+},
+"news/note-koide-5": {
+"color": "#e7eae7",
+"h": 240,
+"sha": "596d89881534d73e",
+"w": 152
+},
+"news/note-koide-6": {
+"color": "#d8e5e1",
+"h": 240,
+"sha": "78ebd8389e772f0d",
+"w": 135
+},
+"news/note-koide-7": {
+"color": "#d9e1de",
+"h": 240,
+"sha": "6b3c3ac89eb2e790",
+"w": 222
 },
 "news/note-koide-8": {
-"color": "#e3e8e5",
-"h": 240,
-"sha": "0ecd993e1a4639f7",
-"w": 111
-},
-"news/note-koide-8-2": {
-"color": "#ebeeeb",
-"h": 240,
-"sha": "f101268ebc289bd4",
-"w": 111
+"color": "#e5e9e6",
+"h": 122,
+"sha": "b4cc8b942671532e",
+"w": 336
 },
 "news/note-koide-9": {
-"color": "#e9ece9",
+"color": "#e3e8e5",
+"h": 234,
+"sha": "0c06b2aecf79c44e",
+"w": 336
+},
+"news/note-koide-care-2026": {
+"color": "#eeefed",
 "h": 240,
-"sha": "f74f003ce590c65d",
-"w": 111
+"sha": "f2638ee544b87863",
+"w": 272
+},
+"news/note-koide-year-2026": {
+"color": "#eceeeb",
+"h": 240,
+"sha": "7559b5b0ce3cefec",
+"w": 129
+},
+"news/note-koide-year-2026-2": {
+"color": "#edeeeb",
+"h": 240,
+"sha": "49cd1c000ecff1d4",
+"w": 119
 },
 "news/note-koinobia-1": {
-"color": "#dae5e1",
+"color": "#0d1110",
 "h": 240,
-"sha": "f2247c64bbf82372",
-"w": 111
+"sha": "58838b5ac01c9e7c",
+"w": 121
 },
-"news/note-koinobia-1-2": {
-"color": "#ede9e2",
+"news/notice-development-manifesto": {
+"color": "#d8e4e0",
 "h": 240,
-"sha": "0bbbed12c834bf88",
-"w": 111
+"sha": "3a3ec187ee7c6427",
+"w": 121
+},
+"news/notice-development-manifesto-2": {
+"color": "#e4ded6",
+"h": 240,
+"sha": "823df492907cb7d9",
+"w": 114
+},
+"news/notice-why-koinobia": {
+"color": "#d9e1de",
+"h": 240,
+"sha": "6b3c3ac89eb2e790",
+"w": 222
 },
 "news/post-30": {
-"color": "#ebedea",
+"color": "#f4f4f6",
 "h": 240,
-"sha": "08eb0fa506939c36",
-"w": 111
+"sha": "301825ba6291d620",
+"w": 183
 },
 "news/post-30-2": {
-"color": "#e3e7e4",
+"color": "#ebebf1",
 "h": 240,
-"sha": "00bf5450bb357325",
-"w": 111
+"sha": "9c0c59c25666f0f3",
+"w": 164
 },
 "news/post-31": {
-"color": "#d9bb95",
+"color": "#e0c9ad",
 "h": 240,
-"sha": "aa7dbe6a256921ef",
-"w": 234
+"sha": "a27dfb8054ca0b0f",
+"w": 163
+},
+"news/post-31-2": {
+"color": "#eae6e0",
+"h": 240,
+"sha": "5ee73d5e50ed98bc",
+"w": 149
 },
 "news/post-32": {
-"color": "#e8edf2",
+"color": "#e4cfd8",
+"h": 166,
+"sha": "516f2f31dddd0ae1",
+"w": 336
+},
+"news/post-33": {
+"color": "#dedfdd",
 "h": 240,
-"sha": "47343dbf697e0c43",
-"w": 146
+"sha": "c553f0730a95c963",
+"w": 121
+},
+"news/post-33-2": {
+"color": "#e9ece9",
+"h": 240,
+"sha": "4db69b2bf02f5cf8",
+"w": 125
 },
 "news/post-34": {
-"color": "#f4f3f1",
-"h": 240,
-"sha": "38e2e2bfd3eb17e4",
-"w": 180
-},
-"news/post-34-2": {
-"color": "#f3f3ee",
-"h": 240,
-"sha": "e561cb4db4f7c55d",
-"w": 180
+"color": "#f0f0f0",
+"h": 234,
+"sha": "732f6397b4e1215b",
+"w": 336
 },
 "news/post-35": {
 "color": "#e2e1e1",
