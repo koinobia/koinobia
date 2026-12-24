@@ -31,9 +31,12 @@ body:has(#dm[open]), body:has(#ds[open]) { overflow: hidden; }
 #dm::backdrop { background: none; }
 #dm[open] { animation: dm-in .36s ease both; }
 #dm[open] .mn { animation: dm-mn .5s cubic-bezier(.2, .7, .2, 1) both; }
-#dm.out { animation: dm-in .24s ease reverse both; }
-#dm.out .mn { animation: none; }
+#dm.out { animation: dm-out .3s ease both; }
+#dm.out .mn { animation: dm-up .3s ease both; }
 @keyframes dm-in { from { opacity: 0; } }
+/* 여는 움직임과 이름이 같으면 다시 시작하지 않고 바로 사라져서, 닫는 움직임은 따로 둬요 */
+@keyframes dm-out { to { opacity: 0; } }
+@keyframes dm-up { to { transform: translateY(-10px); } }
 @keyframes dm-mn { from { transform: translateY(-14px); } }
 @media (prefers-reduced-motion: reduce) { #dm[open], #dm[open] .mn { animation: none; } }
 .dt { display: flex; justify-content: flex-end; padding: 6px 9px; }
@@ -43,6 +46,13 @@ body:has(#dm[open]), body:has(#ds[open]) { overflow: hidden; }
 .mn p { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 4.6vw, 20px); }
 .mn p a { color: var(--sub); text-decoration: none; min-height: 40px; display: flex; align-items: center; font-size: 17px; }
 #ds { max-height: 86dvh; overflow: auto; border-radius: 0 0 24px 24px; }
+#ds[open] { animation: ds-in .32s cubic-bezier(.2, .7, .2, 1) both; }
+#ds[open]::backdrop { animation: dm-in .32s ease both; }
+#ds.out { animation: ds-out .26s ease both; }
+#ds.out::backdrop { animation: dm-out .26s ease both; }
+@keyframes ds-in { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes ds-out { to { opacity: 0; transform: translateY(-18px); } }
+@media (prefers-reduced-motion: reduce) { #ds[open], #ds[open]::backdrop { animation: none; } }
 .sr { max-width: 720px; margin: 0 auto; padding: 22px 20px 34px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: center; }
 .sbx { display: flex; align-items: center; gap: 12px; color: var(--sub); border-bottom: 2px solid var(--ink); }
 .sbx input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 1.4rem; font-weight: 600; letter-spacing: -.03em; color: var(--ink); padding: 10px 0; }

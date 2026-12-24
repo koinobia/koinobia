@@ -15,12 +15,12 @@
   var X = icon('<path d="M5 5l14 14M19 5 5 19"/>');
 
   // ───── 더 보기 메뉴와 찾기 창: 처음 누를 때 만들어요 ─────
-  // 메뉴는 서서히 옅어진 뒤에 닫아요(tabs.css #dm.out). 찾기 창은 바로 닫아요
+  // 메뉴와 찾기 창은 서서히 옅어진 뒤에 닫아요(tabs.css의 #dm.out, #ds.out)
   function shut(d) {
-    if (d.id !== 'dm' || matchMedia('(prefers-reduced-motion: reduce)').matches) return d.close();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return d.close();
     if (d.classList.contains('out')) return;
     d.classList.add('out');
-    setTimeout(function () { d.close(); }, 230);
+    setTimeout(function () { d.close(); }, d.id === 'dm' ? 290 : 250);
   }
   function dialog(id, label, html) {
     var d = D.createElement('dialog');
@@ -31,7 +31,7 @@
       var a = e.target.closest('a');
       if (e.target === d || e.target.closest('[data-x]') || (a && a.pathname === location.pathname && a.host === location.host)) shut(d);
     });
-    d.addEventListener('cancel', function (e) { if (d.id === 'dm') { e.preventDefault(); shut(d); } });
+    d.addEventListener('cancel', function (e) { e.preventDefault(); shut(d); });
     d.addEventListener('close', function () { d.classList.remove('out'); });
     return d;
   }

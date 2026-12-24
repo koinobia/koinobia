@@ -13,14 +13,14 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20261224v';
+const V = '20261224w';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['books', '공방', '/books/'],
   ['about', '이야기', '/about/'], ['news', '소식', '/news/']
 ];
 const FOOT = [
-  ['코이노비아 이야기', '/about/'], ['후원 안내', '/support/'], ['문의', 'mailto:' + MAIL],
+  ['후원 안내', '/support/'], ['문의', 'mailto:' + MAIL],
   ['개인정보 처리방침', '/privacy/'], ['이용약관', '/terms/'], ['출처', '/credits/']
 ];
 
