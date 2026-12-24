@@ -130,16 +130,15 @@ const csvCell = v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ?
 const csv = '﻿' + [['항목'].concat(NAMES)].concat(GLANCE, MATRIX).map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 
 // 웹 쪽
-const idx = fs.readFileSync(path.join(ROOT, 'books/index.html'), 'utf8');
-const pick = re => { const m = re.exec(idx); if (!m) throw new Error('books/index.html에서 못 찾았어요: ' + re); return m[0]; };
+const idx = fs.readFileSync(path.join(ROOT, 'books/gospel/index.html'), 'utf8');
+const pick = re => { const m = re.exec(idx); if (!m) throw new Error('books/gospel/index.html에서 못 찾았어요: ' + re); return m[0]; };
+const frame = require('./frame.js'); // 위 막대·맨 아래·글꼴은 tools/frame.js 한 곳에서 와요
 const HEAD_LINKS = [
-  /<link rel="icon" href="\/icons\/favicon\.svg"[^>]*>/, /<link rel="icon" href="\/icons\/favicon-32\.png"[^>]*>/,
-  /<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, /<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/,
-  /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, /<link rel="stylesheet" href="\/page\.css[^>]*>/,
+  /<link rel="icon" href="\/icons\/favicon\.svg"[^>]*>/, /<link rel="icon" href="\/icons\/favicon-32\.png"[^>]*>/, /<link rel="stylesheet" href="\/page\.css[^>]*>/,
   /<link rel="stylesheet" href="\/tabs\.css[^>]*>/, /<link rel="stylesheet" href="\/books\.css[^>]*>/
 ].map(pick).join('\n');
 const SCRIPTS = [/<script src="\/site\.js[^>]*><\/script>/, /<script src="\/tabs\.js[^>]*><\/script>/].map(pick).join('\n');
-const FONT_LINK = pick(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/);
+const FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">'; // 인쇄용 PDF만 써요
 
 const url = ORIGIN + '/books/creeds/compare/', bookUrl = ORIGIN + '/books/creeds/';
 const title = '4대 신경 비교표 · 코이노비아';
@@ -203,6 +202,7 @@ const targets = [
   [path.join(ROOT, 'books/creeds/compare/index.html'), html],
   [path.join(ROOT, 'books/files/creeds-compare.csv'), csv]
 ];
+targets.forEach(t => { if (/\.html$/.test(t[0])) t[1] = frame.apply(t[1]); });
 const args = process.argv.slice(2);
 if (args.includes('--check')) {
   const bad = targets.filter(([p, s]) => !fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== s);

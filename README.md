@@ -1,40 +1,35 @@
 # 코이노비아
 
-코이노비아(함께 나누는 삶)는 코이데, 디다코, 텔리오 세 앱으로 들어가는 대문 사이트예요. 빌드 없이 HTML·CSS·JS 파일만으로 돼 있어요.
+코이데와 디다코, 공방의 책으로 들어가는 대문 사이트예요. 빌드 없이 HTML·CSS·JS 파일만으로 돼 있어요.
 
-## 탭 네 개(2026-12-01 개편, 2026-12-04 순서 홈·공방·앱·소식)
-코이데·디다코처럼 휴대폰에서는 화면 아래 탭 막대, 컴퓨터(넓은 화면)에서는 위쪽 띠에 메뉴 글자가 보여요.
+## 쪽과 메뉴(2026-12-24 새 디자인)
+컴퓨터에서는 위 막대에 메뉴가 모두 보이고, 휴대폰에서는 로고, 돋보기(찾기), 더 보기(화면 가득 메뉴)가 보여요. 휴대폰 아래 탭 막대는 없어요.
 
-| 탭 | 주소 | 파일 | 내용을 고치는 곳 |
-|---|---|---|---|
-| 홈 | `/` | `index.html` | `site.js` |
-| 공방 | `/books/` | `books/index.html` | 책장 둘(칼로스 총서, 디다코 교재)이 있어요(아래 '교재 올리기'). 문구 같은 상품이 생기면 같은 탭 안에 칸을 더해요 |
-| 앱 | `/apps/` | `apps/index.html` | `site.js`의 `apps`(이름·설명·`screens` 사진) |
-| 소식 | `/news/` | `news/index.html` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글(서버에서 읽어 와요) |
+| 메뉴 | 주소 | 내용을 고치는 곳 |
+|---|---|---|
+| 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
+| 앱 | `/apps/`, `/koide/`, `/didako/` | 각 폴더의 `index.html` |
+| 공방 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
+| 이야기 | `/about/` | `about/index.html` |
+| 소식 | `/news/` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글 |
 
-- 교회(`/church/`, `church/index.html`)는 탭이 아니라 앱 탭 안의 두 칸(세 앱 화면 | 교회와 함께 쓰기) 중 하나예요. 두 페이지 맨 위의 칸 막대(`.chips.subnav`)로 오가고, `church/`의 `data-tab`은 `apps`예요. 교회 글은 코이데 교회·디다코 교회 소개, 지키는 약속, 시작 순서, 자주 묻는 질문, 문의만 있어요. **이용료 글은 두 앱 교회 안내의 이용료 칸과 같게 둬요**(2026-12-23). 맨 위 [코이데 교회 신청하기]·[디다코 교회 신청하기]는 앱의 교회 안내(`app/?cinfo`)로 가요. 탭에 `새` 배지를 다시 달려면 `tabs.js`의 `TABS`에서 그 탭 줄 끝에 `true`를 더해요.
-
-교회 탭에는 분석·설문 소개(교회 도구)도 본문에 있어요. 둘 다 앱의 관리 화면에 이미 있어서, 두 앱 데모에서 찍은 예시 화면 사진(`screens/insights/`)을 붙였고 데모로 바로 들어가는 링크는 두지 않아요. 앱 화면이 바뀌면 사진과 글을 같이 고쳐요.
-
-교재 `/books/` ─ 공방 탭이에요(예전에는 바닥글에서 들어갔어요). 교재 목록은 `site.js`의 `books`, 카드 그림은 `books.js`, 모양은 `books.css`예요(아래 '교재 올리기'). 목록은 책장(`site.js`의 `bookShelves`: 칼로스 총서 / 디다코 교재, 2026-12-04)으로 나뉘어요. 책은 `shelf`에 책장 이름을 적거나, 책장의 `app`과 같은 `app`이면 그 책장에 들어가요(디다코 교재는 `app: 'didako'`라 따로 안 적어도 돼요). 아직 안 나온 책의 주제는 책장의 `soon`에 적으면 '준비 중' 자리로 보여요. 홈의 공방 칸도 같은 책장에서 책 넷까지 보여 줘요.
-
-이야기 `/about/`(`about/index.html`의 글, ①~⑥ 표시), 후원 안내 `/support/`(아이폰 앱에서 명단에 올리기를 고른 분의 닉네임이 "함께해 주신 분들"에 서버에서 읽혀 나와요. 이름이 없으면 칸이 숨고, `/support/?names=demo`로 모양만 볼 수 있어요, 2026-12-15), 개인정보 처리방침 `/privacy/`, 이용약관 `/terms/`, 출처 `/credits/` ─ 탭에는 없고 바닥글에서 들어가요. 바닥글 링크는 `tabs.js`의 `KOINOBIA_FOOT` 한 곳에서 두 줄(소개·안내 / 규정)로 만들고 홈도 그걸 써요. 방침 글은 `privacy/index.html`에 있고, 앱이 정보를 저장·공개하는 방식이 바뀌면 이 글도 같이 고치고 맨 아래 시행일을 바꿔 주세요.
+- 메뉴에 없는 쪽: 교회 `/church/`(앱 쪽과 찾기에서 들어가요), 후원 `/support/`, 약관, 처리방침, 출처, 주간 보고서 자료실.
+- 교회 쪽의 이용료 글은 두 앱의 교회 안내(이용료 칸)와 같게 둬요.
+- 후원 쪽은 아이폰 앱에서 명단에 올리기를 고른 분의 닉네임을 서버에서 읽어 보여 줘요. `/support/?names=demo`로 모양만 볼 수 있어요.
 
 같이 쓰는 파일
-- `tabs.js`: 탭 목록(이름·주소·그림). 탭을 더하거나 이름을 바꿀 때 맨 위 `TABS`만 고쳐요.
-- `tabs.css`: 탭 막대와 위쪽 메뉴 모양.
-- `page.css`: 모든 페이지(홈 포함)가 같이 쓰는 색·글꼴·단추·바닥글. 색은 맨 위 `:root` 한 곳에만 있어요(2026-12-04 새 옷: 미색 바탕, 남색, 붉은 흙색 포인트, 큰 제목 고운바탕·말머리 함렛·본문 IBM Plex Sans KR). 홈만의 모양은 `index.html`의 `<style>`에 있어요.
-- `art/oil/web/`: 홈 첫 화면에 돌아가는 성경 풍경 유화 네 장(PC용과 휴대폰용 `-sm`)과 미색 종이 결(`paper.jpg`). 원본 그림은 `art/oil/`(코덱스가 그린 것).
-- 각 페이지는 `<body data-tab="about">`처럼 자기가 어느 탭인지 적어 둬요.
-- **파일 버전 번호**: 각 페이지는 `page.css?v=20261111`처럼 같이 쓰는 파일 끝에 번호를 붙여 불러요. `page.css`, `tabs.css`, `tabs.js`, `site.js`, `news.js`를 고치면(후원 페이지만 쓰는 `support.js`·`support.css`는 `support/` 한 곳만) 여섯 페이지(`index.html`, `about/`, `apps/`, `church/`, `news/`, `support/`)와 `privacy/`의 이 번호를 모두 오늘 날짜로 바꿔 주세요. 안 바꾸면 방문자 브라우저가 예전 파일을 그대로 써서 바뀐 모습이 안 보일 수 있어요.
+- `tools/frame.js`: 모든 쪽의 위 막대, 맨 아래 링크, 글꼴, 파일 번호를 한 곳에서 맞춰요. 메뉴나 맨 아래 링크를 바꾸면 `MENU`·`FOOT`을 고치고(휴대폰 메뉴는 `tabs.js`의 `MENU`도) `node tools/frame.js`를 돌려요.
+- **파일 버전 번호**: 같이 쓰는 CSS·JS를 고치면 `tools/frame.js`의 `V`를 바꾸고 `node tools/frame.js`를 돌려요. 모든 쪽의 `?v=` 번호가 함께 바뀌어요. 안 바꾸면 예전 화면이 남아요.
+- `tabs.css`, `tabs.js`: 틀의 모양과 움직임(메뉴, 찾기, 쪽 넘어가기, 다음 쪽 미리 받기, 방문 수 세기).
+- `look.css`, `look.js`: 홈, 앱, 코이데, 디다코, 공방, 이야기, 소식 목록의 모양과 움직임.
+- `page.css`: 책 상세, 소식 글, 교회, 후원, 약관처럼 읽는 쪽의 모양. 책 쪽은 `books.css`도 같이 써요. 한 쪽에서 `look.css`와 `page.css`를 같이 쓰지 않아요.
+- 색: 흰색, 회색 바탕 `#F4F5F8`, 먹 `#14161F`, 회색 글 `#626675`, 청금색 `#2B3FAE`, 짙은 청금 `#141C4F`. 어두운 화면은 따로 없어요.
+- 글꼴: 프리텐다드 하나(`fonts/`). 사이트에 쓰인 글자만 골라 담은 `-a`와 나머지 `-b`로 나눠, 보통은 `-a`만 받아요. 새 글자가 많이 늘면 `python3 tools/make-fonts.py 원본.woff2`로 다시 만들어요.
 
-## 홈에 있는 것(2026-12-04 새 옷)
-순서: 첫 화면(풍경 네 장이 8초마다 바뀜, 움직임 줄이기 설정이면 첫 장만) → 공방(책장마다 표지 넷) → 우리가 바라는 사람 → 우리 앱(탭 셋과 휴대폰 화면) · 이달의 그림 · 디다코 책장 → 세 층 → 기도 · 말씀 · 자람(`site.js` apps의 `understand.word`가 칸 제목) → 소식.
-위쪽 띠는 첫 화면 그림 위에 투명하게 떠 있다가 내려가면 미색 유리로 바뀌어요(`tabs.css`의 `.nav.over`, `tabs.js`).
-- 코이데 이달의 그림 줄: 앱이 그리는 모습 그대로(기도가 가득 찬 달) 첫 해 1월부터 둘째 해 12월까지 24장. 그림은 `screens/months/`(코이데 저장소의 `app/art-data.js`와 `prototype/img/`로 장면을 그려 520×244 WebP로 줄인 것), 달 이름은 `index.html`의 `MONTHS`. 코이데에 새 달 그림이 더해지면 이 줄도 같이 늘려요.
-- 질문으로 묵상하기 표지 줄: 성경 66권, 책마다 표지 한 장(여러 부로 나뉜 책은 1부). 그림은 `screens/covers/`(디다코 저장소 `note/img/walk/`의 표지를 480×270 WebP로 줄인 것), 책 이름과 순서는 `index.html`의 `BOOKS`. 새 표지가 바뀌면 같은 이름으로 바꿔 올려요.
-- 세 층(노트·공동체·교회) 계단 카드: 화면 사진은 `screens/layers/`(디다코 데모 화면).
-- 소식: 운영자 사이트에서 올린 공지 중 날짜가 가장 최근인 세 개가 저절로 나와요.
+사진이 늦게 뜨지 않게 하는 약속
+- 화면에 보이는 크기(두 배 선명도)의 webp만 써요. 앱 화면과 그림은 `img/`에 있어요.
+- 책 표지와 소식 사진은 `python3 tools/make-small.py`가 줄여서 `img/`, `img/news/`에 두고 `img/small.json`에 자리 바탕색을 적어요. GitHub Actions `news-seo`가 저절로 돌려요.
+- 첫 화면 사진은 `<link rel="preload">`로 먼저 받고, 나머지는 첫 화면이 다 뜬 뒤 미리 받아 둬요.
 
 ## 소식 올리기
 **소식 글은 모두 운영자 사이트(admin.koinobia.com) '소식' 메뉴에서 쓰고, 고치고, 지워요.** 글은 서버(Supabase)에 저장되고 `blog.js`가 읽어 와 보여 줘요. `news.js`는 2026-11-30부터 일부러 비워 둔 파일이에요. 거기에 글이 남아 있으면 운영자 사이트에서 지운 글이 다시 나타나기 때문이에요(옛 글 사본은 git 기록에 있어요). 서버에 못 닿으면 마지막으로 받아 둔 글(브라우저에 기억)만 보이고, 처음 방문이면 소식이 비어 보여요.
@@ -47,12 +42,15 @@
 | 파일 | 하는 일 | 만드는 곳 |
 |---|---|---|
 | `books/<id>/index.html` 안의 `<!-- seo:... -->` 구간 | 책 소개·차례·자료 목록(HTML)과 대표 주소, 책 정보(구조화 데이터 Book) | `node tools/make-seo.js` |
+| `books/index.html`의 책장과 자료실, 홈과 디다코 쪽의 흐르는 책 줄, `news/index.html`의 목록 | 같은 도구가 `site.js`와 `news/list.json`으로 채워요(모양은 `tools/books-page.js`) | 같은 도구 |
+| `search.json` | 돋보기(찾기)가 읽는 목록 | 같은 도구 |
 | `sitemap.xml` | 사이트의 모든 쪽 목록(검색엔진에 제출해요) | 같은 도구 |
 | `robots.txt` | 모든 로봇에게 열려 있다는 안내와 sitemap 주소 | 같은 도구 |
 | `llms.txt` | 사이트 주요 쪽을 글로 모은 안내(AI용). 구글은 쓰지 않는다고 밝혔고, 쓰는 AI는 아직 적어요. 비용이 거의 없어서 두었어요 | 같은 도구 |
 | `news/<글 이름>/index.html`, `news/feed.xml` | 운영자 사이트에서 올린 소식 글을 쪽마다 HTML로(검색용), RSS | `node tools/make-news-seo.js` (서버에 닿아야 해서 GitHub Actions `news-seo`가 하루 한 번 돌려요. 바로 반영하려면 [Actions] 탭 → news-seo → Run workflow) |
 
-- **책을 더하거나 `site.js`의 책 글을 고친 뒤에는 `node tools/make-seo.js`를 한 번 돌려요.** 안 돌려도 화면은 그대로지만 검색 로봇이 보는 글이 옛것으로 남아요. `node tools/make-seo.js --check`로 최신인지만 볼 수 있어요.
+- **책을 더하거나 `site.js`의 책 글을 고친 뒤에는 `python3 tools/make-small.py`와 `node tools/make-seo.js`를 돌려요.** 안 돌려도 main에 합치면 GitHub Actions `news-seo`가 같은 일을 해요. `node tools/make-seo.js --check`로 최신인지만 볼 수 있어요.
+- 방금 올린 소식은 목록 맨 위에 바로 나오고(`news/list.js`), 그 글의 쪽이 만들어지기 전까지는 `/news/read/#글이름`에서 읽어요. 예전 주소 `/news/#글이름`도 그 글로 이어져요. 서버에 닿지 않는 곳에서 소식 쪽의 모양만 바꿀 때는 `node tools/make-news-seo.js --from-pages`를 써요.
 - 책 쪽(`books/<id>/index.html`)을 새로 만들면 그 안에 `<div id="bookDetail"></div>`가 있어야 도구가 글을 채워 넣어요. 새 쪽(책이 아닌 쪽)을 만들면 `tools/make-seo.js`의 `PAGES`에 한 줄을 더해요.
 - 화면에서는 `books.js`가 접속하면 미리 써 둔 글을 지우고 같은 모양으로 다시 그려요(보이는 모습은 같아요).
 - 구글에게 '대표 주소'를 알리는 `canonical`, 홈의 단체 정보(Organization·WebSite)도 이 도구가 넣어요.
@@ -86,26 +84,23 @@
 
 ## 방문 통계(쿠키 없는 GoatCounter, 2026-12-08부터 켜짐: 이름 `koinobia`, 통계 화면 koinobia.goatcounter.com)
 1. goatcounter.com에서 가입하고 이름(예: `koinobia`)을 정해요. 주소가 `koinobia.goatcounter.com`이 돼요.
-2. `site.js`의 `analytics: { goatcounter: '' }` 안에 그 이름을 적어요. 비어 있으면 꺼져 있어요.
+2. `tabs.js` 맨 위의 `GOATCOUNTER`에 그 이름을 적어요. 비우면 꺼져요.
 3. 켜기 전에 개인정보 처리방침(`privacy/index.html` 9장)에 한 줄을 먼저 더하고 시행일을 바꿔요. 이름·내용은 모으지 않고, 쿠키 없이 어느 쪽을 몇 번 봤는지만 세요.
-4. `site.js`를 고쳤으니 모든 쪽의 `site.js?v=` 번호를 오늘 날짜로 바꿔요(위 '파일 버전 번호').
+4. `tabs.js`를 고쳤으니 파일 버전 번호를 바꿔요(위 '파일 버전 번호').
 
 ## 앱 화면 사진 바꾸기
-- 사진은 `screens/koide/`, `screens/didako/`에 있어요(휴대폰 `phone-1~4.jpg`, 컴퓨터 `pc-1.jpg`).
-- 같은 이름으로 사진을 바꿔 올리면 끝이에요. 사진 아래 설명이나 장수를 바꾸려면 `site.js`의 `screens`를 고쳐요.
-- 앱 화면(위 막대 등)이 바뀌면 `node tools/make-screens.js 코이데app주소 디다코app주소`(앱 탭 10장) → `python3 tools/make-thumbs.py`(작은 판) → `node tools/make-church-screens.js 코이데app주소 디다코주소`(교회 쪽 세 장, 교회 도구 `screens/insights/` 네 장, 세 층 노트·교회)를 차례로 돌려요. 세 층의 공동체 사진(`layers/comm.jpg`)은 위 막대가 없어 손으로만 바꿔요(2026-12-16).
-- 각 앱의 데모 모드로 다시 찍으려면 저장소 맨 위에서 `node tools/make-screens.js`(Playwright가 있는 곳에서). 찍은 뒤에는 `python3 tools/make-thumbs.py`로 작은 판(-xs 240px, -s 460px)도 같이 만들어요. 큰 사진을 작게 줄여 보이면 글자가 뭉개져서, 화면이 알맞은 판을 골라 써요.
-- 텔리오처럼 `screens`가 없는 앱은 "화면은 준비 중이에요"로 보여요.
+- 홈과 앱 쪽의 화면은 `img/koide-*.webp`, `img/didako-*.webp`예요. 두 앱의 데모를 휴대폰 390×773, 컴퓨터 1536px 창으로 찍어 줄인 것이에요. 앱 화면이 바뀌면 같은 이름으로 바꿔 올려요.
+- 교회 쪽 사진은 `screens/`에 있고 `node tools/make-church-screens.js 코이데app주소 디다코주소`로 다시 찍어요. 소식 글의 사진은 `screens/notes/`, `screens/news/`예요.
 
 ## 챗지피티 같은 AI에게 고쳐 달라고 할 때
 아래 글을 먼저 붙여 넣고, 그 다음에 고칠 파일 내용과 바라는 점을 적어 주세요.
 
 ```
 이 사이트는 빌드 도구 없이 HTML·CSS·JS 파일만으로 된 GitHub Pages 사이트야.
-- 탭: 홈(index.html), 이야기(about/index.html), 앱(apps/index.html), 교회(church/index.html), 소식(news/index.html)
-- 탭 목록은 tabs.js의 TABS, 모양은 tabs.css
-- 이야기·앱·소식의 모양은 page.css, 색은 :root 변수만 써(새 색을 만들지 마)
-- 앱 정보와 화면 사진 목록은 site.js의 apps, 소식은 운영자 사이트('소식' 메뉴)
+- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 공방(books/), 이야기(about/), 소식(news/)
+- 위 막대와 맨 아래는 tools/frame.js, 모양은 tabs.css
+- 홈·앱·공방·이야기·소식 목록의 모양은 look.css, 읽는 쪽은 page.css. 색은 :root 변수만 써(새 색을 만들지 마)
+- 책 정보는 site.js의 books, 소식은 운영자 사이트('소식' 메뉴)
 - 말투는 "~해요"체로 쉽고 따뜻하게
 고친 파일은 전체 내용을 다시 보여 주고, 무엇을 바꿨는지 한 줄씩 알려 줘.
 ```
@@ -121,13 +116,9 @@
 
 ## 문의·후원·개인정보 처리방침 켜기
 `site.js` 맨 위 설정에서 한 줄씩 채우면 돼요.
-- `contactEmail`: 이메일을 적으면 아래쪽에 "문의"가 나타나고, 교회 페이지의 [문의하기]도 이 주소로 열려요. 지금은 개인정보 보호책임자 메일(`koinobia.admin@gmail.com`)로 켜 두었어요. 문의 전용 주소가 생기면 여기만 바꿔요.
+- `contactEmail`: 교회와 책 쪽의 [문의하기]가 이 주소로 열려요. 맨 아래 "문의"는 `tools/frame.js`의 `MAIL`이에요. 지금은 개인정보 보호책임자 메일(`koinobia.admin@gmail.com`)로 켜 두었어요. 문의 전용 주소가 생기면 여기만 바꿔요.
 - `donateUrl`: `/support/` 페이지의 후원하기 버튼 주소예요. 아래 `donate`를 채우면 비워 둬도 돼요. 둘 다 비면 후원 방법이 준비 중이라고 안내해요.
 - `donate`: 후원 페이지의 카드·송금 후원 설정이에요. 켜는 순서는 아래 '후원 켜기'에 있어요.
-- `privacyUrl`: 주소를 적으면 "준비 중"이 "개인정보 처리방침" 링크로 바뀌어요. 지금은 `https://koinobia.com/privacy/`로 켜 두었어요.
-- `apps`의 `url`: 디다코·텔리오 주소를 적으면 "곧 만나요"가 [열기] 버튼으로 바뀌어요.
-- `apps`의 `understand`: 홈 "기도 · 말씀 · 자람" 구역의 칸이에요. 칸 제목(`word`, 한 낱말), 긴 제목(`title`)과 [작은 제목, 풀이] 세 쌍(`items`)을 고치면 돼요. 이 칸이 있는 앱만 칸이 생겨요.
-- `understandNote`: "기도 · 말씀 · 자람" 구역 아래의 작은 글이에요. 비우면 숨겨져요.
 
 ## 후원 켜기
 후원 페이지(`/support/`)는 **돈 받는 방법을 `site.js`의 `donate`에 채우는 만큼만** 보여요. 지금은 모두 비어 있어서 "준비하고 있습니다"로 보여요. **채우는 날 두 앱의 `family-support.js`(원본 gbs `shared/family-ui/`)에 있는 `SITE_OPEN`도 `true`로 바꿔요.** 그래야 앱의 후원 안내에 [웹사이트에서 보기]가 다시 나와요(2026-12-23). 화면 코드는 `support.js`, 모양은 `support.css`예요.
@@ -173,7 +164,7 @@
 - 대문 첫 화면의 큰 매듭과 "우리 앱" 카드 구석의 작은 매듭도 이 로고와 같은 모양·방향이에요(고리 하나가 위로. 왼쪽 아래가 기도, 오른쪽 아래가 말씀, 위 가운데가 자람). 로고를 바꾸면 `index.html`의 `Knot`도 같이 맞춰 주세요.
 - 앱 아이콘(`icons/app-koide.svg`, `icons/app-didako.svg`, `icons/app-telio.svg`)은 홈의 앱 탭·카드, "기도와 말씀" 카드, "앱" 탭에 같이 쓰여요. 코이데(pray-for)·디다코(gbs)·텔리오(prokope) 저장소의 앱 아이콘이 바뀌면 이 파일도 같은 그림으로 바꿔요. SVG 주석 안에는 `--`를 쓰지 마세요(그림이 깨져요).
 - 그림을 다시 만들려면 저장소 맨 위에서 `node tools/make-images.js`를 실행해요(Playwright가 있는 곳에서).
-- 위쪽 메뉴와 맨 아래의 로고는 매듭 + 영문 워드마크 KOINOBIA예요(2026-11-18 확정). 로고 파일은 `icons/logo/`에 있고, `tools/make-logo.py`로 만들어요(만드는 법은 그 파일 맨 위에 적었어요). 로고 파일을 바꾸면 `node tools/make-images.js`를 다시 실행해 메뉴 로고(`tabs.js`)와 미리보기 그림(`og.png`)에도 반영해요. 쓰는 규칙은 브랜드 가이드라인의 ‘로고와 상징’에 있어요(브랜드 문서는 2026-11-19부터 비공개 저장소 `koinobia/koinobia-content`의 `docs/brand/`에 있어요).
+- 위 막대의 로고는 영문 워드마크 KOINOBIA예요. `tabs.css`의 `--logo`에 들어 있고, 원본은 `icons/logo/koinobia-wordmark.svg`예요. 탭 아이콘과 링크 미리보기 그림(`og.png`)은 `node tools/make-images.js`가 만들어요. `og.png`를 새로 만들면 `tools/frame.js`의 `og.png?v=` 번호도 바꿔요.
 - 이야기·앱·소식 페이지도 같은 미리보기 그림(`og.png`)을 써요. 각 페이지 `<head>`의 `og:url`은 그 페이지 주소예요.
 - `index.html`의 `og:image`와 `og:url`은 새 도메인(https://koinobia.com/)으로 맞춰 두었어요. 도메인을 또 바꾸면 이 두 주소도 같이 바꿔 주세요. 안 바꾸면 미리보기 그림이 안 나올 수 있어요.
 

@@ -103,5 +103,19 @@
     var c = readCache(); if (c) fn(c);
     fetchPosts(fn);
   }
-  window.KoinobiaBlog = { md: md, lead: lead, inline: inline, watch: watch, toNews: toNews };
+  // 소식의 분류: 개발 노트는 '앱', 공지는 꼬리표로 나눠요. 꼬리표가 '공방'·'책'·'교재'면 공방, '이야기'면 이야기, 그 밖은 공지.
+  // (운영자 사이트에서 공지를 쓸 때 꼬리표만 그렇게 적으면 돼요)
+  function cat(n) {
+    var t = String(n.tag || '').trim();
+    if (n.type === 'note') return '앱';
+    return t === '공방' || t === '책' || t === '교재' ? '공방' : t === '이야기' ? '이야기' : '공지';
+  }
+  // 글에 들어간 사진 주소들: 본문 사이의 사진 먼저, 그다음 글 아래 붙은 사진
+  function pics(n) {
+    var out = [];
+    String(n.body || '').split('\n').forEach(function (l) { var m = IMG.exec(l.trim()); if (m) out.push(m[2]); });
+    (n.images || []).forEach(function (p) { if (Array.isArray(p) && /^\/screens\/(?!.*\.\.)[\w\/.-]+\.jpg$/.test(p[0])) out.push(p[0]); });
+    return out;
+  }
+  window.KoinobiaBlog = { cat: cat, pics: pics, md: md, lead: lead, inline: inline, watch: watch, toNews: toNews };
 })();

@@ -1,0 +1,302 @@
+{
+"capital-1": {
+"color": "#af3322",
+"h": 620,
+"sha": "02a8f0088e8dd03c",
+"w": 440
+},
+"capital-2": {
+"color": "#b03321",
+"h": 620,
+"sha": "7c5bdb779ad3d357",
+"w": 440
+},
+"church-edu": {
+"color": "#355153",
+"h": 620,
+"sha": "3730a877b1ebcda9",
+"w": 440
+},
+"church-path-1": {
+"color": "#c5cbad",
+"h": 620,
+"sha": "126ff8edd477c3c4",
+"w": 440
+},
+"church-path-2": {
+"color": "#c8ceaa",
+"h": 620,
+"sha": "a4cf36d19714dad8",
+"w": 440
+},
+"church-path-3": {
+"color": "#c5cfae",
+"h": 620,
+"sha": "c5c3fe1e8d319512",
+"w": 440
+},
+"church-path-4": {
+"color": "#c8d0b3",
+"h": 620,
+"sha": "aa7b8bf6c8f08ac7",
+"w": 440
+},
+"church-path-5": {
+"color": "#c6cca9",
+"h": 620,
+"sha": "0478bb575dd6af02",
+"w": 440
+},
+"creeds": {
+"color": "#bccce3",
+"h": 620,
+"sha": "b29f245e064679ed",
+"w": 440
+},
+"edu-concepts": {
+"color": "#30302e",
+"h": 620,
+"sha": "3f84aa0d26a9dee6",
+"w": 440
+},
+"edu-data-1": {
+"color": "#e1e1e1",
+"h": 620,
+"sha": "69e1598986001f83",
+"w": 440
+},
+"edu-data-2": {
+"color": "#e1e1e1",
+"h": 620,
+"sha": "b106e194a4da9d4b",
+"w": 440
+},
+"edu-product": {
+"color": "#96d3cb",
+"h": 620,
+"sha": "caeee729af0831fb",
+"w": 440
+},
+"family": {
+"color": "#edc994",
+"h": 620,
+"sha": "5650250d12fa4329",
+"w": 440
+},
+"feasts": {
+"color": "#dbbfd9",
+"h": 620,
+"sha": "12798cbab274a174",
+"w": 440
+},
+"gospel": {
+"color": "#8393ac",
+"h": 620,
+"sha": "d703921ac908bfa4",
+"w": 440
+},
+"greek-basics": {
+"color": "#e2cced",
+"h": 620,
+"sha": "c2e3412fd789ec85",
+"w": 440
+},
+"hebrew-basics": {
+"color": "#dcc7de",
+"h": 620,
+"sha": "13b4968094109a11",
+"w": 440
+},
+"hebrew-eyes": {
+"color": "#d5b5bc",
+"h": 620,
+"sha": "a4a4a9a88218d886",
+"w": 440
+},
+"heresy": {
+"color": "#9caabf",
+"h": 620,
+"sha": "a08ec9549ad2892d",
+"w": 440
+},
+"isd": {
+"color": "#1b384f",
+"h": 620,
+"sha": "c3e917a80cb17e40",
+"w": 440
+},
+"jesus-walk": {
+"color": "#f4d395",
+"h": 620,
+"sha": "74514efa07bf689d",
+"w": 440
+},
+"lords-prayer": {
+"color": "#cad8e8",
+"h": 620,
+"sha": "9e861b7c545c9d89",
+"w": 440
+},
+"news/note-didako-1": {
+"color": "#ebe6d1",
+"h": 180,
+"sha": "7f9854b7de2d9500",
+"w": 240
+},
+"news/note-didako-2": {
+"color": "#f1efe9",
+"h": 180,
+"sha": "3393a106d41b54fd",
+"w": 240
+},
+"news/note-didako-3": {
+"color": "#edeae4",
+"h": 180,
+"sha": "8ee1245f87091975",
+"w": 240
+},
+"news/note-didako-4": {
+"color": "#edeae4",
+"h": 180,
+"sha": "d542ae1ad8ee0a54",
+"w": 240
+},
+"news/note-koide-1": {
+"color": "#cdd8d5",
+"h": 180,
+"sha": "c3dc118f4efdddc1",
+"w": 240
+},
+"news/note-koide-10": {
+"color": "#edd3b2",
+"h": 180,
+"sha": "25f78bd5e5dd1d7e",
+"w": 240
+},
+"news/note-koide-11": {
+"color": "#e2dbc6",
+"h": 180,
+"sha": "4fb1d84ba4e65f9e",
+"w": 240
+},
+"news/note-koide-2": {
+"color": "#e2e6e3",
+"h": 180,
+"sha": "dafd8b68140f6377",
+"w": 240
+},
+"news/note-koide-3": {
+"color": "#ecedeb",
+"h": 180,
+"sha": "4a144e7dcf3c4895",
+"w": 240
+},
+"news/note-koide-4": {
+"color": "#d5e1dd",
+"h": 180,
+"sha": "cf91f47df5c9fe5b",
+"w": 240
+},
+"news/note-koide-5": {
+"color": "#e9ebe8",
+"h": 180,
+"sha": "660b1c54565bdba3",
+"w": 240
+},
+"news/note-koide-6": {
+"color": "#e2ebe9",
+"h": 180,
+"sha": "8523eedad12951c4",
+"w": 240
+},
+"news/note-koide-7": {
+"color": "#e9ece9",
+"h": 180,
+"sha": "a16fbd3107862e2d",
+"w": 240
+},
+"news/note-koide-8": {
+"color": "#d1dcd8",
+"h": 180,
+"sha": "a77141f002c2d8ec",
+"w": 240
+},
+"news/note-koide-9": {
+"color": "#edeeeb",
+"h": 180,
+"sha": "2bbf2703e3d99bb6",
+"w": 240
+},
+"news/note-koinobia-1": {
+"color": "#d5e1dd",
+"h": 180,
+"sha": "cf91f47df5c9fe5b",
+"w": 240
+},
+"news/post-30": {
+"color": "#e9ebe9",
+"h": 180,
+"sha": "253e2b335775015f",
+"w": 240
+},
+"news/post-31": {
+"color": "#d3ab7b",
+"h": 180,
+"sha": "a31bab84924f5ad3",
+"w": 240
+},
+"news/post-32": {
+"color": "#e6ebf0",
+"h": 180,
+"sha": "ae84334a05138f44",
+"w": 240
+},
+"news/post-34": {
+"color": "#f6f5f3",
+"h": 180,
+"sha": "f100247250ef8019",
+"w": 240
+},
+"news/post-35": {
+"color": "#e5e5e5",
+"h": 180,
+"sha": "b8d4afbe9ce5afa7",
+"w": 240
+},
+"news/post-35-a": {
+"color": "#e2e1e1",
+"h": 930,
+"sha": "5e4d91b98aac0f67",
+"w": 660
+},
+"news/post-35-b": {
+"color": "#e2e1e1",
+"h": 930,
+"sha": "3e1f0da3a0a5c901",
+"w": 660
+},
+"salim-economics": {
+"color": "#1c2a31",
+"h": 620,
+"sha": "bbcacfa2ceaf8c8f",
+"w": 440
+},
+"science-of-learning": {
+"color": "#a69a8f",
+"h": 620,
+"sha": "9302ce6a9cf53b3c",
+"w": 440
+},
+"second-temple": {
+"color": "#dfbdc9",
+"h": 620,
+"sha": "a7bda0b590a5d4b8",
+"w": 440
+},
+"trinity": {
+"color": "#bbcadc",
+"h": 620,
+"sha": "a9c37c24552b29ab",
+"w": 440
+}
+}

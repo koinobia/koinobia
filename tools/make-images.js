@@ -1,8 +1,7 @@
 // 코이노비아 로고 그림을 한꺼번에 만드는 도구예요.
 //  - icons/favicon.svg, icons/favicon-32.png : 브라우저 탭 아이콘(파비콘)
 //  - og.png : 링크를 보낼 때 뜨는 미리보기 그림
-//  - tabs.js의 LOGO : 위쪽 메뉴와 맨 아래에 나오는 작은 로고(네 페이지 공통)
-//  - tabs.js의 WORDMARK : 로고 옆 영문 워드마크 KOINOBIA. icons/logo/koinobia-wordmark.svg(tools/make-logo.py가 만듦)에서 가져와요
+// 위 막대의 영문 워드마크는 tabs.css의 --logo에 들어 있어요(icons/logo/koinobia-wordmark.svg).
 // 로고는 "엮인 세 고리 매듭": 끊기지 않는 한 줄이 세 고리를 이루고, 교차점마다 아래로 지나는 줄만 끊어 보여요.
 // 세 고리는 성부·성자·성령, 그리고 세 앱을 뜻해요. 2026-11-22부터 먹 한 가지로, 굵기가 달라지는 띠(채운 면)로 그려요.
 // 매듭 모양의 원본은 tools/knot-symbol.svg예요(koinobia-content의 Codex 시안 B, 512×512, path 세 개). 모양을 바꾸려면 그 파일을 바꿔요.
@@ -14,7 +13,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
 
 // 먹색. 밝은 화면용과 어두운 화면용
-const INK = '#1D1D1B', INK_DARK = '#ECECE8', PAGE = '#FFFFFF', ACCENT = '#33332F';
+const INK = '#1D1D1B', INK_DARK = '#ECECE8', PAGE = '#FFFFFF';
 
 // 매듭 원본 읽기: path 세 개와, 먹이 칠해진 범위(제어점 기준)
 const SYM_SRC = fs.readFileSync(path.join(__dirname, 'knot-symbol.svg'), 'utf8');
@@ -36,11 +35,6 @@ const favicon = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><
   markFill('class="ink"', 480, 256, 256) + `</svg>\n`;
 // PNG 탭 아이콘(SVG를 못 쓰는 브라우저용): 어두운 탭에서도 보이게 흰 둥근 네모 위에 그려요
 const faviconPng = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" rx="112" fill="${PAGE}"/>${markFill(`fill="${INK}"`, 410, 256, 256)}</svg>`;
-// 링크 미리보기용 매듭
-const markOg = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">${markFill(`fill="${INK}"`, 470, 256, 256)}</svg>`;
-// 메뉴·아래쪽 작은 로고: 색은 currentColor라 글자색(--ink)을 따라 밝은/어두운 화면에 맞춰 바뀌어요
-const logoInline = `<svg viewBox="0 0 100 100" aria-hidden="true">${markFill('fill="currentColor"', 92, 50, 50)}</svg>`;
-
 // 영문 워드마크: 로고 파일에서 바깥 여백(40)을 덜어 내고, 먹색을 currentColor로 바꿔 글자색을 따르게 해요
 const WM_FILE = path.join(root, 'icons/logo/koinobia-wordmark.svg');
 const wmSrc = fs.readFileSync(WM_FILE, 'utf8');
@@ -48,37 +42,25 @@ const wmBox = wmSrc.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
 const wmBody = wmSrc.replace(/^[\s\S]*?<\/title>\n?/, '').replace(/<\/svg>\s*$/, '').replace(/#1D1D1B/g, 'currentColor').replace(/\n/g, '');
 const tight = [wmBox[0] + 40, wmBox[1] + 40, wmBox[2] - 80, wmBox[3] - 80].map(n => +n.toFixed(1)).join(' ');
 const wordmarkInline = `<svg class="wm" viewBox="${tight}" aria-hidden="true">${wmBody}</svg>`;
-if (/'/.test(wordmarkInline)) throw new Error('워드마크에 작은따옴표가 있으면 tabs.js에 넣을 수 없어요');
 
-const ogHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@500&display=swap">
-<style>
-html,body{margin:0;width:1200px;height:630px;background:${PAGE};}
-body{display:flex;align-items:center;justify-content:center;gap:64px;}
-.m{width:290px;height:290px;flex:none;} .m svg{width:100%;height:100%;display:block;}
-body{flex-direction:column;gap:56px;}
-.row{display:flex;align-items:center;gap:34px;}
-.m{width:124px;height:124px;} .wm{height:92px;width:auto;display:block;color:${INK};}
-p{font-family:'Gowun Batang',serif;font-weight:700;font-size:46px;margin:0;color:${ACCENT};letter-spacing:.02em;}
-</style></head><body><div class="row"><div class="m">${markOg}</div>${wordmarkInline}</div><p>코이노비아 · 함께 나누는 삶</p></body></html>`;
+// 링크 미리보기(1200×630): 새 디자인의 흰 바탕, 홈의 큰 제목, 두 앱의 화면. 글꼴은 사이트와 같은 프리텐다드예요
+const b64 = f => fs.readFileSync(path.join(root, f)).toString('base64');
+const ogHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:45 920;src:url(data:font/woff2;base64,${b64('fonts/pretendard-a.woff2')})}
+html,body{margin:0;width:1200px;height:630px;background:${PAGE};overflow:hidden}
+body{font-family:P;color:#14161F;position:relative}
+.wm{position:absolute;left:80px;top:78px;height:24px;width:auto}
+h1{position:absolute;left:80px;top:206px;margin:0;font-size:74px;line-height:1.2;font-weight:700;letter-spacing:-.045em}
+p{position:absolute;left:82px;top:414px;margin:0;font-size:27px;line-height:1.5;color:#626675;letter-spacing:-.02em}
+.ph{position:absolute;width:236px;border:8px solid #1A1C24;border-radius:42px;overflow:hidden;background:#E8EBE8}
+.ph img{display:block;width:100%}
+</style></head><body>${wordmarkInline}<h1>기도와 말씀이<br>일상에서 이어지도록</h1><p>기도 노트 코이데, 말씀 노트 디다코</p>
+<div class="ph" style="left:690px;top:70px"><img src="data:image/webp;base64,${b64('img/koide-ph-1.webp')}"></div>
+<div class="ph" style="left:912px;top:140px"><img src="data:image/webp;base64,${b64('img/didako-ph-1.webp')}"></div></body></html>`;
 
 (async () => {
   fs.mkdirSync(path.join(root, 'icons'), { recursive: true });
   fs.writeFileSync(path.join(root, 'icons/favicon.svg'), favicon);
-  // tabs.js의 LOGO 한 줄을 새 로고로 바꿔 끼워요
-  const tabsFile = path.join(root, 'tabs.js');
-  const tabs = fs.readFileSync(tabsFile, 'utf8');
-  const line = /^  var LOGO = '.*';$/m;
-  if (!line.test(tabs)) throw new Error("tabs.js에서 var LOGO = '...'; 줄을 찾지 못했어요");
-  // (2026-12-04 홈 새 옷에서 첫 화면 매듭 그림이 빠져, index.html의 RIBBON 줄은 더 이상 없어요. 그 줄이 있을 때만 바꿔 끼워요)
-  const idxFile = path.join(root, 'index.html');
-  const idx = fs.readFileSync(idxFile, 'utf8');
-  const rbLine = /^  var RIBBON = .*;$/m;
-  if (rbLine.test(idx)) fs.writeFileSync(idxFile, idx.replace(rbLine, () => '  var RIBBON = ' + JSON.stringify({ d: SYM_D, box: [BOX.x0, BOX.x1, BOX.y0, BOX.y1] }) + ';'));
-  const wmLine = /^  var WORDMARK = '.*';$/m;
-  if (!wmLine.test(tabs)) throw new Error("tabs.js에서 var WORDMARK = '...'; 줄을 찾지 못했어요");
-  fs.writeFileSync(tabsFile, tabs.replace(line, () => `  var LOGO = '${logoInline}';`).replace(wmLine, () => `  var WORDMARK = '${wordmarkInline}';`));
-
   const exe = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
   const b = await chromium.launch(exe);
   const shot = async (html, w, h, out, transparent) => {

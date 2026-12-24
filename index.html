@@ -1,497 +1,52 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>코이노비아</title>
-<meta name="description" content="배운 것을 함께 나눕니다. 코이노비아는 책을 엮고, 공동체를 돕는 세 앱 코이데·디다코·텔리오를 만듭니다.">
-<meta name="theme-color" content="#142230">
-<!-- 링크 미리보기(카카오톡 등). 도메인(koinobia.com)을 연결했으니 og:image와 og:url도 이 주소로 맞춰 두었어요. 도메인을 바꾸면 여기도 같이 바꿔 주세요 -->
+<meta name="description" content="기도와 말씀이 일상에서 이어지도록. 기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다.">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="코이노비아">
-<meta property="og:description" content="배운 것을 함께 나눕니다. 코이노비아는 책을 엮고, 공동체를 돕는 세 앱 코이데·디다코·텔리오를 만듭니다.">
-<meta property="og:image" content="https://koinobia.com/og.png">
+<meta property="og:description" content="기도와 말씀이 일상에서 이어지도록. 기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다.">
+<meta property="og:image" content="https://koinobia.com/og.png?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://koinobia.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="page.css?v=20261208a">
-<link rel="stylesheet" href="tabs.css?v=20261208a">
-<style>
-/* 홈에만 있는 모양이에요. 색·글꼴·단추·바닥글은 page.css의 것을 그대로 써요(2026-12-04 새 옷) */
-html { scroll-behavior: smooth; }
-
-/* ───── 1. 첫 화면: 네 풍경이 천천히 돌아가요 ───── */
-.hero { position: relative; overflow: hidden; isolation: isolate; min-height: min(100svh, 860px); display: flex; align-items: center; background: #142230; color: #F4EFE4; padding-block: 120px 72px; }
-.oil { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; transform-origin: 70% 30%; opacity: 0; animation: fade 32s linear infinite, drift 28s ease-in-out infinite alternate; }
-.oil.s1 { background-image: url(art/oil/web/scene-a-galilee.jpg); }
-.oil.s2 { background-image: url(art/oil/web/scene-b-harvest.jpg); animation-delay: 8s, 0s; }
-.oil.s3 { background-image: url(art/oil/web/scene-c-emmaus.jpg); animation-delay: 16s, 0s; }
-.oil.s4 { background-image: url(art/oil/web/scene-d-pasture.jpg); animation-delay: 24s, 0s; }
-@media (max-width: 899px) {
-  .oil { background-position: 72% center; }
-  .oil.s1 { background-image: url(art/oil/web/scene-a-galilee-sm.jpg); } .oil.s2 { background-image: url(art/oil/web/scene-b-harvest-sm.jpg); }
-  .oil.s3 { background-image: url(art/oil/web/scene-c-emmaus-sm.jpg); } .oil.s4 { background-image: url(art/oil/web/scene-d-pasture-sm.jpg); }
-}
-@keyframes fade { 0% { opacity: 0; } 4% { opacity: 1; } 25% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, 1%); } }
-.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 12, 16, .7) 0%, rgba(8, 12, 16, .4) 50%, rgba(8, 12, 16, .05) 85%); }
-@media (max-width: 899px) { .shade { background: linear-gradient(180deg, rgba(8, 12, 16, .66), rgba(8, 12, 16, .42) 60%, rgba(8, 12, 16, .2)); } }
-.hero-in { width: 100%; }
-.hero .eyebrow { color: #E7B49B; }
-.hero h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1.18; letter-spacing: -.01em; margin-top: .45em; }
-.hero-lead { margin-top: 1.6em; max-width: 31em; font-size: 1.06rem; font-weight: 300; color: rgba(244, 239, 228, .92); }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 2.4em; }
-.hero-cta .btn { background: #F4EFE4; border-color: #F4EFE4; color: #142230; font-weight: 500; }
-.hero-cta .line { display: inline-flex; align-items: center; min-height: 44px; color: #F4EFE4; text-decoration: none; border-bottom: 1px solid rgba(244, 239, 228, .5); }
-.hero-cta .line:hover { border-color: #E7B49B; color: #E7B49B; }
-.rise { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * .4s + .2s); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-
-/* 칸 머리: 말머리 + 큰 제목(+ 옆에 한 줄 설명) */
-.sec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; margin-bottom: clamp(36px, 5vw, 56px); }
-.sec-top .side { max-width: 27em; color: var(--ink-2); }
-
-/* ───── 2. 공방: 남색 띠 위의 책장 둘 ─────
-   표지가 남색 바탕과 겹치지 않게 책마다 옅은 미색 테두리(--book-sh 첫 줄)를 둘러요(2026-12-05) */
-.navy { background: var(--navy); color: var(--on-navy); }
-.navy .eyebrow { color: var(--navy-link); }
-.navy .sec-top .side { color: var(--on-navy-2); }
-.hshelf { display: grid; gap: 24px 48px; padding-top: 28px; border-top: 1px solid var(--on-navy-line); }
-.hshelf + .hshelf { margin-top: clamp(40px, 6vw, 56px); }
-@media (min-width: 900px) { .hshelf { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
-.hshelf h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; line-height: 1.35; }
-.hshelf h3 small { font-size: .62em; color: var(--navy-link); margin-left: .3em; }
-.hshelf p { margin-top: .5em; color: var(--on-navy-2); font-size: .95rem; }
-.hbooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 24px; min-width: 0; }
-.hbook { display: flex; flex-direction: column; gap: 10px; color: var(--on-navy); text-decoration: none; font-size: .9rem; line-height: 1.5; }
-.hbook .book, .hbook .frame { width: 100%; height: auto; aspect-ratio: 900 / 1268; display: block; transition: transform .3s; }
-.hbook .book { --book-sh: 0 0 0 1px rgba(244, 239, 228, .42), 3px 3px 0 -1px #E9E2D2, 3px 3px 0 0 rgba(0, 0, 0, .3), 5px 5px 0 -1px #D9D1BF, 5px 5px 0 0 rgba(0, 0, 0, .3), 0 16px 30px -10px rgba(0, 0, 0, .6); }
-.hbook:hover .book { transform: translateY(-4px); }
-.hbook .frame { box-shadow: none; border: 1px dashed rgba(244, 239, 228, .35); display: grid; place-items: center; font-size: .82rem; color: var(--on-navy-2); }
-/* 책이 넷보다 많은 책장은 맨 끝에 '더 보기' 칸(공방의 그 책장으로 가요). 휴대폰에서는 한 줄 가득한 띠 모양 */
-.hmore { color: var(--navy-link); }
-.hmore .frame { gap: .3em; align-content: center; justify-items: center; border-style: solid; transition: background .2s, border-color .2s; }
-.hmore .frame b { font-family: var(--f-display); font-weight: 400; font-size: 1.9rem; line-height: 1; }
-.hmore .frame span { font-size: .9rem; color: var(--on-navy); }
-.hmore:hover .frame { background: rgba(244, 239, 228, .08); border-color: var(--navy-link); }
-.hmore > span:last-child { color: var(--navy-link); }
-@media (max-width: 899px) {
-  .hmore { grid-column: 1 / -1; }
-  .hbook.hmore .frame { aspect-ratio: auto; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: .7em; min-height: 56px; padding: 12px 16px; }
-  .hmore .frame b { font-size: 1.3rem; }
-  .hmore > span:last-child { display: none; }
-}
-.navy .more-link { color: var(--navy-link); margin-top: 40px; }
-
-/* ───── 3. 우리가 바라는 사람 ───── */
-.story { display: grid; gap: 40px 72px; align-items: start; }
-@media (min-width: 900px) { .story { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.story figure { margin: 0; border-top: 1px solid var(--line-strong); padding-top: 28px; }
-.story .q { display: block; font-family: var(--f-display); font-size: 2.4rem; line-height: 1; color: var(--link); }
-.story blockquote { margin: .2em 0 0; font-family: var(--f-display); font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.5; }
-.story figcaption { margin-top: 1.2em; font-size: .88rem; color: var(--ink-2); }
-.story-txt { display: flex; flex-direction: column; gap: 1.1em; padding-top: 28px; font-size: 1.04rem; color: var(--ink); }
-.story-txt h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; }
-.story-txt .more-link { align-self: flex-start; }
-
-/* ───── 4. 우리 앱: 탭 셋 + 화면 ───── */
-.apptabs { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 24px; }
-.apptab { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 18px 10px 10px; background: transparent; border: 1px solid transparent; border-radius: 16px; cursor: pointer; text-align: left; }
-.apptab img { width: 44px; height: 44px; display: block; }
-.apptab b { display: block; font-family: var(--f-display); font-size: 1.25rem; line-height: 1.3; }
-.apptab span { display: block; font-size: .82rem; color: var(--ink-2); line-height: 1.3; }
-.apptab:hover { border-color: var(--line-strong); }
-@media (max-width: 599px) { .apptabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .apptab { flex-direction: column; gap: 6px; padding: 10px 4px; text-align: center; } .apptab b { font-size: 1.1rem; } }
-.apptab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); }
-[data-kind="0"] { --accent: var(--c0); --accent-mid: var(--c0-mid); --accent-soft: var(--c0-soft); }
-[data-kind="1"] { --accent: var(--c1); --accent-mid: var(--c1-mid); --accent-soft: var(--c1-soft); }
-[data-kind="2"] { --accent: var(--c2); --accent-mid: var(--c2-mid); --accent-soft: var(--c2-soft); }
-.apppanel { display: grid; gap: 32px 56px; padding: clamp(22px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
-@media (min-width: 900px) { .apppanel { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
-.appinfo { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.appinfo .tag { font-size: .82rem; font-weight: 600; letter-spacing: .2em; color: var(--accent); }
-.appinfo h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.75rem; line-height: 1.2; }
-.appinfo .greek { font-size: .88rem; color: var(--ink-2); }
-.appinfo .desc { margin-top: .2em; }
-.appinfo .act { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: .6em; }
-.appinfo .act .btn-ghost { border-color: var(--accent); color: var(--accent); }
-.appinfo .act .more-link { color: var(--ink-2); }
-.appinfo .soon-t { color: var(--ink-2); font-size: .95rem; margin-top: .6em; }
-.hrow { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; min-width: 0; }
-.hrow > * { flex: none; scroll-snap-align: start; }
-.phone { margin: 0; width: 200px; display: flex; flex-direction: column; gap: 8px; }
-.phone img { width: 200px; height: auto; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: var(--surface-2); }
-.phone figcaption, .wide figcaption { font-size: .82rem; color: var(--ink-2); line-height: 1.5; }
-.noshots { width: 100%; min-height: 200px; border: 1px dashed var(--line-strong); border-radius: 16px; display: grid; place-items: center; font-size: .92rem; color: var(--ink-2); }
-
-/* 이달의 그림·책장: 왼쪽 글 + 오른쪽 가로 넘김 */
-.strip { display: grid; gap: 24px 56px; margin-top: clamp(56px, 8vw, 100px); }
-@media (min-width: 900px) { .strip { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
-.strip-txt { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.strip-txt .tag { font-size: .82rem; font-weight: 600; letter-spacing: .2em; color: var(--accent); }
-.strip-txt h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.35rem, 2.3vw, 1.75rem); line-height: 1.35; }
-/* "~에서 열기"는 앱 소개 칸과 같은 알약 단추(앱 색 테두리)로 맞춰요(2026-12-05) */
-.strip-txt .btn-ghost { border-color: var(--accent); color: var(--accent); margin-top: 4px; }
-.wide { margin: 0; width: 260px; display: flex; flex-direction: column; gap: 8px; }
-.wide img { width: 100%; height: auto; aspect-ratio: 520 / 244; object-fit: cover; border-radius: 12px; background: var(--surface-3); }
-.wide.cv { width: 220px; } .wide.cv img { aspect-ratio: 480 / 270; border-radius: 10px; }
-.strip-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .82rem; color: var(--ink-2); }
-.strip-foot span { margin-right: auto; }
-.strip-foot button { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; place-items: center; }
-@media (min-width: 900px) and (hover: hover) { .strip-foot button { display: grid; } }
-.strip-foot button:hover { border-color: var(--accent); color: var(--accent); }
-.strip-foot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-/* ───── 5. 세 층: 계단처럼 올라가는 카드 셋 ───── */
-.stairs { display: grid; gap: 18px; align-items: stretch; }
-@media (min-width: 900px) { .stairs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } .floor.f1 { margin-top: 72px; } .floor.f2 { margin-top: 36px; } }
-.floor { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px -34px var(--shadow); }
-.floor.f3 { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 24px 60px -34px var(--shadow); }
-.floor .fshot { height: 250px; display: flex; justify-content: center; padding: 20px 20px 0; overflow: hidden; background: var(--surface-3); }
-.floor .ph { width: 168px; flex: none; border-radius: 24px 24px 0 0; border: 5px solid #1D1D1B; border-bottom: 0; overflow: hidden; background: #FFFFFF; }
-.floor .ph img { width: 100%; height: auto; display: block; }
-.fbody { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; align-items: flex-start; }
-.fl { font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--ink); }
-.fbody h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.35; }
-.fbody .fd { color: var(--ink-2); font-size: .95rem; flex: 1; }
-.fbody .pill { background: var(--surface-3); color: var(--ink); }
-
-/* ───── 6. 기도 · 말씀 · 자람: 넓은 화면은 가로 세 칸, 휴대폰은 위아래로 층층이 ───── */
-.und { display: grid; gap: 40px; }
-@media (min-width: 760px) { .und { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
-.und-col { border-top: 2px solid var(--accent); padding-top: 24px; display: flex; flex-direction: column; gap: 16px; }
-.und-col h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; }
-.und-col b { display: block; font-weight: 600; color: var(--accent); }
-.und-col p { margin-top: 4px; font-size: .98rem; color: var(--ink); }
-.und-note { margin-top: 28px; font-size: .86rem; color: var(--ink-2); }
-
-/* ───── 7. 소식 ───── */
-.newscards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
-.newscards a { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 22px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--link); border-radius: 4px; color: var(--ink); text-decoration: none; transition: transform .25s, box-shadow .25s; }
-.newscards a:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -24px var(--shadow); }
-.newscards a:hover b { color: var(--link); }
-.newscards span { font-size: .84rem; color: var(--ink-2); }
-.newscards b { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; line-height: 1.45; word-break: keep-all; }
-.newscards p { flex: 1; color: var(--ink-2); font-size: .95rem; line-height: 1.7; word-break: keep-all; }
-.newscards em { font-style: normal; font-size: .9rem; color: var(--link); }
-#news .more-link { margin-top: 24px; }
-
-/* ───── 스크롤 등장: 첫 화면 아래 것만 JS가 숨겼다가 보여 줘요 ───── */
-.rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-.rv.in { opacity: 1; transform: none; }
-
-/* 움직임을 줄이는 설정이면 풍경은 첫 장만 멈춰 보이고, 다른 움직임도 멈춰요 */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .oil { animation: none; } .oil.s1 { opacity: 1; }
-  .rise { animation: none; }
-  .rv { opacity: 1 !important; transform: none !important; transition: none; }
-}
-</style>
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="/fonts/pretendard-a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/koide-ph-1.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/img/didako-ph-1.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/tabs.css?v=20261224p">
+<link rel="stylesheet" href="/look.css?v=20261224p">
+<noscript><style>.js .para i:not(.l) { color: inherit; } .js .lay > div, .js .fan:not(.in) img, .js .cord:not(.in) circle { transform: none; opacity: 1; }</style></noscript>
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://koinobia.com/#org","name":"코이노비아","url":"https://koinobia.com/","logo":"https://koinobia.com/icons/favicon-32.png","email":"koinobia.admin@gmail.com","description":"책을 펴내고, 공동체를 돕는 앱 코이데·디다코·텔리오를 만듭니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://koinobia.com/#org","name":"코이노비아","url":"https://koinobia.com/","logo":"https://koinobia.com/icons/favicon-32.png","email":"koinobia.admin@gmail.com","description":"기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://koinobia.com/#site","name":"코이노비아","url":"https://koinobia.com/","inLanguage":"ko","publisher":{"@id":"https://koinobia.com/#org"}}</script>
 <!-- seo:head:end -->
 </head>
 <body data-tab="home">
+<!-- frame:top --><header class="nav"><a class="logo" href="/" aria-label="코이노비아 홈"></a><nav aria-label="메뉴"><a href="/" aria-current="page">홈</a><a href="/apps/">앱</a><a href="/books/">공방</a><a href="/about/">이야기</a><a href="/news/">소식</a></nav><div class="ibs"><button type="button" class="ib" data-d="ds" aria-label="찾기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" class="ib mb" data-d="dm" aria-label="메뉴 더 보기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button></div></header><!-- /frame:top -->
+<main>
+<section class="hero"><h1>기도와 말씀이<br>일상에서 이어지도록</h1><p class="s">기도제목은 코이데에,<br>말씀 기록은 디다코에 남겨 보세요.</p><div class="cta"><a class="btn" href="https://koide.koinobia.com/app/">코이데 열기</a><a class="btn o" href="https://didako.koinobia.com/">디다코 열기</a></div><div class="duo"><div class="phone koide"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" fetchpriority="high" style="background-color:#ebedeb" class="on" src="/img/koide-ph-1.webp" alt=""></div><div class="hi"></div></div></div><div class="phone didako"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" fetchpriority="high" style="background-color:#e7e2da" class="on" src="/img/didako-ph-1.webp" alt=""></div><div class="hi"></div></div></div></div></section>
 
-<header class="nav over gut">
-  <div class="nav-in box">
-    <a class="brand" href="#top" id="brand" aria-label="코이노비아 맨 위로"></a>
-    <nav class="toplinks" id="toplinks" aria-label="메뉴"></nav>
-  </div>
-</header>
+<section class="gray app"><img decoding="sync" loading="lazy" class="aic" src="/icons/app-koide.svg" alt=""><p class="n">코이데</p><h2>들은 기도제목을<br>잊지 않도록</h2><p class="s">내 기도와 부탁받은 기도를 한곳에 적어 두고,<br>오늘 기도할 제목을 날마다 꺼내 봅니다.</p><a class="a" href="/koide/">코이데 알아보기</a><div class="chips sw"><button type="button" aria-pressed="true">오늘의 기도</button><button type="button" aria-pressed="false">기도 제목</button><button type="button" aria-pressed="false">기도하기</button><button type="button" aria-pressed="false">돌아보기</button></div><div class="stage "><div class="mac"><div class="lid"><div class="wb koide" role="img" aria-label="PC 브라우저에서 연 코이데"><div class="wt"><i></i><i></i><i></i><span><img decoding="sync" loading="lazy" src="/icons/app-koide.svg" alt="">코이데</span></div><div class="wa"><svg viewBox="0 0 60 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 2 8l5 5M2 8h11M27 3l5 5-5 5M32 8H21M54 5.5A5.5 5.5 0 1 0 55 9M55 2v4h-4"/></svg><span><svg viewBox="0 0 12 14" fill="currentColor"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v7H1V6zm1.6 0h4.800V4a2.4 2.4 0 0 0-4.8 0z"/></svg>koide.koinobia.com</span></div><div class="pcs"><img decoding="sync" loading="lazy" style="background-color:#ebece9" class="on" src="/img/koide-web-1.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#ecedeb" src="/img/koide-web-2.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e7eae7" src="/img/koide-web-3.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e6eae7" src="/img/koide-web-4.webp" alt=""></div></div></div><div class="base"></div></div><div class="phone koide"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#ebedeb" class="on" src="/img/koide-ph-1.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e9ece9" src="/img/koide-ph-2.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e1e6e3" src="/img/koide-ph-3.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e0e6e3" src="/img/koide-ph-4.webp" alt=""></div><div class="hi"></div></div></div></div></section>
 
-<main id="top">
-  <!-- 첫 화면: 성경 풍경 유화 네 장(art/oil/web/)이 8초마다 천천히 바뀌어요. 그림 원본은 art/oil/ -->
-  <section class="hero gut" aria-labelledby="h1">
-    <div class="oil s1" aria-hidden="true"></div><div class="oil s2" aria-hidden="true"></div><div class="oil s3" aria-hidden="true"></div><div class="oil s4" aria-hidden="true"></div>
-    <div class="shade" aria-hidden="true"></div>
-    <div class="hero-in box">
-      <!-- 대문 첫 화면(2026-12-16 사용자: 어떤 사용자의 무엇을 돕는 조력자인지 드러나게). 윗줄=누구를, 큰 제목=가장 잘하는 한 가지, 소개=제품별 역할. 이름 이야기와 사명(배운 것을 함께 나눕니다)은 이야기 쪽에 있어요 -->
-      <p class="eyebrow rise" style="--i:0">신앙과 지성을 추구하는 그리스도인들을 위하여</p>
-      <h1 id="h1" class="rise" style="--i:1">기도와 배움이<br>일상에서 이어지도록</h1>
-      <p class="hero-lead rise" style="--i:2">기도할 일을 기억하고, 믿음의 물음을 탐구하고, 믿는 바를 살아가도록. 코이노비아는 그 곁에서 앱을 만들고 책을 씁니다.</p>
-      <div class="hero-cta rise" style="--i:3">
-        <a class="btn btn-lg" href="#apps">세 앱 둘러보기</a>
-        <a class="line" href="#books">공방 둘러보기</a>
-      </div>
-    </div>
-  </section>
+<section class="app"><img decoding="sync" loading="lazy" class="aic" src="/icons/app-didako.svg" alt=""><p class="n">디다코</p><h2>말씀 앞에서 생긴 질문을<br>오래 품도록</h2><p class="s">날마다 질문 하나를 만나 궁금증을 적어 두고,<br>천천히 답을 찾아갑니다.</p><a class="a" href="/didako/">디다코 알아보기</a><div class="chips sw"><button type="button" aria-pressed="true">오늘의 질문</button><button type="button" aria-pressed="false">탐구하기</button><button type="button" aria-pressed="false">묵상하기</button><button type="button" aria-pressed="false">내 기록</button></div><div class="stage l"><div class="imac"><div class="ims"><div class="wb didako" role="img" aria-label="PC 브라우저에서 연 디다코"><div class="wt"><i></i><i></i><i></i><span><img decoding="sync" loading="lazy" src="/icons/app-didako.svg" alt="">디다코</span></div><div class="wa"><svg viewBox="0 0 60 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 2 8l5 5M2 8h11M27 3l5 5-5 5M32 8H21M54 5.5A5.5 5.5 0 1 0 55 9M55 2v4h-4"/></svg><span><svg viewBox="0 0 12 14" fill="currentColor"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v7H1V6zm1.6 0h4.800V4a2.4 2.4 0 0 0-4.8 0z"/></svg>didako.koinobia.com</span></div><div class="pcs"><img decoding="sync" loading="lazy" style="background-color:#e9e3db" class="on" src="/img/didako-web-1.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#ebe7de" src="/img/didako-web-2.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#f0ede6" src="/img/didako-web-3.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#f0ede0" src="/img/didako-web-4.webp" alt=""></div></div></div><div class="chin"></div><div class="neck"></div><div class="foot"></div></div><div class="phone didako"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#e7e2da" class="on" src="/img/didako-ph-1.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#e1dacf" src="/img/didako-ph-2.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#ebe7e1" src="/img/didako-ph-3.webp" alt=""><img decoding="sync" loading="lazy" style="background-color:#ede8d5" src="/img/didako-ph-4.webp" alt=""></div><div class="hi"></div></div></div></div></section>
 
-  <!-- 우리 앱: site.js의 apps(이름·설명·열기 주소·screens 사진) -->
-  <section class="sec gut cream rule" id="apps" aria-labelledby="apps-t">
-    <div class="box">
-      <div class="sec-top" data-rv>
-        <div><p class="eyebrow">우리 앱</p><h2 class="sec-title" id="apps-t">기억하고, 탐구하고, 살아가도록</h2></div>
-        <p class="side">월요일이 되면 주일에 나눈 기도제목이 흐려지고, 함께 읽던 말씀은 바쁜 한 주 속으로 흩어집니다. 세 앱은 그 자리에서 잊기 쉬운 것을 기억하도록 곁에서 돕습니다.</p>
-      </div>
-      <div data-rv>
-        <div class="apptabs" id="appTabs" role="tablist" aria-label="우리 앱"></div>
-        <div class="apppanel" id="appPanel" role="tabpanel"></div>
-      </div>
+<section class="gray"><p class="n">디다코 교재</p><h2>모임에서 함께 펴는 책</h2><a class="a" href="/books/">교재 모두 보기</a><!-- seo:flow-didako:start --><div class="flow"><div class="tr" style="--t:153s"><a href="/books/feasts/"><img decoding="sync" loading="lazy" style="background-color:#dbbfd9" src="/img/feasts.webp" alt="성경의 절기"></a><a href="/books/second-temple/"><img decoding="sync" loading="lazy" style="background-color:#dfbdc9" src="/img/second-temple.webp" alt="두 성전 사이"></a><a href="/books/creeds/"><img decoding="sync" loading="lazy" style="background-color:#bccce3" src="/img/creeds.webp" alt="4대 신경"></a><a href="/books/lords-prayer/"><img decoding="sync" loading="lazy" style="background-color:#cad8e8" src="/img/lords-prayer.webp" alt="주기도문"></a><a href="/books/gospel/"><img decoding="sync" loading="lazy" style="background-color:#8393ac" src="/img/gospel.webp" alt="복음"></a><a href="/books/trinity/"><img decoding="sync" loading="lazy" style="background-color:#bbcadc" src="/img/trinity.webp" alt="헤르만 바빙크의 삼위일체 하나님"></a><a href="/books/hebrew-eyes/"><img decoding="sync" loading="lazy" style="background-color:#d5b5bc" src="/img/hebrew-eyes.webp" alt="히브리인의 눈으로 성경 읽기"></a><a href="/books/jesus-walk/"><img decoding="sync" loading="lazy" style="background-color:#f4d395" src="/img/jesus-walk.webp" alt="예수님과 함께 걷기"></a><a href="/books/family/"><img decoding="sync" loading="lazy" style="background-color:#edc994" src="/img/family.webp" alt="가정예배 첫걸음"></a><a href="/books/heresy/"><img decoding="sync" loading="lazy" style="background-color:#9caabf" src="/img/heresy.webp" alt="믿음의 뼈대, 어긋난 길"></a><a href="/books/hebrew-basics/"><img decoding="sync" loading="lazy" style="background-color:#dcc7de" src="/img/hebrew-basics.webp" alt="히브리어 기초"></a><a href="/books/greek-basics/"><img decoding="sync" loading="lazy" style="background-color:#e2cced" src="/img/greek-basics.webp" alt="헬라어 기초"></a><a href="/books/church-path-1/"><img decoding="sync" loading="lazy" style="background-color:#c5cbad" src="/img/church-path-1.webp" alt="첫 천 년, 한 교회"></a><a href="/books/church-path-2/"><img decoding="sync" loading="lazy" style="background-color:#c8ceaa" src="/img/church-path-2.webp" alt="두 갈래 길, 중세 교회 이야기"></a><a href="/books/church-path-3/"><img decoding="sync" loading="lazy" style="background-color:#c5cfae" src="/img/church-path-3.webp" alt="여러 갈래의 길, 종교개혁의 시대"></a><a href="/books/church-path-4/"><img decoding="sync" loading="lazy" style="background-color:#c8d0b3" src="/img/church-path-4.webp" alt="다양한 스펙트럼, 오늘날의 교회"></a><a href="/books/church-path-5/"><img decoding="sync" loading="lazy" style="background-color:#c6cca9" src="/img/church-path-5.webp" alt="이 땅에서 걸어온 길, 한국 교회 이야기"></a><a tabindex="-1" aria-hidden="true" href="/books/feasts/"><img decoding="sync" loading="lazy" style="background-color:#dbbfd9" src="/img/feasts.webp" alt="성경의 절기"></a><a tabindex="-1" aria-hidden="true" href="/books/second-temple/"><img decoding="sync" loading="lazy" style="background-color:#dfbdc9" src="/img/second-temple.webp" alt="두 성전 사이"></a><a tabindex="-1" aria-hidden="true" href="/books/creeds/"><img decoding="sync" loading="lazy" style="background-color:#bccce3" src="/img/creeds.webp" alt="4대 신경"></a><a tabindex="-1" aria-hidden="true" href="/books/lords-prayer/"><img decoding="sync" loading="lazy" style="background-color:#cad8e8" src="/img/lords-prayer.webp" alt="주기도문"></a><a tabindex="-1" aria-hidden="true" href="/books/gospel/"><img decoding="sync" loading="lazy" style="background-color:#8393ac" src="/img/gospel.webp" alt="복음"></a><a tabindex="-1" aria-hidden="true" href="/books/trinity/"><img decoding="sync" loading="lazy" style="background-color:#bbcadc" src="/img/trinity.webp" alt="헤르만 바빙크의 삼위일체 하나님"></a><a tabindex="-1" aria-hidden="true" href="/books/hebrew-eyes/"><img decoding="sync" loading="lazy" style="background-color:#d5b5bc" src="/img/hebrew-eyes.webp" alt="히브리인의 눈으로 성경 읽기"></a><a tabindex="-1" aria-hidden="true" href="/books/jesus-walk/"><img decoding="sync" loading="lazy" style="background-color:#f4d395" src="/img/jesus-walk.webp" alt="예수님과 함께 걷기"></a><a tabindex="-1" aria-hidden="true" href="/books/family/"><img decoding="sync" loading="lazy" style="background-color:#edc994" src="/img/family.webp" alt="가정예배 첫걸음"></a><a tabindex="-1" aria-hidden="true" href="/books/heresy/"><img decoding="sync" loading="lazy" style="background-color:#9caabf" src="/img/heresy.webp" alt="믿음의 뼈대, 어긋난 길"></a><a tabindex="-1" aria-hidden="true" href="/books/hebrew-basics/"><img decoding="sync" loading="lazy" style="background-color:#dcc7de" src="/img/hebrew-basics.webp" alt="히브리어 기초"></a><a tabindex="-1" aria-hidden="true" href="/books/greek-basics/"><img decoding="sync" loading="lazy" style="background-color:#e2cced" src="/img/greek-basics.webp" alt="헬라어 기초"></a><a tabindex="-1" aria-hidden="true" href="/books/church-path-1/"><img decoding="sync" loading="lazy" style="background-color:#c5cbad" src="/img/church-path-1.webp" alt="첫 천 년, 한 교회"></a><a tabindex="-1" aria-hidden="true" href="/books/church-path-2/"><img decoding="sync" loading="lazy" style="background-color:#c8ceaa" src="/img/church-path-2.webp" alt="두 갈래 길, 중세 교회 이야기"></a><a tabindex="-1" aria-hidden="true" href="/books/church-path-3/"><img decoding="sync" loading="lazy" style="background-color:#c5cfae" src="/img/church-path-3.webp" alt="여러 갈래의 길, 종교개혁의 시대"></a><a tabindex="-1" aria-hidden="true" href="/books/church-path-4/"><img decoding="sync" loading="lazy" style="background-color:#c8d0b3" src="/img/church-path-4.webp" alt="다양한 스펙트럼, 오늘날의 교회"></a><a tabindex="-1" aria-hidden="true" href="/books/church-path-5/"><img decoding="sync" loading="lazy" style="background-color:#c6cca9" src="/img/church-path-5.webp" alt="이 땅에서 걸어온 길, 한국 교회 이야기"></a></div></div><!-- seo:flow-didako:end --><button class="hold" type="button" aria-label="책 흐름 멈추기" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="p" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="g" d="M3 1.5 12 7l-9 5.5z"/></svg></button></section>
 
-      <!-- 코이데 이달의 그림 -->
-      <div class="strip" data-kind="0" data-rv>
-        <div class="strip-txt">
-          <p class="tag">코이데 이달의 그림</p>
-          <h3>기도가 쌓이면<br>자라는 그림</h3>
-          <p>한 달에 한 장, 달마다 다른 풍경이 열립니다. 기도한 날은 주인공이 늘고, 기도한 이웃은 소품이 되고, 같은 날 함께 기도하면 하트가 떠오릅니다.</p>
-          <a class="btn btn-ghost" href="https://koide.koinobia.com/app/" id="monthsGo">코이데에서 열기</a>
-        </div>
-        <div style="min-width:0">
-          <div class="hrow" id="months-list" role="region" aria-label="코이데 이달의 그림, 옆으로 넘겨 보세요" tabindex="0"></div>
-          <div class="strip-foot"><span>첫 해 1월부터 둘째 해 12월까지, 스물네 장</span>
-            <button type="button" id="mvPrev" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" id="mvNext" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-        </div>
-      </div>
+<section class="pad"><h2>혼자, 모여서,<br>온 교회가 함께</h2><p class="s">코이데와 디다코에는 노트와 공동체와 교회가 있습니다.</p><div class="add"><div><b>노트</b><p>나의 기도와 묵상을 적습니다.<br>내 기록은 나만 봅니다.</p><div class="phone koide"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#e4e9e6" class="on" src="/img/koide-s-write.webp" alt="기도제목을 적으면 대상별로 정리되는 화면"></div><div class="hi"></div></div></div></div><div><b>공동체</b><p>초대 링크로 모인 열두 명까지<br>기도제목과 말씀을 나눕니다.</p><div class="phone didako"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#e6dbcf" class="on" src="/img/didako-s-cm.webp" alt="공동체에서 이번 주의 질문을 단계별로 펴 보는 화면"></div><div class="hi"></div></div></div></div><div><b>교회</b><p>온 교회가 모여<br>함께 기도하고 배웁니다.</p><div class="phone koide"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#d9e4e1" class="on" src="/img/koide-s-ch.webp" alt="사랑방 가정을 한 가정씩 기도하는 화면"></div><div class="hi"></div></div></div></div></div></section>
 
-      <!-- 디다코 책장 -->
-      <div class="strip" data-kind="1" data-rv>
-        <div class="strip-txt">
-          <p class="tag">디다코 책장</p>
-          <h3>질문으로 묵상하기<br>성경 66권</h3>
-          <p>말씀 앞에서 생긴 궁금증을 질문 몇 개로 천천히 따라 걷는 연재입니다.</p>
-          <a class="btn btn-ghost" href="https://didako.koinobia.com/" id="shelfGo">디다코에서 열기</a>
-        </div>
-        <div style="min-width:0">
-          <div class="hrow" id="covers" role="region" aria-label="질문으로 묵상하기 표지, 옆으로 넘겨 보세요" tabindex="0"></div>
-          <div class="strip-foot"><span>창세기부터 요한계시록까지</span>
-            <button type="button" id="cvPrev" aria-label="이전 표지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" id="cvNext" aria-label="다음 표지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="deep"><p class="n">칼로스 총서, 파레시아 총서</p><h2>넓고 깊게 읽는 책</h2><p class="s">교육학과 경제학, 고전을 쉽게 풀어 씁니다.</p><a class="a" href="/books/">공방 둘러보기</a><!-- seo:flow-kalos:start --><div class="flow rev"><div class="tr" style="--t:90s"><a href="/books/edu-data-1/"><img decoding="sync" loading="lazy" style="background-color:#e1e1e1" src="/img/edu-data-1.webp" alt="교육 데이터 분석 1"></a><a href="/books/isd/"><img decoding="sync" loading="lazy" style="background-color:#1b384f" src="/img/isd.webp" alt="교수체제설계의 이론과 실제"></a><a href="/books/science-of-learning/"><img decoding="sync" loading="lazy" style="background-color:#a69a8f" src="/img/science-of-learning.webp" alt="배움의 과학"></a><a href="/books/salim-economics/"><img decoding="sync" loading="lazy" style="background-color:#1c2a31" src="/img/salim-economics.webp" alt="살림의 경제학"></a><a href="/books/capital-1/"><img decoding="sync" loading="lazy" style="background-color:#af3322" src="/img/capital-1.webp" alt="그리스도인을 위한 『자본』 강의 1: 상품에서 시초 축적까지"></a><a href="/books/edu-data-2/"><img decoding="sync" loading="lazy" style="background-color:#e1e1e1" src="/img/edu-data-2.webp" alt="교육 데이터 분석 2"></a><a href="/books/church-edu/"><img decoding="sync" loading="lazy" style="background-color:#355153" src="/img/church-edu.webp" alt="가르치는 교회"></a><a href="/books/edu-concepts/"><img decoding="sync" loading="lazy" style="background-color:#30302e" src="/img/edu-concepts.webp" alt="코드 없이 이해하는 교육 데이터 분석과 예측 모델링"></a><a href="/books/capital-2/"><img decoding="sync" loading="lazy" style="background-color:#b03321" src="/img/capital-2.webp" alt="그리스도인을 위한 『자본』 강의 2: 자본의 순환에서 삼위일체 정식까지"></a><a href="/books/edu-product/"><img decoding="sync" loading="lazy" style="background-color:#96d3cb" src="/img/edu-product.webp" alt="교육상품 기획의 이론과 실제"></a><a tabindex="-1" aria-hidden="true" href="/books/edu-data-1/"><img decoding="sync" loading="lazy" style="background-color:#e1e1e1" src="/img/edu-data-1.webp" alt="교육 데이터 분석 1"></a><a tabindex="-1" aria-hidden="true" href="/books/isd/"><img decoding="sync" loading="lazy" style="background-color:#1b384f" src="/img/isd.webp" alt="교수체제설계의 이론과 실제"></a><a tabindex="-1" aria-hidden="true" href="/books/science-of-learning/"><img decoding="sync" loading="lazy" style="background-color:#a69a8f" src="/img/science-of-learning.webp" alt="배움의 과학"></a><a tabindex="-1" aria-hidden="true" href="/books/salim-economics/"><img decoding="sync" loading="lazy" style="background-color:#1c2a31" src="/img/salim-economics.webp" alt="살림의 경제학"></a><a tabindex="-1" aria-hidden="true" href="/books/capital-1/"><img decoding="sync" loading="lazy" style="background-color:#af3322" src="/img/capital-1.webp" alt="그리스도인을 위한 『자본』 강의 1: 상품에서 시초 축적까지"></a><a tabindex="-1" aria-hidden="true" href="/books/edu-data-2/"><img decoding="sync" loading="lazy" style="background-color:#e1e1e1" src="/img/edu-data-2.webp" alt="교육 데이터 분석 2"></a><a tabindex="-1" aria-hidden="true" href="/books/church-edu/"><img decoding="sync" loading="lazy" style="background-color:#355153" src="/img/church-edu.webp" alt="가르치는 교회"></a><a tabindex="-1" aria-hidden="true" href="/books/edu-concepts/"><img decoding="sync" loading="lazy" style="background-color:#30302e" src="/img/edu-concepts.webp" alt="코드 없이 이해하는 교육 데이터 분석과 예측 모델링"></a><a tabindex="-1" aria-hidden="true" href="/books/capital-2/"><img decoding="sync" loading="lazy" style="background-color:#b03321" src="/img/capital-2.webp" alt="그리스도인을 위한 『자본』 강의 2: 자본의 순환에서 삼위일체 정식까지"></a><a tabindex="-1" aria-hidden="true" href="/books/edu-product/"><img decoding="sync" loading="lazy" style="background-color:#96d3cb" src="/img/edu-product.webp" alt="교육상품 기획의 이론과 실제"></a></div></div><!-- seo:flow-kalos:end --><button class="hold" type="button" aria-label="책 흐름 멈추기" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="p" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="g" d="M3 1.5 12 7l-9 5.5z"/></svg></button></section>
 
-  <!-- 세 층(화면 사진은 screens/layers/, 디다코 데모 화면) -->
-  <section class="sec gut paper rule" id="layers" aria-labelledby="layers-t">
-    <div class="box">
-      <div data-rv style="margin-bottom:40px"><p class="eyebrow">혼자서, 소그룹에서, 교회에서</p><h2 class="sec-title" id="layers-t">혼자에서 교회까지, 세 층</h2></div>
-      <div class="stairs">
-        <article class="floor f1" data-rv style="--i:0"><div class="fshot"><div class="ph"><img src="/screens/layers/note.jpg" alt="디다코 노트 화면" width="300" height="649" loading="lazy"></div></div>
-          <div class="fbody"><p class="fl">1층 · 노트</p><h3>혼자 적어 두는 노트</h3><p class="fd">기도제목이나 말씀 앞의 질문을 내 폰에 적습니다. 내 기록은 나만 봅니다.</p></div></article>
-        <article class="floor f2" data-rv style="--i:1"><div class="fshot"><div class="ph"><img src="/screens/layers/comm.jpg" alt="디다코 공동체 화면" width="300" height="649" loading="lazy"></div></div>
-          <div class="fbody"><p class="fl">2층 · 공동체</p><h3>함께하는 작은 모임</h3><p class="fd">모임장이 열고 초대 링크로 모입니다. 한 사람은 3곳까지 함께하고, 한 공동체에는 코이데 30명, 디다코 12명까지 모입니다.</p><span class="pill">초대 링크로 들어옵니다</span></div></article>
-        <article class="floor f3" data-rv style="--i:2"><div class="fshot"><div class="ph"><img src="/screens/layers/church.jpg" alt="디다코 교회 화면" width="300" height="649" loading="lazy"></div></div>
-          <div class="fbody"><p class="fl">3층 · 교회</p><h3>교역자와 함께하는 교회</h3><p class="fd">교회 코드로 들어옵니다. 교역자와 리더가 사랑방을 돌보고, 교재는 교회가 내려보냅니다.</p><a class="btn btn-sm" href="/church/">교회와 함께 쓰기</a></div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 공방: site.js의 bookShelves 순서대로 책장마다 책 넷까지(나머지는 공방 쪽에서) -->
-  <section class="sec gut navy" id="books" aria-labelledby="books-t">
-    <div class="box">
-      <div class="sec-top" data-rv>
-        <div><p class="eyebrow">공방</p><h2 class="sec-title" id="books-t">배운 것을 책으로 엮습니다</h2></div>
-      </div>
-      <div id="homeShelves"></div>
-      <a class="more-link" href="/books/">공방 전체 보기 →</a>
-    </div>
-  </section>
-
-  <!-- 우리가 바라는 사람 -->
-  <section class="sec gut paper" id="story" aria-labelledby="story-t">
-    <div class="box">
-      <p class="eyebrow" data-rv>우리가 바라는 사람</p>
-      <div class="story" data-rv>
-        <figure>
-          <span class="q" aria-hidden="true">“</span>
-          <blockquote>다섯 달란트를 남긴 사람도,<br>두 달란트를 남긴 사람도<br>같은 칭찬을 들었습니다.</blockquote>
-          <figcaption>마태복음 25장, 달란트 비유에서</figcaption>
-        </figure>
-        <div class="story-txt">
-          <h2 id="story-t">받은 것을 자라나게 하는 삶</h2>
-          <p>하나님께 받은 재능과 시간을 소중히 여깁니다. 그것을 성실히 길러 곁의 사람과 세상에 보탬이 되는 것. 우리가 생각하는 그리스도인의 모습입니다.</p>
-          <p>다른 사람과 비교하기보다 각자 받은 재능에 충실하기를 바랍니다. 배우는 일에 마음을 다하고, 배운 것은 겸손히 나눕니다.</p>
-          <a class="more-link" href="/about/">코이노비아 이야기 읽기 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 기도 · 말씀 · 자람: site.js apps의 understand(word·items) -->
-  <section class="sec gut cream rule" id="understand" aria-labelledby="und-t" hidden>
-    <div class="box">
-      <div data-rv style="margin-bottom:48px"><p class="eyebrow">기도 · 말씀 · 자람</p><h2 class="sec-title" id="und-t">코이노비아는 기도와 말씀, 자람을 이렇게 이해합니다</h2></div>
-      <div class="und" id="und" data-rv></div>
-      <p class="und-note" id="und-note" hidden></p>
-    </div>
-  </section>
-
-  <!-- 소식: 운영자 사이트에서 올린 공지 중 최근 세 개 -->
-  <section class="sec gut cream rule" id="news" aria-labelledby="news-t" hidden>
-    <div class="box">
-      <div data-rv style="margin-bottom:32px"><p class="eyebrow">소식</p><h2 class="sec-title" id="news-t">새로 알려 드립니다</h2></div>
-      <div class="newscards" id="newsRow" data-rv></div>
-      <a class="more-link" href="/news/">소식 전체 보기 →</a>
-    </div>
-  </section>
+<section class="story"><h2 class="duet">읽지 못하던 사람이 읽고,<br>묻지 못하던 사람이 묻도록</h2><p class="s">코이노비아라는 이름은 함께 기도하고 함께 배우던 4세기 수도 공동체에서 왔습니다.</p><a class="a" href="/about/">코이노비아 이야기</a></section>
 </main>
-
-<footer class="foot gut">
-  <div class="foot-in box">
-    <span class="foot-brand" id="footBrand"></span>
-    <span class="foot-links" id="foot"></span>
-  </div>
-</footer>
-
-<script src="site.js?v=20261224a"></script>
-<script src="news.js?v=20261130"></script>
-<script src="blog.js?v=20261215a"></script>
-<script src="tabs.js?v=20261208b"></script>
-<script>
-(function () {
-  var C = window.KOINOBIA || {}, APPS = C.apps || [];
-  function $(s, r) { return (r || document).querySelector(s); }
-  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KIND = { koide: 0, didako: 1, telio: 2 };
-  function kindOf(a, i) { return KIND.hasOwnProperty(a.id) ? KIND[a.id] : i % 3; }
-  var ICON = { koide: 'icons/app-koide-small.svg?v=20261216b', didako: 'icons/app-didako-small.svg?v=20261216b', telio: 'icons/app-telio-small.svg?v=20261216b' };
-
-  /* ───── 머리글·바닥글 로고: tabs.js의 것(네 곳이 같은 로고) ───── */
-  $('#brand').innerHTML = (window.KOINOBIA_LOGO || '') + (window.KOINOBIA_WORDMARK || '');
-  $('#footBrand').innerHTML = '<span class="foot-mark">' + (window.KOINOBIA_LOGO || '') + (window.KOINOBIA_WORDMARK || '') + '</span> <span class="foot-tag">' + esc(window.KOINOBIA_FOOT_TAG || '') + '</span>';
-  $('#foot').innerHTML = window.KOINOBIA_FOOT();   // 링크 목록은 tabs.js의 KOINOBIA_FOOT 한 곳에서 관리해요
-
-  /* ───── 공방: 책장마다 표지 넷까지, 모자라면 '준비 중' 자리(shelf.soon) ───── */
-  (function () {
-    var shelves = (C.bookShelves || []).filter(function (s) { return s && s.name; });
-    var books = (C.books || []).filter(function (b) { return b && b.title && /^[a-z0-9-]+$/.test(b.id || ''); });
-    function shelfOf(b) {
-      for (var i = 0; i < shelves.length; i++) if (shelves[i].name === b.shelf) return i;
-      for (i = 0; i < shelves.length; i++) if (shelves[i].app && shelves[i].app === b.app) return i;
-      return 0;
-    }
-    function okCover(u) { return typeof u === 'string' && /^\/books\/covers\/[\w.-]+$/.test(u); }
-    $('#homeShelves').innerHTML = shelves.map(function (s, i) {
-      var all = books.filter(function (b) { return shelfOf(b) === i; });
-      var mine = all.slice(0, 4);
-      var tiles = mine.map(function (b) {
-        return '<a class="hbook" href="/books/' + esc(b.id) + '/">' + (okCover(b.cover) ? '<span class="book"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 표지" loading="lazy" width="900" height="1268"></span>' : '<span class="frame">' + esc(b.title) + '</span>') + '<span>' + esc(b.title) + '</span></a>';
-      });
-      // 넷보다 많으면 끝에 '더 보기' 칸. 공방 쪽의 같은 책장(#shelf-번호)으로 이어 줘요
-      if (all.length > 4) {
-        tiles.push('<a class="hbook hmore" href="/books/#shelf-' + i + '" aria-label="' + esc(s.name) + ' ' + (all.length - 4) + '권 더 보기"><span class="frame"><b aria-hidden="true">→</b><span>' + (all.length - 4) + '권 더 보기</span></span><span>공방에서 이어 보기</span></a>');
-      }
-      (s.soon || []).slice(0, Math.max(0, 4 - mine.length)).forEach(function (t) {
-        tiles.push('<div class="hbook"><span class="frame">준비 중</span><span>' + esc(t) + '</span></div>');
-      });
-      if (!tiles.length) return '';
-      return '<div class="hshelf" data-rv><div><h3>' + esc(s.name) + (s.note ? '<small>(' + esc(s.note) + ')</small>' : '') + '</h3>' + (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') + '</div><div class="hbooks">' + tiles.join('') + '</div></div>';
-    }).join('');
-  })();
-
-  /* ───── 우리 앱: 탭 셋. 고른 앱의 색으로 탭·카드가 바뀌어요 ───── */
-  var sel = 0, tabsEl = $('#appTabs'), panel = $('#appPanel');
-  tabsEl.innerHTML = APPS.map(function (a, i) {
-    return '<button type="button" class="apptab" role="tab" id="tab' + i + '" data-i="' + i + '" data-kind="' + kindOf(a, i) + '" aria-controls="appPanel">' +
-      (ICON[a.id] ? '<img src="' + ICON[a.id] + '" alt="">' : '') + '<span><b>' + esc(a.name) + '</b><span>' + esc(a.tag) + '</span></span></button>';
-  }).join('');
-  function select(i) {
-    if (!APPS.length) return;
-    sel = Math.max(0, Math.min(APPS.length - 1, i));
-    var a = APPS[sel];
-    $$('.apptab').forEach(function (b) { var on = +b.getAttribute('data-i') === sel; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tab' + sel);
-    panel.setAttribute('data-kind', kindOf(a, sel));
-    var act = a.url ? '<a class="btn btn-ghost" href="' + esc(a.url) + '">' + esc(a.name) + '에서 열기</a>' : '';
-    // "화면 더 보기": 앱 탭(/apps/)에서 그 앱의 실제 화면 사진으로 가요. 사진(screens)이 있는 앱만 보여요
-    if (a.screens) act += '<a class="more-link" href="/apps/#' + esc(a.id) + '">화면 더 보기</a>';
-    var shots = a.screens && a.screens.phone ? a.screens.phone.map(function (s, n) {
-      // 미리 줄여 둔 판(-xs 240px, -s 460px, tools/make-thumbs.py)을 화면이 골라 써요. 크게 줄이면 글자가 뭉개져서요
-      var p = esc(s[0]), set = /\.jpg$/.test(s[0]) ? ' srcset="' + p.replace(/\.jpg$/, '-xs.jpg') + ' 240w, ' + p.replace(/\.jpg$/, '-s.jpg') + ' 460w, ' + p + ' 780w" sizes="200px"' : '';
-      return '<figure class="phone"><img src="' + p + '"' + set + ' alt="' + esc(s[1]) + '" width="390" height="844"' + (n > 1 ? ' loading="lazy"' : '') + ' decoding="async"><figcaption>' + esc(s[1]) + '</figcaption></figure>';
-    }).join('') : '<div class="noshots">화면을 준비하고 있습니다</div>';
-    panel.innerHTML = '<div class="appinfo"><p class="tag">' + esc(a.tag) + '</p><h3>' + esc(a.name) + '</h3><p class="greek">' + esc(a.greek || '') + '</p><p class="desc">' + esc(a.desc || '') + '</p>' +
-      (act ? '<div class="act">' + act + '</div>' : '<p class="soon-t">준비하고 있습니다</p>') + '</div><div class="hrow">' + shots + '</div>';
-  }
-  tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.apptab'); if (b) select(+b.getAttribute('data-i')); });
-  tabsEl.addEventListener('keydown', function (e) {
-    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    var n = (sel + d + APPS.length) % APPS.length; select(n); $('#tab' + n).focus(); e.preventDefault();
-  });
-  select(0);
-
-  function rowStep(s, d) { var el = $(s); el.scrollBy({ left: d * (el.clientWidth * .8), behavior: reduce ? 'auto' : 'smooth' }); }
-
-  /* ───── 코이데 이달의 그림: 첫 해 1월부터 둘째 해 12월까지 스물네 장(앱이 그리는 모습 그대로, 기도가 가득 찬 달) ───── */
-  var MONTHS = [['1-1','1월 · 씨 뿌리는 사람',1],['1-2','2월 · 노아의 방주',1],['1-3','3월 · 겨자씨',1],['1-4','4월 · 부활의 아침',1],['1-5','5월 · 반석 위의 집',1],['1-6','6월 · 포도나무',1],['1-7','7월 · 오병이어',1],['1-8','8월 · 그물 가득',1],['1-9','9월 · 광야의 만나',1],['1-10','10월 · 선한 목자',1],['1-11','11월 · 추수감사',1],['1-12','12월 · 베들레헴의 별',1],
-    ['2-1','1월 · 예수님의 세례',2],['2-2','2월 · 바람은 임의로 불매',2],['2-3','3월 · 창조의 첫 아침',2],['2-4','4월 · 호산나, 종려 가지',2],['2-5','5월 · 참새 한 마리도',2],['2-6','6월 · 오순절',2],['2-7','7월 · 생명수의 강',2],['2-8','8월 · 바다를 잔잔케 하심',2],['2-9','9월 · 성령의 열매',2],['2-10','10월 · 다니엘과 사자',2],['2-11','11월 · 한 해를 관 씌우시니',2],['2-12','12월 · 말씀이 육신이 되어',2]];
-  $('#months-list').innerHTML = MONTHS.map(function (m, i) {
-    return '<figure class="wide"><img src="/screens/months/' + m[0] + '.webp" alt="' + esc(m[1]) + ' 그림" width="520" height="244"' + (i > 2 ? ' loading="lazy"' : '') + ' decoding="async"><figcaption>' + esc(m[1]) + ' · ' + (m[2] === 1 ? '첫 해' : '둘째 해') + '</figcaption></figure>';
-  }).join('');
-  $('#mvPrev').addEventListener('click', function () { rowStep('#months-list', -1); });
-  $('#mvNext').addEventListener('click', function () { rowStep('#months-list', 1); });
-  (function () { var k = APPS.filter(function (a) { return a.id === 'koide'; })[0]; if (k && k.url) $('#monthsGo').href = k.url; })();
-
-  /* ───── 질문으로 묵상하기 표지: 성경 순서대로 66권, 한 책에 한 장(여러 부로 나뉜 책은 1부 표지) ───── */
-  var BOOKS = [['genesis-1','창세기'],['exodus-1','출애굽기'],['leviticus','레위기'],['numbers','민수기'],['deuteronomy','신명기'],['joshua','여호수아'],['judges','사사기'],['ruth','룻기'],['1samuel','사무엘상'],['2samuel','사무엘하'],['1kings','열왕기상'],['2kings','열왕기하'],['1chronicles','역대상'],['2chronicles','역대하'],['ezra','에스라'],['nehemiah','느헤미야'],['esther','에스더'],['job','욥기'],['psalms-1','시편'],['proverbs','잠언'],['ecclesiastes','전도서'],['song','아가'],['isaiah-1','이사야'],['jeremiah','예레미야'],['lamentations','예레미야애가'],['ezekiel','에스겔'],['daniel','다니엘'],['hosea','호세아'],['joel','요엘'],['amos','아모스'],['obadiah','오바댜'],['jonah','요나'],['micah','미가'],['nahum','나훔'],['habakkuk','하박국'],['zephaniah','스바냐'],['haggai','학개'],['zechariah','스가랴'],['malachi','말라기'],
-    ['matthew-1','마태복음'],['mark-1','마가복음'],['luke-1','누가복음'],['john-1','요한복음'],['acts-1','사도행전'],['romans','로마서'],['1corinthians','고린도전서'],['2corinthians','고린도후서'],['galatians','갈라디아서'],['ephesians','에베소서'],['philippians','빌립보서'],['colossians','골로새서'],['1thessalonians','데살로니가전서'],['2thessalonians','데살로니가후서'],['1timothy','디모데전서'],['2timothy','디모데후서'],['titus','디도서'],['philemon','빌레몬서'],['hebrews','히브리서'],['james','야고보서'],['1peter','베드로전서'],['2peter','베드로후서'],['1john','요한일서'],['2john','요한이서'],['3john','요한삼서'],['jude','유다서'],['revelation','요한계시록']];
-  $('#covers').innerHTML = BOOKS.map(function (b, i) {
-    return '<figure class="wide cv"><img src="/screens/covers/' + b[0] + '.webp" alt="' + esc(b[1]) + ' 표지" width="480" height="270"' + (i > 3 ? ' loading="lazy"' : '') + ' decoding="async"><figcaption>' + esc(b[1]) + '</figcaption></figure>';
-  }).join('');
-  $('#cvPrev').addEventListener('click', function () { rowStep('#covers', -1); });
-  $('#cvNext').addEventListener('click', function () { rowStep('#covers', 1); });
-  (function () { var d = APPS.filter(function (a) { return a.id === 'didako'; })[0]; if (d && d.url) $('#shelfGo').href = d.url; })();
-
-  /* ───── 기도 · 말씀 · 자람: understand가 있는 앱만 한 칸씩(제목은 word 한 낱말) ───── */
-  var undHtml = APPS.map(function (a, i) {
-    var u = a.understand; if (!u || !u.items) return '';
-    return '<article class="und-col" data-kind="' + kindOf(a, i) + '"><h3>' + esc(u.word || a.tag || '') + '</h3>' +
-      u.items.map(function (it) { return '<div><b>' + esc(it[0]) + '</b><p>' + esc(it[1]) + '</p></div>'; }).join('') + '</article>';
-  }).join('');
-  if (undHtml) {
-    $('#und').innerHTML = undHtml; $('#understand').hidden = false;
-    if (C.understandNote) { $('#und-note').textContent = C.understandNote; $('#und-note').hidden = false; }
-  }
-
-  /* ───── 소식: news.js와 운영자 사이트에서 올린 공지 중 최근 세 개 ───── */
-  (function () {
-    function day(d) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(d); return m ? m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) : d; }
-    // 목록에 보일 짧은 요약: summary가 있으면 그것, 없으면 본문 첫 문단에서 꾸밈 기호를 걷어 내요
-    function gist(n) {
-      var t = n.summary || String(n.body || '').trim().split(/\n\s*\n/)[0] || '';
-      t = t.replace(/^#+\s*/gm, '').replace(/[*_`>]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
-      return t.length > 110 ? t.slice(0, 108).replace(/\s\S*$/, '') + '…' : t;
-    }
-    function paint(extra) {
-      var on = {};
-      (extra || []).forEach(function (n) { on[n.id] = true; });   // 서버로 옮겨진 news.js 글은 서버 글만 보여요
-      var N = (window.KOINOBIA_NEWS || []).filter(function (n) { return !on[n.id]; }).concat(extra || []).filter(function (n) { return n.type === 'notice' && n.date && n.title; })
-        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 3);
-      if (!N.length) return;
-      $('#newsRow').innerHTML = N.map(function (n) {
-        var sum = gist(n);
-        return '<a href="/news/' + (n.id ? '#' + esc(n.id) : '') + '"><span><time datetime="' + esc(n.date) + '">' + day(n.date) + '</time>' + (n.tag ? ' · ' + esc(n.tag) : '') + '</span><b>' + esc(n.title) + '</b>' +
-          (sum ? '<p>' + esc(sum) + '</p>' : '') + '<em>읽어 보기 →</em></a>';
-      }).join('');
-      $('#news').hidden = false;
-    }
-    paint();
-    if (window.KoinobiaBlog) window.KoinobiaBlog.watch(paint);   // 올린 글이 있으면(기억해 둔 것 → 새로 받은 것) 다시 그려요
-  })();
-
-  /* ───── 스크롤 등장: 첫 화면 아래에 있는 것만 숨겼다가 보일 때 올라와요 ───── */
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    $$('[data-rv]').forEach(function (el) {
-      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('rv'); io.observe(el); }
-    });
-  }
-})();
-</script>
+<!-- frame:foot --><footer class="site"><span><a href="/about/">코이노비아 이야기</a><a href="/support/">후원 안내</a><a href="mailto:koinobia.admin@gmail.com">문의</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/credits/">출처</a></span></footer><!-- /frame:foot -->
+<script src="/tabs.js?v=20261224p"></script>
+<script src="/look.js?v=20261224p"></script>
 </body>
 </html>
