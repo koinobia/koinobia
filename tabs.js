@@ -8,7 +8,7 @@
     ['home', '홈', '/'],
     ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/']]],
     ['books', '공방', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
-    ['about', '이야기', '/about/'],
+    ['about', '이야기', '/about/', [['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]],
     ['news', '소식', '/news/']
   ];
   function icon(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; }
