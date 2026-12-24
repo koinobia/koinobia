@@ -62,7 +62,8 @@ module.exports = function (C, shelfName) {
   }
   const flows = { 'flow-didako': flow(order(didako, FLOW_DIDAKO, true)), 'flow-kalos': flow(order(others, FLOW_KALOS, true), 'rev') };
 
-  const book = i => '<a class="bk" href="/books/' + i + '/"><span class="cv">' + pic(i, '', 'c') + '</span><b>' + esc(by[i].title) + '</b><span>' + (by[i].status === 'soon' ? '준비 중. ' : '') + esc(by[i].sub) + '</span></a>';
+  // 책장에는 짧은 설명(short)을, 없으면 긴 설명(sub)을 보여요
+  const book = i => '<a class="bk" href="/books/' + i + '/"><span class="cv">' + pic(i, '', 'c') + '</span><b>' + esc(by[i].title) + '</b><span>' + (by[i].status === 'soon' ? '준비 중. ' : '') + esc(by[i].short || by[i].sub) + '</span></a>';
   const grid = (ids, attr) => '<div class="g"' + (attr || '') + '>' + ids.map(book).join('') + '</div>';
   function shelves() {
     const out = [];
