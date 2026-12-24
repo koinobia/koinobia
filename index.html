@@ -193,6 +193,33 @@ html { scroll-behavior: smooth; }
   .rise { animation: none; }
   .rv { opacity: 1 !important; transform: none !important; transition: none; }
 }
+
+/* ───── 2026-12-24 시안: 두 결. 대문·앱 쪽 제목은 고딕(--f-body), 책·이야기 쪽은 명조 ───── */
+.hero2 { background: var(--surface-2); padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 80px); overflow: hidden; }
+.hero2-in { display: grid; gap: 40px 48px; align-items: center; }
+@media (min-width: 900px) { .hero2-in { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+.hero2 h1 { font-family: var(--f-body); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.22; letter-spacing: -.025em; margin-top: .45em; color: var(--ink); }
+.hero2 .hero-lead { margin-top: 1.3em; max-width: 30em; font-size: 1.06rem; color: var(--ink-2); }
+.hero2 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 2em; }
+.hero2 .hero-cta .btn { background: var(--navy); border-color: var(--navy); color: var(--on-navy); font-weight: 500; }
+.hero2 .hero-cta .line { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.hero2 .hero-cta .line:hover { color: var(--link); border-color: var(--link); }
+.hero2-shots { position: relative; height: clamp(380px, 48vw, 560px); }
+.hero2-shots img { position: absolute; width: auto; height: 92%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 30px 60px -30px rgba(20, 34, 48, .45); }
+.hero2-shots .s-front { left: 50%; top: 8%; transform: translateX(-78%); }
+.hero2-shots .s-back { left: 50%; top: 0; transform: translateX(-12%) rotate(4deg); opacity: .96; }
+@media (max-width: 899px) { .hero2-shots { height: 400px; } }
+.sec-title.sans, #apps .sec-title, #layers .sec-title, #und-t, #news-t { font-family: var(--f-body); font-weight: 600; letter-spacing: -.02em; }
+#apps .strip-txt h3, .apptab b, .appinfo h3, .floor h3 { font-family: var(--f-body); font-weight: 600; letter-spacing: -.015em; }
+.moments { background: var(--surface); border-top: 1px solid var(--line); }
+.mo-list { display: grid; gap: 16px; margin-top: 32px; }
+@media (min-width: 900px) { .mo-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.mo { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-2); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.mo:hover { border-color: var(--accent); }
+.mo img { width: 44px; height: 44px; }
+.mo-q { font-size: 1.15rem; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+.mo-a { color: var(--ink-2); font-size: .95rem; }
+.mo-a b { color: var(--accent); font-weight: 600; margin-right: .4em; }
 </style>
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/">
@@ -202,7 +229,7 @@ html { scroll-behavior: smooth; }
 </head>
 <body data-tab="home">
 
-<header class="nav over gut">
+<header class="nav gut">
   <div class="nav-in box">
     <a class="brand" href="#top" id="brand" aria-label="코이노비아 맨 위로"></a>
     <nav class="toplinks" id="toplinks" aria-label="메뉴"></nav>
@@ -210,18 +237,34 @@ html { scroll-behavior: smooth; }
 </header>
 
 <main id="top">
-  <!-- 첫 화면: 성경 풍경 유화 네 장(art/oil/web/)이 8초마다 천천히 바뀌어요. 그림 원본은 art/oil/ -->
-  <section class="hero gut" aria-labelledby="h1">
-    <div class="oil s1" aria-hidden="true"></div><div class="oil s2" aria-hidden="true"></div><div class="oil s3" aria-hidden="true"></div><div class="oil s4" aria-hidden="true"></div>
-    <div class="shade" aria-hidden="true"></div>
-    <div class="hero-in box">
-      <!-- 대문 첫 화면(2026-12-16 사용자: 어떤 사용자의 무엇을 돕는 조력자인지 드러나게). 윗줄=누구를, 큰 제목=가장 잘하는 한 가지, 소개=제품별 역할. 이름 이야기와 사명(배운 것을 함께 나눕니다)은 이야기 쪽에 있어요 -->
-      <p class="eyebrow rise" style="--i:0">신앙과 지성을 추구하는 그리스도인들을 위하여</p>
-      <h1 id="h1" class="rise" style="--i:1">기도와 배움이<br>일상에서 이어지도록</h1>
-      <p class="hero-lead rise" style="--i:2">기도할 일을 기억하고, 믿음의 물음을 탐구하고, 믿는 바를 살아가도록. 코이노비아는 그 곁에서 앱을 만들고 책을 씁니다.</p>
-      <div class="hero-cta rise" style="--i:3">
-        <a class="btn btn-lg" href="#apps">세 앱 둘러보기</a>
-        <a class="line" href="#books">공방 둘러보기</a>
+  <!-- 첫 화면(2026-12-24 사용자 선택 "두 결로 나누기"): 대문·앱 쪽은 고딕 제목과 큰 앱 화면, 책·이야기 쪽은 명조. 풍경 유화는 이야기·공방 쪽으로 -->
+  <section class="hero2 gut" aria-labelledby="h1">
+    <div class="hero2-in box">
+      <div class="hero2-txt">
+        <!-- 윗줄=누구를, 큰 제목=가장 잘하는 한 가지, 소개=제품별 역할(2026-12-16) -->
+        <p class="eyebrow rise" style="--i:0">신앙과 지성을 추구하는 그리스도인들을 위하여</p>
+        <h1 id="h1" class="rise" style="--i:1">기도와 배움이<br>일상에서 이어지도록</h1>
+        <p class="hero-lead rise" style="--i:2">기도할 일을 기억하고, 믿음의 물음을 탐구하고, 믿는 바를 살아가도록. 코이노비아는 그 곁에서 앱을 만들고 책을 씁니다.</p>
+        <div class="hero-cta rise" style="--i:3">
+          <a class="btn btn-lg" href="#apps">세 앱 둘러보기</a>
+          <a class="line" href="#books">공방 둘러보기</a>
+        </div>
+      </div>
+      <div class="hero2-shots rise" style="--i:2" aria-hidden="true">
+        <img class="s-back" src="/screens/didako/phone-1.jpg" alt="" width="390" height="844">
+        <img class="s-front" src="/screens/koide/phone-1.jpg" alt="" width="390" height="844">
+      </div>
+    </div>
+  </section>
+
+  <!-- 이럴 때: 서윤 씨의 한 주에서 앱이 필요한 순간 셋 -->
+  <section class="sec gut moments" aria-labelledby="mo-t">
+    <div class="box">
+      <h2 class="sec-title sans" id="mo-t" data-rv>이럴 때 곁에 있습니다</h2>
+      <div class="mo-list">
+        <a class="mo" data-kind="0" href="#apps" data-rv style="--i:0"><img src="/icons/app-koide.svg?v=20261216b" alt="" width="44" height="44"><p class="mo-q">주일에 받은 기도제목을 목요일에도 기억하고 싶을 때</p><p class="mo-a"><b>코이데</b> 이번 달 기도제목을 모아 두고, 한 가정씩 기도합니다.</p></a>
+        <a class="mo" data-kind="1" href="#apps" data-rv style="--i:1"><img src="/icons/app-didako.svg?v=20261216b" alt="" width="44" height="44"><p class="mo-q">말씀 앞에서 생긴 물음을 덮어 두고 싶지 않을 때</p><p class="mo-a"><b>디다코</b> 질문 하나와 장절로 천천히 읽고, 모임에서 함께 나눕니다.</p></a>
+        <a class="mo" data-kind="2" href="#apps" data-rv style="--i:2"><img src="/icons/app-telio.svg?v=20261216b" alt="" width="44" height="44"><p class="mo-q">믿는 바를 한 주의 걸음으로 옮기고 싶을 때</p><p class="mo-a"><b>텔리오</b> 한 해와 한 주의 걸음을 하나님 앞에서 돌아봅니다. 준비하고 있습니다.</p></a>
       </div>
     </div>
   </section>
