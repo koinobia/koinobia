@@ -10,7 +10,9 @@
 - [코이데](https://koinobia.com/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트
 - [디다코](https://koinobia.com/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트
 - [교회](https://koinobia.com/church/): 교회 단위로 앱을 쓰는 방법과 약속
-- [이야기](https://koinobia.com/about/): 이름의 유래, 만드는 것과 지키는 가치, 만드는 사람
+- [이야기](https://koinobia.com/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지
+- [만드는 사람](https://koinobia.com/about/maker/): 대표 소개와 지키는 가치
+- [이름과 로고](https://koinobia.com/about/brand/): 이름의 뜻, 워드마크와 로고, 색
 - [소식](https://koinobia.com/news/): 안내와 새 책, 앱 이야기
 - [개인정보 처리방침](https://koinobia.com/privacy/)
 

@@ -10,7 +10,7 @@
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
 | 앱 | `/apps/`, `/koide/`, `/didako/` | 각 폴더의 `index.html` |
 | 공방 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
-| 이야기 | `/about/` | `about/index.html` |
+| 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
 | 소식 | `/news/` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글 |
 
 - 메뉴에 없는 쪽: 모임과 교회 `/church/`(홈, 앱, 코이데, 디다코 쪽과 찾기에서 들어가요. 메뉴에 넣지 않기로 했어요, 2026-12-24), 후원 `/support/`, 약관, 처리방침, 출처, 주간 보고서 자료실.
