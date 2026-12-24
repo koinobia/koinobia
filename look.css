@@ -330,7 +330,6 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .val b{display:block;font-size:1.4rem;letter-spacing:-.04em}
 .val em{font-style:normal;color:var(--blue);font-weight:600}
 .val p{margin-top:12px;color:var(--sub)}
-.knot{width:min(420px,76vw);display:block;margin:52px auto 0}
 @media(max-width:799px){
   .sw{gap:6px;flex-wrap:nowrap}
   .sw button{font-size:14px!important;padding:0 10px!important;white-space:nowrap}
@@ -370,6 +369,47 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* 이야기: 왜 시작했나, 누구를 위한가, 무엇을 돕나, 왜 앱과 책인가 */
+.lost{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3vw,40px);margin:44px auto 0;color:var(--ink);text-align:left}
+.lost>div{width:clamp(100px,17vw,220px);aspect-ratio:5/6;background:#fff;border-radius:6px;padding:clamp(12px,1.6vw,22px);box-shadow:0 18px 34px -24px rgba(20,22,31,.5);font-size:clamp(12px,1.1vw,15px);line-height:1.5}
+.lost b{display:block;font-size:1.1em;margin-bottom:.7em}
+.lost i{display:block;font-style:normal;padding:.45em 0;border-top:1px solid #E3E5EC}
+.lost u{display:block;height:6px;margin:0 0 .9em;border-radius:9px;background:#DDE0EA}
+.lost u:last-child{width:60%}
+.lost .hand{margin-top:22px;opacity:.7}
+.lost .ask{opacity:.45}
+.whom{list-style:none;padding:0;max-width:720px;margin:36px auto 0}
+.whom li{padding:20px 0;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:600;letter-spacing:-.03em;border-top:1px solid rgba(255,255,255,.18);text-wrap:balance}
+.whom li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.helps span{display:block;color:var(--sub);font-weight:600;font-size:15px;margin-bottom:8px}
+.helps .a{color:var(--c,var(--blue))}
+.helps p{min-height:3em}
+.add.helps>div>b{font-size:clamp(1.25rem,1.6vw,1.45rem)}
+.pile{position:relative;width:min(250px,80%);aspect-ratio:1;margin:44px auto 40px}
+.pile img{position:absolute;width:52%;aspect-ratio:176/248;object-fit:cover;border-radius:3px;box-shadow:0 14px 26px -16px rgba(20,22,31,.55)}
+.pile img:nth-child(1){left:0;top:0}
+.pile img:nth-child(2){left:24%;top:12%}
+.pile img:nth-child(3){left:48%;top:24%}
+.s.vow{color:var(--ink);font-weight:600;margin-top:40px}
+/* 이름과 로고, 색 */
+.ci{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px;margin:40px auto 0;text-align:left}
+.ci>div{background:var(--gray);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column}
+.ci b{font-size:1.25rem;letter-spacing:-.03em}
+.ci p{margin-top:10px;color:var(--sub)}
+.ci .nm{grid-column:1/-1;background:var(--deep);color:#fff;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,4.6vw,64px)}
+.ci .nm p{color:#B9C0E6}
+.wm1{display:block;width:100%}
+.ci .cl{background:var(--blue);color:#fff}
+.ci .cl p{color:#DDE2F6}
+.ci .cl span{margin-top:auto;padding-top:36px;font-weight:600}
+.ci ul{list-style:none;padding:28px 0 0;margin-top:auto;display:flex;gap:20px;font-size:14px;font-weight:600;text-align:center}
+.ci li img{display:block;width:56px;margin-bottom:8px}
+.kn1{width:64px;fill:var(--blue);margin-top:auto;padding-top:28px;box-sizing:content-box}
+@media(max-width:799px){
+  .ci,.ci .nm{grid-template-columns:1fr}
+  .ci>div{padding:26px 24px}
+  .ci .nm{padding:40px 24px 28px}
 }
 /* PC에서는 제목과 화면이 한눈에 들어오게 해요(2026-12-24). 기기와 표지 크기를 창 높이(svh)에 맞춰 줄여요.
    100svh에서 빼는 숫자는 위 막대와 기기 위쪽 글이 차지하는 높이예요. 글 사이를 바꾸면 이 숫자도 같이 고쳐요 */
