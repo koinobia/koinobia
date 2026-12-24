@@ -1,81 +1,136 @@
-// 코이노비아 탭 ─ 네 곳(홈·공방·앱·소식)이 같이 쓰는 위쪽 메뉴와 아래쪽 탭 막대예요.
-// 교회 페이지(/church/)는 '앱' 탭 안에 있어요(앱 페이지 위의 두 칸으로 오가요). 이야기(/about/)는 탭이 아니라 바닥글 링크예요.
-// 공방은 교재가 먼저 들어가 있고(/books/), 문구 같은 다른 상품이 생기면 같은 탭 안에 칸을 더해요.
-// 휴대폰에서는 화면 아래에 탭 막대가, PC(넓은 화면)에서는 위쪽 띠에 메뉴 글자가 보여요(코이데·디다코와 같은 방식).
-// 탭을 더하거나 이름을 바꾸려면 아래 TABS만 고치면 돼요: [구분 이름, 보이는 이름, 주소, 그림, 새 표시(true면 작은 '새' 배지)]
-// 새 표시는 새 탭을 연 뒤 한동안만 달고, 그다음엔 true를 지워요
-// 각 페이지는 <body data-tab="구분 이름">으로 자기가 어느 탭인지 알려 줘요.
+// 모든 쪽이 같이 쓰는 움직임이에요(2026-12-24 새 디자인): 더 보기 메뉴, 찾기, 다음 쪽 미리 받기, 방문 수 세기.
+// 위 막대와 맨 아래의 HTML은 tools/frame.js가 쪽마다 넣어요. 메뉴를 바꾸면 거기 MENU와 여기 MENU를 같이 고쳐요.
 (function () {
-  var TABS = [
-    ['home', '홈', '/', '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/>'],
-    ['books', '공방', '/books/', '<path d="M12 6.5c-2.2-1.6-5-1.9-8-1.1V18c3-.8 5.8-.5 8 1 2.2-1.5 5-1.8 8-1V5.4c-3-.8-5.8-.5-8 1.1zM12 6.5V19"/>'],
-    ['apps', '앱', '/apps/', '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'],
-    ['news', '소식', '/news/', '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>']
+  var GOATCOUNTER = 'koinobia'; // 방문 수 세기 계정 이름. 비우면 꺼져요(README '방문 통계')
+  var D = document, cur = D.body.getAttribute('data-tab') || '';
+  // [구분 이름, 보이는 이름, 주소, 그 아래 작은 링크들]
+  var MENU = [
+    ['home', '홈', '/'],
+    ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/']]],
+    ['books', '공방', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
+    ['about', '이야기', '/about/'],
+    ['news', '소식', '/news/']
   ];
-  var cur = document.body.getAttribute('data-tab');
-  var C = window.KOINOBIA || {};
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function here(t) { return t[0] === cur ? ' aria-current="page"' : ''; }
-  function badge(t) { return t[4] ? '<span class="new-dot">새</span>' : ''; }
+  function icon(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; }
+  var X = icon('<path d="M5 5l14 14M19 5 5 19"/>');
 
-  // 위쪽 띠의 메뉴 글자(PC)
-  var top = document.getElementById('toplinks');
-  if (top) top.innerHTML = TABS.map(function (t) { return '<a class="toplink" href="' + t[2] + '"' + here(t) + '>' + t[1] + badge(t) + '</a>'; }).join('');
+  // ───── 더 보기 메뉴와 찾기 창: 처음 누를 때 만들어요 ─────
+  function dialog(id, label, html) {
+    var d = D.createElement('dialog');
+    d.id = id; d.setAttribute('aria-label', label); d.innerHTML = html;
+    D.body.appendChild(d);
+    // 바깥이나 닫기를 누르면 닫고, 같은 쪽 안의 자리로 가는 링크를 눌러도 닫아요
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (e.target === d || e.target.closest('[data-x]') || (a && a.pathname === location.pathname && a.host === location.host)) d.close();
+    });
+    return d;
+  }
+  function menu() {
+    var d = D.getElementById('dm') || dialog('dm', '메뉴', '<div class="dt"><button type="button" class="ib" data-x aria-label="메뉴 닫기">' + X + '</button></div><nav class="mn" aria-label="전체 메뉴">' +
+      MENU.map(function (m) {
+        return '<a href="' + m[2] + '"' + (m[0] === cur ? ' aria-current="page"' : '') + '>' + m[1] + '</a>' +
+          (m[3] ? '<p>' + m[3].map(function (s) { return '<a href="' + s[1] + '">' + s[0] + '</a>'; }).join('') + '</p>' : '');
+      }).join('') + '</nav>');
+    d.showModal();
+  }
 
-  // 아래쪽 탭 막대(휴대폰)
-  var bar = document.createElement('nav');
-  bar.className = 'tabbar';
-  bar.setAttribute('aria-label', '탭');
-  bar.innerHTML = TABS.map(function (t) {
-    return '<a href="' + t[2] + '"' + here(t) + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[3] + '</svg><span>' + t[1] + '</span>' + badge(t) + '</a>';
-  }).join('');
-  document.body.appendChild(bar);
+  // 찾기: search.json(tools/make-seo.js가 만들어요)에서 [종류, 제목, 설명, 주소]를 찾아요
+  var IX = null, asking = null;
+  function index() {
+    if (!asking) asking = fetch('/search.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { IX = j; }).catch(function () { asking = null; });
+    return asking;
+  }
+  function nz(t) { return String(t).toLowerCase().replace(/[\s'"『』「」,.]/g, ''); }
+  function find() {
+    var q = D.getElementById('q'), qr = D.getElementById('qr'), v = nz(q.value), h = D.createElement('h3'), p = D.createElement('p');
+    if (!IX) { p.textContent = '찾을 목록을 불러오고 있습니다.'; qr.replaceChildren(p); return; }
+    var l = v ? IX.map(function (x, i) {
+      var t = nz(x[1]);
+      return [t.indexOf(v) === 0 ? 0 : t.indexOf(v) > 0 ? 1 : nz(x[2]).indexOf(v) >= 0 ? 2 : 9, i, x];
+    }).filter(function (x) { return x[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 12).map(function (x) { return x[2]; })
+      : IX.filter(function (x) { return ['/koide/', '/didako/', '/books/', '/church/'].indexOf(x[3]) >= 0; });
+    if (!l.length) { p.textContent = '찾는 말이 들어간 쪽이 없습니다. 더 짧은 말로 찾아 보세요.'; qr.replaceChildren(p); return; }
+    h.textContent = v ? '찾은 것' : '바로 가기';
+    qr.replaceChildren.apply(qr, [h].concat(l.map(function (x) {
+      var a = D.createElement('a');
+      a.href = x[3];
+      [['small', x[0]], ['b', x[1]], ['span', x[2]]].forEach(function (g) { if (g[1]) { var e = D.createElement(g[0]); e.textContent = g[1]; a.appendChild(e); } });
+      return a;
+    })));
+  }
+  function search() {
+    var d = D.getElementById('ds');
+    if (!d) {
+      d = dialog('ds', '찾기', '<div class="sr"><label class="sbx">' + icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>') +
+        '<input type="search" id="q" placeholder="앱, 책, 소식 찾기" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"></label><button type="button" class="ib" data-x aria-label="찾기 닫기">' + X + '</button><div id="qr" aria-live="polite"></div></div>');
+      var q0 = D.getElementById('q');
+      q0.addEventListener('input', find);
+      q0.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.isComposing && q0.value) { e.preventDefault(); var a = D.querySelector('#qr a'); if (a) a.click(); }
+      });
+    }
+    var q = D.getElementById('q');
+    d.showModal(); q.value = ''; find(); q.focus();
+    index().then(function () {
+      if (IX) return find();
+      var p = D.createElement('p'); p.textContent = '목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.'; D.getElementById('qr').replaceChildren(p);
+    });
+  }
+  // 다른 쪽으로 갔다가 뒤로 돌아왔을 때 메뉴가 열린 채로 남지 않게
+  window.addEventListener('pagehide', function () { [].forEach.call(D.querySelectorAll('#dm[open], #ds[open]'), function (d) { d.close(); }); });
+  [].forEach.call(D.querySelectorAll('.nav [data-d]'), function (b) {
+    var s = b.getAttribute('data-d') === 'ds';
+    b.addEventListener('click', s ? search : menu);
+    if (s) ['pointerenter', 'focus'].forEach(function (t) { b.addEventListener(t, index); });
+  });
+  if (window.matchMedia) matchMedia('(min-width: 800px)').addEventListener('change', function (e) { var d = D.getElementById('dm'); if (e.matches && d && d.open) d.close(); });
 
-  // 코이노비아 로고(먹 한 가지 매듭). tools/make-images.js가 이 줄을 만들어 끼워요. 손으로 고치지 마세요.
-  // 색은 currentColor라 글자색을 따라 밝은/어두운 화면에 맞춰 바뀌어요. 홈도 window.KOINOBIA_LOGO로 같은 로고를 써요
-  var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(-1.15 -1.35) scale(0.20083)" fill="currentColor"><path d="M199.83 412.89 C194.17 414.99 188.52 416.70 182.97 418.05 C177.42 419.39 171.95 420.36 166.63 420.97 C161.32 421.58 156.15 421.83 151.18 421.75 C146.21 421.67 141.45 421.26 136.93 420.55 C132.41 419.84 128.15 418.84 124.17 417.59 C120.19 416.34 116.49 414.85 113.10 413.16 C109.71 411.47 106.62 409.59 103.82 407.56 C101.03 405.54 98.54 403.37 96.33 401.10 C94.11 398.83 92.17 396.45 90.48 393.98 C88.80 391.50 87.35 388.94 86.13 386.27 C84.92 383.61 83.92 380.84 83.14 377.95 C82.36 375.07 81.80 372.05 81.48 368.90 C81.15 365.75 81.06 362.46 81.23 359.02 C81.39 355.58 81.83 352.00 82.56 348.29 C83.29 344.58 84.32 340.75 85.67 336.81 C87.03 332.88 88.71 328.85 90.74 324.77 C92.77 320.69 95.15 316.56 97.88 312.42 C100.61 308.28 103.70 304.14 107.13 300.06 C110.57 295.97 114.36 291.93 118.49 287.99 C122.62 284.05 127.09 280.22 131.88 276.54 C136.66 272.85 141.76 269.32 147.15 265.99 C152.54 262.65 158.21 259.51 164.13 256.61 C170.05 253.72 176.22 251.05 182.59 248.67 C188.96 246.28 195.53 244.16 202.26 242.35 C208.99 240.54 215.88 239.03 222.86 237.84 C229.85 236.65 236.93 235.78 244.07 235.25 C251.20 234.72 258.38 234.52 265.54 234.67 C272.71 234.82 279.86 235.30 286.95 236.13 C294.03 236.95 301.04 238.11 307.93 239.60 L312.63 205.10 C304.77 203.44 296.79 202.09 288.74 201.07 C280.69 200.04 272.57 199.33 264.42 198.95 C256.28 198.57 248.10 198.52 239.94 198.80 C231.78 199.07 223.63 199.68 215.55 200.62 C207.46 201.56 199.43 202.83 191.51 204.43 C183.59 206.02 175.77 207.95 168.09 210.20 C160.42 212.45 152.90 215.02 145.57 217.90 C138.24 220.79 131.10 223.98 124.20 227.48 C117.30 230.97 110.64 234.76 104.26 238.84 C97.87 242.91 91.77 247.27 85.99 251.88 C80.22 256.50 74.76 261.37 69.67 266.48 C64.59 271.59 59.86 276.93 55.55 282.48 C51.24 288.03 47.33 293.78 43.88 299.70 C40.42 305.61 37.42 311.70 34.91 317.90 C32.40 324.11 30.38 330.43 28.89 336.82 C27.40 343.21 26.45 349.66 26.06 356.09 C25.66 362.53 25.84 368.96 26.59 375.28 C27.34 381.60 28.68 387.82 30.58 393.84 C32.48 399.85 34.96 405.66 37.96 411.16 C40.96 416.66 44.49 421.85 48.49 426.65 C52.48 431.45 56.93 435.87 61.75 439.83 C66.57 443.80 71.76 447.32 77.24 450.37 C82.72 453.42 88.49 456.01 94.46 458.12 C100.44 460.23 106.62 461.87 112.95 463.05 C119.28 464.23 125.76 464.95 132.33 465.23 C138.90 465.51 145.56 465.34 152.28 464.75 C158.99 464.16 165.76 463.15 172.53 461.73 C179.31 460.31 186.10 458.48 192.87 456.27 C199.63 454.05 206.37 451.45 213.06 448.49 C219.74 445.52 226.37 442.18 232.90 438.50 Z"/><path d="M389.91 278.24 C394.56 282.10 398.86 286.13 402.80 290.27 C406.75 294.40 410.32 298.65 413.51 302.95 C416.69 307.25 419.50 311.60 421.91 315.95 C424.32 320.29 426.35 324.62 427.99 328.89 C429.63 333.15 430.90 337.35 431.81 341.42 C432.72 345.49 433.27 349.44 433.50 353.22 C433.74 357.00 433.66 360.62 433.30 364.05 C432.94 367.48 432.31 370.72 431.45 373.78 C430.59 376.83 429.50 379.70 428.20 382.40 C426.90 385.10 425.40 387.63 423.71 390.01 C422.01 392.40 420.11 394.65 418.00 396.77 C415.88 398.88 413.56 400.88 410.99 402.74 C408.42 404.60 405.62 406.32 402.56 407.89 C399.50 409.47 396.18 410.88 392.60 412.10 C389.02 413.32 385.19 414.35 381.10 415.14 C377.02 415.94 372.69 416.49 368.14 416.78 C363.59 417.06 358.82 417.07 353.87 416.77 C348.93 416.48 343.80 415.87 338.54 414.94 C333.28 414.01 327.89 412.74 322.41 411.13 C316.94 409.53 311.38 407.57 305.80 405.27 C300.22 402.97 294.61 400.32 289.02 397.32 C283.44 394.32 277.89 390.98 272.42 387.30 C266.95 383.62 261.56 379.61 256.31 375.29 C251.05 370.96 245.93 366.33 241.00 361.41 C236.07 356.48 231.31 351.28 226.79 345.82 C222.27 340.37 217.98 334.67 213.95 328.75 C209.92 322.84 206.17 316.72 202.71 310.45 C199.25 304.17 196.10 297.73 193.27 291.18 C190.44 284.64 187.94 277.98 185.78 271.27 L153.55 284.45 C156.05 292.09 158.87 299.67 162.01 307.16 C165.14 314.64 168.59 322.03 172.34 329.27 C176.08 336.52 180.12 343.62 184.44 350.55 C188.76 357.48 193.36 364.23 198.22 370.77 C203.07 377.30 208.19 383.62 213.53 389.68 C218.88 395.75 224.46 401.55 230.24 407.07 C236.03 412.59 242.01 417.82 248.18 422.73 C254.34 427.64 260.67 432.22 267.15 436.45 C273.63 440.68 280.24 444.55 286.96 448.04 C293.68 451.53 300.50 454.64 307.39 457.33 C314.27 460.03 321.22 462.32 328.19 464.17 C335.16 466.02 342.15 467.44 349.11 468.40 C356.07 469.36 363.00 469.87 369.86 469.90 C376.71 469.93 383.48 469.49 390.11 468.57 C396.74 467.64 403.22 466.22 409.50 464.32 C415.77 462.41 421.84 460.01 427.61 457.13 C433.38 454.25 438.86 450.89 443.96 447.08 C449.06 443.27 453.78 439.00 458.03 434.35 C462.29 429.69 466.08 424.65 469.34 419.29 C472.60 413.94 475.34 408.29 477.50 402.43 C479.66 396.57 481.26 390.51 482.28 384.36 C483.31 378.20 483.76 371.94 483.66 365.67 C483.56 359.39 482.92 353.11 481.76 346.88 C480.60 340.65 478.93 334.47 476.79 328.40 C474.64 322.33 472.03 316.36 468.99 310.53 C465.94 304.70 462.47 299.01 458.60 293.49 C454.73 287.97 450.47 282.62 445.85 277.46 C441.23 272.31 436.25 267.34 430.96 262.59 C425.66 257.83 420.03 253.30 414.12 248.99 C408.21 244.69 402.01 240.62 395.55 236.80 Z"/><path d="M178.26 180.96 C179.28 175.00 180.61 169.26 182.22 163.77 C183.84 158.29 185.73 153.08 187.86 148.17 C189.99 143.25 192.36 138.65 194.91 134.39 C197.47 130.13 200.21 126.21 203.08 122.65 C205.95 119.10 208.95 115.90 212.02 113.08 C215.10 110.26 218.24 107.81 221.40 105.71 C224.55 103.62 227.73 101.88 230.88 100.47 C234.03 99.07 237.15 97.99 240.22 97.21 C243.30 96.43 246.33 95.94 249.31 95.72 C252.30 95.49 255.24 95.52 258.16 95.80 C261.08 96.08 263.97 96.60 266.86 97.37 C269.75 98.14 272.64 99.16 275.53 100.45 C278.43 101.74 281.33 103.31 284.22 105.18 C287.11 107.04 289.99 109.21 292.84 111.69 C295.69 114.18 298.50 116.99 301.22 120.13 C303.95 123.27 306.60 126.74 309.12 130.54 C311.64 134.34 314.03 138.46 316.25 142.90 C318.46 147.33 320.51 152.07 322.33 157.10 C324.15 162.12 325.75 167.42 327.10 172.96 C328.44 178.51 329.53 184.30 330.33 190.28 C331.12 196.27 331.63 202.45 331.83 208.78 C332.02 215.12 331.90 221.60 331.45 228.17 C331.00 234.75 330.22 241.42 329.10 248.13 C327.99 254.85 326.53 261.60 324.74 268.33 C322.94 275.07 320.81 281.78 318.35 288.43 C315.88 295.07 313.09 301.64 309.98 308.08 C306.88 314.53 303.46 320.84 299.75 326.97 C296.04 333.11 292.04 339.06 287.79 344.78 C283.53 350.50 279.02 356.00 274.29 361.22 L301.82 382.54 C307.18 376.56 312.34 370.32 317.25 363.86 C322.16 357.41 326.84 350.73 331.24 343.86 C335.64 337.00 339.78 329.94 343.62 322.74 C347.46 315.53 351.00 308.17 354.24 300.70 C357.47 293.23 360.38 285.64 362.96 277.98 C365.54 270.32 367.78 262.58 369.66 254.82 C371.55 247.05 373.09 239.25 374.26 231.46 C375.42 223.67 376.23 215.89 376.65 208.16 C377.07 200.44 377.12 192.78 376.78 185.21 C376.45 177.65 375.72 170.18 374.62 162.87 C373.51 155.56 372.01 148.40 370.13 141.44 C368.25 134.48 365.99 127.72 363.34 121.21 C360.69 114.70 357.67 108.44 354.27 102.49 C350.87 96.54 347.10 90.90 342.99 85.62 C338.87 80.34 334.40 75.43 329.61 70.95 C324.82 66.47 319.71 62.42 314.34 58.86 C308.96 55.30 303.30 52.24 297.45 49.73 C291.60 47.22 285.55 45.26 279.39 43.91 C273.23 42.55 266.96 41.79 260.70 41.64 C254.43 41.49 248.17 41.95 242.02 43.01 C235.86 44.06 229.82 45.71 223.97 47.90 C218.12 50.09 212.48 52.83 207.09 56.05 C201.71 59.27 196.59 62.97 191.78 67.09 C186.96 71.21 182.45 75.75 178.26 80.64 C174.07 85.53 170.21 90.78 166.69 96.33 C163.16 101.88 159.97 107.73 157.12 113.84 C154.28 119.95 151.77 126.32 149.62 132.90 C147.46 139.48 145.64 146.27 144.18 153.24 C142.71 160.20 141.59 167.34 140.82 174.61 C140.05 181.88 139.62 189.29 139.55 196.79 Z"/></g></svg>';
-  // 영문 워드마크 KOINOBIA(고리 O, 가로획 없는 A). icons/logo/koinobia-wordmark.svg에서 tools/make-images.js가 만들어 끼워요. 손으로 고치지 마세요.
-  // 색은 currentColor라 글자색(--ink)을 따라 밝은/어두운 화면에 맞춰 바뀌어요
-  var WORDMARK = '<svg class="wm" viewBox="0 -26 6024 752" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"><path d="M0 700H91V454L204 333L470 700H574L262 271L516 0H466L91 394V0H0Z"/><path d="M1778 0V700H1869V0Z"/><path d="M2823 0V535H2819L2264 -12H2259V700H2305V165H2309L2864 712H2869V0Z"/><path d="M4153 700H4404Q4471 700 4517.0 682.5Q4563 665 4591.0 637.0Q4619 609 4631.5 573.5Q4644 538 4644 502Q4644 445 4619.5 411.0Q4595 377 4561.0 359.0Q4527 341 4491.0 335.0Q4455 329 4433 328V324Q4468 324 4499.0 310.5Q4530 297 4553.5 275.5Q4577 254 4591.0 225.5Q4605 197 4605 165Q4605 137 4593.0 108.0Q4581 79 4556.5 55.0Q4532 31 4493.5 15.5Q4455 0 4403 0H4153ZM4244 656V350H4354Q4403 350 4439.0 363.0Q4475 376 4498.5 398.0Q4522 420 4533.5 449.0Q4545 478 4545 510Q4545 545 4532.5 572.0Q4520 599 4499.0 618.0Q4478 637 4449.5 646.5Q4421 656 4389 656ZM4244 306V44H4366Q4405 44 4432.5 55.0Q4460 66 4477.5 84.0Q4495 102 4503.0 125.0Q4511 148 4511 171Q4511 200 4499.5 225.0Q4488 250 4467.5 268.0Q4447 286 4420.5 296.0Q4394 306 4364 306Z"/><path d="M4964 0V700H5055V0Z"/><path d="M5345 700 L5681 -12 L6017 700 L5921.4 700 L5681 190.6 L5440.6 700Z"/></g><g fill="none" stroke="currentColor" stroke-width="105"><circle cx="1096" cy="350" r="316.5"/><circle cx="3511" cy="350" r="316.5"/></g></svg>';
-  window.KOINOBIA_LOGO = LOGO;
-  window.KOINOBIA_WORDMARK = WORDMARK;
-  // 바닥글 링크(두 줄). 홈(index.html)도 이 함수로 같은 링크를 그려요.
-  // 첫 줄은 소개와 안내, 둘째 줄은 규정이에요. 링크를 더하거나 빼려면 여기만 고쳐요
-  // 바닥글 로고 옆 한 줄(홈도 같이 써요)
-  window.KOINOBIA_FOOT_TAG = '기도로 뿌리내리고, 배움으로 자랍니다.'; // 공식 한 줄(2026-12-05)
-  window.KOINOBIA_FOOT = function () {
-    var a = ['<a href="/about/">코이노비아 이야기</a>', '<a href="/support/">후원 안내</a>'];
-    if (C.contactEmail) a.push('<a href="mailto:' + esc(C.contactEmail) + '">문의</a>');
-    var b = [C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">개인정보 처리방침</a>' : '<span>개인정보 처리방침 준비 중</span>',
-      '<a href="/terms/">이용약관</a>', '<a href="/credits/">출처</a>'];
-    return '<span class="foot-row">' + a.join('') + '</span><span class="foot-row legal">' + b.join('') + '</span>';
+  // ───── 다음 쪽 미리 받기: 링크에 손이 닿으면 그 쪽을, 첫 화면이 다 뜬 뒤에는 메뉴 쪽들과 그 첫 사진을 받아 둬요 ─────
+  var FIRST = {
+    '/': ['koide-ph-1', 'didako-ph-1'], '/apps/': ['koide-s-pray', 'didako-s-today'], '/koide/': ['koide-web-1', 'koide-ph-1'], '/didako/': ['didako-web-1', 'didako-ph-1'],
+    '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/about/': [], '/news/': []
   };
-
-  // 홈: 첫 화면 그림 위에 뜬 위쪽 띠(.nav.over)를 조금 내려가면 미색 유리로 바꿔요
-  var over = document.querySelector('.nav.over');
-  if (over) {
-    var solid = function () { over.classList.toggle('solid', window.scrollY > 40); };
-    solid();
-    window.addEventListener('scroll', solid, { passive: true });
+  var got = {}, saver = navigator.connection && navigator.connection.saveData;
+  got[location.pathname] = 1;
+  function fetchPage(p) {
+    if (got[p]) return;
+    got[p] = 1;
+    fetch(p, { priority: 'low' }).catch(function () { got[p] = 0; });
+    (FIRST[p] || []).forEach(function (n) { new Image().src = '/img/' + n + '.webp'; });
   }
-
-  // 방문 수 세기(쿠키 없는 가벼운 분석 도구 GoatCounter). site.js의 analytics.goatcounter에 계정 이름을 적어야 켜져요. 비어 있으면 아무것도 하지 않아요.
-  // 이름·내용·로그인 정보는 보내지 않고, 어느 쪽을 몇 번 봤는지만 세요. 켜기 전에 개인정보 처리방침에 먼저 밝혀요(README '방문 통계 켜기').
-  var gc = (C.analytics || {}).goatcounter;
-  if (gc && /^[a-z0-9-]+$/.test(gc) && !/^(localhost|127\.)/.test(location.hostname)) {
-    var gs = document.createElement('script');
-    gs.async = true;
-    gs.src = 'https://gc.zgo.at/count.js';
-    gs.setAttribute('data-goatcounter', 'https://' + gc + '.goatcounter.com/count');
-    document.head.appendChild(gs);
+  ['pointerover', 'pointerdown', 'focusin'].forEach(function (t) {
+    D.addEventListener(t, function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.origin === location.origin && !a.hasAttribute('download') && /\/$/.test(a.pathname)) fetchPage(a.pathname);
+    }, { passive: true });
+  });
+  // 크롬 계열은 손이 닿은 쪽을 뒤에서 미리 그려 두게 해요. 그래서 누르는 순간 바로 떠요
+  if (!saver && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var sp = D.createElement('script');
+    sp.type = 'speculationrules';
+    sp.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.*' } }, { not: { href_matches: '/studio/*' } }, { not: { href_matches: '/report/*' } }, { not: { selector_matches: '[target=_blank]' } }] }, eagerness: 'moderate' }] });
+    D.head.appendChild(sp);
   }
+  // 첫 화면이 다 뜨면 이 쪽의 나머지 사진을 미리 받아 둬요. 내려갔을 때 사진이 늦게 뜨지 않아요
+  function pics() {
+    if (saver) return;
+    var q = [].slice.call(D.querySelectorAll('img[loading=lazy]')), busy = 0;
+    (function pull() {
+      while (busy < 8 && q.length) { var e = q.shift(); busy++; e.loading = 'eager'; e.decode().catch(function () {}).then(function () { busy--; pull(); }); }
+    })();
+  }
+  function rest() { pics(); if (!saver) setTimeout(function () { Object.keys(FIRST).forEach(fetchPage); }, 300); }
+  if (D.readyState === 'complete') rest(); else window.addEventListener('load', rest);
 
-  // 아래부터는 홈이 아닌 페이지(이야기·앱·소식)에서만 해요. 홈(index.html)은 자기 코드로 같은 일을 해요
-  if (cur === 'home') return;
-  var brand = document.getElementById('brand');
-  if (brand) brand.innerHTML = LOGO + WORDMARK;
-  var fb = document.getElementById('footBrand');
-  if (fb) fb.innerHTML = '<span class="foot-mark">' + LOGO + WORDMARK + '</span> <span class="foot-tag">' + window.KOINOBIA_FOOT_TAG + '</span>';
-  var foot = document.getElementById('foot');
-  if (foot) foot.innerHTML = window.KOINOBIA_FOOT();
+  // ───── 방문 수 세기(쿠키 없는 GoatCounter) ─────
+  // 이름·내용·로그인 정보는 보내지 않고, 어느 쪽을 몇 번 봤는지만 세요. 미리 그려 두기만 한 쪽은 실제로 열릴 때 세요
+  function count() {
+    if (!GOATCOUNTER || /^(localhost|127\.)/.test(location.hostname)) return;
+    var s = D.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count');
+    D.head.appendChild(s);
+  }
+  if (D.prerendering) D.addEventListener('prerenderingchange', count, { once: true }); else count();
 })();

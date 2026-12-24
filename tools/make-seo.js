@@ -8,13 +8,14 @@
 //
 // 하는 일
 //   1) books/<id>/index.html : 책 소개·차례·자료 목록을 HTML에 넣고, 대표 주소(canonical)와 구조화 데이터(Book)를 head에 넣어요.
-//   2) books/index.html : 책 목록(책장별 링크)을 HTML에 넣어요.
+//   2) books/index.html, news/index.html, 홈과 디다코 쪽 : 책장, 자료실, 흐르는 책 줄, 소식 목록을 HTML에 넣어요(모양은 tools/books-page.js).
 //   3) 모든 쪽의 head에 대표 주소(canonical)를 넣고, 홈에는 단체 정보(Organization·WebSite)를 넣어요.
-//   4) sitemap.xml, robots.txt, llms.txt 를 만들어요.
+//   4) sitemap.xml, robots.txt, llms.txt, 그리고 돋보기(찾기)가 읽는 search.json 을 만들어요.
 //
 // 쓰는 법(저장소 맨 위에서, Node만 있으면 돼요):
 //   node tools/make-seo.js          만들어서 파일을 고쳐요
 //   node tools/make-seo.js --check  파일이 최신인지만 봐요(어긋나면 종료 코드 1)
+// 새 책 표지는 먼저 python3 tools/make-small.py로 줄인 표지를 만들어 주세요(워크플로가 저절로 해요).
 // 책을 더하거나 site.js의 책 글을 고쳤을 때, 그리고 쪽을 새로 만들었을 때 한 번 돌려 주세요.
 // 소식 글은 서버에서 오기 때문에 이 도구가 아니라 tools/make-news-seo.js가 맡아요.
 'use strict';
@@ -33,12 +34,15 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'site.js'), 'utf8'), sandbox);
 const C = sandbox.window.KOINOBIA;
 const books = C.books;
 const shelves = C.bookShelves;
+const BP = require('./books-page.js')(C, b => shelfName(b));
 
 // ── 쪽 목록: sitemap과 canonical이 쓰는 목록이에요. 쪽을 더하면 여기에 줄을 더해요 ──
 const PAGES = [
   ['/', 'index.html'],
   ['/books/', 'books/index.html'],
   ['/apps/', 'apps/index.html'],
+  ['/koide/', 'koide/index.html'],
+  ['/didako/', 'didako/index.html'],
   ['/church/', 'church/index.html'],
   ['/news/', 'news/index.html'],
   ['/about/', 'about/index.html'],
@@ -77,7 +81,7 @@ function bookStatic(b) {
   const soon = b.status === 'soon';
   const o = [];
   o.push('<article class="card bk' + (b.app === 'didako' ? ' bk-didako' : '') + '">');
-  if (b.cover) o.push('<div class="bk-cover book"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 표지"></div>');
+  if (b.cover) o.push('<div class="bk-cover book"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 표지" decoding="sync" fetchpriority="high"></div>');
   o.push('<div class="bk-main">');
   if (soon) o.push('<span class="soon">준비 중</span>');
   if (b.kind) o.push('<p class="bk-kind">' + esc(b.kind) + '</p>');
@@ -100,6 +104,7 @@ function bookStatic(b) {
   if (b.preview) act.push('<a class="btn btn-ghost" href="' + esc(b.preview) + '" target="_blank" rel="noopener">무료 미리보기</a>');
   if (!soon && /^https:\/\//.test(b.buy || '')) act.push('<a class="btn" href="' + esc(b.buy) + '" target="_blank" rel="noopener">종이책 주문하기</a>');
   if (act.length) o.push('<div class="row bk-act">' + act.join('') + '</div>');
+  if (b.app === 'didako') o.push('<p class="bk-spec bk-app">디다코 앱과 이어지는 교재입니다. 모임에서 함께 읽고, 생긴 질문은 앱에 남깁니다. <a href="https://didako.koinobia.com/">디다코 열기 →</a></p>');
   o.push('</div></article>');
   if (typeof b.cards === 'number' && b.cards >= 1 && b.cards <= 40 && b.cards % 1 === 0) {
     const imgs = [];
@@ -147,7 +152,7 @@ function shelfName(b) {
   const byName = shelves.find(s => s.name === b.shelf);
   if (byName) return byName.name;
   const byApp = shelves.find(s => s.app && s.app === b.app);
-  return (byApp || shelves[0]).name;
+  return (byApp || shelves.find(s => !s.app)).name;
 }
 function bookLd(b) {
   const url = ORIGIN + '/books/' + b.id + '/';
@@ -203,38 +208,24 @@ books.forEach(b => {
   write(rel, html);
 });
 
-// ── 2) 공방 목록 쪽: 책장별 책 링크 ──
-(function () {
-  const rel = 'books/index.html';
+// ── 2) 책장과 자료실, 흐르는 책 줄, 소식 목록 ──
+function fill(rel, blocks) {
   let html = read(rel);
-  const parts = shelves.map(() => []);
-  books.forEach(b => { parts[shelves.findIndex(s => s.name === shelfName(b))].push(b); });
-  const out = ['<div data-seo-static>'];
-  shelves.forEach((s, i) => {
-    const soon = (s.soon || []).filter(Boolean);
-    if (!parts[i].length && !soon.length) return;
-    out.push('<h2>' + esc(s.name) + '</h2>');
-    if (s.desc) out.push('<p>' + esc(s.desc) + '</p>');
-    out.push('<ul>');
-    parts[i].forEach(b => out.push('<li><a href="/books/' + b.id + '/">' + esc(b.title) + '</a>' + (b.sub ? ': ' + esc(b.sub) : '') + '</li>'));
-    soon.forEach(x => out.push('<li>' + esc(x) + ' (준비 중)</li>'));
-    out.push('</ul>');
-  });
-  out.push('</div>');
-  html = fillBlock(html, 'static', '\n' + out.join('\n') + '\n', (h, block) => {
-    const m = /(<div class="bk-list" id="bookList">)/.exec(h);
-    if (!m) throw new Error(rel + ': #bookList를 찾지 못했어요');
-    return h.replace(m[1], m[1] + block);
-  });
+  Object.keys(blocks).forEach(k => { html = fillBlock(html, k, blocks[k], () => { throw new Error(rel + ': <!-- seo:' + k + ' --> 자리를 찾지 못했어요'); }); });
   write(rel, html);
-})();
+}
+const posts = fs.existsSync(path.join(ROOT, 'news/list.json')) ? JSON.parse(read('news/list.json')) : [];
+fill('index.html', BP.flows);
+fill('didako/index.html', { 'flow-didako': BP.flows['flow-didako'] });
+fill('books/index.html', { static: BP.shelves() });
+if (posts.length) { const n = BP.news(posts); fill('news/index.html', { feature: n.feature, static: n.list }); }
 
 // ── 3) 모든 쪽에 canonical, 홈에는 단체 정보 ──
 const orgLd = [
   {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORIGIN + '/#org', name: '코이노비아', url: ORIGIN + '/',
     logo: ORIGIN + '/icons/favicon-32.png', email: C.contactEmail || undefined,
-    description: '책을 펴내고, 공동체를 돕는 앱 코이데·디다코·텔리오를 만듭니다.'
+    description: '기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다.'
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': ORIGIN + '/#site', name: '코이노비아', url: ORIGIN + '/', inLanguage: 'ko', publisher: { '@id': ORIGIN + '/#org' } }
 ];
@@ -265,7 +256,7 @@ if (fs.existsSync(path.join(ROOT, 'books/capital-1/glossary/index.html'))) urls.
 const newsDir = path.join(ROOT, 'news');
 if (fs.existsSync(newsDir)) {
   fs.readdirSync(newsDir, { withFileTypes: true }).forEach(d => {
-    if (d.isDirectory() && fs.existsSync(path.join(newsDir, d.name, 'index.html'))) urls.push('/news/' + d.name + '/');
+    if (d.isDirectory() && d.name !== 'read' && fs.existsSync(path.join(newsDir, d.name, 'index.html'))) urls.push('/news/' + d.name + '/');
   });
 }
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -275,13 +266,15 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
 
 (function () {
   const l = ['# 코이노비아', '',
-    '> 코이노비아는 책을 펴내고, 공동체를 돕는 앱(코이데·디다코·텔리오)을 만듭니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
+    '> 코이노비아는 기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
     '## 주요 쪽', '',
     '- [홈](' + ORIGIN + '/): 코이노비아 소개',
     '- [공방](' + ORIGIN + '/books/): 책 목록과 자료실',
-    '- [앱](' + ORIGIN + '/apps/): 코이데(기도), 디다코(성경공부), 텔리오(자람)',
+    '- [앱](' + ORIGIN + '/apps/): 코이데와 디다코 소개',
+    '- [코이데](' + ORIGIN + '/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트',
+    '- [디다코](' + ORIGIN + '/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트',
     '- [교회](' + ORIGIN + '/church/): 교회 단위로 앱을 쓰는 방법과 약속',
-    '- [이야기](' + ORIGIN + '/about/): 시작된 이야기, 이름과 사명, 지키는 가치',
+    '- [이야기](' + ORIGIN + '/about/): 이름의 유래, 만드는 것과 지키는 가치, 만드는 사람',
     '- [소식](' + ORIGIN + '/news/): 안내와 새 책, 앱 이야기',
     '- [개인정보 처리방침](' + ORIGIN + '/privacy/)', ''];
   shelves.forEach(s => {
@@ -299,6 +292,28 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     l.push('');
   });
   write('llms.txt', l.join('\n'));
+})();
+
+// ── 5) 찾기 목록(search.json): [종류, 제목, 설명, 주소]. 위 막대의 돋보기가 이 파일에서 찾아요(tabs.js) ──
+(function () {
+  const l = [
+    ['앱', '코이데', '기도제목을 적고 날마다 꺼내 기도하는 노트', '/koide/'],
+    ['앱', '디다코', '말씀 앞의 질문을 적고 품는 노트', '/didako/'],
+    ['공방', '공방', '디다코 교재, 칼로스 총서, 파레시아 총서, 자료실', '/books/'],
+    ['교회', '교회와 함께 쓰기', '교회 신청, 이용료, 시작하는 순서', '/church/'],
+    ['안내', '이야기', '코이노비아의 이름과 만드는 사람', '/about/'],
+    ['안내', '소식', '공지와 새 책, 앱 이야기', '/news/'],
+    ['안내', '후원 안내', '', '/support/'], ['안내', '개인정보 처리방침', '', '/privacy/'], ['안내', '이용약관', '', '/terms/'], ['안내', '출처', '', '/credits/']
+  ];
+  books.forEach(b => l.push(['책', b.title, b.sub || '', '/books/' + b.id + '/']));
+  BP.WEB.forEach(w => l.push(['자료', w[1], w[2], w[3]]));
+  const urls = new Set(BP.WEB.map(w => w[3])), names = new Set();
+  books.forEach(b => (b.files || []).filter(f => Array.isArray(f) && f[0] && f[1] && !urls.has(f[1])).forEach(f => {
+    const t = f[0].replace(/ (인쇄본|엑셀)$/, '');
+    if (!names.has(b.id + t) && !BP.WEB.some(w => w[1] === t)) { names.add(b.id + t); l.push(['자료', t, b.title, '/books/' + b.id + '/#bk-library']); }
+  }));
+  posts.forEach(p => l.push(['소식', p.title, p.sum, '/news/' + p.id + '/']));
+  write('search.json', '[\n' + l.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 })();
 
 if (CHECK) {

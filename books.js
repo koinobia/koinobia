@@ -1,7 +1,5 @@
-// 교재 페이지를 그려요. 두 곳에서 같이 써요.
-//  - 교재 목록(/books/): site.js의 books에서 표지와 제목만 있는 타일을 그려요. 책이 있는 구역(bookShelves)이 둘 이상이면 큰 구역으로 나누고, 구역 안에서는 분류(kind)가 둘 이상일 때 분류별로 나눠요.
-//  - 교재 상세(/books/<id>/): <body data-book="<id>">인 페이지가 그 책의 소개·차례·구매 문의를 그려요.
-// 교재 목록이 비어 있으면 HTML에 있는 '첫 교재 준비 중' 카드가 그대로 보여요.
+// 교재 상세(/books/<id>/)를 그려요. <body data-book="<id>">인 쪽이 site.js의 books에서 그 책의 소개·차례·구매 문의를 그려요.
+// 공방의 책장과 자료실은 tools/make-seo.js가 HTML로 만들어 두어서 이 파일이 필요 없어요(2026-12-24).
 // 이 사이트에는 결제·주문 장치가 없어요. 종이책은 주문형 출판 서비스에서 주문하도록 준비 중이라, 책마다 buy(주문 주소)가 있으면 [종이책 주문하기]를, 없으면 문의 메일 단추를 보여 줘요.
 // 서버가 준 글이 아니라 이 저장소의 설정이라도 모두 textContent로만 넣어요. 사진·파일 주소는 정해진 모양일 때만 써요.
 (function () {
@@ -26,11 +24,14 @@
   function mailto(subject, body) {
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   }
-  function cover(b, cls) {
+  function cover(b, cls, now) {
     var c = el('div', cls);
     if (okCover(b.cover)) {
       var img = el('img');
-      img.src = b.cover; img.alt = b.title + ' 표지'; img.loading = 'lazy';
+      img.src = now ? b.cover : '/img/' + b.id + '.webp'; img.alt = b.title + ' 표지'; if (!now) img.loading = 'lazy';
+      img.decoding = 'sync';
+      // 줄인 표지(tools/make-small.py)가 아직 없으면 원래 표지를 써요
+      img.onerror = function () { img.onerror = null; img.src = b.cover; };
       c.appendChild(img);
     } else {
       c.classList.add('bk-cover-text');
@@ -45,9 +46,9 @@
   });
 
   var detailId = document.body.getAttribute('data-book');
-  if (detailId) drawDetail(detailId); else drawList();
+  if (detailId) drawDetail(detailId);
 
-  // ---- 목록 ----
+  // ---- 다른 교재 타일 ----
   function tile(b) {
     var a = el('a', 'bk-tile' + (b.app === 'didako' ? ' bk-didako' : ''));
     a.href = '/books/' + b.id + '/';
@@ -59,108 +60,6 @@
     a.appendChild(t);
     return a;
   }
-  // 아직 안 나온 책의 자리(site.js bookShelves의 soon): 점선 틀 + 주제 이름
-  function soonTile(name) {
-    var d = el('div', 'bk-tile bk-soon');
-    d.appendChild(el('div', 'bk-cover bk-frame', '준비 중'));
-    var t = el('div', 'bk-tile-t');
-    t.appendChild(el('h3', 'bk-tile-title', name));
-    d.appendChild(t);
-    return d;
-  }
-  // 같은 분류(kind)끼리 묶어 그려요. 분류가 둘 미만이면 묶지 않고 한 줄 격자로 그려요.
-  function drawKinds(host, list) {
-    var kinds = [];
-    list.forEach(function (b) {
-      var k = typeof b.kind === 'string' ? b.kind : '';
-      if (kinds.indexOf(k) < 0) kinds.push(k);
-    });
-    if (kinds.filter(Boolean).length < 2) {
-      var g = el('div', 'bk-grid');
-      list.forEach(function (b) { g.appendChild(tile(b)); });
-      host.appendChild(g);
-      return;
-    }
-    kinds.forEach(function (k) {
-      var sec = el('div', 'bk-group');
-      var gt = el('h3', 'bk-group-t', k || '그 밖의 책');
-      gt.appendChild(el('span', null, list.filter(function (b) { return (b.kind || '') === k; }).length + '권'));
-      sec.appendChild(gt);
-      var g = el('div', 'bk-grid');
-      list.forEach(function (b) { if ((b.kind || '') === k) g.appendChild(tile(b)); });
-      sec.appendChild(g);
-      host.appendChild(sec);
-    });
-  }
-  // 큰 구역(site.js의 bookShelves). shelf를 안 적었거나 모르는 이름이면 첫 구역에 넣어요.
-  // (아래 drawList가 파일 위쪽에서 바로 불리기 때문에, 구역 목록은 함수 안에서 만들어요)
-  function shelfList() {
-    return Array.isArray(C.bookShelves) ? C.bookShelves.filter(function (s) {
-      return s && typeof s.name === 'string' && s.name;
-    }) : [];
-  }
-  // 책장 고르기: shelf 이름이 맞는 책장 → 책의 app이 같은 책장 → 첫 책장
-  function shelfOf(shelves, b) {
-    for (var i = 0; i < shelves.length; i++) if (shelves[i].name === b.shelf) return i;
-    for (i = 0; i < shelves.length; i++) if (shelves[i].app && shelves[i].app === b.app) return i;
-    return 0;
-  }
-  function drawList() {
-    var list = document.getElementById('bookList');
-    var empty = document.getElementById('bookEmpty');
-    // 책이 하나도 없을 때만 '첫 교재 준비 중' 카드를 보여요(HTML에서는 숨겨 둬요)
-    if (!books.length) { if (empty) empty.hidden = false; return; }
-    if (!list) return;
-    // HTML에 미리 써 둔 책 링크(tools/make-seo.js가 넣어요. 자바스크립트가 없는 검색 로봇용)는 지우고 새로 그려요
-    var pre = list.querySelector('[data-seo-static]');
-    if (pre) pre.remove();
-    var shelves = shelfList();
-    var parts = shelves.map(function () { return []; });
-    if (shelves.length) books.forEach(function (b) { parts[shelfOf(shelves, b)].push(b); });
-    var used = parts.filter(function (p) { return p.length; }).length;
-    if (used < 2) {
-      drawKinds(list, books);
-    } else {
-      // 바로가기는 남색 머리(#bookJump)에 넣어요. 없으면 목록 맨 위에
-      var nav = document.getElementById('bookJump');
-      if (!nav) { nav = el('nav', 'bk-jump'); nav.setAttribute('aria-label', '책장 바로가기'); list.appendChild(nav); }
-      // 책이 아직 없어도 준비 중 자리(soon)가 있으면 책장을 보여요(파레시아 총서처럼)
-      function hasSoon(s) { return Array.isArray(s.soon) && s.soon.some(function (x) { return typeof x === 'string' && x; }); }
-      shelves.forEach(function (s, i) {
-        if (!parts[i].length && !hasSoon(s)) return;
-        var a = el('a', null, s.name);
-        a.href = '#shelf-' + i;
-        nav.appendChild(a);
-      });
-      nav.hidden = false;
-      // 책장 하나: 왼쪽에 이름과 설명(넓은 화면에서는 따라 내려와요), 오른쪽에 분류별 표지
-      shelves.forEach(function (s, i) {
-        if (!parts[i].length && !hasSoon(s)) return;
-        var sec = el('section', 'bk-shelf');
-        sec.id = 'shelf-' + i;
-        var h = el('div', 'bk-shelf-h');
-        var t = el('h2', 'bk-shelf-t', s.name);
-        if (typeof s.note === 'string' && s.note) t.appendChild(el('small', null, '(' + s.note + ')'));
-        h.appendChild(t);
-        if (typeof s.desc === 'string' && s.desc) h.appendChild(el('p', 'bk-shelf-d', s.desc));
-        if (typeof s.why === 'string' && s.why) h.appendChild(el('p', 'bk-shelf-w', s.why));
-        sec.appendChild(h);
-        var body = el('div', 'bk-shelf-b');
-        drawKinds(body, parts[i]);
-        var soon = Array.isArray(s.soon) ? s.soon.filter(function (x) { return typeof x === 'string' && x; }) : [];
-        if (soon.length) {
-          var grids = body.querySelectorAll('.bk-grid');
-          var g = grids.length ? grids[grids.length - 1] : body.appendChild(el('div', 'bk-grid'));
-          soon.forEach(function (x) { g.appendChild(soonTile(x)); });
-        }
-        sec.appendChild(body);
-        list.appendChild(sec);
-      });
-    }
-    if (empty) empty.hidden = true;
-    drawLibrary();
-  }
-
   // ---- 자료실 ----
   // 책 하나의 자료 목록(files: [['이름', '주소', '한 줄 설명', '작은 정보(선택)'], ...]). 비어 있으면 '자료 준비 중'
   // 자료 하나가 카드 하나예요: 왼쪽 종류 표시(ZIP·PDF·웹 등), 가운데 이름과 설명, 오른쪽 [내려받기]나 [열기]
@@ -192,32 +91,6 @@
     });
     return ul;
   }
-  function drawLibrary() {
-    var sec = document.getElementById('library'), host = document.getElementById('libList');
-    if (!sec || !host) return;
-    var withFiles = books.filter(function (b) { return Array.isArray(b.files); });
-    if (!withFiles.length) return;
-    withFiles.forEach(function (b) {
-      var row = el('article', 'bk-lib-row');
-      var link = el('a', 'bk-lib-cv');
-      link.href = '/books/' + b.id + '/';
-      link.appendChild(cover(b, 'bk-cover book'));
-      row.appendChild(link);
-      var body = el('div', 'bk-lib-b');
-      var t = el('h3', 'bk-lib-t');
-      var ta = el('a', null, b.title);
-      ta.href = '/books/' + b.id + '/';
-      t.appendChild(ta);
-      body.appendChild(t);
-      body.appendChild(fileList(b));
-      row.appendChild(body);
-      host.appendChild(row);
-    });
-    sec.hidden = false;
-    var nav = document.getElementById('bookJump');
-    if (nav) { var a = el('a', null, '자료실'); a.href = '#library'; nav.appendChild(a); nav.hidden = false; }
-  }
-
   // ---- 상세 ----
   function form(label, spec, buyUrl) {
     var p = el('p', 'bk-form');
@@ -261,7 +134,7 @@
     document.title = b.title + ' · 교재 · 코이노비아';
     var soon = b.status === 'soon';
     var card = el('article', 'card bk' + (b.app === 'didako' ? ' bk-didako' : ''));
-    card.appendChild(cover(b, 'bk-cover book'));
+    card.appendChild(cover(b, 'bk-cover book', true));
 
     var main = el('div', 'bk-main');
     if (soon) main.appendChild(el('span', 'soon', '준비 중'));
@@ -312,6 +185,14 @@
       act.appendChild(ask);
     }
     main.appendChild(act);
+    // 디다코 앱에서 이어 쓰는 교재에만 앱으로 가는 한 줄을 붙여요
+    if (b.app === 'didako') {
+      var ap = el('p', 'bk-spec bk-app', '디다코 앱과 이어지는 교재입니다. 모임에서 함께 읽고, 생긴 질문은 앱에 남깁니다. ');
+      var go = el('a', null, '디다코 열기 →');
+      go.href = 'https://didako.koinobia.com/';
+      ap.appendChild(go);
+      main.appendChild(ap);
+    }
     card.appendChild(main);
     host.appendChild(card);
 

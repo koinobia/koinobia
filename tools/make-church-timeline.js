@@ -55,12 +55,11 @@ const csv = '﻿' + [['권', '번호', '연대', '사건', '갈래', '대표 곳
   .map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 
 // ── 웹 쪽 ──
-const idx = fs.readFileSync(path.join(ROOT, 'books/index.html'), 'utf8');
-const pick = re => { const m = re.exec(idx); if (!m) throw new Error('books/index.html에서 못 찾았어요: ' + re); return m[0]; };
+const idx = fs.readFileSync(path.join(ROOT, 'books/gospel/index.html'), 'utf8');
+const pick = re => { const m = re.exec(idx); if (!m) throw new Error('books/gospel/index.html에서 못 찾았어요: ' + re); return m[0]; };
+const frame = require('./frame.js'); // 위 막대·맨 아래·글꼴은 tools/frame.js 한 곳에서 와요
 const HEAD_LINKS = [
-  /<link rel="icon" href="\/icons\/favicon\.svg"[^>]*>/, /<link rel="icon" href="\/icons\/favicon-32\.png"[^>]*>/,
-  /<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, /<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/,
-  /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, /<link rel="stylesheet" href="\/page\.css[^>]*>/,
+  /<link rel="icon" href="\/icons\/favicon\.svg"[^>]*>/, /<link rel="icon" href="\/icons\/favicon-32\.png"[^>]*>/, /<link rel="stylesheet" href="\/page\.css[^>]*>/,
   /<link rel="stylesheet" href="\/tabs\.css[^>]*>/, /<link rel="stylesheet" href="\/books\.css[^>]*>/
 ].map(pick).join('\n');
 const SCRIPTS = [/<script src="\/site\.js[^>]*><\/script>/, /<script src="\/tabs\.js[^>]*><\/script>/].map(pick).join('\n');
@@ -127,6 +126,7 @@ const targets = [
   [path.join(ROOT, 'books/files/church-timeline.csv'), csv]
 ].concat(Object.keys(maps).map(k => [path.join(OUT, 'map-' + k + '.json'), JSON.stringify({ w: maps[k].w, h: maps[k].h, d: maps[k].d })]));
 
+targets.forEach(t => { if (/\.html$/.test(t[0])) t[1] = frame.apply(t[1]); });
 if (process.argv.includes('--check')) {
   const bad = targets.filter(([p, s]) => !fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== s);
   if (bad.length) { console.error('낡았어요(node tools/make-church-timeline.js 를 다시 돌려요):', bad.map(b => path.relative(ROOT, b[0])).join(', ')); process.exit(1); }
