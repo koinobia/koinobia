@@ -384,18 +384,16 @@ section[id],.who>div[id]{scroll-margin-top:72px}
   .app .aic,.ap .aic{display:inline-block;vertical-align:middle;width:44px;margin:0 12px 0 0}
   .app .n,.ap .n{display:inline-block;vertical-align:middle;margin:0;font-size:1.2rem}
   .app h2{margin-top:calc(var(--g)*24px);line-height:1.25}
-  .app .s{display:inline-block;margin:calc(var(--g)*20px) 16px 0 0;line-height:1.6}
-  .app>.a{margin-top:0;border:0;min-height:0}
-  .app>.a::after{content:" ›"}
+  .app .s{margin-top:calc(var(--g)*20px);line-height:1.6}
+  .app>.a{margin-top:calc(var(--g)*16px)}
   .sw{margin-top:calc(var(--g)*30px)}
-  .stage{--p:clamp(150px,calc((100svh - 424px)/2.09),250px);margin-top:calc(var(--g)*36px);padding:0;gap:44px;align-items:center;max-width:none}
+  .stage{--p:clamp(150px,calc((100svh - 466px)/2.09),250px);margin-top:calc(var(--g)*36px);padding:0;gap:44px;align-items:center;max-width:none}
   .stage .phone{width:var(--p)}
   .stage>.mac,.stage>.imac{flex:none;width:calc(var(--p)*2.75)}
   .stage>.imac{width:calc(var(--p)*2.35)}
   /* 코이데, 디다코 쪽 맨 위: 아이콘과 이름을 한 줄에 */
   .top.app .aic{width:60px;margin-right:16px}
   .top.app h1{display:inline-block;vertical-align:middle}
-  .top.app .s{display:block;margin:20px auto 0}
   .top.app .stage{--p:clamp(150px,calc((100svh - 456px)/2.09),250px)}
   /* 글과 휴대폰이 나란한 칸 */
   .row .phone{width:clamp(190px,calc((100svh - 230px)/2.09),260px)}
@@ -429,7 +427,7 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 }
 @media(min-width:900px) and (max-height:760px){
   .app{--g:.72}
-  .stage{--p:clamp(140px,calc((100svh - 380px)/2.09),250px)}
+  .stage{--p:clamp(130px,calc((100svh - 418px)/2.09),250px)}
 }
 @media(min-width:1200px){
   .who{grid-template-columns:repeat(4,1fr);max-width:1240px;gap:16px}
