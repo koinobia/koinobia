@@ -15,6 +15,13 @@
   var X = icon('<path d="M5 5l14 14M19 5 5 19"/>');
 
   // ───── 더 보기 메뉴와 찾기 창: 처음 누를 때 만들어요 ─────
+  // 메뉴는 서서히 옅어진 뒤에 닫아요(tabs.css #dm.out). 찾기 창은 바로 닫아요
+  function shut(d) {
+    if (d.id !== 'dm' || matchMedia('(prefers-reduced-motion: reduce)').matches) return d.close();
+    if (d.classList.contains('out')) return;
+    d.classList.add('out');
+    setTimeout(function () { d.close(); }, 230);
+  }
   function dialog(id, label, html) {
     var d = D.createElement('dialog');
     d.id = id; d.setAttribute('aria-label', label); d.innerHTML = html;
@@ -22,8 +29,10 @@
     // 바깥이나 닫기를 누르면 닫고, 같은 쪽 안의 자리로 가는 링크를 눌러도 닫아요
     d.addEventListener('click', function (e) {
       var a = e.target.closest('a');
-      if (e.target === d || e.target.closest('[data-x]') || (a && a.pathname === location.pathname && a.host === location.host)) d.close();
+      if (e.target === d || e.target.closest('[data-x]') || (a && a.pathname === location.pathname && a.host === location.host)) shut(d);
     });
+    d.addEventListener('cancel', function (e) { if (d.id === 'dm') { e.preventDefault(); shut(d); } });
+    d.addEventListener('close', function () { d.classList.remove('out'); });
     return d;
   }
   function menu() {
