@@ -23,6 +23,15 @@
   function okBuy(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u); }
   // 사이트 안 주소(/로 시작, .. 없음)나 https 주소만 받아요. 자료실 웹 쪽(/weekly-report/ 등)도 여기에 들어요
   function okFile(u) { return typeof u === 'string' && (/^\/(?!.*\.\.)[\w./-]+$/.test(u) || /^https:\/\/[^\s"'<>]+$/.test(u)); }
+  // 책의 app 이름(예: 'didako')에 맞는 앱 이름과 열기 주소를 site.js의 apps에서 찾아요. https 주소가 있을 때만 돌려줘요
+  function appOf(id) {
+    var list = Array.isArray(C.apps) ? C.apps : [];
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (a && a.id === id && typeof a.name === 'string' && okBuy(a.url)) return { name: a.name, url: a.url };
+    }
+    return null;
+  }
   function mailto(subject, body) {
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   }
@@ -312,6 +321,15 @@
       act.appendChild(ask);
     }
     main.appendChild(act);
+    // 앱과 이어지는 교재면 한 줄로 앱 입구를 알려요(책 쪽에서 앱으로 가는 다리)
+    var link = appOf(b.app);
+    if (!soon && link) {
+      var ap = el('p', 'bk-spec bk-app', link.name + ' 앱과 이어지는 교재입니다. 모임에서 함께 읽고, 생긴 질문은 앱에 남깁니다. ');
+      var aa = el('a', null, link.name + ' 열기 →');
+      aa.href = link.url; aa.target = '_blank'; aa.rel = 'noopener';
+      ap.appendChild(aa);
+      main.appendChild(ap);
+    }
     card.appendChild(main);
     host.appendChild(card);
 
