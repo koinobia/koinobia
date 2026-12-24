@@ -7,6 +7,7 @@
   var MENU = [
     ['home', '홈', '/'],
     ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/']]],
+    ['church', '모임과 교회', '/church/'],
     ['books', '공방', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['about', '이야기', '/about/'],
     ['news', '소식', '/news/']

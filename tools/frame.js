@@ -13,10 +13,10 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20261224r';
+const V = '20261224t';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
-  ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['books', '공방', '/books/'],
+  ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['church', '모임과 교회', '/church/'], ['books', '공방', '/books/'],
   ['about', '이야기', '/about/'], ['news', '소식', '/news/']
 ];
 const FOOT = [
