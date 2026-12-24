@@ -15,7 +15,7 @@
 .bk-cover-text span { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.4; text-align: center; color: var(--accent); word-break: keep-all; }
 .bk-main { min-width: 0; }
 .bk-main .soon { margin-bottom: .8em; }
-.bk-title { font-size: clamp(1.9rem, 4vw, 2.9rem) !important; }
+.bk-title { font-size: clamp(1.65rem, 3vw, 2.3rem) !important; }
 .bk-title, .bk-empty h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; word-break: keep-all; }
 .bk-sub { margin-top: .3em; color: var(--ink-2); word-break: keep-all; }
 .bk-desc { margin-top: .9em; word-break: keep-all; }
