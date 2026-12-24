@@ -1,0 +1,95 @@
+/* 응답 화면. 물음을 한 번에 하나씩 보여 준다. 적던 답은 이 탭에만 두고(sessionStorage) 보내면 지운다 */
+(function () {
+  'use strict';
+  var R = window.RP, el = R.el, S, A = {}, at = 0, KEY = 'rp-' + R.token;
+  function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
+  function put(s, k, v) { try { if (v == null) s.removeItem(k); else s.setItem(k, v); } catch (e) { /* 저장을 막은 브라우저 */ } }
+  function device() {
+    var d = get(localStorage, 'rp-device');
+    if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); put(localStorage, 'rp-device', d); }
+    return d;
+  }
+  function list() { return S.questions.filter(function (q) { return !q.when || A[q.when.id] != null && A[q.when.id] !== q.when.not; }); }
+  function save() { put(sessionStorage, KEY, JSON.stringify(A)); }
+
+  function first() {
+    var youth = S.audience === 'youth';
+    R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
+      el('p', {}, '물음 ' + list().length + '개, 5분쯤 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      youth && el('p', {}, '만 14세가 넘은 분만 답해 주세요.'),
+      el('ul', { class: 'notes' },
+        el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 보고서만 갑니다. 분석을 맡은 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
+        el('li', {}, el('b', {}, '글로 적은 답은 AI가 주제별로 나눕니다'), 'Anthropic의 Claude를 씁니다. 이름과 연락처는 적지 말아 주세요.'),
+        el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), '신앙을 묻는 문항이 있습니다. 답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
+      el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '동의하고 시작하기'));
+  }
+
+  function radio(name, val, now, label, aria, pick) {
+    var i = el('input', { type: 'radio', name: name, checked: now === val, 'aria-label': aria || false, onchange: function () { pick(val); save(); say(''); } });
+    return el('label', { class: 'opt' }, i, el('span', {}, label));
+  }
+  function five(name, now, ends, pick) {
+    return [el('div', { class: 'five' }, [1, 2, 3, 4, 5].map(function (v) { return radio(name, v, now, String(v), v + '점' + (v === 1 ? ', ' + ends[0] : v === 5 ? ', ' + ends[1] : ''), pick); })),
+      el('div', { class: 'ends', 'aria-hidden': 'true' }, el('span', {}, ends[0]), el('span', {}, ends[1]))];
+  }
+  function say(t) { var e = document.querySelector('.err'); if (e) e.textContent = t; }
+
+  function body(q) {
+    var a = A[q.id];
+    if (q.type === 'one') return el('div', { class: 'opts', role: 'radiogroup', 'aria-labelledby': 'q' }, q.opts.map(function (o, i) { return radio(q.id, i, a, o, null, function (v) { A[q.id] = v; }); }));
+    if (q.type === 'many') return el('div', { class: 'opts', role: 'group', 'aria-labelledby': 'q' }, q.opts.map(function (o, i) {
+      return el('label', { class: 'opt' }, el('input', { type: 'checkbox', checked: (a || []).indexOf(i) >= 0, onchange: function (e) {
+        var c = (A[q.id] || []).filter(function (x) { return x !== i; }); say('');
+        if (e.target.checked) { if (q.max && c.length >= q.max) { e.target.checked = false; return say(q.max + '개까지 고를 수 있어요. 고른 것을 다시 누르면 빠집니다.'); } c.push(i); }
+        A[q.id] = c.sort(function (x, y) { return x - y; }); save();
+      } }), el('span', {}, o)); }));
+    if (q.type === 'scale') return el('div', { class: 'opts', role: 'radiogroup', 'aria-labelledby': 'q' }, five(q.id, a, q.ends, function (v) { A[q.id] = v; }));
+    if (q.type === 'text') { var t = el('textarea', { maxlength: 500, 'aria-labelledby': 'q', oninput: function () { A[q.id] = t.value; save(); } }); t.value = a || ''; return t; }
+    A[q.id] = a = a || q.rows.map(function () { return q.type === 'need' ? [0, 0] : 0; });
+    return el('div', {}, q.rows.map(function (name, i) {
+      return el('fieldset', { class: 'row' }, el('legend', {}, name), q.type === 'grid' ? five(q.id + i, a[i], q.ends, function (v) { a[i] = v; }) :
+        ['지금 나의 수준', '나에게 필요한 수준'].map(function (l, j) { return el('fieldset', { class: 'pair' }, el('legend', {}, l), five(q.id + i + '-' + j, a[i][j], q.ends, function (v) { a[i][j] = v; })); }));
+    }));
+  }
+  function missing(q) {
+    var a = A[q.id];
+    if (q.type === 'grid' || q.type === 'need') { var n = a.flat().filter(function (v) { return !v; }).length; return n && '아직 고르지 않은 칸이 ' + n + '개 있어요.'; }
+    if (!q.req) return '';
+    return (q.type === 'many' ? !(a || []).length : a == null) && '답을 골라 주세요.';
+  }
+
+  function draw() {
+    var L = list(), q = L[at], end = at === L.length - 1;
+    var next = el('button', { class: 'btn', type: 'button', onclick: function () {
+      var m = missing(q); if (m) { say(m); document.querySelector('.err').scrollIntoView({ block: 'center' }); return; }
+      if (at < list().length - 1) { at++; draw(); } else send(next);
+    } }, end && q.id !== 'sure' ? '보내기' : '다음');
+    R.show(el('div', { class: 'bar' }, bar(at / L.length)), el('p', { class: 'count' }, (at + 1) + ' / ' + L.length),
+      el('h2', { id: 'q' }, q.title), !q.req && el('p', { class: 'sub' }, q.type === 'text' ? '적지 않고 넘어가도 됩니다. 이름과 연락처는 적지 말아 주세요.' : '고르지 않고 넘어가도 됩니다.'),
+      body(q), el('p', { class: 'err', role: 'alert' }),
+      el('div', { class: 'nav' }, el('div', {}, el('button', { class: 'btn line', type: 'button', onclick: function () { if (at) { at--; draw(); } else first(); } }, '이전'), next)));
+  }
+  function bar(x) { var i = el('i'); i.style.width = Math.round(100 * x) + '%'; return i; }
+
+  function send(b) {
+    var out = {}; list().forEach(function (q) { var a = A[q.id]; if (a != null && !(q.type === 'text' && !a.trim())) out[q.id] = a; });
+    b.disabled = true; b.textContent = '보내는 중';
+    R.call('report_answer_put', { p_token: R.token, p_device: device(), p_ans: out }).then(function () { put(sessionStorage, KEY, null); put(localStorage, KEY + '-done', '1'); done(); })
+      .catch(function (e) { b.disabled = false; b.textContent = '보내기'; if (/이미 답했/.test(e.message)) { put(localStorage, KEY + '-done', '1'); already(); } else say(e.message); });
+  }
+  function done() {
+    R.show(R.logo(), el('h1', {}, '답을 보냈습니다'), el('p', {}, '고맙습니다. 이제 창을 닫으셔도 됩니다.'),
+      S.audience === 'youth' && el('div', { class: 'card' }, el('h3', {}, '이야기할 사람이 필요하면'), el('p', {}, '청소년상담전화 1388은 하루 종일 받습니다. 이 설문에 적은 글은 바로 읽히지 않으니, 힘든 일이 있으면 전화해 주세요.'), el('a', { class: 'btn line', href: 'tel:1388', role: 'button', id: 'tel' }, '1388에 전화하기')));
+  }
+  function already() { R.stop('이미 답하셨습니다', '한 기기에서 한 번만 답할 수 있습니다. 고맙습니다.'); }
+
+  if (!/^[0-9a-f]{32}$/.test(R.token)) return R.stop('설문 주소가 맞지 않습니다', '받은 링크를 다시 눌러 주세요.');
+  R.call('report_survey_get', { p_token: R.token }).then(function (s) {
+    S = s; document.title = s.church + ' 설문';
+    if (get(localStorage, KEY + '-done')) return already();
+    if (s.state === 'wait') return R.stop('아직 열리지 않은 설문입니다');
+    if (s.state === 'closed') return R.stop('끝난 설문입니다', '관심을 가져 주셔서 고맙습니다.');
+    try { A = JSON.parse(get(sessionStorage, KEY) || '{}'); } catch (e) { A = {}; }
+    first();
+  }).catch(function (e) { R.stop('설문을 열지 못했습니다', e.message); });
+})();
