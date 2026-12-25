@@ -29,9 +29,10 @@
     var i = el('input', { type: 'radio', name: name, checked: now === val, 'aria-label': aria || false, onchange: function () { pick(val); save(); say(''); } });
     return el('label', { class: 'opt' }, i, el('span', {}, label));
   }
-  function five(name, now, ends, pick) {
+  function five(name, now, ends, pick, na) {
     return [el('div', { class: 'five' }, [1, 2, 3, 4, 5].map(function (v) { return radio(name, v, now, String(v), v + '점' + (v === 1 ? ', ' + ends[0] : v === 5 ? ', ' + ends[1] : ''), pick); })),
-      el('div', { class: 'ends', 'aria-hidden': 'true' }, el('span', {}, ends[0]), el('span', {}, ends[1]))];
+      el('div', { class: 'ends', 'aria-hidden': 'true' }, el('span', {}, ends[0]), el('span', {}, ends[1])),
+      na && el('div', { class: 'na' }, radio(name, 0, now, na, null, pick))];
   }
   function say(t) { var e = document.querySelector('.err'); if (e) e.textContent = t; }
 
@@ -41,20 +42,24 @@
     if (q.type === 'many') return el('div', { class: 'opts', role: 'group', 'aria-labelledby': 'q' }, q.opts.map(function (o, i) {
       return el('label', { class: 'opt' }, el('input', { type: 'checkbox', checked: (a || []).indexOf(i) >= 0, onchange: function (e) {
         var c = (A[q.id] || []).filter(function (x) { return x !== i; }); say('');
+        if (e.target.checked && q.none != null) {                             // '없다'는 다른 보기와 함께 고를 수 없다
+          if (i === q.none) c = []; else c = c.filter(function (x) { return x !== q.none; });
+          e.target.closest('.opts').querySelectorAll('input').forEach(function (x, k) { x.checked = k === i || c.indexOf(k) >= 0; });
+        }
         if (e.target.checked) { if (q.max && c.length >= q.max) { e.target.checked = false; return say(q.max + '개까지 고를 수 있어요. 고른 것을 다시 누르면 빠집니다.'); } c.push(i); }
         A[q.id] = c.sort(function (x, y) { return x - y; }); save();
       } }), el('span', {}, o)); }));
     if (q.type === 'scale') return el('div', { class: 'opts', role: 'radiogroup', 'aria-labelledby': 'q' }, five(q.id, a, q.ends, function (v) { A[q.id] = v; }));
     if (q.type === 'text') { var t = el('textarea', { maxlength: 500, 'aria-labelledby': 'q', oninput: function () { A[q.id] = t.value; save(); } }); t.value = a || ''; return t; }
-    A[q.id] = a = a || q.rows.map(function () { return q.type === 'need' ? [0, 0] : 0; });
+    A[q.id] = a = a || q.rows.map(function () { return q.type === 'need' ? [0, 0] : null; });   // 0은 겪어 보지 않음
     return el('div', {}, q.rows.map(function (name, i) {
-      return el('fieldset', { class: 'row' }, el('legend', {}, name), q.type === 'grid' ? five(q.id + i, a[i], q.ends, function (v) { a[i] = v; }) :
-        ['지금 나의 수준', '나에게 필요한 수준'].map(function (l, j) { return el('fieldset', { class: 'pair' }, el('legend', {}, l), five(q.id + i + '-' + j, a[i][j], q.ends, function (v) { a[i][j] = v; })); }));
+      return el('fieldset', { class: 'row' }, el('legend', {}, name), q.type === 'grid' ? five(q.id + i, a[i], q.ends, function (v) { a[i] = v; }, q.na) :
+        (q.ends.length > 2 ? ['지금 얼마나 하고 있나요?', '얼마나 더 배우고 싶나요?'] : ['지금 나의 수준', '나에게 필요한 수준']).map(function (l, j) { return el('fieldset', { class: 'pair' }, el('legend', {}, l), five(q.id + i + '-' + j, a[i][j], q.ends.length > 2 ? q.ends.slice(2 * j, 2 * j + 2) : q.ends, function (v) { a[i][j] = v; })); }));
     }));
   }
   function missing(q) {
     var a = A[q.id];
-    if (q.type === 'grid' || q.type === 'need') { var n = a.flat().filter(function (v) { return !v; }).length; return n && '아직 고르지 않은 칸이 ' + n + '개 있어요.'; }
+    if (q.type === 'grid' || q.type === 'need') { var n = a.flat().filter(function (v) { return !v && !(v === 0 && q.na); }).length; return n && '아직 고르지 않은 칸이 ' + n + '개 있어요.'; }
     if (!q.req) return '';
     return (q.type === 'many' ? !(a || []).length : a == null) && '답을 골라 주세요.';
   }
@@ -64,7 +69,7 @@
     var next = el('button', { class: 'btn', type: 'button', onclick: function () {
       var m = missing(q); if (m) { say(m); document.querySelector('.err').scrollIntoView({ block: 'center' }); return; }
       if (at < list().length - 1) { at++; draw(); } else send(next);
-    } }, end && q.id !== 'sure' ? '보내기' : '다음');
+    } }, end && !S.questions.some(function (x) { return x.when && x.when.id === q.id; }) ? '보내기' : '다음');
     R.show(el('div', { class: 'bar' }, bar(at / L.length)), el('p', { class: 'count' }, (at + 1) + ' / ' + L.length),
       el('h2', { id: 'q' }, q.title), !q.req && el('p', { class: 'sub' }, q.type === 'text' ? '적지 않고 넘어가도 됩니다. 이름과 연락처는 적지 말아 주세요.' : '고르지 않고 넘어가도 됩니다.'),
       body(q), el('p', { class: 'err', role: 'alert' }),

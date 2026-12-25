@@ -12,7 +12,7 @@
     return D.surveys.map(function (s) {
       return el('details', { open: D.surveys.length === 1 }, el('summary', {}, name(s) + ' 설문 문항 ' + s.questions.length + '개'),
         el('ol', { class: 'qs' }, s.questions.map(function (q) {
-          var d = q.type === 'text' ? '글로 적기' : q.type === 'scale' ? '1~5점, ' + q.ends.join(' ~ ') : q.type === 'grid' ? '1~5점: ' + q.rows.join(', ') : q.type === 'need' ? '지금 수준과 필요한 수준을 1~5점으로: ' + q.rows.join(', ') : q.opts.join(' / ');
+          var d = q.type === 'text' ? '글로 적기' : q.type === 'scale' ? '1~5점, ' + q.ends.join(' ~ ') : q.type === 'grid' ? '1~5점' + (q.na ? ' 또는 ' + q.na : '') + ': ' + q.rows.join(', ') : q.type === 'need' ? (q.ends.length > 2 ? '지금 하는 정도와 배우고 싶은 정도를' : '지금 수준과 필요한 수준을') + ' 1~5점으로: ' + q.rows.join(', ') : q.opts.join(' / ');
           return el('li', {}, q.title, el('small', {}, d), q.when && el('small', {}, '앞 물음에 다른 답을 골랐을 때만 나옵니다.'));
         })));
     });
