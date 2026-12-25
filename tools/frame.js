@@ -6,18 +6,18 @@
 //
 // 메뉴 이름이나 주소를 바꾸려면 아래 MENU를, 맨 아래 링크는 FOOT을 고친 뒤 이 도구를 돌려요.
 // 휴대폰의 '더 보기' 메뉴와 찾기 창은 tabs.js가 누를 때 만들어요(거기에도 메뉴 목록이 있어요).
-// page.css·tabs.css·look.css·books.css·tabs.js·look.js·site.js 같은 같이 쓰는 파일을 고치면 아래 V를 바꾸고 이 도구를 돌려요.
+// page.css·tabs.css·look.css·books.css·library.css·tabs.js·look.js·library.js·site.js 같은 같이 쓰는 파일을 고치면 아래 V를 바꾸고 이 도구를 돌려요.
 // 책·소식 쪽을 만드는 다른 도구들은 저장하기 전에 apply()를 불러요. 그래서 따로 돌리지 않아도 새 쪽에 같은 틀이 들어가요.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20261225c';
+const V = '20261225d';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['books', '공방', '/books/'],
-  ['about', '이야기', '/about/'], ['news', '소식', '/news/']
+  ['about', '이야기', '/about/'], ['library', '라이브러리', '/library/'], ['news', '소식', '/news/']
 ];
 const FOOT = [
   ['후원 안내', '/support/'], ['문의', 'mailto:' + MAIL],
@@ -49,7 +49,7 @@ function apply(html) {
   }
   // 링크 미리보기 그림. 그림을 새로 만들면 번호를 바꿔요(카카오톡 등이 예전 그림을 기억하고 있어서)
   html = html.replace(/(<meta property="og:image" content="https:\/\/koinobia\.com\/og\.png)[^"]*/, '$1?v=20261224');
-  return html.replace(/((?:page|tabs|look|books|support)\.css|(?:site|tabs|look|books|blog|list|preview|support)\.js)\?v=[\w-]+/g, '$1?v=' + V);
+  return html.replace(/((?:page|tabs|look|books|support|library)\.css|(?:site|tabs|look|books|blog|list|preview|support|library)\.js)\?v=[\w-]+/g, '$1?v=' + V);
 }
 
 function pages(dir, out) {

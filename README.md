@@ -11,6 +11,7 @@
 | 앱 | `/apps/`, `/koide/`, `/didako/` | 각 폴더의 `index.html` |
 | 공방 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
 | 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
+| 라이브러리 | `/library/` | `tools/library/`의 글을 고치고 `node tools/make-library.js`를 돌려요(아래 '라이브러리 글 올리기') |
 | 소식 | `/news/` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글 |
 
 - 메뉴에 없는 쪽: 모임과 교회 `/church/`(홈, 앱, 코이데, 디다코 쪽과 찾기에서 들어가요. 메뉴에 넣지 않기로 했어요, 2026-12-24), 후원 `/support/`, 약관, 처리방침, 출처, 주간 보고서 자료실.
@@ -21,7 +22,7 @@
 - `tools/frame.js`: 모든 쪽의 위 막대, 맨 아래 링크, 글꼴, 파일 번호를 한 곳에서 맞춰요. 메뉴나 맨 아래 링크를 바꾸면 `MENU`·`FOOT`을 고치고(휴대폰 메뉴는 `tabs.js`의 `MENU`도) `node tools/frame.js`를 돌려요.
 - **파일 버전 번호**: 같이 쓰는 CSS·JS를 고치면 `tools/frame.js`의 `V`를 바꾸고 `node tools/frame.js`를 돌려요. 모든 쪽의 `?v=` 번호가 함께 바뀌어요. 안 바꾸면 예전 화면이 남아요.
 - `tabs.css`, `tabs.js`: 틀의 모양과 움직임(메뉴, 찾기, 쪽 넘어가기, 다음 쪽 미리 받기, 방문 수 세기).
-- `look.css`, `look.js`: 홈, 앱, 코이데, 디다코, 공방, 이야기, 소식 목록의 모양과 움직임.
+- `look.css`, `look.js`: 홈, 앱, 코이데, 디다코, 공방, 이야기, 라이브러리, 소식 목록의 모양과 움직임.
 - `page.css`: 책 상세, 소식 글, 후원, 약관처럼 읽는 쪽의 모양. 책 쪽은 `books.css`도 같이 써요. 한 쪽에서 `look.css`와 `page.css`를 같이 쓰지 않아요.
 - 색: 흰색, 회색 바탕 `#F4F5F8`, 먹 `#14161F`, 회색 글 `#626675`, 청금색 `#2B3FAE`, 짙은 청금 `#141C4F`. 어두운 화면은 따로 없어요.
 - 글꼴: 프리텐다드 하나(`fonts/`). 사이트에 쓰인 글자만 골라 담은 `-a`와 나머지 `-b`로 나눠, 보통은 `-a`만 받아요. 새 글자가 많이 늘면 `python3 tools/make-fonts.py 원본.woff2`로 다시 만들어요.
@@ -30,6 +31,15 @@
 - 화면에 보이는 크기(두 배 선명도)의 webp만 써요. 앱 화면과 그림은 `img/`에 있어요.
 - 책 표지와 소식 사진은 `python3 tools/make-small.py`가 줄여서 `img/`, `img/news/`에 두고 `img/small.json`에 자리 바탕색을 적어요. GitHub Actions `news-seo`가 저절로 돌려요.
 - 첫 화면 사진은 `<link rel="preload">`로 먼저 받고, 나머지는 첫 화면이 다 뜬 뒤 미리 받아 둬요.
+
+## 라이브러리 글 올리기(2026-12-25)
+라이브러리는 "성경을 읽고, 기도하고, 함께 배우다가 생기는 물음"에 답하는 글만 모으는 곳이에요. 찾아올 사람은 모임을 이끌거나 누군가를 가르치는 분이에요. 주제는 성경, 기도, 모임, 교회사, 교육 다섯이에요. 양식과 미리보기 같은 자료는 공방에, 앱을 만든 이야기는 소식에 둬요.
+1. `tools/library/<글 이름>.html`에 본문을 써요. 비슷한 글을 복사해서 고치는 것이 쉬워요. `<!-- 그림 -->` 자리에 그림이 들어가요.
+2. `tools/library/list.js`에 한 줄을 더해요(주제, 제목, 한 줄 답, 그림 이름, 날짜). 적힌 순서대로 목록에 나와요. 새 그림은 `tools/library/pics.js`에 그려요.
+3. `node tools/make-library.js`, `node tools/make-library-share.js`(링크 미리보기 그림, playwright 필요), `node tools/make-seo.js`를 차례로 돌려요.
+- 글을 고치면 `list.js`의 그 글에 `updated: '고친 날'`을 적어요. 글 이름(주소)은 공개한 뒤 바꾸지 않아요.
+- 글 쓰는 약속: 제목은 사람들이 찾는 물음 그대로, 첫 두세 문장에서 바로 답하기, 그림이나 계산이나 예시 하나, 끝에 이어지는 앱이나 책 한 줄. 연구나 역사를 쓰면 맨 아래에 출처를 적어요. 성경 본문은 옮기지 않고 장절과 쉬운 풀이만 써요. 겪지 않은 일을 겪은 것처럼 쓰지 않아요.
+- 모양은 `library.css`, 주제 고르기와 통독 계산은 `library.js`예요.
 
 ## 소식 올리기
 **소식 글은 모두 운영자 사이트(admin.koinobia.com) '소식' 메뉴에서 쓰고, 고치고, 지워요.** 글은 서버(Supabase)에 저장되고 `blog.js`가 읽어 와 보여 줘요. `news.js`는 2026-11-30부터 일부러 비워 둔 파일이에요. 거기에 글이 남아 있으면 운영자 사이트에서 지운 글이 다시 나타나기 때문이에요(옛 글 사본은 git 기록에 있어요). 서버에 못 닿으면 마지막으로 받아 둔 글(브라우저에 기억)만 보이고, 처음 방문이면 소식이 비어 보여요.
@@ -97,7 +107,7 @@
 
 ```
 이 사이트는 빌드 도구 없이 HTML·CSS·JS 파일만으로 된 GitHub Pages 사이트야.
-- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 공방(books/), 이야기(about/), 소식(news/)
+- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 공방(books/), 이야기(about/), 라이브러리(library/), 소식(news/)
 - 위 막대와 맨 아래는 tools/frame.js, 모양은 tabs.css
 - 홈·앱·공방·이야기·소식 목록의 모양은 look.css, 읽는 쪽은 page.css. 색은 :root 변수만 써(새 색을 만들지 마)
 - 책 정보는 site.js의 books, 소식은 운영자 사이트('소식' 메뉴)

@@ -35,6 +35,7 @@ const C = sandbox.window.KOINOBIA;
 const books = C.books;
 const shelves = C.bookShelves;
 const BP = require('./books-page.js')(C, b => shelfName(b));
+const LIB = require('./library/list.js').POSTS; // 라이브러리 글(쪽은 tools/make-library.js가 만들어요)
 
 // ── 쪽 목록: sitemap과 canonical이 쓰는 목록이에요. 쪽을 더하면 여기에 줄을 더해요 ──
 const PAGES = [
@@ -245,7 +246,7 @@ PAGES.forEach(([url, rel]) => {
 });
 
 // ── 4) sitemap.xml, robots.txt, llms.txt ──
-const urls = PAGES.map(p => p[0]).concat(books.map(b => '/books/' + b.id + '/'));
+const urls = PAGES.map(p => p[0]).concat(['/library/'], LIB.map(p => '/library/' + p.id + '/'), books.map(b => '/books/' + b.id + '/'));
 // 첫 과 미리보기 쪽(tools/make-preview.js가 만들어요)
 books.forEach(b => { if (fs.existsSync(path.join(ROOT, 'books', b.id, 'preview', 'index.html'))) urls.push('/books/' + b.id + '/preview/'); });
 // 절기 날짜표(calendar)와 4대 신경 비교표(compare)·글자표(letters) 같은 책 곁 자료 쪽(tools/make-feasts-calendar.js, make-creeds-compare.js, make-letter-charts.js)
@@ -279,8 +280,10 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     '- [이야기](' + ORIGIN + '/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지',
     '- [만드는 사람](' + ORIGIN + '/about/maker/): 대표 소개와 지키는 가치',
     '- [이름과 로고](' + ORIGIN + '/about/brand/): 이름의 뜻, 워드마크와 로고, 색',
+    '- [라이브러리](' + ORIGIN + '/library/): 성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글',
     '- [소식](' + ORIGIN + '/news/): 안내와 새 책, 앱 이야기',
-    '- [개인정보 처리방침](' + ORIGIN + '/privacy/)', ''];
+    '- [개인정보 처리방침](' + ORIGIN + '/privacy/)', '',
+    '## 라이브러리', '', ...LIB.map(p => '- [' + p.title + '](' + ORIGIN + '/library/' + p.id + '/): ' + p.sum), ''];
   shelves.forEach(s => {
     const list = books.filter(b => shelfName(b) === s.name);
     if (!list.length) return;
@@ -308,6 +311,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     ['안내', '이야기', '코이노비아를 왜, 누구를 위해 만드는지', '/about/'],
     ['안내', '만드는 사람', '대표 소개와 지키는 가치', '/about/maker/'],
     ['안내', '이름과 로고', '이름의 뜻, 워드마크와 로고, 색', '/about/brand/'],
+    ['안내', '라이브러리', '성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글', '/library/'],
     ['안내', '소식', '공지와 새 책, 앱 이야기', '/news/'],
     ['안내', '후원 안내', '', '/support/'], ['안내', '개인정보 처리방침', '', '/privacy/'], ['안내', '이용약관', '', '/terms/'], ['안내', '출처', '', '/credits/']
   ];
@@ -318,6 +322,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     const t = f[0].replace(/ (인쇄본|엑셀)$/, '');
     if (!names.has(b.id + t) && !BP.WEB.some(w => w[1] === t)) { names.add(b.id + t); l.push(['자료', t, b.title, '/books/' + b.id + '/#bk-library']); }
   }));
+  LIB.forEach(p => l.push(['글', p.title, p.sum, '/library/' + p.id + '/']));
   posts.forEach(p => l.push(['소식', p.title, p.sum, '/news/' + p.id + '/']));
   write('search.json', '[\n' + l.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 })();
