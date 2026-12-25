@@ -88,7 +88,8 @@
           btn('QR 코드 내려받기', function () { var a = el('a', { href: c.toDataURL('image/png'), download: name(s).replace(/\s/g, '_') + '_설문_QR.png' }); document.body.append(a); a.click(); a.remove(); }, true)), e);
     }), btn('응답 수 새로 보기', load, true), swap()));
   }
-  function draw() {
+  function draw() { paint(); document.querySelector('main').append(el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침'))); }
+  function paint() {
     if (D.state === 'check') return check();
     if (D.state === 'open') return open();
     if (D.state === 'sent') return R.show.apply(null, head('보고서를 보내 드렸습니다', '담당자 메일을 확인해 주세요. 보이지 않으면 스팸함도 살펴봐 주세요.'));

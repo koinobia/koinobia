@@ -46,6 +46,7 @@ const PAGES = [
   ['/didako/', 'didako/index.html'],
   ['/church/', 'church/index.html'],
   ['/report/', 'report/index.html'],
+  ['/report/privacy/', 'report/privacy/index.html'],
   ['/news/', 'news/index.html'],
   ['/about/', 'about/index.html'],
   ['/about/maker/', 'about/maker/index.html'],
