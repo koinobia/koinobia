@@ -100,7 +100,7 @@
   // ───── 다음 쪽 미리 받기: 링크에 손이 닿으면 그 쪽을, 첫 화면이 다 뜬 뒤에는 메뉴 쪽들과 그 첫 사진을 받아 둬요 ─────
   var FIRST = {
     '/': ['koide-ph-1', 'didako-ph-1'], '/apps/': ['koide-s-pray', 'didako-s-today'], '/koide/': ['koide-web-1', 'koide-ph-1'], '/didako/': ['didako-web-1', 'didako-ph-1'],
-    '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/report/': ['rc-1', 'rc-4', 'rc-6'], '/about/': [], '/library/': [], '/news/': []
+    '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/report/': ['rc-1', 'rc-6', 'rc-16'], '/about/': [], '/library/': [], '/news/': []
   };
   var got = {}, saver = navigator.connection && navigator.connection.saveData;
   got[location.pathname] = 1;
