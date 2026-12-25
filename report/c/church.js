@@ -17,9 +17,9 @@
         })));
     });
   }
-  function act(b, ok, note, e) {
+  function act(b, e) {
     b.disabled = true; e.textContent = '';
-    R.call('report_church_ok', { p_token: R.token, p_ok: ok, p_note: note || '' }).then(function (d) { D = d; draw(); }).catch(function (x) { b.disabled = false; e.textContent = x.message; });
+    R.call('report_church_ok', { p_token: R.token, p_ok: true, p_note: '' }).then(function (d) { D = d; draw(); }).catch(function (x) { b.disabled = false; e.textContent = x.message; });
   }
   // 응답 받는 방법: 링크 하나(기본) 또는 한 사람에 한 장씩 주는 QR 쪽지
   function way(slip, e) {
@@ -39,14 +39,13 @@
     return el('div', { class: 'card' }, el('h3', {}, '응답 받는 방법'), box, e);
   }
   function check() {
-    var e1 = err(), e2 = err(), t = el('textarea', { maxlength: 1000, 'aria-label': '고칠 곳', placeholder: '예: 3번 문항에 주차 항목을 넣어 주세요.' });
+    var e1 = err();
     var small = D.surveys.some(function (s) { return s.small; });
-    var ok = btn('이대로 시작', function () { act(ok, true, '', e1); }), fix = btn('고칠 곳 보내기', function () { act(fix, false, t.value, e2); }, true);
-    R.show.apply(null, head('설문을 확인해 주세요', '문항을 읽어 보시고 시작해 주세요.').concat(questions(), small && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
+    var ok = btn('이대로 시작', function () { act(ok, e1); });
+    R.show.apply(null, head('설문을 확인해 주세요', '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
       el('div', { class: 'steps' },
         D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
-          [ways(), el('div', { class: 'card' }, el('h3', {}, '문항이 괜찮으면'), el('p', {}, '설문이 열린 뒤에는 문항을 바꿀 수 없습니다. 응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1),
-            el('div', { class: 'card' }, el('h3', {}, '고칠 것이 있으면'), D.note && el('p', { class: 'sub pre' }, '보내 주신 내용: ' + D.note), t, fix, e2)],
+          [ways(), el('div', { class: 'card' }, el('h3', {}, '문항을 확인하셨으면'), el('p', {}, '응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1)],
         D.price > 0 && el('div', { class: 'card' }, el('h3', {}, '비용'), D.paid ? el('p', {}, '입금을 확인했습니다.') : [el('p', { class: 'big' }, D.price.toLocaleString('ko-KR') + '원'), el('p', { class: 'pre' }, D.bank || '계좌는 메일로 알려 드립니다.')]))));
   }
   function qr(url, k) {
@@ -63,7 +62,7 @@
       var old = document.querySelector('.slips'); if (old) old.remove();
       document.body.append(el('div', { class: 'slips' }, d.codes.map(function (c) {
         return el('div', { class: 'slip' }, qr(link(s) + '.' + c, 6), el('div', {}, el('b', {}, D.church), el('b', {}, name(s) + ' 설문'),
-          el('p', {}, 'QR 코드를 휴대폰으로 찍어 주세요. 5분쯤 걸리고 이름은 묻지 않습니다.'), el('p', {}, '이 쪽지로 한 번만 답할 수 있습니다.', el('br'), R.day(D.close_on) + '까지 답해 주세요.')));
+          el('p', {}, 'QR 코드를 휴대폰으로 찍어 주세요. 5~15분 정도 걸리고 이름은 묻지 않습니다.'), el('p', {}, '이 쪽지로 한 번만 답할 수 있습니다.', el('br'), R.day(D.close_on) + '까지 답해 주세요.')));
       })));
       b.disabled = false; e.textContent = '쪽지 ' + d.codes.length + '장, A4 ' + Math.ceil(d.codes.length / 10) + '쪽입니다. 인쇄 창이 열리지 않으면 컴퓨터에서 이 화면을 열어 주세요.';
       return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
