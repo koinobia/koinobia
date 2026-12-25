@@ -13,7 +13,7 @@
   function save() { put(sessionStorage, KEY, JSON.stringify(A)); }
 
   function first() {
-    var youth = S.audience === 'youth';
+    var youth = S.audience === 'youth', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
       el('p', {}, '물음 ' + list().length + '개, 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       youth && el('p', {}, '만 14세가 넘은 분만 답해 주세요.'),
@@ -22,7 +22,10 @@
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다. 어느 쪽지로 어떤 답을 했는지는 남기지 않습니다.'),
         el('li', {}, el('b', {}, '글로 적은 답은 AI가 주제별로 나눕니다'), 'Anthropic의 Claude를 씁니다. 이름과 연락처는 적지 말아 주세요.'),
         el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), '신앙을 묻는 문항이 있습니다. 답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
-      el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '동의하고 시작하기'));
+      el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
+      el('label', { class: 'agree' }, yes, el('span', {}, '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
+      el('p', { class: 'err', role: 'alert' }),
+      el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
 
   function radio(name, val, now, label, aria, pick) {
