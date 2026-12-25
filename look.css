@@ -391,8 +391,8 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .mk h3{font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.035em}
 .mk p{margin-top:12px;font-size:1.05rem}
 .mk .go{display:flex;flex-wrap:wrap;gap:0 20px}
-.two{display:flex;justify-content:center;gap:18px}
-.two .phone{width:min(168px,46%)}
+.two:not(.un){display:flex;justify-content:center;gap:18px}
+.two:not(.un) .phone{width:min(168px,46%)}
 .pile{position:relative;width:min(280px,80%);aspect-ratio:1;margin:0 auto}
 .pile img{position:absolute;width:52%;aspect-ratio:176/248;object-fit:cover;border-radius:3px;box-shadow:0 14px 26px -16px rgba(20,22,31,.55)}
 .pile img:nth-child(1){left:0;top:0}
