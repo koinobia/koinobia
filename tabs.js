@@ -9,6 +9,7 @@
     ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/']]],
     ['books', '공방', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['about', '이야기', '/about/', [['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]],
+    ['library', '라이브러리', '/library/'],
     ['news', '소식', '/news/']
   ];
   function icon(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; }
@@ -72,7 +73,7 @@
     var d = D.getElementById('ds');
     if (!d) {
       d = dialog('ds', '찾기', '<div class="sr"><label class="sbx">' + icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>') +
-        '<input type="search" id="q" placeholder="앱, 책, 소식 찾기" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"></label><button type="button" class="ib" data-x aria-label="찾기 닫기">' + X + '</button><div id="qr" aria-live="polite"></div></div>');
+        '<input type="search" id="q" placeholder="앱, 책, 글, 소식 찾기" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"></label><button type="button" class="ib" data-x aria-label="찾기 닫기">' + X + '</button><div id="qr" aria-live="polite"></div></div>');
       var q0 = D.getElementById('q');
       q0.addEventListener('input', find);
       q0.addEventListener('keydown', function (e) {
@@ -98,7 +99,7 @@
   // ───── 다음 쪽 미리 받기: 링크에 손이 닿으면 그 쪽을, 첫 화면이 다 뜬 뒤에는 메뉴 쪽들과 그 첫 사진을 받아 둬요 ─────
   var FIRST = {
     '/': ['koide-ph-1', 'didako-ph-1'], '/apps/': ['koide-s-pray', 'didako-s-today'], '/koide/': ['koide-web-1', 'koide-ph-1'], '/didako/': ['didako-web-1', 'didako-ph-1'],
-    '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/about/': [], '/news/': []
+    '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/about/': [], '/library/': [], '/news/': []
   };
   var got = {}, saver = navigator.connection && navigator.connection.saveData;
   got[location.pathname] = 1;
