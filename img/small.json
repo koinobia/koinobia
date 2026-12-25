@@ -401,17 +401,65 @@
 "sha": "d79f6a4a2938ab89",
 "w": 170
 },
-"news/post-35-a": {
-"color": "#e2e1e1",
-"h": 930,
-"sha": "5e4d91b98aac0f67",
+"news/post-36": {
+"color": "#b2b0b9",
+"h": 240,
+"sha": "fb91ed8dc94461a9",
+"w": 262
+},
+"news/post-37": {
+"color": "#e5e6db",
+"h": 189,
+"sha": "483710af65dd1a4e",
+"w": 336
+},
+"news/post-38": {
+"color": "#e0e0e0",
+"h": 240,
+"sha": "95e16442d4891e03",
+"w": 179
+},
+"news/post-39": {
+"color": "#ece4ee",
+"h": 213,
+"sha": "172862057f4374a0",
+"w": 336
+},
+"news/post-40": {
+"color": "#ede3ea",
+"h": 213,
+"sha": "607977ef9125bcc6",
+"w": 336
+},
+"news/post-40-a": {
+"color": "#ede3ea",
+"h": 418,
+"sha": "8a3e737712035841",
 "w": 660
 },
-"news/post-35-b": {
-"color": "#e2e1e1",
-"h": 930,
-"sha": "3e1f0da3a0a5c901",
-"w": 660
+"news/post-41": {
+"color": "#e6eae7",
+"h": 74,
+"sha": "a0e6954fea82d518",
+"w": 336
+},
+"news/post-42": {
+"color": "#babdcb",
+"h": 198,
+"sha": "a677cae6f2bd8e1c",
+"w": 336
+},
+"news/post-43": {
+"color": "#929897",
+"h": 240,
+"sha": "6fb936c7840d2445",
+"w": 111
+},
+"news/post-43-2": {
+"color": "#98928a",
+"h": 240,
+"sha": "167306ebc3b868bf",
+"w": 111
 },
 "salim-economics": {
 "color": "#1c2a31",
