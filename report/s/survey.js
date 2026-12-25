@@ -15,7 +15,7 @@
   function first() {
     var youth = S.audience === 'youth';
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
-      el('p', {}, '물음 ' + list().length + '개, 5분쯤 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      el('p', {}, '물음 ' + list().length + '개, 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       youth && el('p', {}, '만 14세가 넘은 분만 답해 주세요.'),
       el('ul', { class: 'notes' },
         el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 보고서만 갑니다. 분석을 맡은 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
