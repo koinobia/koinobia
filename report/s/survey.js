@@ -19,6 +19,7 @@
       youth && el('p', {}, '만 14세가 넘은 분만 답해 주세요.'),
       el('ul', { class: 'notes' },
         el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 보고서만 갑니다. 분석을 맡은 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
+        S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다. 어느 쪽지로 어떤 답을 했는지는 남기지 않습니다.'),
         el('li', {}, el('b', {}, '글로 적은 답은 AI가 주제별로 나눕니다'), 'Anthropic의 Claude를 씁니다. 이름과 연락처는 적지 말아 주세요.'),
         el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), '신앙을 묻는 문항이 있습니다. 답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
       el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '동의하고 시작하기'));
@@ -75,18 +76,19 @@
     var out = {}; list().forEach(function (q) { var a = A[q.id]; if (a != null && !(q.type === 'text' && !a.trim())) out[q.id] = a; });
     b.disabled = true; b.textContent = '보내는 중';
     R.call('report_answer_put', { p_token: R.token, p_device: device(), p_ans: out }).then(function () { put(sessionStorage, KEY, null); put(localStorage, KEY + '-done', '1'); done(); })
-      .catch(function (e) { b.disabled = false; b.textContent = '보내기'; if (/이미 답했/.test(e.message)) { put(localStorage, KEY + '-done', '1'); already(); } else say(e.message); });
+      .catch(function (e) { b.disabled = false; b.textContent = '보내기'; if (/이미 답했|이미 쓴/.test(e.message)) { put(localStorage, KEY + '-done', '1'); already(); } else say(e.message); });
   }
   function done() {
     R.show(R.logo(), el('h1', {}, '답을 보냈습니다'), el('p', {}, '고맙습니다. 이제 창을 닫으셔도 됩니다.'),
       S.audience === 'youth' && el('div', { class: 'card' }, el('h3', {}, '이야기할 사람이 필요하면'), el('p', {}, '청소년상담전화 1388은 하루 종일 받습니다. 이 설문에 적은 글은 바로 읽히지 않으니, 힘든 일이 있으면 전화해 주세요.'), el('a', { class: 'btn line', href: 'tel:1388', role: 'button', id: 'tel' }, '1388에 전화하기')));
   }
-  function already() { R.stop('이미 답하셨습니다', '한 기기에서 한 번만 답할 수 있습니다. 고맙습니다.'); }
+  function already() { if (S.slip) R.stop('이미 쓴 쪽지입니다', '쪽지 한 장으로 한 번만 답할 수 있습니다. 고맙습니다.'); else R.stop('이미 답하셨습니다', '한 기기에서 한 번만 답할 수 있습니다. 고맙습니다.'); }
 
-  if (!/^[0-9a-f]{32}$/.test(R.token)) return R.stop('설문 주소가 맞지 않습니다', '받은 링크를 다시 눌러 주세요.');
+  if (!/^[0-9a-f]{32}(\.[0-9a-f]{12})?$/.test(R.token)) return R.stop('설문 주소가 맞지 않습니다', '받은 링크를 다시 눌러 주세요.');
   R.call('report_survey_get', { p_token: R.token }).then(function (s) {
     S = s; document.title = s.church + ' 설문';
-    if (get(localStorage, KEY + '-done')) return already();
+    if (s.state === 'used' || get(localStorage, KEY + '-done')) return already();
+    if (s.state === 'slip') return R.stop('쪽지로 답하는 설문입니다', '받은 쪽지의 QR 코드를 휴대폰으로 찍어 주세요. 쪽지가 없으면 나눠 준 분께 말씀해 주세요.');
     if (s.state === 'wait') return R.stop('아직 열리지 않은 설문입니다');
     if (s.state === 'closed') return R.stop('끝난 설문입니다', '관심을 가져 주셔서 고맙습니다.');
     try { A = JSON.parse(get(sessionStorage, KEY) || '{}'); } catch (e) { A = {}; }

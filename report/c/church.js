@@ -21,30 +21,73 @@
     b.disabled = true; e.textContent = '';
     R.call('report_church_ok', { p_token: R.token, p_ok: ok, p_note: note || '' }).then(function (d) { D = d; draw(); }).catch(function (x) { b.disabled = false; e.textContent = x.message; });
   }
+  // 응답 받는 방법: 링크 하나(기본) 또는 한 사람에 한 장씩 주는 QR 쪽지
+  function way(slip, e) {
+    e.textContent = '';
+    return R.call('report_church_way', { p_token: R.token, p_slip: slip }).then(function (d) { D = d; }, function (x) { e.textContent = x.message; throw x; });
+  }
+  function ways() {
+    if (!D.slip_ok) return null;
+    var e = err();
+    function one(slip, t, s) {
+      var i = el('input', { type: 'radio', name: 'way', checked: D.slip === slip, onchange: function () { way(slip, e).catch(function () { box.querySelectorAll('input')[D.slip ? 1 : 0].checked = true; }); } });
+      return el('label', { class: 'opt' }, i, el('span', {}, el('span', {}, t, el('small', {}, s))));
+    }
+    var box = el('div', { class: 'opts two', role: 'radiogroup', 'aria-label': '응답 받는 방법' },
+      one(false, '링크 하나로 받기', '단체방에 올리면 됩니다. 한 휴대폰에서 한 번만 답할 수 있지만, 다른 기기로 또 답하는 것까지는 막지 못합니다.'),
+      one(true, 'QR 쪽지로 받기', '한 사람에 한 장씩 인쇄해 나눠 줍니다. 쪽지 한 장으로 한 번만 답할 수 있습니다.'));
+    return el('div', { class: 'card' }, el('h3', {}, '응답 받는 방법'), box, e);
+  }
   function check() {
     var e1 = err(), e2 = err(), t = el('textarea', { maxlength: 1000, 'aria-label': '고칠 곳', placeholder: '예: 3번 문항에 주차 항목을 넣어 주세요.' });
     var small = D.surveys.some(function (s) { return s.small; });
     var ok = btn('이대로 시작', function () { act(ok, true, '', e1); }), fix = btn('고칠 곳 보내기', function () { act(fix, false, t.value, e2); }, true);
     R.show.apply(null, head('설문을 확인해 주세요', '문항을 읽어 보시고 시작해 주세요.').concat(questions(), small && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
       el('div', { class: 'steps' },
-        D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
-          [el('div', { class: 'card' }, el('h3', {}, '문항이 괜찮으면'), el('p', {}, '설문이 열린 뒤에는 문항을 바꿀 수 없습니다. 응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1),
+        D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
+          [ways(), el('div', { class: 'card' }, el('h3', {}, '문항이 괜찮으면'), el('p', {}, '설문이 열린 뒤에는 문항을 바꿀 수 없습니다. 응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1),
             el('div', { class: 'card' }, el('h3', {}, '고칠 것이 있으면'), D.note && el('p', { class: 'sub pre' }, '보내 주신 내용: ' + D.note), t, fix, e2)],
         D.price > 0 && el('div', { class: 'card' }, el('h3', {}, '비용'), D.paid ? el('p', {}, '입금을 확인했습니다.') : [el('p', { class: 'big' }, D.price.toLocaleString('ko-KR') + '원'), el('p', { class: 'pre' }, D.bank || '계좌는 메일로 알려 드립니다.')]))));
   }
-  function qr(url) {
-    var q = window.qrcode(0, 'M'); q.addData(url); q.make(); var n = q.getModuleCount(), k = 12, c = el('canvas', { class: 'qr', role: 'img', 'aria-label': '응답 QR 코드' }), m = 4;
+  function qr(url, k) {
+    var q = window.qrcode(0, 'M'); q.addData(url); q.make(); var n = q.getModuleCount(), c = el('canvas', { class: 'qr', role: 'img', 'aria-label': '응답 QR 코드' }), m = 4;
     c.width = c.height = (n + m * 2) * k; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.width); g.fillStyle = '#14161F';
     for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + m) * k, (y + m) * k, k, k);
     return c;
   }
+  function link(s) { return new URL('../s/#' + s.token, location.href).href; }
+  // 쪽지를 A4 한 쪽에 열 장씩 놓고 인쇄 창을 연다. 화면에는 보이지 않는다
+  function print(s, more, e, b) {
+    b.disabled = true; e.textContent = '쪽지를 만들고 있습니다.';
+    R.call('report_church_slips', { p_token: R.token, p_kind: s.kind, p_more: more }).then(function (d) {
+      var old = document.querySelector('.slips'); if (old) old.remove();
+      document.body.append(el('div', { class: 'slips' }, d.codes.map(function (c) {
+        return el('div', { class: 'slip' }, qr(link(s) + '.' + c, 6), el('div', {}, el('b', {}, D.church), el('b', {}, name(s) + ' 설문'),
+          el('p', {}, 'QR 코드를 휴대폰으로 찍어 주세요. 5분쯤 걸리고 이름은 묻지 않습니다.'), el('p', {}, '이 쪽지로 한 번만 답할 수 있습니다.', el('br'), R.day(D.close_on) + '까지 답해 주세요.')));
+      })));
+      b.disabled = false; e.textContent = '쪽지 ' + d.codes.length + '장, A4 ' + Math.ceil(d.codes.length / 10) + '쪽입니다. 인쇄 창이 열리지 않으면 컴퓨터에서 이 화면을 열어 주세요.';
+      return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+    }).catch(function (x) { b.disabled = false; e.textContent = x.message; });
+  }
+  function slipCard(s) {
+    var e = el('p', { class: 'sub', role: 'status' });
+    var a = btn('쪽지 인쇄하기', function () { print(s, false, e, a); }), m = btn('10장 더 만들기', function () { print(s, true, e, m); }, true);
+    return el('div', { class: 'card' }, el('h3', {}, name(s)), el('p', { class: 'big' }, s.n + '명'),
+      el('p', {}, '쪽지 ' + s.expected + '장을 인쇄해 한 사람에 한 장씩 나눠 주세요. 누가 어느 쪽지를 받았는지 알 수 없게 섞어서 나눠 주시면 됩니다.'), el('div', { class: 'acts' }, a, m), e);
+  }
+  function swap() {
+    if (!D.slip_ok || D.surveys.some(function (s) { return s.n; })) return null;
+    var e = err(), b = btn(D.slip ? '링크 하나로 바꾸기' : 'QR 쪽지로 바꾸기', function () { b.disabled = true; way(!D.slip, e).then(draw, function () { b.disabled = false; }); }, true);
+    return el('div', { class: 'card' }, el('h3', {}, '응답 받는 방법 바꾸기'), el('p', {}, D.slip ? '링크 하나를 단체방에 올려 받습니다. 첫 응답이 들어오기 전까지만 바꿀 수 있습니다.' : '한 사람에 한 장씩 나눠 주는 QR 쪽지로 받습니다. 쪽지 한 장으로 한 번만 답할 수 있습니다. 첫 응답이 들어오기 전까지만 바꿀 수 있습니다.'), b, e);
+  }
   function open() {
     R.show.apply(null, head('응답을 받고 있습니다', R.day(D.close_on) + '까지 받습니다. 10명보다 적게 답한 설문은 보고서를 만들 수 없습니다.').concat(D.surveys.map(function (s) {
-      var url = new URL('../s/#' + s.token, location.href).href, c = qr(url), e = el('p', { class: 'sub', role: 'status' });
+      if (D.slip) return slipCard(s);
+      var url = link(s), c = qr(url, 12), e = el('p', { class: 'sub', role: 'status' });
       return el('div', { class: 'card' }, el('h3', {}, name(s)), el('p', { class: 'big' }, s.n + '명'), el('span', { class: 'link' }, url), c,
         el('div', { class: 'acts' }, btn('링크 복사', function () { navigator.clipboard.writeText(url).then(function () { e.textContent = '복사했습니다.'; }, function () { e.textContent = '위 주소를 길게 눌러 복사해 주세요.'; }); }),
           btn('QR 코드 내려받기', function () { var a = el('a', { href: c.toDataURL('image/png'), download: name(s).replace(/\s/g, '_') + '_설문_QR.png' }); document.body.append(a); a.click(); a.remove(); }, true)), e);
-    }), btn('응답 수 새로 보기', load, true)));
+    }), btn('응답 수 새로 보기', load, true), swap()));
   }
   function draw() {
     if (D.state === 'check') return check();
