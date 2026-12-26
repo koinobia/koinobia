@@ -1,0 +1,23 @@
+/* 넘겨넘겨(모여서 하는 놀이 앱) 안내 쪽. 앱스토어와 앱 정보 화면에서 바로 들어온다.
+   대문 사이트의 메뉴와 틀을 일부러 쓰지 않는다. 색과 제목 글꼴은 앱과 같다 */
+@font-face{font-family:"Gasoek One";src:url(/neomgyeo/gasoek.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;src:url(/fonts/pretendard-a.woff2) format("woff2");font-weight:45 920;font-display:swap}
+@font-face{font-family:PB;src:url(/fonts/pretendard-b.woff2) format("woff2");font-weight:45 920;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff5dc;color:#141414;font:400 17px/1.75 P,PB,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#ffb400;padding:calc(env(safe-area-inset-top) + 44px) 24px 36px}
+header>*,main,footer{max-width:680px;margin-inline:auto}
+header a{color:inherit;text-decoration:none;font-weight:700}
+h1{margin:0 auto;font:400 clamp(38px,11vw,60px)/1.15 "Gasoek One",sans-serif}
+header p{margin:14px auto 0}
+main{max-width:728px;padding:12px 24px 40px}
+h2{margin:36px 0 8px;font-size:21px;line-height:1.4}
+p,ul{margin:0 0 12px}
+ul{padding-left:20px}
+li{margin:4px 0}
+main a{color:inherit;font-weight:700;text-underline-offset:4px}
+.go{display:block;margin:20px 0 8px;padding:16px 20px;background:#141414;color:#fff5dc!important;text-align:center;text-decoration:none;font-size:18px}
+.go:focus-visible,a:focus-visible{outline:3px solid #ff4b2b;outline-offset:3px}
+footer{padding:20px 24px calc(env(safe-area-inset-bottom) + 40px);border-top:4px solid #141414;font-size:15px}
+footer a{color:inherit;margin-right:18px}
