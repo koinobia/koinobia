@@ -171,8 +171,7 @@
 - 코이데는 따로 `koinobia/koide` 저장소에서 https://koide.koinobia.com/app/ 로 열려요.
 
 ## 아이콘과 링크 미리보기 그림
-- 대문은 앱이 아니라서 휴대폰 홈 화면 아이콘은 두지 않아요. 로고(엮인 세 고리 매듭)는 브라우저 탭 아이콘(`icons/favicon.svg`, `icons/favicon-32.png`)과 카카오톡 같은 링크 미리보기 그림(`og.png`)에만 작게 써요.
-- 대문 첫 화면의 큰 매듭과 "우리 앱" 카드 구석의 작은 매듭도 이 로고와 같은 모양·방향이에요(고리 하나가 위로. 왼쪽 아래가 기도, 오른쪽 아래가 말씀, 위 가운데가 자람). 로고를 바꾸면 `index.html`의 `Knot`도 같이 맞춰 주세요.
+- 대문은 앱이 아니라서 휴대폰 홈 화면 아이콘은 두지 않아요. 로고(올리브 가지, 2026-12-26부터)는 브라우저 탭 아이콘(`icons/favicon.svg`, `icons/favicon-32.png`)과 "이름과 로고" 쪽(`about/brand/`)에 써요.
 - 앱 아이콘(`icons/app-koide.svg`, `icons/app-didako.svg`, `icons/app-telio.svg`)은 홈의 앱 탭·카드, "기도와 말씀" 카드, "앱" 탭에 같이 쓰여요. 코이데(pray-for)·디다코(gbs)·텔리오(prokope) 저장소의 앱 아이콘이 바뀌면 이 파일도 같은 그림으로 바꿔요. SVG 주석 안에는 `--`를 쓰지 마세요(그림이 깨져요).
 - 그림을 다시 만들려면 저장소 맨 위에서 `node tools/make-images.js`를 실행해요(Playwright가 있는 곳에서).
 - 위 막대의 로고는 영문 워드마크 KOINOBIA예요. `tabs.css`의 `--logo`에 들어 있고, 원본은 `icons/logo/koinobia-wordmark.svg`예요. 탭 아이콘과 링크 미리보기 그림(`og.png`)은 `node tools/make-images.js`가 만들어요. `og.png`를 새로 만들면 `tools/frame.js`의 `og.png?v=` 번호도 바꿔요.

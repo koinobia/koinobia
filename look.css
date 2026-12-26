@@ -427,7 +427,7 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .ci .cl span{margin-top:auto;padding-top:36px;font-weight:600}
 .ci ul{list-style:none;padding:28px 0 0;margin-top:auto;display:flex;gap:20px;font-size:14px;font-weight:600;text-align:center}
 .ci li img{display:block;width:56px;margin-bottom:8px}
-.kn1{width:64px;fill:var(--blue);margin-top:auto;padding-top:28px;box-sizing:content-box}
+.ol1{height:104px;width:auto;align-self:flex-start;fill:var(--blue);margin-top:auto;padding-top:24px;box-sizing:content-box}
 @media(max-width:799px){
   .ci,.ci .nm{grid-template-columns:1fr}
   .ci>div{padding:26px 24px}
