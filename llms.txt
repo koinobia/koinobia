@@ -6,11 +6,11 @@
 
 - [홈](https://koinobia.com/): 코이노비아 소개
 - [공방](https://koinobia.com/books/): 책 목록과 자료실
-- [앱](https://koinobia.com/apps/): 신앙생활에 쓰는 코이데와 디다코, 모임과 글쓰기에 쓰는 넘겨넘겨와 쓰닷 소개
+- [앱](https://koinobia.com/apps/): 신앙생활에 쓰는 코이데와 디다코, 모임 놀이 넘겨넘겨, 글쓰기 노트 쓰닷.
 - [코이데](https://koinobia.com/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트
 - [디다코](https://koinobia.com/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트
 - [넘겨넘겨](https://koinobia.com/apps/neomgyeo/): 폰 한 대를 돌려 가며 하는 놀이 41개(준비 중)
-- [쓰닷](https://koinobia.com/apps/sseudot/): 쓸수록 물결이 쌓이는 글쓰기 노트(준비 중)
+- [쓰닷.](https://koinobia.com/apps/sseudot/): 쓸수록 물결이 쌓이는 글쓰기 노트(준비 중)
 - [교회](https://koinobia.com/church/): 교회 단위로 앱을 쓰는 방법과 약속
 - [코이노비아 리포트](https://koinobia.com/report/): 교회 설문을 만들고 결과를 분석한 보고서를 드리는 일, 상품과 가격, 견본
 - [이야기](https://koinobia.com/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지
