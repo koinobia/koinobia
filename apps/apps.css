@@ -43,3 +43,4 @@ section.gray:has(>.row),section:has(>.row){padding-top:clamp(52px,5.6vw,84px)}
 .pk ul{grid-template-columns:repeat(3,1fr);gap:14px 8px}.pk li{font-size:14px}
 .kd{grid-template-columns:1fr 1fr;gap:10px}.kd li{padding:18px;min-height:140px;border-radius:22px}.kd b{font-size:1.25rem}.kd span{font-size:15px}
 }
+.inkc .note a{color:inherit;text-underline-offset:3px}
