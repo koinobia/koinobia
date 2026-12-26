@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>앱 · 코이노비아</title>
-<meta name="description" content="날마다 펴는 기도와 말씀 노트. 기도제목을 적어 두고 꺼내 기도하는 코이데, 말씀 앞의 질문을 품는 디다코를 소개합니다.">
+<meta name="description" content="날마다 펴는 기도와 말씀 노트 코이데와 디다코, 모임과 글쓰기에 쓰는 넘겨넘겨와 쓰닷.을 소개합니다.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="앱 · 코이노비아">
-<meta property="og:description" content="날마다 펴는 기도와 말씀 노트. 기도제목을 적어 두고 꺼내 기도하는 코이데, 말씀 앞의 질문을 품는 디다코를 소개합니다.">
+<meta property="og:description" content="날마다 펴는 기도와 말씀 노트 코이데와 디다코, 모임과 글쓰기에 쓰는 넘겨넘겨와 쓰닷.을 소개합니다.">
 <meta property="og:image" content="https://koinobia.com/og.png?v=20261224">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,9 +19,10 @@
 <link rel="preload" href="/fonts/pretendard-a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/koide-s-pray.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/img/didako-s-today.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/tabs.css?v=20261226b">
-<link rel="stylesheet" href="/look.css?v=20261226b">
-<noscript><style>.js .para i:not(.l) { color: inherit; } .js .lay > div, .js .fan:not(.in) img, .js .cord:not(.in) circle { transform: none; opacity: 1; }</style></noscript>
+<link rel="stylesheet" href="/tabs.css?v=20261226c">
+<link rel="stylesheet" href="/look.css?v=20261226c">
+<link rel="stylesheet" href="/apps/apps.css?v=20261226c">
+<noscript><style>.js .para i:not(.l) { color: inherit; } .js .lay > div, .js .fan:not(.in) img, .js .cord:not(.in) circle { transform: none; opacity: 1; } #p-together[hidden] { display: block; } .kind { display: none; }</style></noscript>
 <!-- seo:head:start -->
 <link rel="canonical" href="https://koinobia.com/apps/">
 <!-- seo:head:end -->
@@ -29,6 +30,8 @@
 <body data-tab="apps">
 <!-- frame:top --><header class="nav"><a class="logo" href="/" aria-label="코이노비아 홈"></a><nav aria-label="메뉴"><a href="/">홈</a><a href="/apps/" aria-current="page">앱</a><a href="/books/">공방</a><a href="/report/">리포트</a><a href="/about/">이야기</a><a href="/library/">라이브러리</a><a href="/news/">소식</a></nav><div class="ibs"><button type="button" class="ib" data-d="ds" aria-label="찾기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" class="ib mb" data-d="dm" aria-label="메뉴 더 보기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button></div></header><!-- /frame:top -->
 <main>
+<div class="chips kind" role="group" aria-label="앱 갈래"><button type="button" data-k="faith" aria-pressed="true">신앙생활</button><button type="button" data-k="together" aria-pressed="false">모임과 배움</button></div>
+<div id="p-faith">
 <section class="top"><h1>날마다 펴는 <br>기도와 말씀 노트</h1><div class="ap"><div class="koidec"><img decoding="sync" loading="lazy" class="aic" src="/icons/app-koide.svg" alt=""><p class="n">코이데</p><h2>들은 기도제목을 잊지 않도록</h2><p class="s">내 기도와 부탁받은 기도를 적고 날마다 꺼내 봅니다.</p><div class="cta"><a class="btn" href="/koide/">알아보기</a><a class="btn" href="https://koide.koinobia.com/app/">열기</a></div><div class="phone koide full"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#e6e9e6" class="on" src="/img/koide-s-pray.webp" alt="기도했어요를 누르면 다음 기도로 넘어가는 화면"></div><div class="hi"></div></div></div></div><div class="didakoc"><img decoding="sync" loading="lazy" class="aic" src="/icons/app-didako.svg" alt=""><p class="n">디다코</p><h2>말씀 앞의 질문을 오래 품도록</h2><p class="s">날마다 질문 하나를 만나고 천천히 답을 찾아갑니다.</p><div class="cta"><a class="btn" href="/didako/">알아보기</a><a class="btn" href="https://didako.koinobia.com/">열기</a></div><div class="phone didako"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" style="background-color:#e7e2d9" class="on" src="/img/didako-s-today.webp" alt="오늘의 질문에 답을 적는 화면"></div><div class="hi"></div></div></div></div></div></section>
 
 <section class="gray pad" style="margin-top:clamp(72px,9vw,120px)"><h2>노트, 공동체, 교회</h2><p class="s">두 앱 모두 세 자리에서 쓸 수 있습니다.</p><div class="add tx"><div><b>노트</b><p>혼자 기도하고 묵상합니다.</p><dl><dt>코이데</dt><dd>기도제목을 대상별로 적고 날마다 꺼내 기도합니다.</dd><dt>디다코</dt><dd>날마다 질문 하나를 만나고 탐구와 묵상을 남깁니다.</dd></dl></div><div><b>공동체</b><p>마음 맞는 열두 명까지 모입니다.</p><dl><dt>코이데</dt><dd>달마다 기도제목을 나누고 한 사람씩 돌아가며 기도합니다.</dd><dt>디다코</dt><dd>이번 주의 질문을 함께 펴고 교재로 나눕니다.</dd></dl></div><div><b>교회</b><p>온 교회가 모입니다.</p><dl><dt>코이데</dt><dd>사랑방 가정들의 기도제목을 함께 품습니다.</dd><dt>디다코</dt><dd>이번 주 말씀을 읽고 사랑방과 부서에서 나눕니다.</dd></dl></div></div><a class="a" href="/church/">모임과 교회에서 쓰기</a></section>
@@ -36,13 +39,26 @@
 <section class="pad"><h2>두 앱이 함께 지키는 것</h2><div class="un two"><div><b>기도는 골방에서</b><p>적은 기도와 질문은 나만 봅니다. 하나님과 나 사이의 이야기는 그 자리에 머물러야 합니다.</p></div><div><b>오래, 같은 방향으로</b><p>신앙은 날마다 되풀이되는 작은 신실함으로 자랍니다. 앱은 다음 한 걸음을 돕습니다.</p></div><div><b>겨루지 않고 함께 엮기</b><p>누가 더 많이 했는지 묻지 않습니다. 함께 무엇을 엮었는지 봅니다.</p></div><div><b>화면보다 얼굴</b><p>모임에서는 화면을 내려놓고 서로의 얼굴을 바라봅니다.</p></div></div></section>
 
 <section class="gray pad"><img decoding="sync" loading="lazy" class="aic" src="/icons/app-telio.svg" alt=""><p class="n">텔리오</p><h2>받은 것을 고르게 <br>키워 가도록</h2><p class="s">한 해와 한 주의 걸음을 하나님 앞에서 돌아보는 앱을 준비하고 있습니다.</p></section>
+</div>
+<div id="p-together" hidden><section class="top"><h1>모임과 글쓰기에 <br>쓰는 앱</h1><div class="ap"><div class="inkc"><img decoding="sync" loading="lazy" class="aic" src="/img/ng-icon.webp" alt=""><p class="n">넘겨넘겨</p><h2>폰 한 대를 <br>돌리며 하는 놀이</h2><p class="s">놀이 하나를 하고 옆 사람에게 넘깁니다.</p><div class="cta"><a class="btn" href="/apps/neomgyeo/">알아보기</a></div><div class="phone dv" style="--t:#1F58FF;--b:#141414;--k:#fff"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" class="on" src="/img/ng-s-home.webp" alt="놀이를 고르는 넘겨넘겨 화면"></div><div class="hi"></div></div></div></div><div class="inkc"><img decoding="sync" loading="lazy" class="aic" src="/img/ss-icon.webp" alt=""><p class="n">쓰닷.</p><h2>쓸수록 그림이 되는 <br>글쓰기 노트</h2><p class="s">물음에 하나씩 답하면 글 한 편이 됩니다.</p><div class="cta"><a class="btn" href="/apps/sseudot/">알아보기</a></div><div class="phone dv" style="--t:#fff;--b:#fff;--k:#14161F"><div class="scr"><div class="sb" aria-hidden="true"><b>8:10</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="26" y="1.5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="28.2" y="3.7" width="15" height="6.6" rx="1.6"/><path d="M50 5v4c1.6-.4 1.6-3.6 0-4z"/></svg></div><div class="sc"><img decoding="sync" loading="lazy" class="on" src="/img/ss-s-home.webp" alt="오늘의 물음이 뜬 쓰닷. 첫 화면"></div><div class="hi"></div></div></div></div></div><p class="note">두 앱 모두 준비하고 있습니다.</p></section></div>
 </main>
+<script>
+// 갈래 단추: 신앙생활과 모임과 배움을 바꿔 보여 줘요. /apps/#together 로 들어오면 모임과 배움이 먼저 보여요
+(function () {
+  var B = [].slice.call(document.querySelectorAll('.kind button'));
+  function pick(k) { B.forEach(function (b) { var on = b.dataset.k === k; b.setAttribute('aria-pressed', on); document.getElementById('p-' + b.dataset.k).hidden = !on; }); }
+  function read() { pick(location.hash === '#together' ? 'together' : 'faith'); }
+  B.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.k); history.replaceState(null, '', b.dataset.k === 'faith' ? location.pathname : '#together'); }); });
+  window.addEventListener('hashchange', function () { read(); scrollTo(0, 0); });
+  read();
+})();
+</script>
 <!-- frame:foot --><footer class="site"><span><a href="/support/">후원 안내</a><a href="mailto:koinobia.admin@gmail.com">문의</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/credits/">출처</a></span></footer><!-- /frame:foot -->
 <script>
 // 예전 주소(/apps/#koide, #didako)로 들어오면 그 앱의 쪽으로 가요
 (function () { var h = location.hash; if (h === '#koide' || h === '#didako') location.replace('/' + h.slice(1) + '/'); })();
 </script>
-<script src="/tabs.js?v=20261226b"></script>
-<script src="/look.js?v=20261226b"></script>
+<script src="/tabs.js?v=20261226c"></script>
+<script src="/look.js?v=20261226c"></script>
 </body>
 </html>
