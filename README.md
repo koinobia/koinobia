@@ -8,13 +8,14 @@
 | 메뉴 | 주소 | 내용을 고치는 곳 |
 |---|---|---|
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
-| 앱 | `/apps/`, `/koide/`, `/didako/` | 각 폴더의 `index.html` |
+| 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/neomgyeo/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽은 신앙생활과 모임과 배움 두 갈래예요(2026-12-26). 갈래 단추와 두 앱 소개 쪽의 모양은 `apps/apps.css` |
 | 공방 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
 | 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
 | 라이브러리 | `/library/` | `tools/library/`의 글을 고치고 `node tools/make-library.js`를 돌려요(아래 '라이브러리 글 올리기') |
 | 소식 | `/news/` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글 |
 
 - 메뉴에 없는 쪽: 모임과 교회 `/church/`(홈, 앱, 코이데, 디다코 쪽과 찾기에서 들어가요. 메뉴에 넣지 않기로 했어요, 2026-12-24), 후원 `/support/`, 약관, 처리방침, 출처, 주간 보고서 자료실.
+- 넘겨넘겨 소개는 `/apps/neomgyeo/`예요. `/neomgyeo/`는 앱스토어와 앱에서 바로 들어오는 문의 쪽이라 따로 둬요. 앱이 나오면 소개 쪽의 '준비하고 있습니다'를 받기 단추로 바꾸고 문의 쪽으로 잇는 링크를 넣어요.
 - 교회 쪽의 이용료 글은 두 앱의 교회 안내(이용료 칸)와 같게 둬요.
 - 후원 쪽은 아이폰 앱에서 명단에 올리기를 고른 분의 닉네임을 서버에서 읽어 보여 줘요. `/support/?names=demo`로 모양만 볼 수 있어요.
 

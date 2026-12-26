@@ -1,0 +1,45 @@
+/* 앱 쪽의 갈래 단추, 그리고 넘겨넘겨와 쓰닷. 소개 쪽에만 쓰는 모양이에요. look.css 다음에 불러요 */
+.kind{padding-top:clamp(28px,3vw,44px)}
+.kind+div .top{padding-top:26px!important}
+#p-together .top{padding-top:26px!important}
+.inkc{--c:#14161F}
+.inkc .btn{background:var(--c)}
+.phone.dv .scr{background:var(--b)}
+.phone.dv .sb{background:var(--t);color:var(--k)}
+.phone.dv .hi{background:var(--b)}
+.phone.dv .hi::before{background:var(--k)}
+.aic{border-radius:22.5%}
+.soon{display:inline-block;margin:22px 0 0;padding:9px 18px;border-radius:99px;background:var(--gray);font-weight:600;font-size:15px}
+.hug{padding-bottom:0!important}
+.inkc .note,#p-together .note{margin:22px 0 0;font-size:15px;color:var(--sub)}
+#p-together .top{padding-bottom:clamp(56px,6vw,90px)}
+.js .night .para i:not(.l){color:#55524A}
+.ban{position:relative;margin:clamp(30px,3.4vw,48px) calc(50% - 50vw) 0;padding:0 0 clamp(36px,4vw,56px);overflow:hidden}
+.ban .phone{position:relative;width:clamp(200px,calc((100svh - 400px)/2.09),270px);margin:0 auto}
+.bi{position:absolute;inset:14% 0 0;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr}
+.bi img{width:100%;height:100%;object-fit:cover;display:block}
+.wv::before{content:"";position:absolute;inset:26% 0 0;background:url(/img/ss-wave.webp) center top/cover}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:960px;margin:44px auto 0}
+.trio .phone{width:min(220px,100%);margin:0 auto 24px}
+.trio b{font-size:1.2rem;letter-spacing:-.03em}
+.trio p{margin:8px 0 0;color:var(--sub);word-break:keep-all;text-wrap:balance}
+.night{background:#141414;color:#FFF6E0}
+.night h2{color:inherit}.night .s{color:#B9B3A3}
+.pk{max-width:1120px;margin:44px auto 0;text-align:left}
+.pk h3{font-size:1.2rem;letter-spacing:-.03em;margin:0 0 14px}
+.pk h3 i{font-style:normal;font-weight:500;color:#B9B3A3;margin-left:4px}
+.pk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px 12px}
+.pk li{font-size:15px;font-weight:500}
+.pk img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:6px}
+.kd{list-style:none;margin:44px auto 0;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.kd li{border-radius:28px;padding:24px 26px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.kd b{font-size:1.5rem;font-weight:600;letter-spacing:-.04em}
+.kd span{font-size:16px;word-break:keep-all}
+.inkc .fin .note{margin-top:34px}
+section.gray:has(>.row),section:has(>.row){padding-top:clamp(52px,5.6vw,84px)}
+@media(max-width:799px){
+.bi{grid-template-columns:repeat(4,1fr);inset:10% 0 0}
+.trio{grid-template-columns:1fr;gap:48px}
+.pk ul{grid-template-columns:repeat(3,1fr);gap:14px 8px}.pk li{font-size:14px}
+.kd{grid-template-columns:1fr 1fr;gap:10px}.kd li{padding:18px;min-height:140px;border-radius:22px}.kd b{font-size:1.25rem}.kd span{font-size:15px}
+}
