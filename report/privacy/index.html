@@ -40,6 +40,7 @@
           <li>분석을 맡은 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.</li>
           <li>글로 적은 답은 이름과 연락처를 지운 뒤 Anthropic의 AI(Claude)로 분석합니다.</li>
           <li>설문 답은 보고서를 보낸 날부터 30일 뒤에 지웁니다.</li>
+          <li>이름 없는 합계표는 다음 조사와 비교하기 위해 3년 동안 보관합니다.</li>
         </ul>
       </section>
       <section class="card prose">
@@ -70,11 +71,12 @@
           <thead><tr><th>구분</th><th>쓰는 곳</th><th>항목</th><th>보유기간</th></tr></thead>
           <tbody>
             <tr><th>의뢰 담당자</th><td>의뢰 확인, 안내와 보고서 메일</td><td>이름(선택), 이메일, 전화번호(선택), 의뢰 메모(선택)</td><td>의뢰가 끝난 날부터 1년</td></tr>
-            <tr><th>의뢰 내용</th><td>설문 만들기, 보고서 만들기</td><td>교회 이름, 부서, 상품, 대상 인원, 원하는 날짜, 해설 강의 여부, 동의한 시각</td><td>설문을 마감한 날부터 13개월</td></tr>
+            <tr><th>의뢰 내용</th><td>설문 만들기, 보고서 만들기</td><td>교회 이름, 부서, 상품, 대상 인원, 원하는 날짜, 해설 강의 여부, 동의한 시각</td><td>설문을 마감한 날부터 3년(보고서를 보내지 않은 의뢰는 13개월)</td></tr>
             <tr><th>결제</th><td>입금 확인, 거래 기록</td><td>교회 이름, 담당자 이름과 이메일, 상품, 금액, 입금을 확인한 날짜(비용을 받은 의뢰만)</td><td>5년(전자상거래법)</td></tr>
             <tr><th>설문 답</th><td>합계 내기, 보고서 쓰기</td><td>고른 답과 글로 적은 답, 답한 시각(시간 단위)</td><td>보고서를 보낸 날부터 30일</td></tr>
             <tr><th>중복 응답 막기</th><td>한 기기에서 한 번만 답하게 하기</td><td>기기마다 만든 임의의 값을 변환한 값, QR 쪽지를 썼는지 여부</td><td>보고서를 보낸 날부터 30일</td></tr>
-            <tr><th>합계표와 보고서</th><td>보고서 다시 보내기, 다음 조사와 비교</td><td>합계 숫자, 보고서 PDF</td><td>설문을 마감한 날부터 13개월</td></tr>
+            <tr><th>보고서와 강의 글</th><td>보고서 다시 보내기, 해설 강의</td><td>보고서 PDF, 해설 글, 강의 글</td><td>설문을 마감한 날부터 13개월</td></tr>
+            <tr><th>이름 없는 합계표</th><td>다음 조사와 비교, 해설 강의</td><td>문항마다 센 합계 숫자</td><td>설문을 마감한 날부터 3년</td></tr>
           </tbody>
         </table></div>
         <p>의뢰를 취소하거나 수락하지 않은 경우에는 그날부터 기간을 셉니다.</p>
@@ -96,7 +98,7 @@
       </section>
       <section class="card prose">
         <h2 class="h2" id="s4">4. AI 이용</h2>
-        <p>보고서의 해설 초안은 Anthropic의 Claude가 쓰고, 코이노비아 담당자가 읽고 확인한 뒤 보냅니다. 합계 숫자는 계산 프로그램이 냅니다.</p>
+        <p>보고서의 해설과 해설 강의 자료의 초안은 Anthropic의 Claude가 쓰고, 코이노비아 담당자가 읽고 확인한 뒤 씁니다. 합계 숫자는 계산 프로그램이 냅니다.</p>
         <ul>
           <li><b>AI에 보내는 것:</b> 합계 숫자, 이름과 연락처를 지운 글 답</li>
           <li><b>AI에 보내지 않는 것:</b> 교회 이름, 담당자 정보, 의뢰 메모</li>
@@ -111,8 +113,8 @@
           <thead><tr><th>회사</th><th>맡기는 일</th><th>다루는 정보</th></tr></thead>
           <tbody>
             <tr><th>Supabase</th><td>저장</td><td>2장의 모든 항목</td></tr>
-            <tr><th>GitHub</th><td>합계 계산, 보고서 PDF 만들기, 화면 파일 제공</td><td>의뢰 내용, 설문 답, 합계표(작업하는 동안만)</td></tr>
-            <tr><th>Anthropic</th><td>해설 초안 쓰기</td><td>합계 숫자, 이름과 연락처를 지운 글 답</td></tr>
+            <tr><th>GitHub</th><td>합계 계산, 보고서 PDF와 강의 자료 만들기, 화면 파일 제공</td><td>의뢰 내용, 설문 답, 합계표(작업하는 동안만)</td></tr>
+            <tr><th>Anthropic</th><td>해설과 강의 자료 초안 쓰기</td><td>합계 숫자, 이름과 연락처를 지운 글 답</td></tr>
             <tr><th>Google(Gmail)</th><td>안내와 보고서 메일 보내기</td><td>담당자 이름과 이메일, 교회 이름, 의뢰 내용, 보고서</td></tr>
           </tbody>
         </table></div>
@@ -126,8 +128,8 @@
           <thead><tr><th>받는 곳</th><th>나라</th><th>보내는 때</th><th>보유기간</th></tr></thead>
           <tbody>
             <tr><th><a href="https://supabase.com/privacy" rel="noopener">Supabase</a></th><td>대한민국(서울)에 저장. 미국 회사라서 기술 지원을 위해 국외에서 접근할 수 있음</td><td>의뢰하거나 설문 답을 보낼 때</td><td>2장의 기간</td></tr>
-            <tr><th><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub</a></th><td>미국</td><td>합계를 내고 보고서를 만들 때</td><td>작업이 끝나면 삭제</td></tr>
-            <tr><th><a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a></th><td>미국</td><td>해설 초안을 쓸 때</td><td>30일(4장의 예외 있음)</td></tr>
+            <tr><th><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub</a></th><td>미국</td><td>합계를 내고 보고서나 강의 자료를 만들 때</td><td>작업이 끝나면 삭제</td></tr>
+            <tr><th><a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a></th><td>미국</td><td>해설이나 강의 자료의 초안을 쓸 때</td><td>30일(4장의 예외 있음)</td></tr>
             <tr><th><a href="https://policies.google.com/privacy" rel="noopener">Google</a></th><td>미국 등 Google 데이터센터가 있는 나라</td><td>메일을 보낼 때</td><td>1년</td></tr>
           </tbody>
         </table></div>
@@ -135,7 +137,7 @@
       </section>
       <section class="card prose">
         <h2 class="h2" id="s7">7. 삭제</h2>
-        <p>보유기간이 끝난 정보는 되살릴 수 없는 방법으로 지웁니다. 저장 서비스의 백업에 남은 정보는 백업 기간이 끝나면 함께 지워집니다. 의뢰한 교회가 요청하면 기간이 끝나기 전에도 지웁니다. 법에 따라 보관해야 하는 결제 기록은 따로 보관합니다.</p>
+        <p>보유기간이 끝난 정보는 되살릴 수 없는 방법으로 지웁니다. 저장 서비스의 백업에 남은 정보는 백업 기간이 끝나면 함께 지워집니다. 의뢰한 교회가 요청하면 3년 동안 보관하는 합계표도 기간이 끝나기 전에 지웁니다. 법에 따라 보관해야 하는 결제 기록은 따로 보관합니다.</p>
       </section>
       <section class="card prose">
         <h2 class="h2" id="s8">8. 안전하게 지키는 방법</h2>
@@ -175,6 +177,7 @@
         <h2 class="h2" id="s12">12. 방침의 변경</h2>
         <p>정보를 다루는 방법이 바뀌면 이 방침을 고치고, 중요한 변경은 시행하기 전에 웹사이트에 알립니다.</p>
         <p>이 방침은 2026년 12월 26일부터 적용됩니다.</p>
+        <p>2026년 12월 26일에 이름 없는 합계표의 보유기간을 13개월에서 3년으로 고치고, 해설 강의 자료에 관한 내용을 더했습니다.</p>
       </section>
     </div>
   </div>
