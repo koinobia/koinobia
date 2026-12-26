@@ -64,7 +64,36 @@
 .lb{max-width:640px;margin:44px auto 0;padding:32px clamp(20px,4vw,40px);background:var(--gray);border-radius:24px;text-align:left}.lb h3{font-size:1.200rem;letter-spacing:-.03em;margin:0 0 10px}.lb ul{padding:0;margin:0;list-style:none}.lb li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-bottom:1px solid #DDE0E9}.lb li span{color:var(--sub)}.lb .note{margin-top:14px;font-size:14px}
 .rl{display:inline-block;margin-top:20px;font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;padding:10px}
 .pc.lec .rl{display:block;margin:0;padding:6px 0}
+/* 비용 비교: 막대 길이는 1,000,000원을 끝으로 한 실제 비율이에요. 진한 회색은 가장 낮은 가격까지, 옅은 회색은 가장 높은 가격까지 */
+.cb{list-style:none;max-width:860px;margin:clamp(36px,4vw,56px) auto 0;padding:0;text-align:left}
+.cb li+li{margin-top:34px}
+.cb p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin:0 0 12px}
+.cb b{font-weight:600;font-size:1.120rem;letter-spacing:-.02em}
+.cb strong{font-weight:600;font-size:1.200rem;letter-spacing:-.03em;color:var(--sub)}
+.cb .me b{color:var(--blue)}
+.cb .me strong{font-size:clamp(2rem,4vw,2.900rem);font-weight:700;line-height:1.1;color:var(--blue)}
+.cb i{display:flex;height:34px;border-radius:8px;background:var(--gray);overflow:hidden}
+.cb u{background:#8A90A2}
+.cb s{background:#CDD2DF}
+.cb .me u{background:var(--blue)}
+.why{max-width:640px;margin:36px auto 0;line-height:1.7;word-break:keep-all;text-wrap:balance}
+.cost .note{max-width:640px;margin:12px auto 0;font-size:14px;word-break:keep-all;text-wrap:balance}
+/* 해설 강의: 칸의 너비가 걸리는 시간이에요 */
+.lct{font-size:1.350rem;letter-spacing:-.03em;margin:56px 0 0;text-align:center}
+.tl{list-style:none;display:flex;gap:6px;max-width:1040px;margin:26px auto 0;padding:0;text-align:left;word-break:keep-all}
+.tl li{flex:var(--m) 1 0;min-width:148px;border-top:8px solid var(--blue);padding:14px 12px 0 0}
+.tl li:last-child{border-color:#CDD2DF}
+.tl em{font-style:normal;font-weight:600;font-size:15px;color:var(--blue)}
+.tl b{display:block;margin-top:4px;font-size:1.080rem;letter-spacing:-.03em}
+.tl p{text-wrap:balance;margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--sub)}
+.un.lc{gap:36px 64px;margin-top:28px}
 @media(max-width:799px){
+  .cb i{height:26px}
+  .tl{flex-direction:column;gap:0;max-width:420px}
+  .tl li,.tl li:last-child{flex:none;min-width:0;border-top:0;border-left:6px solid var(--blue);padding:2px 0 0 18px;min-height:calc(var(--m)*4px)}
+  .tl li:last-child{border-color:#CDD2DF}
+  .tl li+li{margin-top:6px}
+  .tl p{padding-bottom:12px}
   .st{margin-top:36px}
   .st>div{grid-template-columns:1fr;padding:20px 0}
   .un.lc{grid-template-columns:1fr}
