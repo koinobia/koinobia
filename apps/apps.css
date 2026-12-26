@@ -16,8 +16,13 @@
 .js .night .para i:not(.l){color:#55524A}
 .ban{position:relative;margin:clamp(30px,3.4vw,48px) calc(50% - 50vw) 0;padding:0 0 clamp(36px,4vw,56px);overflow:hidden}
 .ban .phone{position:relative;width:clamp(200px,calc((100svh - 400px)/2.09),270px);margin:0 auto}
-.bi{position:absolute;inset:14% 0 0;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr}
-.bi img{width:100%;height:100%;object-fit:cover;display:block}
+.bi{position:absolute;inset:14% 0 0;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.bi .tr{display:flex;width:max-content;min-height:0;animation:bi 90s linear infinite}
+.bi .tr+.tr{animation-duration:120s}
+.bi img{border-radius:0;box-shadow:none;margin:0;height:100%;width:auto;aspect-ratio:1;display:block}
+.ban:hover .tr{animation-play-state:paused}
+@keyframes bi{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bi .tr{animation:none}}
 .wv::before{content:"";position:absolute;inset:26% 0 0;background:url(/img/ss-wave.webp) center top/cover}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:960px;margin:44px auto 0}
 .trio .phone{width:min(220px,100%);margin:0 auto 24px}
@@ -32,7 +37,7 @@
 .inkc .fin .note{margin-top:34px}
 section.gray:has(>.row),section:has(>.row){padding-top:clamp(52px,5.6vw,84px)}
 @media(max-width:799px){
-.bi{grid-template-columns:repeat(4,1fr);inset:10% 0 0}
+.bi{inset:10% 0 0}
 .trio{grid-template-columns:1fr;gap:48px}
 .kd{grid-template-columns:1fr 1fr;gap:10px}.kd li{padding:18px;min-height:140px;border-radius:22px}.kd b{font-size:1.25rem}.kd span{font-size:15px}
 }
