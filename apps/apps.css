@@ -25,12 +25,6 @@
 .trio p{margin:8px 0 0;color:var(--sub);word-break:keep-all;text-wrap:balance}
 .night{background:#141414;color:#FFF6E0}
 .night h2{color:inherit}.night .s{color:#B9B3A3}
-.pk{max-width:1120px;margin:44px auto 0;text-align:left}
-.pk h3{font-size:1.2rem;letter-spacing:-.03em;margin:0 0 14px}
-.pk h3 i{font-style:normal;font-weight:500;color:#B9B3A3;margin-left:4px}
-.pk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px 12px}
-.pk li{font-size:15px;font-weight:500}
-.pk img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:6px}
 .kd{list-style:none;margin:44px auto 0;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
 .kd li{border-radius:28px;padding:24px 26px;min-height:150px;display:flex;flex-direction:column;gap:6px}
 .kd b{font-size:1.5rem;font-weight:600;letter-spacing:-.04em}
@@ -40,7 +34,6 @@ section.gray:has(>.row),section:has(>.row){padding-top:clamp(52px,5.6vw,84px)}
 @media(max-width:799px){
 .bi{grid-template-columns:repeat(4,1fr);inset:10% 0 0}
 .trio{grid-template-columns:1fr;gap:48px}
-.pk ul{grid-template-columns:repeat(3,1fr);gap:14px 8px}.pk li{font-size:14px}
 .kd{grid-template-columns:1fr 1fr;gap:10px}.kd li{padding:18px;min-height:140px;border-radius:22px}.kd b{font-size:1.25rem}.kd span{font-size:15px}
 }
 .inkc .note a{color:inherit;text-underline-offset:3px}
@@ -60,3 +53,21 @@ section.gray:has(>.plx){padding-top:clamp(52px,5.6vw,84px)}
 .px li{background:#fff;border-radius:22px;padding:14px 14px 16px}
 .px img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:12px}.px b{display:block;padding:0 6px;font-size:1rem;font-weight:600;letter-spacing:-.03em}
 @media(max-width:799px){.fx{grid-template-columns:1fr 1fr;gap:26px 18px}.plx{grid-template-columns:1fr}.px{gap:10px}.px li{padding:9px 9px 12px;border-radius:18px}.px b{padding:0 4px;font-size:15px}.kd{grid-template-columns:1fr}.kd li{min-height:0;padding:20px 22px}}
+.fx.ng{margin-top:64px}.fx.ng svg{stroke:#14161F}
+.gm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;text-align:left}
+.gm img,.gm .mx i{display:block;width:100%;height:auto;aspect-ratio:320/198;border-radius:10px;margin-bottom:10px}
+.gm b{display:block;font-size:1.06rem;font-weight:600;letter-spacing:-.03em}
+.gm span{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:var(--sub);word-break:keep-all;text-wrap:pretty}
+.gm.bs{max-width:1000px;margin:40px auto 0;grid-template-columns:repeat(6,1fr)}
+.gm .mx i{display:grid;place-items:center;background:#FFF6E0;color:#14161F;font-style:normal;font-weight:700}
+.pks{max-width:1080px;margin:44px auto 0;display:grid;grid-template-columns:1fr 2.1fr;gap:clamp(28px,4vw,56px);text-align:left}
+.pks fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.pks legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.pks label{display:block;padding:11px 18px 12px;border-radius:16px;background:#242424;cursor:pointer;transition:background .2s,color .2s}
+.pks label b{display:block;font-size:1.12rem;font-weight:600;letter-spacing:-.03em;color:var(--p)}.pks label span{font-size:15px;color:#B9B3A3}
+.pks input{position:absolute;opacity:0}.pks label:has(:checked){background:var(--p)}.pks label:has(:checked) :is(b,span){color:#14161F}
+.pks label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.pks .gm img{box-shadow:0 0 0 1px #333}
+.pks .gm{display:none}.pks .gm span,.night .pr{color:#B9B3A3}.night .pr b{color:#FFF6E0}
+.pks:has([value=wit]:checked) [data-p=wit],.pks:has([value=nerve]:checked) [data-p=nerve],.pks:has([value=hand]:checked) [data-p=hand],.pks:has([value=eye]:checked) [data-p=eye],.pks:has([value=mouth]:checked) [data-p=mouth]{display:grid}
+@media(max-width:799px){.gm,.gm.bs{grid-template-columns:1fr 1fr;gap:20px 12px}.gm span{font-size:14px}.pks{grid-template-columns:1fr;gap:26px}.pks fieldset{display:flex;flex-wrap:wrap}.pks label{padding:9px 15px;border-radius:99px}.pks label b{font-size:16px}.pks label span{display:none}.pks>div:first-child{display:contents}.pks .pr{order:3;margin-top:0}}
+@media(min-width:800px) and (max-width:1020px){.gm.bs{grid-template-columns:repeat(4,1fr)}}
