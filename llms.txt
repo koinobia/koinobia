@@ -23,6 +23,12 @@
 ## 라이브러리
 
 - [성경을 1년에 다 읽으려면 하루 몇 장일까요?](https://koinobia.com/library/bible-year/): 모두 1,189장이니 하루 3.3장입니다. 하루 4장씩 읽으면 주일을 쉬어도 한 해 안에 끝납니다.
+- [부활절 날짜는 왜 해마다 다를까요?](https://koinobia.com/library/easter-date/): 봄의 보름달을 따라 정하기 때문입니다. 2027년 부활절은 3월 28일입니다.
+- [대표기도는 어떻게 준비할까요?](https://koinobia.com/library/public-prayer/): 감사, 고백, 교회와 이웃, 오늘 예배의 순서로 3분 안에 드릴 만큼 적습니다.
+- [다시 읽기와 떠올리기, 어느 쪽이 오래 기억될까요?](https://koinobia.com/library/reread-or-recall/): 일주일 뒤에 읽기만 한 학생들은 40%, 떠올린 학생들은 61%를 기억했습니다.
+- [구약과 신약 사이에는 무슨 일이 있었을까요?](https://koinobia.com/library/between-testaments/): 400년 넘는 동안 페르시아, 헬라, 하스몬 왕조, 로마가 차례로 유다를 다스렸습니다.
+- [교회 부서 설문에는 무엇을 물어야 할까요?](https://koinobia.com/library/department-survey/): 만족도, 먼저 고칠 것, 지난 한 주의 신앙생활, 배우고 싶은 것을 묻습니다.
+- [사도신경은 누가 썼을까요?](https://koinobia.com/library/apostles-creed/): 한 사람이 쓴 글이 아닙니다. 세례받을 때 묻던 세 물음에서 자랐습니다.
 - [한국 교회는 어떻게 시작됐을까요?](https://koinobia.com/library/korean-church/): 선교사보다 책이 먼저 왔습니다. 1784년부터 1945년까지 일곱 장면으로 봅니다.
 - [소그룹에서 기도 제목은 어떻게 나누면 좋을까요?](https://koinobia.com/library/prayer-sharing/): 한 사람이 하나씩, 다음 주에 다시 물을 수 있는 말로 나눕니다.
 - [구약 39권은 어떻게 나뉠까요?](https://koinobia.com/library/old-testament-39/): 율법서 5권, 역사서 12권, 시가서 5권, 대선지서 5권, 소선지서 12권입니다.
