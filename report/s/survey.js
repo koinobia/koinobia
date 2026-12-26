@@ -29,7 +29,7 @@
   }
 
   function radio(name, val, now, label, aria, pick) {
-    var i = el('input', { type: 'radio', name: name, checked: now === val, 'aria-label': aria || false, onchange: function () { pick(val); save(); say(''); } });
+    var i = el('input', { type: 'radio', name: name, value: String(val), checked: now === val, 'aria-label': aria || false, onchange: function () { pick(val); save(); say(''); } });
     return el('label', { class: 'opt' }, i, el('span', {}, label));
   }
   function five(name, now, ends, pick, na) {
@@ -39,9 +39,18 @@
   }
   function say(t) { var e = document.querySelector('.err'); if (e) e.textContent = t; }
 
+  // 보기를 보여 줄 차례. mix 문항은 사람마다 섞고 마지막 보기(잘 모르겠다)는 끝에 둔다. 답은 원래 번호로 담는다
+  var MIX = {};
+  function order(q) {
+    if (MIX[q.id]) return MIX[q.id];
+    var L = q.opts.map(function (o, i) { return i; });
+    if (q.mix) for (var i = L.length - 2; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; }
+    return (MIX[q.id] = L);
+  }
+
   function body(q) {
     var a = A[q.id];
-    if (q.type === 'one') return el('div', { class: 'opts', role: 'radiogroup', 'aria-labelledby': 'q' }, q.opts.map(function (o, i) { return radio(q.id, i, a, o, null, function (v) { A[q.id] = v; }); }));
+    if (q.type === 'one') return el('div', { class: 'opts', role: 'radiogroup', 'aria-labelledby': 'q' }, order(q).map(function (i) { return radio(q.id, i, a, q.opts[i], null, function (v) { A[q.id] = v; }); }));
     if (q.type === 'many') return el('div', { class: 'opts', role: 'group', 'aria-labelledby': 'q' }, q.opts.map(function (o, i) {
       return el('label', { class: 'opt' }, el('input', { type: 'checkbox', checked: (a || []).indexOf(i) >= 0, onchange: function (e) {
         var c = (A[q.id] || []).filter(function (x) { return x !== i; }); say('');
@@ -57,7 +66,7 @@
     A[q.id] = a = a || q.rows.map(function () { return q.type === 'need' ? [0, 0] : null; });   // 0은 겪어 보지 않음
     return el('div', {}, q.rows.map(function (name, i) {
       return el('fieldset', { class: 'row' }, el('legend', {}, name), q.type === 'grid' ? five(q.id + i, a[i], q.ends, function (v) { a[i] = v; }, q.na) :
-        (q.ends.length > 2 ? ['지금 얼마나 하고 있나요?', '얼마나 더 배우고 싶나요?'] : ['지금 나의 수준', '나에게 필요한 수준']).map(function (l, j) { return el('fieldset', { class: 'pair' }, el('legend', {}, l), five(q.id + i + '-' + j, a[i][j], q.ends.length > 2 ? q.ends.slice(2 * j, 2 * j + 2) : q.ends, function (v) { a[i][j] = v; })); }));
+        (q.ends.length > 2 ? ['나는 지금 얼마나 하고 있나요?', '앞으로 얼마나 더 배우고 싶나요?'] : ['지금 나의 수준', '나에게 필요한 수준']).map(function (l, j) { return el('fieldset', { class: 'pair' }, el('legend', {}, l), five(q.id + i + '-' + j, a[i][j], q.ends.length > 2 ? q.ends.slice(2 * j, 2 * j + 2) : q.ends, function (v) { a[i][j] = v; })); }));
     }));
   }
   function missing(q) {
