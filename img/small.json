@@ -2,139 +2,139 @@
 "capital-1": {
 "color": "#af3322",
 "h": 620,
-"sha": "02a8f0088e8dd03c",
+"sha": "e36a429114a9ac35",
 "w": 440
 },
 "capital-2": {
 "color": "#b03321",
 "h": 620,
-"sha": "7c5bdb779ad3d357",
+"sha": "46603aad3a5cef0f",
 "w": 440
 },
 "church-edu": {
-"color": "#355153",
+"color": "#355152",
 "h": 620,
-"sha": "3730a877b1ebcda9",
+"sha": "90f9187d0cd69973",
 "w": 440
 },
 "church-path-1": {
 "color": "#c5cbad",
 "h": 620,
-"sha": "126ff8edd477c3c4",
+"sha": "9581d0ff71ed6c62",
 "w": 440
 },
 "church-path-2": {
 "color": "#c8ceaa",
 "h": 620,
-"sha": "a4cf36d19714dad8",
+"sha": "30bdca2d42e1ebba",
 "w": 440
 },
 "church-path-3": {
 "color": "#c5cfae",
 "h": 620,
-"sha": "c5c3fe1e8d319512",
+"sha": "7fe210314326685f",
 "w": 440
 },
 "church-path-4": {
 "color": "#c8d0b3",
 "h": 620,
-"sha": "aa7b8bf6c8f08ac7",
+"sha": "646551f77aa6a287",
 "w": 440
 },
 "church-path-5": {
 "color": "#c6cca9",
 "h": 620,
-"sha": "0478bb575dd6af02",
+"sha": "280160c1461da541",
 "w": 440
 },
 "creeds": {
 "color": "#bccce3",
 "h": 620,
-"sha": "b29f245e064679ed",
+"sha": "1e55c42cd75d7eba",
 "w": 440
 },
 "edu-concepts": {
 "color": "#30302e",
 "h": 620,
-"sha": "3f84aa0d26a9dee6",
+"sha": "013f5a5d3137973d",
 "w": 440
 },
 "edu-data-1": {
 "color": "#e1e1e1",
 "h": 620,
-"sha": "69e1598986001f83",
+"sha": "7688df8f6806c936",
 "w": 440
 },
 "edu-data-2": {
 "color": "#e1e1e1",
 "h": 620,
-"sha": "b106e194a4da9d4b",
+"sha": "799b26ee502c7844",
 "w": 440
 },
 "edu-product": {
 "color": "#96d3cb",
 "h": 620,
-"sha": "caeee729af0831fb",
+"sha": "53c199ef85093a2f",
 "w": 440
 },
 "family": {
 "color": "#edc994",
 "h": 620,
-"sha": "5650250d12fa4329",
+"sha": "a902375a2b867f92",
 "w": 440
 },
 "feasts": {
-"color": "#dbbfd9",
+"color": "#dcbfd9",
 "h": 620,
-"sha": "12798cbab274a174",
+"sha": "cbdb6f95d1a6341f",
 "w": 440
 },
 "gospel": {
-"color": "#8393ac",
+"color": "#8394ac",
 "h": 620,
-"sha": "d703921ac908bfa4",
+"sha": "d5af7d4c08ad6f7d",
 "w": 440
 },
 "greek-basics": {
 "color": "#e2cced",
 "h": 620,
-"sha": "c2e3412fd789ec85",
+"sha": "be4f782435668c74",
 "w": 440
 },
 "hebrew-basics": {
 "color": "#dcc7de",
 "h": 620,
-"sha": "13b4968094109a11",
+"sha": "6cc5e3b63419fcc9",
 "w": 440
 },
 "hebrew-eyes": {
 "color": "#d5b5bc",
 "h": 620,
-"sha": "a4a4a9a88218d886",
+"sha": "21dde5f74e88ba77",
 "w": 440
 },
 "heresy": {
 "color": "#9caabf",
 "h": 620,
-"sha": "a08ec9549ad2892d",
+"sha": "0222713a059082ac",
 "w": 440
 },
 "isd": {
 "color": "#1b384f",
 "h": 620,
-"sha": "c3e917a80cb17e40",
+"sha": "e8591cec3f47ec26",
 "w": 440
 },
 "jesus-walk": {
 "color": "#f4d395",
 "h": 620,
-"sha": "74514efa07bf689d",
+"sha": "a2055bfa4e962800",
 "w": 440
 },
 "lords-prayer": {
 "color": "#cad8e8",
 "h": 620,
-"sha": "9e861b7c545c9d89",
+"sha": "19c29768ccfef065",
 "w": 440
 },
 "news/note-didako-1": {
@@ -170,7 +170,7 @@
 "news/note-didako-books-2026": {
 "color": "#d4cdc7",
 "h": 126,
-"sha": "898581be9ac873be",
+"sha": "358bb2e32864f6f0",
 "w": 336
 },
 "news/note-didako-church-2026": {
@@ -188,7 +188,7 @@
 "news/note-didako-family-2026": {
 "color": "#edc994",
 "h": 240,
-"sha": "e7425a9bcc14c051",
+"sha": "43dedfa719943a6b",
 "w": 170
 },
 "news/note-didako-family-2026-2": {
@@ -366,9 +366,9 @@
 "w": 149
 },
 "news/post-32": {
-"color": "#e4cfd8",
+"color": "#e4cfd9",
 "h": 166,
-"sha": "516f2f31dddd0ae1",
+"sha": "54c56ea73682cee9",
 "w": 336
 },
 "news/post-33": {
@@ -392,19 +392,19 @@
 "news/post-35": {
 "color": "#e2e1e1",
 "h": 240,
-"sha": "64982e73ceb09f12",
+"sha": "62f0aba0ce73d153",
 "w": 170
 },
 "news/post-35-2": {
 "color": "#e2e1e1",
 "h": 240,
-"sha": "d79f6a4a2938ab89",
+"sha": "1908d847d8a16e3a",
 "w": 170
 },
 "news/post-36": {
 "color": "#b2b0b9",
 "h": 240,
-"sha": "fb91ed8dc94461a9",
+"sha": "504a6f42641aae31",
 "w": 262
 },
 "news/post-37": {
@@ -422,19 +422,19 @@
 "news/post-39": {
 "color": "#ece4ee",
 "h": 213,
-"sha": "172862057f4374a0",
+"sha": "645a750b09d23349",
 "w": 336
 },
 "news/post-40": {
 "color": "#ede3ea",
 "h": 213,
-"sha": "607977ef9125bcc6",
+"sha": "a59b35272c24ecf5",
 "w": 336
 },
 "news/post-40-a": {
 "color": "#ede3ea",
 "h": 418,
-"sha": "8a3e737712035841",
+"sha": "d8938704258fe0ba",
 "w": 660
 },
 "news/post-41": {
@@ -464,25 +464,25 @@
 "salim-economics": {
 "color": "#1c2a31",
 "h": 620,
-"sha": "bbcacfa2ceaf8c8f",
+"sha": "eb56cbd485df5585",
 "w": 440
 },
 "science-of-learning": {
 "color": "#a69a8f",
 "h": 620,
-"sha": "9302ce6a9cf53b3c",
+"sha": "95deaef5b50e5c19",
 "w": 440
 },
 "second-temple": {
 "color": "#dfbdc9",
 "h": 620,
-"sha": "a7bda0b590a5d4b8",
+"sha": "bc77e1e13de538b6",
 "w": 440
 },
 "trinity": {
 "color": "#bbcadc",
 "h": 620,
-"sha": "a9c37c24552b29ab",
+"sha": "2db17b1f2a74e274",
 "w": 440
 }
 }
