@@ -162,3 +162,7 @@
 }
 .smp{margin:0;font-size:14px}
 #s-sample .hold:last-of-type{margin-bottom:0}
+/* 이미 보고서를 받은 담당자가 다시 찾아오는 길. 처음 온 분께는 의뢰가 먼저라 작게 둔다 */
+.hero:has(>.mybox){position:relative}
+.mybox{position:absolute;top:calc(clamp(36px,3.2vw,52px) - 10px);right:clamp(20px,5vw,64px);min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:500;color:var(--sub);text-decoration:none}
+.mybox:hover{color:var(--blue)}
