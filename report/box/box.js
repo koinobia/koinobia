@@ -13,19 +13,27 @@
     { id: 'google', cls: 'google', name: '구글', on: true, d: [['#4285F4', 'M22.500 12.200c0-.7-.1-1.400-.2-2.100H12v4h5.900a5 5 0 0 1-2.200 3.300v2.700h3.500c2.100-1.900 3.300-4.700 3.300-7.900z'], ['#34A853', 'M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.300 1.100-3.800 1.100-2.900 0-5.300-1.900-6.200-4.600H2.200V17A11 11 0 0 0 12 23z'], ['#FBBC05', 'M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.200a11 11 0 0 0 0 9.900l3.600-2.900z'], ['#EA4335', 'M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z']] }
   ];
   var NAME = { A: '교회 리포트 A', B: '교회 리포트 B', C: '교회 리포트 C', all: '교회 종합 리포트' };
-  // 보고서의 '배우고 싶은 것'마다 시작하는 법 한 문장. 앱과 교재는 카드에 넣지 않고 아래에 한 번만 권한다(2026-12-29 사용자: 앱 열기가 너무 노골적이다).
-  // 물음의 이름은 koinobia-report의 report/questions.py와 같다
+  // 보고서의 '배우고 싶은 것'마다 무엇을 가르칠지. 읽는 사람은 목회자다(2026-12-29 사용자). 물음의 이름은 koinobia-report의 report/questions.py와 같다.
+  // 앱과 교재는 카드에 넣지 않고 아래에 한 번만 권한다(2026-12-29 사용자: 앱 열기가 너무 노골적이다). 권할 것이 없는 주제는 셋째 칸을 비운다
   var APP = {
-    dokima: ['하루에 한 이야기씩 배우는 ', '도키마', 'https://dokima.koinobia.com/'], didako: ['궁금한 점을 적으며 읽는 ', '디다코', 'https://didako.koinobia.com/'],
-    koide: ['기도제목을 적고 이어서 기도하는 ', '코이데', 'https://koide.koinobia.com/'], family: ['온 가족이 함께 드리는 ', '가정예배 교재', '/books/family/']
+    dokima: ['성경의 이야기를 하루에 한 개씩 배우는 ', '도키마', 'https://dokima.koinobia.com/'], didako: ['궁금한 점을 적으며 읽거나 묵상하도록 돕는 ', '디다코', 'https://didako.koinobia.com/'],
+    koide: ['기도제목을 적고 이어서 기도하도록 돕는 ', '코이데', 'https://koide.koinobia.com/'], family: ['온 가족이 함께 드리는 ', '가정예배 교재', '/books/family/']
   };
   var LEARN = [
-    [/줄거리|흐름/, '창조부터 새 예루살렘까지 큰 사건을 차례대로 먼저 익혀 보세요. 어느 본문을 읽어도 앞뒤를 잇기 쉬워집니다.', 'dokima'],
-    [/교리/, '하나님, 사람, 구원, 교회처럼 큰 주제를 한 번에 하나씩 다루고, 근거가 되는 본문을 함께 읽어 보세요.', 'dokima'],
-    [/묵상/, '짧은 본문을 정해 두세 번 읽고, 눈에 띄는 말과 궁금한 점을 한 줄씩 적어 보세요.', 'didako'],
-    [/의심과 질문/, '질문을 먼저 모으고, 관련된 본문을 함께 읽으며 이야기하는 시간을 마련해 보세요.', 'didako'],
-    [/기도/, '기도제목을 짧게 적고, 시간을 정해 며칠 동안 같은 제목으로 기도해 보세요.', 'koide'],
-    [/가정/, '일주일에 한 번, 짧은 본문을 함께 읽고 한 가지씩 이야기하는 시간을 가져 보세요.', 'family']
+    [/줄거리|흐름/, '창조, 족장, 출애굽, 왕국, 포로와 귀환, 예수님, 교회로 이어지는 큰 줄기를 가르칩니다. 설교와 소그룹 본문이 그 가운데 어디인지도 짚어 줍니다.', 'dokima'],
+    [/교리/, '하나님, 사람과 죄, 예수님, 구원, 교회를 차례로 다룹니다. 용어의 뜻을 먼저 풀어 주고, 근거가 되는 본문을 함께 읽습니다.', 'dokima'],
+    [/묵상/, '본문의 앞뒤를 살피고, 무엇을 말하는지 묻고, 삶에 적용하는 순서를 가르칩니다. 모임에서 같은 본문으로 함께 연습합니다.', 'didako'],
+    [/의심과 질문/, '하나님은 계신지, 고난은 왜 있는지, 성경을 믿을 수 있는지처럼 자주 나오는 질문을 하나씩 다룹니다. 질문은 이름 없이 미리 받습니다.', 'didako'],
+    [/기도/, '찬양, 고백, 감사, 간구처럼 기도에 담는 내용을 주기도문과 시편으로 가르칩니다. 배운 대로 짧게 함께 기도합니다.', 'koide'],
+    [/가정/, '가정예배를 드리는 순서와 자녀의 질문에 답하는 법을 가르칩니다. 집에서 바로 쓸 짧은 본문과 질문도 나눠 줍니다.', 'family'],
+    [/묻는|신앙을 말하는/, '복음의 핵심을 짧게 말하는 법과 자주 받는 질문에 답하는 법을 가르칩니다. 둘씩 짝을 지어 말해 봅니다.'],
+    [/일상|일터/, '일, 돈, 관계, 쉼에 대해 성경이 무엇을 말하는지 다룹니다. 교인이 실제로 겪는 상황을 놓고 함께 이야기합니다.'],
+    [/진로/, '하나님의 뜻을 분별하는 법과 일의 의미를 다룹니다. 여러 직업을 가진 교인의 이야기를 듣는 시간도 둡니다.'],
+    [/과학/, '성경의 창조 이야기가 무엇을 말하는지, 과학은 무엇을 설명하는지 나누어 다룹니다. 학교에서 생긴 질문을 미리 받습니다.'],
+    [/이성 교제|결혼/, '서로 존중하는 관계와 지킬 선, 결혼의 의미를 다룹니다. 질문은 이름 없이 받습니다.'],
+    [/돈/, '벌기, 쓰기, 빚, 나눔에 대해 성경이 무엇을 말하는지 다룹니다. 예산 세우기처럼 바로 해 볼 것도 가르칩니다.'],
+    [/사회 문제/, '정의, 이웃 사랑, 가난, 생명처럼 성경이 말하는 주제에서 시작합니다. 생각이 다른 사람과 이야기하는 법도 가르칩니다.'],
+    [/나이 듦/, '은퇴 뒤의 부르심, 몸의 변화와 돌봄, 죽음과 부활의 소망을 다룹니다. 서로의 경험을 나누는 시간도 둡니다.']
   ];
   var main = document.querySelector('main'), sb = null, data = [], at = 0;
 
@@ -127,24 +135,31 @@
     if (cls) { o.textContent = '열기'; [o, s].forEach(function (b) { b.setAttribute('aria-label', ym(r.closed) + ' ' + title(r) + ' ' + b.textContent); }); } return [o, s];
   }
 
-  // 같은 설문의 바로 앞 보고서와 비교한다. 물음의 글이 같고 두 번 모두 30명 이상 답한 숫자만 놓는다
+  // 같은 설문의 바로 앞 보고서와 비교한다. 물음의 글이 같고 두 번 모두 30명 이상 답한 숫자만 놓는다.
+  // 무엇을 놓을지는 koinobia-report의 report/box.py가 정한다. 항목별 만족도(low)는 지난번에 가장 낮았던 둘만 놓는다
   function compare(r, L) {
     var p = L.find(function (x) { return x !== r && x.closed < r.closed && x.product === r.product && x.audience === r.audience && x.dept === r.dept; }), nums = function (x) { return (x.box && x.box.nums) || []; };
     if (!p) return null;
-    var rows = nums(r).map(function (n) { var o = nums(p).find(function (m) { return m.id === n.id && m.q === n.q; }); return o && o.big && n.big ? [n.name, o, n] : null; }).filter(Boolean);
-    if (!rows.length) return null;
+    var rows = nums(r).map(function (n) { var o = nums(p).find(function (m) { return m.id === n.id && m.q === n.q; }); return o && o.big && n.big ? { o: o, n: n } : null; }).filter(Boolean);
+    var low = rows.filter(function (x) { return x.n.low; }).sort(function (a, b) { return a.o.k / a.o.n - b.o.k / b.o.n; }).slice(0, 2);
+    rows = rows.filter(function (x) { return !x.n.low || low.indexOf(x) >= 0; }); if (!rows.length) return null;
     var same = p.closed.slice(0, 4) === r.closed.slice(0, 4), when = function (x) { return same ? Number(x.closed.slice(5, 7)) + '월' : x.closed.slice(0, 4) + '년'; };
     function bar(x, n) { var v = Math.floor(100 * n.k / n.n + .5), u = el('u'); u.style.width = v + '%'; return el('i', {}, when(x), el('span', {}, u), v + '%'); }
-    return [el('h2', {}, '지난 설문과 비교'), el('ul', { class: 'cmp' }, rows.map(function (x) { return el('li', {}, el('span', {}, x[0]), el('div', {}, bar(p, x[1]), bar(r, x[2]))); }))];
+    var groups = []; rows.forEach(function (x) { if (groups.indexOf(x.n.g) < 0) groups.push(x.n.g); });
+    return [el('h2', {}, '지난 설문과 비교')].concat(groups.map(function (g) {
+      return el('section', { class: 'cg' }, el('h3', {}, g), el('ul', { class: 'cmp' }, rows.filter(function (x) { return x.n.g === g; }).map(function (x) {
+        return el('li', {}, el('span', {}, x.n.name, x.n.low && el('small', {}, '지난번에 낮았던 항목')), el('div', {}, bar(p, x.o), bar(r, x.n)));
+      })));
+    }), el('p', { class: 'note' }, '답한 사람이 매번 달라서 작은 차이는 우연일 수 있습니다.'));
   }
   function learn(r) {
     var w = (r.box && r.box.want) || [], use = [], line = ['만약 어렵게 느껴지신다면 ']; if (!w.length) return null;
     var cards = w.map(function (t, i) {
-      var g = LEARN.find(function (x) { return x[0].test(t); }); if (g && use.indexOf(g[2]) < 0) use.push(g[2]);
-      return el('div', {}, el('small', {}, i ? '그다음' : '가장 배우고 싶은 것'), el('b', {}, t), el('p', { class: 'sub' }, g ? g[1] : '보고서의 사역 제안에서 함께 다룹니다.'));
+      var g = LEARN.find(function (x) { return x[0].test(t); }); if (g && g[2] && use.indexOf(g[2]) < 0) use.push(g[2]);
+      return el('div', {}, el('small', {}, i ? '그다음' : '가장 배우고 싶어 한 것'), el('b', {}, t), el('p', { class: 'sub' }, g ? g[1] : '보고서의 사역 제안에서 함께 다룹니다.'));
     });
     use.forEach(function (k, i) { var a = APP[k]; line.push(i ? '와, ' : '', a[0], el('a', { href: a[2], target: '_blank', rel: 'noopener' }, a[1])); });
-    return [el('h2', {}, '먼저 배울 것'), el('div', { class: 'nx' }, cards), use.length && el('p', { class: 'note help' }, line, '를 써 보셔도 좋습니다.')];
+    return [el('h2', {}, '먼저 가르칠 것'), el('div', { class: 'nx' }, cards), use.length && el('p', { class: 'note help' }, line, '를 써 보셔도 좋습니다.')];
   }
   function draw() {
     var c = data[at], L = c.reports, r = L[0], e = err();
@@ -186,9 +201,13 @@
 
   // 둘러보기 ---------------------------------------------------------------
   function demo(fn) {
-    var n = function (id, name, k, m) { return { id: id, name: name, k: k, n: m, big: true, q: 'x' }; };
-    var one = { id: '1', product: 'all', audience: '', dept: '', closed: '2026-12-14', sent: '2026-12-18', pages: 27, box: { want: ['성경 전체의 줄거리 알기', '성경을 혼자 읽고 묵상하기'], nums: [n('A.all', '교회에 만족한 교인', 60, 120), n('B.next', '계속 섬기고 싶은 사람', 20, 40), n('C.group', '소그룹에 들어간 새가족', 18, 32)] } };
-    var two_ = { id: '2', product: 'all', audience: '', dept: '', closed: '2025-12-12', sent: '2025-12-17', pages: 27, box: { want: [], nums: [n('A.all', '교회에 만족한 교인', 48, 109), n('B.next', '계속 섬기고 싶은 사람', 21, 38), n('C.group', '소그룹에 들어간 새가족', 13, 31)] } };
+    var A = '교인 전체', B = '섬기는 사람', N = '새가족', put = function (m, L) { return L.map(function (x, i) { return { id: String(i), g: x[0], name: x[1], k: x[2], n: m[x[0]], big: true, q: 'x', low: !!x[3] }; }); };
+    var one = { id: '1', product: 'all', audience: '', dept: '', closed: '2026-12-14', sent: '2026-12-18', pages: 27, box: { want: ['성경 전체의 줄거리 알기', '성경을 혼자 읽고 묵상하기'], nums: put({ '교인 전체': 120, '섬기는 사람': 40, '새가족': 32 }, [
+      [A, '교회에 만족한 교인', 71], [A, '소통에 만족한 교인', 58, 1], [A, '교육 과정에 만족한 교인', 55, 1], [A, '고민을 이야기할 사람이 있는 교인', 74], [A, '한 주에 3일 이상 성경을 읽은 교인', 41], [A, '구원을 확신하는 교인', 86],
+      [B, '계속 섬기고 싶은 사람', 20], [B, '맡은 일이 부담스러운 사람', 17], [B, '필요한 도움을 받는 사람', 22], [B, '맡은 일의 방법을 배운 사람', 19],
+      [N, '소그룹에 들어간 새가족', 18], [N, '3명 이상과 인사하는 새가족', 21], [N, '교회가 편한 새가족', 20], [N, '아는 사람이 없어서 어려웠던 새가족', 11]]) } };
+    var two_ = { id: '2', product: 'all', audience: '', dept: '', closed: '2025-12-12', sent: '2025-12-17', pages: 27, box: { want: [], nums: put({ '교인 전체': 109, '섬기는 사람': 38, '새가족': 31 }, [
+      [A, '', 58], [A, '', 37, 1], [A, '', 43, 1], [A, '', 60], [A, '', 35], [A, '', 77], [B, '', 21], [B, '', 20], [B, '', 16], [B, '', 13], [N, '', 13], [N, '', 16], [N, '', 18], [N, '', 14]]) } };
     var three = { id: '3', product: 'dept', audience: 'youth', dept: '고등부', closed: '2025-06-08', sent: '2025-06-11', pages: 20, box: { want: [], nums: [] } };
     return Promise.resolve(fn === 'report_box_get' ? [{ id: 'd', name: '견본교회', people: 1, reports: [one, two_, three] }] : fn === 'report_box_invite' ? { key: '0123456789abcdef0123456789abcdef' } : {});
   }

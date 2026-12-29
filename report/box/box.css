@@ -53,14 +53,18 @@ button:disabled { opacity: .5; cursor: default; }
 .old .lk + .lk { margin-left: 14px; }
 
 /* 지난 설문과 비교 */
-.cmp { list-style: none; margin: 0; padding: 0; }
-.cmp li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr); gap: 4px 28px; align-items: center; padding: 18px 0; border-top: 1px solid #E3E5EC; }
-.cmp i { display: grid; grid-template-columns: 5em minmax(0, 1fr) 3em; gap: 10px; align-items: center; font-style: normal; font-size: 15px; color: var(--sub); }
+.cg + .cg { margin-top: 36px; }
+h3 { margin: 0 0 12px; font-size: 1.05rem; letter-spacing: -.03em; color: var(--blue); }
+.cmp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.cmp li { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 16px 0 18px; border-top: 1px solid #E3E5EC; }
+.cmp small { margin-left: 8px; font-size: 14px; color: var(--sub); white-space: nowrap; }
+.cmp i { display: grid; grid-template-columns: 4em minmax(0, 1fr) 3em; gap: 10px; align-items: center; font-style: normal; font-size: 15px; color: var(--sub); }
 .cmp i + i { color: var(--ink); font-weight: 650; }
 .cmp u { display: block; height: 10px; min-width: 3px; border-radius: 9px; background: #C9CFEB; }
 .cmp i + i u { background: var(--blue); }
+.cg + .note { margin-top: 20px; }
 
-/* 먼저 배울 것 */
+/* 먼저 가르칠 것 */
 .nx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .nx div { background: var(--gray); border-radius: 24px; padding: 26px 24px; }
 .nx small { font-size: 15px; color: var(--blue); font-weight: 650; }
@@ -83,7 +87,7 @@ dialog h2 { margin: 0 0 10px; }
   .now { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); padding: 22px 18px; }
   .now .btn { padding: 0 18px; }
   .nx { grid-template-columns: 1fr; }
-  .cmp li { grid-template-columns: 1fr; gap: 8px; }
+  .cmp { grid-template-columns: 1fr; }
   .old { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
   h2 { margin-top: 52px; }
 }
