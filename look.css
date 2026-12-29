@@ -383,6 +383,8 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .lost u:last-child{width:60%}
 .lost .hand{opacity:.7}
 .lost .ask{opacity:.45}
+.pad>.lost{max-width:960px;margin-inline:auto;text-align:left}
+.pad>.lost>div{aspect-ratio:auto;min-height:clamp(150px,21vw,250px);font-size:clamp(12px,1.35vw,17px)}
 .tale .dots{justify-content:start;margin:44px 0 0}
 .tale .col>.lost+p,.tale .col>.dots+p{margin-top:44px}
 .whom{list-style:none;padding:0;margin:32px 0 0}
