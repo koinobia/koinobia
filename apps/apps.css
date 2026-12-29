@@ -1,7 +1,8 @@
-/* 앱 쪽의 갈래 단추, 그리고 넘겨넘겨와 쓰닷 소개 쪽에만 쓰는 모양이에요. look.css 다음에 불러요 */
+/* 앱 쪽의 갈래 단추, 그리고 쓰닷 소개 쪽에만 쓰는 모양이에요. look.css 다음에 불러요 */
 .kind{padding-top:clamp(28px,3vw,44px)}
 .kind+div .top{padding-top:26px!important}
 #p-together .top{padding-top:26px!important}
+.ap.solo{grid-template-columns:minmax(0,680px);justify-content:center}
 .inkc{--c:#14161F}
 .inkc .btn{background:var(--c)}
 .phone.dv .scr{background:var(--b)}

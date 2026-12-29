@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20261229m';
+const V = '20261229n';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['books', '공방', '/books/'], ['report', '리포트', '/report/'],
@@ -21,7 +21,7 @@ const MENU = [
 ];
 const FOOT = [
   ['후원 안내', '/support/'], ['문의', 'mailto:' + MAIL],
-  ['개인정보 처리방침', '/privacy/'], ['이용약관', '/terms/'], ['출처', '/credits/']
+  ['개인정보 처리방침', '/privacy/'], ['이용약관', '/terms/'], ['출처', '/credits/'], ['Deskmate Games', '/games/']
 ];
 
 const svg = d => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + d + '</svg>';
