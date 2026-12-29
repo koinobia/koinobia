@@ -55,6 +55,7 @@ const PAGES = [
   ['/about/brand/', 'about/brand/index.html'],
   ['/support/', 'support/index.html'],
   ['/privacy/', 'privacy/index.html'],
+  ['/privacy/history/', 'privacy/history/index.html'],
   ['/terms/', 'terms/index.html'],
   ['/credits/', 'credits/index.html'],
   ['/weekly-report/', 'weekly-report/index.html']
