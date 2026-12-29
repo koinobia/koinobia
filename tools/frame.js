@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20261229k';
+const V = '20261229l';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['books', '공방', '/books/'], ['report', '리포트', '/report/'],
@@ -48,7 +48,7 @@ function apply(html) {
     html = html.replace(/(<link rel="stylesheet" href="\/?(?:page|tabs)\.css)/, '<link rel="preload" href="/fonts/pretendard-a.woff2" as="font" type="font/woff2" crossorigin>\n$1');
   }
   // 링크 미리보기 그림. 그림을 새로 만들면 번호를 바꿔요(카카오톡 등이 예전 그림을 기억하고 있어서)
-  html = html.replace(/(<meta property="og:image" content="https:\/\/koinobia\.com\/og\.png)[^"]*/, '$1?v=20261229');
+  html = html.replace(/(<meta property="og:image" content="https:\/\/koinobia\.com\/og\.png)[^"]*/, '$1?v=20261229b');
   return html.replace(/((?:page|tabs|look|books|support|library|report\/report|apps\/apps)\.css|(?:site|tabs|look|books|blog|list|preview|support|library|report\/order)\.js)\?v=[\w-]+/g, '$1?v=' + V);
 }
 
