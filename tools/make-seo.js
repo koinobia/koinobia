@@ -232,7 +232,7 @@ const orgLd = [
   {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORIGIN + '/#org', name: '코이노비아', url: ORIGIN + '/',
     logo: ORIGIN + '/icons/favicon-32.png', email: C.contactEmail || undefined,
-    description: '기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다.'
+    description: '기도 노트 코이데와 말씀 질문 노트 디다코를 만들고, 함께 읽는 책을 씁니다.'
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': ORIGIN + '/#site', name: '코이노비아', url: ORIGIN + '/', inLanguage: 'ko', publisher: { '@id': ORIGIN + '/#org' } }
 ];
@@ -273,7 +273,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
 
 (function () {
   const l = ['# 코이노비아', '',
-    '> 코이노비아는 기도 노트 코이데와 말씀 노트 디다코를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
+    '> 코이노비아는 기도 노트 코이데와 말씀 질문 노트 디다코를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
     '## 주요 쪽', '',
     '- [홈](' + ORIGIN + '/): 코이노비아 소개',
     '- [공방](' + ORIGIN + '/books/): 책 목록과 자료실',
