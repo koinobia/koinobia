@@ -72,6 +72,7 @@
   - 자료: [절기 날짜표](https://koinobia.com/books/feasts/calendar/): 유월절, 칠칠절, 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력 몇 월 며칠인지 해마다 정리한 표입니다.
   - 자료: [절기 달력 파일](https://koinobia.com/books/files/feasts-calendar.ics): 아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.
   - 자료: [절기 날짜표 엑셀](https://koinobia.com/books/files/feasts-calendar.csv): 날짜표를 엑셀이나 구글 시트에서 여는 표입니다.
+  - 자료: [사순절 40일 읽기표 2027](https://koinobia.com/books/files/lent-2027.pdf): 재의 수요일부터 부활절 전날까지, 날짜마다 마가복음 읽을 곳을 적은 A4 한 쪽 표입니다.
 - [히브리어 기초](https://koinobia.com/books/hebrew-basics/): 글자와 모음 점을 읽는 데서 시작해, 창세기 1장을 원문으로 따라 읽기까지
   - 미리보기: [1과 전체 읽기](https://koinobia.com/books/hebrew-basics/preview/)
   - 자료: [히브리어 글자표](https://koinobia.com/books/hebrew-basics/letters/): 스물두 글자의 이름과 한글 소리, 외우는 그림, 끝 모양 글자와 모음 점을 한 장에 정리한 표입니다.

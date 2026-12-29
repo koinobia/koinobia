@@ -149,7 +149,8 @@ window.KOINOBIA = {
       // 해마다 날짜표(2026-12-08). 매년 1월에 `node tools/make-feasts-calendar.js`로 한 해를 더해요(README 참고)
       files: [['절기 날짜표', '/books/feasts/calendar/', '유월절, 칠칠절, 나팔절, 속죄일, 초막절, 부림절, 봉헌절이 양력 몇 월 며칠인지 해마다 정리한 표입니다.', '웹 페이지 · 매년 갱신'],
               ['절기 달력 파일', '/books/files/feasts-calendar.ics', '아이폰 달력, 구글 달력에 불러오면 절기가 종일 일정으로 들어갑니다.', 'ICS'],
-              ['절기 날짜표 엑셀', '/books/files/feasts-calendar.csv', '날짜표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV']],
+              ['절기 날짜표 엑셀', '/books/files/feasts-calendar.csv', '날짜표를 엑셀이나 구글 시트에서 여는 표입니다.', 'CSV'],
+              ['사순절 40일 읽기표 2027', '/books/files/lent-2027.pdf', '재의 수요일부터 부활절 전날까지, 날짜마다 마가복음 읽을 곳을 적은 A4 한 쪽 표입니다.', 'PDF']],
       print: { price: 8000 }, buy: 'https://product.kyobobook.co.kr/detail/S000222180480', status: 'open'
     },
     {
