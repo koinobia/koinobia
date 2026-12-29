@@ -30,7 +30,7 @@
     var nav = document.querySelector('.nav'); if (nav && !m.contains(nav)) nav.remove();
     window.scrollTo(0, 0); var h = m.querySelector('h1, h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
-  function logo() { return el('img', { class: 'logo', src: '../form/logo-ink.svg', alt: 'KOINOBIA', width: 96, height: 14 }); }
+  function logo() { return el('img', { class: 'logo', src: '../form/logo-ink.svg', alt: 'KOINOBIA', width: 125, height: 17 }); }
   function day(d) { var p = String(d).split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }
   function stop(t, s) { show(logo(), el('h1', {}, t), s && el('p', { class: 'sub' }, s)); }
   window.RP = { el: el, call: call, show: show, logo: logo, day: day, stop: stop, token: location.hash.slice(1) };

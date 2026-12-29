@@ -7,7 +7,7 @@ html { background: #fff; scroll-padding-bottom: 110px; -webkit-text-size-adjust:
 body { margin: 0; color: var(--ink); font: 400 17px/1.65 Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
 main { max-width: 600px; margin: 0 auto; padding: 24px 20px 120px; }
 main.wide { max-width: 760px; padding-bottom: 64px; }
-.logo { display: block; width: 96px; height: auto; margin: 4px 0 40px; }
+.logo { display: block; width: 125px; height: auto; margin: 4px 0 40px; }
 h1 { font-size: 30px; line-height: 1.32; font-weight: 600; letter-spacing: -.02em; margin: 0 0 16px; }
 h2 { font-size: 23px; line-height: 1.42; font-weight: 600; letter-spacing: -.015em; margin: 0 0 8px; outline: 0; }
 
