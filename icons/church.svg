@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- 교회 그림(2026-12-29): 홈의 한 주 표에서 앱 아이콘 옆에 놓는다. 앱 아이콘과 같은 그림체(엷게 번지는 바탕, 크림색 면, 접힌 그늘, 금빛 별)로 그린다 -->
+<defs><linearGradient id="bg" x2=".82" y2="1"><stop stop-color="#4358C6"/><stop offset="1" stop-color="#1F2E86"/></linearGradient><linearGradient id="fl" x1="1" x2="0"><stop stop-color="#cfac84"/><stop offset=".5" stop-color="#fff3df"/></linearGradient><linearGradient id="fr"><stop stop-color="#cfac84"/><stop offset=".5" stop-color="#fff3df"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".18"/></filter></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g filter="url(#sh)"><path fill="url(#fl)" d="M196 262L96 316Q82 324 82 340V394Q82 410 98 410H196Z"/><path fill="url(#fr)" d="M316 262L416 316Q430 324 430 340V394Q430 410 414 410H316Z"/><path fill="#fff3df" d="M242 142Q256 126 270 142L334 216Q342 226 342 238V394Q342 410 326 410H296V338Q296 298 256 298T216 338V410H186Q170 410 170 394V238Q170 226 178 216Z"/></g>
+<path fill="#EBC98E" d="M256 52C260 78 266 85 290 91C266 97 260 104 256 130C252 104 246 97 222 91C246 85 252 78 256 52Z"/></svg>
