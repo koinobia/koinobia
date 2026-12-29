@@ -33,9 +33,9 @@ h1{position:absolute;left:80px;top:206px;margin:0;font-size:74px;line-height:1.2
 p{position:absolute;left:82px;top:414px;margin:0;font-size:27px;line-height:1.5;color:#626675;letter-spacing:-.02em}
 .ph{position:absolute;width:236px;border:8px solid #1A1C24;border-radius:42px;overflow:hidden;background:#E8EBE8}
 .ph img{display:block;width:100%}
-</style></head><body>${wordmarkInline}<h1>기도와 말씀이<br>일상에서 이어지도록</h1><p>기도 노트 코이데, 말씀 질문 노트 디다코</p>
-<div class="ph" style="left:690px;top:70px"><img src="data:image/webp;base64,${b64('img/koide-ph-1.webp')}"></div>
-<div class="ph" style="left:912px;top:140px"><img src="data:image/webp;base64,${b64('img/didako-ph-1.webp')}"></div></body></html>`;
+</style></head><body>${wordmarkInline}<h1>월요일에도<br>믿음이 깊어지도록</h1><p>하나님을 묵상하고<br>이웃을 사랑하는 매일의 습관</p>
+<div class="ph" style="left:690px;top:70px"><img src="data:image/webp;base64,${b64('img/home-koide.webp')}"></div>
+<div class="ph" style="left:912px;top:140px"><img src="data:image/webp;base64,${b64('img/home-didako.webp')}"></div></body></html>`;
 
 (async () => {
   fs.mkdirSync(path.join(root, 'icons'), { recursive: true });
