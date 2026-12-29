@@ -59,10 +59,11 @@ button:disabled { opacity: .5; cursor: default; }
 
 /* 먼저 배울 것 */
 .nx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.nx div { background: var(--gray); border-radius: 24px; padding: 26px 24px 18px; }
+.nx div { background: var(--gray); border-radius: 24px; padding: 26px 24px; }
 .nx small { font-size: 15px; color: var(--blue); font-weight: 650; }
 .nx b { display: block; font-size: 1.15rem; letter-spacing: -.03em; line-height: 1.4; margin: 2px 0 6px; }
-.nx p { min-height: 1.6em; }
+.note.help { margin-top: 18px; }
+.help a { color: inherit; text-underline-offset: 4px; }
 
 .end { margin-top: 64px; padding-top: 24px; border-top: 1px solid #E3E5EC; display: flex; flex-wrap: wrap; gap: 0 24px; }
 .end .lk { font-size: 15px; }

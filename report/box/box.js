@@ -13,12 +13,19 @@
     { id: 'google', cls: 'google', name: '구글', on: true, d: [['#4285F4', 'M22.500 12.200c0-.7-.1-1.400-.2-2.100H12v4h5.900a5 5 0 0 1-2.200 3.300v2.700h3.500c2.100-1.900 3.300-4.700 3.300-7.900z'], ['#34A853', 'M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.300 1.100-3.800 1.100-2.900 0-5.300-1.900-6.200-4.600H2.200V17A11 11 0 0 0 12 23z'], ['#FBBC05', 'M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.200a11 11 0 0 0 0 9.900l3.600-2.900z'], ['#EA4335', 'M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z']] }
   ];
   var NAME = { A: '교회 리포트 A', B: '교회 리포트 B', C: '교회 리포트 C', all: '교회 종합 리포트' };
-  // 보고서의 '배우고 싶은 것'을 배울 수 있는 곳. 물음의 이름은 koinobia-report의 report/questions.py와 같다
+  // 보고서의 '배우고 싶은 것'마다 시작하는 법 한 문장. 앱과 교재는 카드에 넣지 않고 아래에 한 번만 권한다(2026-12-29 사용자: 앱 열기가 너무 노골적이다).
+  // 물음의 이름은 koinobia-report의 report/questions.py와 같다
+  var APP = {
+    dokima: ['하루에 한 이야기씩 배우는 ', '도키마', 'https://dokima.koinobia.com/'], didako: ['궁금한 점을 적으며 읽는 ', '디다코', 'https://didako.koinobia.com/'],
+    koide: ['기도제목을 적고 이어서 기도하는 ', '코이데', 'https://koide.koinobia.com/'], family: ['온 가족이 함께 드리는 ', '가정예배 교재', '/books/family/']
+  };
   var LEARN = [
-    [/줄거리|흐름|교리/, '하루에 한 이야기씩 배웁니다.', '도키마 열기', 'https://dokima.koinobia.com/'],
-    [/묵상|의심과 질문/, '읽다가 생긴 질문을 적고 찾아갑니다.', '디다코 열기', 'https://didako.koinobia.com/'],
-    [/기도/, '기도제목을 적고 이어서 기도합니다.', '코이데 열기', 'https://koide.koinobia.com/'],
-    [/가정/, '온 가족이 함께 드리는 가정예배 교재입니다.', '교재 보기', '/books/family/']
+    [/줄거리|흐름/, '창조부터 새 예루살렘까지 큰 사건을 차례대로 먼저 익혀 보세요. 어느 본문을 읽어도 앞뒤를 잇기 쉬워집니다.', 'dokima'],
+    [/교리/, '하나님, 사람, 구원, 교회처럼 큰 주제를 한 번에 하나씩 다루고, 근거가 되는 본문을 함께 읽어 보세요.', 'dokima'],
+    [/묵상/, '짧은 본문을 정해 두세 번 읽고, 눈에 띄는 말과 궁금한 점을 한 줄씩 적어 보세요.', 'didako'],
+    [/의심과 질문/, '질문을 먼저 모으고, 관련된 본문을 함께 읽으며 이야기하는 시간을 마련해 보세요.', 'didako'],
+    [/기도/, '기도제목을 짧게 적고, 시간을 정해 며칠 동안 같은 제목으로 기도해 보세요.', 'koide'],
+    [/가정/, '일주일에 한 번, 짧은 본문을 함께 읽고 한 가지씩 이야기하는 시간을 가져 보세요.', 'family']
   ];
   var main = document.querySelector('main'), sb = null, data = [], at = 0;
 
@@ -131,11 +138,13 @@
     return [el('h2', {}, '지난 설문과 비교'), el('ul', { class: 'cmp' }, rows.map(function (x) { return el('li', {}, el('span', {}, x[0]), el('div', {}, bar(p, x[1]), bar(r, x[2]))); }))];
   }
   function learn(r) {
-    var w = (r.box && r.box.want) || []; if (!w.length) return null;
-    return [el('h2', {}, '먼저 배울 것'), el('div', { class: 'nx' }, w.map(function (t, i) {
-      var g = LEARN.find(function (x) { return x[0].test(t); });
-      return el('div', {}, el('small', {}, i ? '그다음' : '가장 배우고 싶은 것'), el('b', {}, t), el('p', { class: 'sub' }, g ? g[1] : '보고서의 사역 제안에서 함께 다룹니다.'), g && el('a', { class: 'lk', href: g[3], target: '_blank', rel: 'noopener' }, g[2]));
-    }))];
+    var w = (r.box && r.box.want) || [], use = [], line = ['만약 어렵게 느껴지신다면 ']; if (!w.length) return null;
+    var cards = w.map(function (t, i) {
+      var g = LEARN.find(function (x) { return x[0].test(t); }); if (g && use.indexOf(g[2]) < 0) use.push(g[2]);
+      return el('div', {}, el('small', {}, i ? '그다음' : '가장 배우고 싶은 것'), el('b', {}, t), el('p', { class: 'sub' }, g ? g[1] : '보고서의 사역 제안에서 함께 다룹니다.'));
+    });
+    use.forEach(function (k, i) { var a = APP[k]; line.push(i ? '와, ' : '', a[0], el('a', { href: a[2], target: '_blank', rel: 'noopener' }, a[1])); });
+    return [el('h2', {}, '먼저 배울 것'), el('div', { class: 'nx' }, cards), use.length && el('p', { class: 'note help' }, line, '를 써 보셔도 좋습니다.')];
   }
   function draw() {
     var c = data[at], L = c.reports, r = L[0], e = err();
