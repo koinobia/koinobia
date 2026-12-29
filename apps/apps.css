@@ -115,3 +115,7 @@ section.gray:has(>.shl){padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(56
 @media(max-width:799px){.trio.w3{grid-template-columns:1fr;gap:34px}.trio.w3>div{display:grid;grid-template-columns:120px 1fr;column-gap:20px;text-align:left;align-content:center}.trio.w3 .phone{grid-row:1/3;width:120px;margin:0}.trio.w3>div>b{align-self:end}.trio.w3>div>p{text-wrap:pretty}}
 .ex{margin:32px 0 0;font-size:14px;color:#8D99DD}.trio.al{max-width:1040px;gap:36px 28px}.trio.al .phone{width:min(190px,100%)}.deep .trio>div>p{color:#B9C0E6;text-wrap:pretty}
 @media(max-width:799px){.trio.al{gap:36px 16px}.trio.al .phone{width:min(150px,100%)}}
+/* 넘겨넘겨: 가운데 놓은 아이패드 */
+.ipd{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:44px auto 0}.ipd img{display:block;width:100%;height:auto;border:11px solid #1A1C24;border-radius:26px;box-shadow:0 30px 60px -30px rgba(20,22,31,.5)}
+@media(max-width:799px){.ipd{grid-template-columns:1fr;gap:18px}.ipd img{border-width:9px;border-radius:22px}}
+.rest .mo{display:none}@media(max-width:560px){.rest .mo{display:inline}}
