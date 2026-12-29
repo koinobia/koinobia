@@ -10,6 +10,7 @@ h1{font-size:clamp(2.1rem,4vw,3.5rem)}
 h2{font-size:clamp(1.7rem,3.1vw,2.75rem)}
 @media(min-width:900px){section>h1:not(.duet) br,section>h2:not(.duet) br:not(.k),section>.s br{display:none}}
 .n{font-size:clamp(1rem,1.2vw,1.12rem);font-weight:600;margin-bottom:8px}
+.n small{font-size:1em;font-weight:500;color:var(--sub);margin-right:.35em}
 .s{font-size:clamp(1rem,1.3vw,1.18rem);color:var(--sub);margin:12px auto 0;max-width:44em}
 .cta{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .btn{min-height:46px;padding:0 22px;border-radius:99px;display:inline-flex;align-items:center;font-weight:600;background:var(--blue);color:#fff;text-decoration:none}
@@ -505,3 +506,6 @@ section[id],.who>div[id]{scroll-margin-top:72px}
   .ap .btn{padding:0 16px}
   .ap .phone{width:160px}
 }
+/* 앱 이름 위의 말(기도 노트 코이데) */
+.top.app h1 small{display:block;font-size:max(1.05rem,.36em);font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-bottom:.25em;color:var(--c)}
+@media(min-width:761px){.top.app h1{text-align:left}}
