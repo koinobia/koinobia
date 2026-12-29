@@ -26,8 +26,7 @@
         el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), '신앙을 묻는 문항이 있습니다. 답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
       el('label', { class: 'agree' }, yes, el('span', {}, (study ? '(필수) ' : '') + '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
-      study && el('label', { class: 'agree' }, study, el('span', {}, '(선택) 저는 만 19세 이상이며, 제 답을 이름 없이 교회 교육 연구에 쓰는 데 동의합니다. 동의하지 않아도 설문에 참여할 수 있습니다.',
-        el('small', {}, '동의하신 답은 논문 같은 연구에 쓸 수 있도록 길게는 3년 동안 따로 보관합니다. 교회 이름과 글로 적은 답은 빼고 보관합니다. 이름이 없어 보낸 뒤에는 골라서 지울 수 없습니다.'))),
+      study && el('label', { class: 'agree' }, study, el('span', {}, '(선택) 저는 만 19세 이상이며, 제 답을 이름 없이 교회 교육 연구에 쓰는 데 동의합니다. 동의하지 않아도 설문에 참여할 수 있습니다.')),
       el('p', { class: 'err', role: 'alert' }),
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
