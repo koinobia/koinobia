@@ -6,7 +6,7 @@
   // [구분 이름, 보이는 이름, 주소, 그 아래 작은 링크들]
   var MENU = [
     ['home', '홈', '/'],
-    ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/'], ['모임과 배움', '/apps/#together']]],
+    ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/'], ['도키마', '/dokima/'], ['모임과 배움', '/apps/#together']]],
     ['books', '공방', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['report', '리포트', '/report/'],
     ['about', '이야기', '/about/', [['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]],
@@ -60,7 +60,7 @@
       var t = nz(x[1]);
       return [t.indexOf(v) === 0 ? 0 : t.indexOf(v) > 0 ? 1 : nz(x[2]).indexOf(v) >= 0 ? 2 : 9, i, x];
     }).filter(function (x) { return x[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 12).map(function (x) { return x[2]; })
-      : IX.filter(function (x) { return ['/koide/', '/didako/', '/books/', '/church/'].indexOf(x[3]) >= 0; });
+      : IX.filter(function (x) { return ['/koide/', '/didako/', '/dokima/', '/books/', '/church/'].indexOf(x[3]) >= 0; });
     if (!l.length) { p.textContent = '찾는 말이 들어간 쪽이 없습니다. 더 짧은 말로 찾아 보세요.'; qr.replaceChildren(p); return; }
     h.textContent = v ? '찾은 것' : '바로 가기';
     qr.replaceChildren.apply(qr, [h].concat(l.map(function (x) {
@@ -99,7 +99,7 @@
 
   // ───── 다음 쪽 미리 받기: 링크에 손이 닿으면 그 쪽을, 첫 화면이 다 뜬 뒤에는 메뉴 쪽들과 그 첫 사진을 받아 둬요 ─────
   var FIRST = {
-    '/': ['koide-ph-1', 'didako-ph-1'], '/apps/': ['koide-s-pray', 'didako-s-today'], '/koide/': ['koide-web-1', 'koide-ph-1'], '/didako/': ['didako-web-1', 'didako-ph-1'],
+    '/': ['koide-ph-1', 'didako-ph-1'], '/apps/': ['koide-s-pray', 'didako-s-today'], '/koide/': ['koide-web-1', 'koide-ph-1'], '/didako/': ['didako-web-1', 'didako-ph-1'], '/dokima/': ['dokima-web-today', 'dokima-s-today'],
     '/books/': ['salim-economics', 'church-path-1', 'gospel', 'feasts', 'creeds', 'family', 'science-of-learning', 'edu-data-1'], '/report/': ['rc-1', 'rc-6', 'rc-16'], '/about/': [], '/library/': [], '/news/': []
   };
   var got = {}, saver = navigator.connection && navigator.connection.saveData;

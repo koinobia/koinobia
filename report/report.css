@@ -166,3 +166,7 @@
 .hero:has(>.mybox){position:relative}
 .mybox{position:absolute;top:calc(clamp(36px,3.2vw,52px) - 10px);right:clamp(20px,5vw,64px);min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:500;color:var(--sub);text-decoration:none}
 .mybox:hover{color:var(--blue)}
+/* 보고서를 받은 뒤에는 */
+.un.three{grid-template-columns:repeat(3,1fr)}.ifh{font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:-.02em;text-align:center;margin:clamp(72px,8vw,112px) 0 32px}.add.aft.duo{grid-template-columns:1fr 1fr;max-width:860px;margin-left:auto;margin-right:auto}@media(max-width:800px){.un.three,.add.aft.duo{grid-template-columns:1fr}}.aft>div{overflow:hidden;display:flex;flex-direction:column}.aft p{margin-bottom:32px}.aft .phone{margin:0 auto -110px}@media(max-width:800px){.aft .phone{margin-bottom:40px}}
+.aft .btn.wait{align-self:center;margin:0 0 28px}
+.add.aft.duo{align-items:stretch}.aft .phone{margin-top:auto}
