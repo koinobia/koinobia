@@ -43,6 +43,7 @@
     var small = D.surveys.some(function (s) { return s.small; });
     var ok = btn('이대로 시작', function () { act(ok, e1); });
     R.show.apply(null, head('설문을 확인해 주세요', '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
+      D.surveys.some(function (s) { return s.research; }) && el('p', { class: 'sub' }, '설문 첫 화면에는 이름 없는 답을 교회 교육 연구에 써도 되는지 묻는 선택 칸이 있습니다. 동의하지 않아도 설문에 답할 수 있고, 연구에 쓰는 답에는 교회 이름을 남기지 않습니다.'),
       el('div', { class: 'steps' },
         D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
           [ways(), el('div', { class: 'card' }, el('h3', {}, '문항을 확인하셨으면'), el('p', {}, '응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1)],
