@@ -63,4 +63,16 @@
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); addEventListener('pageshow', ask);
     tick();
   }
+  // 도키마 소개의 맞춤 학습 원리: 앱(dokima source/engine.js)과 같은 계산이다
+  const irt = document.getElementById('irt');
+  if (irt) {
+    const B = [-2.5, -1.5, -.5, .5, 1.5, 2.5], bars = $$('.irtb>div'), paint = () => {
+      const v = (irt.value - 500) / 100, p = B.map(b => Math.round((.1 + .9 / (1 + Math.exp(b - v))) * 100));
+      const on = B.reduce((a, b, i) => Math.abs(b - v) < Math.abs(B[a] - v) - 1e-9 ? i : a, 0);
+      bars.forEach((e, i) => { e.className = i === on ? 'on' : ''; e.style.setProperty('--p', p[i] + '%'); e.firstChild.textContent = p[i] + '%'; });
+      document.getElementById('irtq').textContent = '난이도 ' + (on + 1); document.getElementById('irtp').textContent = p[on] + '%';
+      document.getElementById('irto').textContent = irt.value + '점'; irt.setAttribute('aria-valuetext', irt.value + '점');
+    };
+    irt.oninput = paint; paint();
+  }
 })();

@@ -537,3 +537,13 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .ac4 li{border-radius:24px;overflow:hidden;color:#FFF3DF;display:flex;flex-direction:column}.ac4 svg{display:block;width:100%;height:auto}.ac4 li div{padding:4px 24px 28px}
 .ac4 b{display:block;font-size:1.15rem;line-height:1.4}.ac4 span{display:block;margin-top:6px;font-size:15px;font-weight:400;opacity:.86}
 @media(max-width:799px){.ci .lg{grid-column:auto}.ci .lg .ol1{height:120px;padding:0}.ci .lg{column-gap:20px}.ci .ac4{grid-template-columns:1fr 1fr;gap:12px}.ac4 li div{padding:0 16px 20px}.ac4 b{font-size:1rem;word-break:keep-all}.ac4 span{font-size:14px}}
+.pcv{max-width:840px;margin:44px auto 0}
+/* 도키마: 맞춤 학습의 원리 */
+.irts{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1040px;margin:44px auto 0;text-align:left}.irts>div{display:flex;flex-direction:column;padding:34px;border-radius:28px;background:rgba(255,255,255,.08)}
+.irts h3{margin:0;font-size:1.35rem;letter-spacing:-.04em;line-height:1.4;color:#fff}.irts p{margin:10px 0 0;color:#C9CEEA;word-break:keep-all;text-wrap:pretty}
+.irts dl{display:flex;gap:44px;margin:24px 0 20px}.irts dt{font-size:15px;color:#C9CEEA}.irts dd{margin:2px 0 0;font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:#fff}
+.irtb{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:auto;text-align:center;color:#C9CEEA}.irtb b{font-size:14px;font-weight:500}.irtb span{display:flex;align-items:flex-end;height:140px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden}.irtb i{display:block;width:100%;height:var(--p,50%);background:#5F7FB8;transition:height .25s,background .25s}.irtb small{font-size:15px}.irtb .on b,.irtb .on small{color:#fff;font-weight:700}.irtb .on i{background:#CFE0F8}
+.irts label{display:block;margin-top:18px;color:#C9CEEA;font-size:15px}.irts output{margin-left:6px;color:#fff;font-weight:700}.irts input{display:block;width:100%;height:44px;margin:0;accent-color:#CFE0F8;cursor:pointer}
+.irts svg{display:block;width:100%;height:auto;margin-top:auto}.irts svg text{font-size:13px;fill:#C9CEEA}
+.irts .key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:15px}.irts .key span{display:flex;align-items:center;gap:7px}.irts .key i{width:13px;height:13px;border-radius:50%;border:2px solid #CFE0F8}.irts .key .ok{background:#CFE0F8}.irts .key .bd{width:20px;border:0;border-radius:4px;background:rgba(143,180,232,.4)}
+@media(max-width:799px){.irts{grid-template-columns:1fr;gap:14px}.irts>div{padding:28px 22px}.irtb{gap:7px}.irtb span{height:120px}}
