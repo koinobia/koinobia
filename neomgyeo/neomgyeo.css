@@ -1,6 +1,7 @@
 /* 넘겨넘겨(모여서 하는 놀이 앱) 안내 쪽. 앱스토어와 앱 정보 화면에서 바로 들어온다.
    대문 사이트의 메뉴와 틀을 일부러 쓰지 않는다. 색과 제목 글꼴은 앱과 같다 */
 @font-face{font-family:"Gasoek One";src:url(/neomgyeo/gasoek.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gasoek One";src:url(/neomgyeo/gasoek-en.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+2019}
 @font-face{font-family:P;src:url(/fonts/pretendard-a.woff2) format("woff2");font-weight:45 920;font-display:swap}
 @font-face{font-family:PB;src:url(/fonts/pretendard-b.woff2) format("woff2");font-weight:45 920;font-display:swap}
 *{box-sizing:border-box}
@@ -21,3 +22,6 @@ main a{color:inherit;font-weight:700;text-underline-offset:4px}
 .go:focus-visible,a:focus-visible{outline:3px solid #ff4b2b;outline-offset:3px}
 footer{padding:20px 24px calc(env(safe-area-inset-bottom) + 40px);border-top:4px solid #141414;font-size:15px}
 footer a{color:inherit;margin-right:18px}
+/* 영어 쪽(/neomgyeo/en/) */
+:lang(en) body{word-break:normal;overflow-wrap:break-word}
+:lang(en) h1{font-size:clamp(34px,10vw,56px)}
