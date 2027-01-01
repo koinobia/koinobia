@@ -244,7 +244,7 @@ PAGES.forEach(([url, rel]) => {
   if (!fs.existsSync(path.join(ROOT, rel))) { console.warn('쪽이 없어요:', rel); return; }
   let html = read(rel);
   const feed = url === '/news/' && fs.existsSync(path.join(ROOT, 'news/feed.xml'))
-    ? '\n<link rel="alternate" type="application/rss+xml" title="코이노비아 소식" href="/news/feed.xml">' : '';
+    ? '\n<link rel="alternate" type="application/rss+xml" title="코이노비아, 만드는 이야기" href="/news/feed.xml">' : '';
   const inner = '\n<link rel="canonical" href="' + ORIGIN + url + '">' + feed + (url === '/' ? '\n' + orgLd.map(ldJson).join('\n') : '') + '\n';
   // 이미 손으로 적은 canonical이 있으면 건드리지 않아요
   const s = '<!-- seo:head:start -->';
@@ -292,11 +292,11 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     '- [교회](' + ORIGIN + '/church/): 교회 단위로 앱을 쓰는 방법과 약속',
     '- [코이노비아 리포트](' + ORIGIN + '/report/): 우리 교회 건강 검진. 교인들에게 이름 없이 묻고 결과를 보고서로 정리해 드리는 일, 상품과 가격, 견본',
     '- [코이노비아 교육](' + ORIGIN + '/education/): 강사를 부르지 않고 하는 교회 교육. 주일학교 교사와 소그룹 리더, 부모의 답에 맞추어 세미나의 발표 자료와 대본, 활동지를 만들어 드리는 일, 주제와 가격, 견본(재정, 결혼은 준비 중)',
-    '- [이야기](' + ORIGIN + '/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지',
+    '- [시작한 까닭](' + ORIGIN + '/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지',
     '- [만드는 사람](' + ORIGIN + '/about/maker/): 대표 소개와 지키는 가치',
     '- [이름과 로고](' + ORIGIN + '/about/brand/): 이름의 뜻, 워드마크와 로고, 색',
     '- [라이브러리](' + ORIGIN + '/library/): 성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글',
-    '- [소식](' + ORIGIN + '/news/): 안내와 새 책, 앱 이야기',
+    '- [만드는 이야기](' + ORIGIN + '/news/): 앱과 책을 만든 까닭, 새 책과 안내',
     '- [개인정보 처리방침](' + ORIGIN + '/privacy/)', '',
     '## 라이브러리', '', ...LIB.map(p => '- [' + p.title + '](' + ORIGIN + '/library/' + p.id + '/): ' + p.sum), ''];
   shelves.forEach(s => {
@@ -332,11 +332,11 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     ['교육', '리더 교육', '강사 없이 하는 소그룹 리더 세미나, 발표 자료와 대본, 활동지, 구역장, 목자, 셀 리더', '/education/?f=leader'],
     ['교육', '부모 교육', '강사 없이 하는 부모 세미나, 아이와 대화, 화 다스리기, 휴대폰 약속, 가정예배', '/education/?f=parent'],
     ['리포트', '코이노비아 리포트', '우리 교회 건강 검진, 교회 설문과 결과 분석, 가격, 보고서 견본', '/report/'],
-    ['안내', '이야기', '코이노비아를 왜, 누구를 위해 만드는지', '/about/'],
+    ['안내', '시작한 까닭', '코이노비아를 왜, 누구를 위해 만드는지', '/about/'],
     ['안내', '만드는 사람', '대표 소개와 지키는 가치', '/about/maker/'],
     ['안내', '이름과 로고', '이름의 뜻, 워드마크와 로고, 색', '/about/brand/'],
     ['안내', '라이브러리', '성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글', '/library/'],
-    ['안내', '소식', '공지와 새 책, 앱 이야기', '/news/'],
+    ['안내', '만드는 이야기', '앱과 책을 만든 까닭, 새 책과 안내', '/news/'],
     ['안내', '후원 안내', '', '/support/'], ['안내', '개인정보 처리방침', '', '/privacy/'], ['안내', '이용약관', '', '/terms/'], ['안내', '출처', '', '/credits/']
   ];
   books.forEach(b => l.push(['책', b.title, b.sub || '', '/books/' + b.id + '/']));
@@ -347,7 +347,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     if (!names.has(b.id + t) && !BP.WEB.some(w => w[1] === t)) { names.add(b.id + t); l.push(['자료', t, b.title, '/books/' + b.id + '/#bk-library']); }
   }));
   LIB.forEach(p => l.push(['글', p.title, p.sum, '/library/' + p.id + '/']));
-  posts.forEach(p => l.push(['소식', p.title, p.sum, '/news/' + p.id + '/']));
+  posts.forEach(p => l.push(['이야기', p.title, p.sum, '/news/' + p.id + '/']));
   write('search.json', '[\n' + l.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 })();
 

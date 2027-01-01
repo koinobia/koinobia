@@ -13,11 +13,11 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20270102p';
+const V = '20270102q';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
-  ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['edu', '교육', '/education/'], ['books', '책', '/books/'], ['report', '리포트', '/report/'],
-  ['about', '이야기', '/about/'], ['library', '라이브러리', '/library/'], ['news', '소식', '/news/']
+  ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['edu', '교육', '/education/'], ['report', '리포트', '/report/'], ['books', '책', '/books/'],
+  ['library', '라이브러리', '/library/'], ['news', '만드는 이야기', '/news/']
 ];
 const FOOT = [
   ['후원 안내', '/support/'], ['문의', 'mailto:' + MAIL],

@@ -17,11 +17,11 @@
 - [교회](https://koinobia.com/church/): 교회 단위로 앱을 쓰는 방법과 약속
 - [코이노비아 리포트](https://koinobia.com/report/): 우리 교회 건강 검진. 교인들에게 이름 없이 묻고 결과를 보고서로 정리해 드리는 일, 상품과 가격, 견본
 - [코이노비아 교육](https://koinobia.com/education/): 강사를 부르지 않고 하는 교회 교육. 주일학교 교사와 소그룹 리더, 부모의 답에 맞추어 세미나의 발표 자료와 대본, 활동지를 만들어 드리는 일, 주제와 가격, 견본(재정, 결혼은 준비 중)
-- [이야기](https://koinobia.com/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지
+- [시작한 까닭](https://koinobia.com/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지
 - [만드는 사람](https://koinobia.com/about/maker/): 대표 소개와 지키는 가치
 - [이름과 로고](https://koinobia.com/about/brand/): 이름의 뜻, 워드마크와 로고, 색
 - [라이브러리](https://koinobia.com/library/): 성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글
-- [소식](https://koinobia.com/news/): 안내와 새 책, 앱 이야기
+- [만드는 이야기](https://koinobia.com/news/): 앱과 책을 만든 까닭, 새 책과 안내
 - [개인정보 처리방침](https://koinobia.com/privacy/)
 
 ## 라이브러리
