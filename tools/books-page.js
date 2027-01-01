@@ -1,4 +1,4 @@
-// 교육과 책의 책장, 자료실, 흐르는 책 줄, 소식 목록의 HTML을 만들어요(2026-12-24 새 디자인). tools/make-seo.js가 불러 써요.
+// 책 쪽의 책장, 자료실, 흐르는 책 줄, 소식 목록의 HTML을 만들어요(2026-12-24 새 디자인). tools/make-seo.js가 불러 써요.
 // 책 정보는 모두 site.js의 books와 bookShelves에서 와요. 새 책을 더하면 여기를 고치지 않아도 책장과 자료실에 나와요.
 'use strict';
 const fs = require('fs');

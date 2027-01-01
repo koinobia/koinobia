@@ -20,6 +20,7 @@
 .mb { display: none; }
 @media (min-width: 800px) { .nav { height: 64px; } .ib { width: 48px; height: 48px; } .ib:hover { background: var(--gray); } }
 @media (max-width: 799px) { .nav nav { display: none; } .mb { display: grid; } .nav .ibs { margin-left: auto; } }
+@media (min-width: 800px) and (max-width: 979px) { .nav nav a { padding: 0 12px; } }
 .nav a:focus-visible, .ib:focus-visible, .mn a:focus-visible, #qr a:focus-visible, footer.site a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 /* 더 보기 메뉴(#dm)와 찾기 창(#ds) */

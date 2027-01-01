@@ -6,7 +6,7 @@
 #
 #   python3 tools/make-small.py      (Pillow가 있어야 해요: pip install pillow)
 #
-#  - books/covers/<id>.webp      → img/<id>.webp              교육과 책 책장, 흐르는 줄, 자료실
+#  - books/covers/<id>.webp      → img/<id>.webp              책 책장, 흐르는 줄, 자료실
 #  - news/list.json의 글 사진     → img/news/<글>.webp, -2.webp 소식 목록의 작은 사진. 자르지 않아요
 #  - 맨 위 글의 사진              → img/news/<글>-a.webp, -b.webp  둘 다 세로로 긴 사진이면 두 장, 아니면 첫 장만
 # .github/workflows/news-seo.yml이 make-news-seo.js 다음, make-seo.js 앞에 돌려요.
