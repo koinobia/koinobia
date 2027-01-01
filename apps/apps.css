@@ -1,7 +1,4 @@
-/* 앱 쪽의 갈래 단추, 그리고 쓰닷 소개 쪽에만 쓰는 모양이에요. look.css 다음에 불러요 */
-.kind{padding-top:clamp(28px,3vw,44px)}
-.kind+div .top{padding-top:26px!important}
-#p-together .top{padding-top:26px!important}
+/* 쓰닷 소개 쪽에만 쓰는 모양이에요. look.css 다음에 불러요 */
 .ap.solo{grid-template-columns:minmax(0,680px);justify-content:center}
 .inkc{--c:#14161F}
 .inkc .btn{background:var(--c)}
@@ -12,8 +9,7 @@
 .aic{border-radius:22.5%}
 .soon{display:inline-block;margin:22px 0 0;padding:9px 18px;border-radius:99px;background:var(--gray);font-weight:600;font-size:15px}
 .hug{padding-bottom:0!important}
-.inkc .note,#p-together .note{margin:22px 0 0;font-size:15px;color:var(--sub)}
-#p-together .top{padding-bottom:clamp(56px,6vw,90px)}
+.inkc .note{margin:22px 0 0;font-size:15px;color:var(--sub)}
 .js .night .para i:not(.l){color:#55524A}
 .ban{position:relative;margin:clamp(30px,3.4vw,48px) calc(50% - 50vw) 0;padding:0 0 clamp(36px,4vw,56px);overflow:hidden}
 .ban .phone{position:relative;width:clamp(200px,calc((100svh - 400px)/2.09),270px);margin:0 auto}

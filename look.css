@@ -517,6 +517,8 @@ section[id],.who>div[id]{scroll-margin-top:72px}
 .wk{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1040px;margin:44px auto 0;text-align:left}.wk>div{background:var(--gray);border-radius:28px;padding:34px 34px 0;overflow:hidden;display:flex;flex-direction:column}
 .wk b{font-size:1.4rem;letter-spacing:-.04em}.wk p{margin:8px 0 0;color:var(--sub);word-break:keep-all}
 .ics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:auto 0;padding:38px 0 42px;text-align:center}.ics a{color:inherit;text-decoration:none;font-size:15px;font-weight:600}.ics img{display:block;width:100%;max-width:88px;aspect-ratio:1;margin:0 auto 12px;border-radius:22%;transition:transform .25s}.ics a:hover img{transform:translateY(-4px)}
+/* 만드는 사람: 쓰닷., 7리터, 게임은 한 칸 아래에 따로(2027-01-01) */
+.wk>.etc{grid-column:1/-1;scroll-margin-top:100px}.etc .ics{grid-template-columns:repeat(3,1fr);max-width:560px}.etc .ln{box-shadow:0 0 0 1px #E1E4EC}.etc small{display:block;margin-top:2px;font-weight:400;color:var(--sub)}
 .mkb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 40px}.mkb img{width:100%;height:auto;border-radius:4px;box-shadow:0 12px 26px -10px rgba(20,22,31,.4)}
 @media(max-width:799px){.mkq{grid-template-columns:1fr;gap:14px}.mkq p{padding:26px 24px 30px}.wk{grid-template-columns:1fr;gap:14px}.wk>div{padding:26px 24px 0}.mkb{gap:10px;margin:26px 0 30px}.ics{gap:12px;padding:28px 0 30px}.ics a{font-size:14px}}
 /* 도키마, 텔리오 */
