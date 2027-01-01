@@ -11,4 +11,5 @@
   .kit img{width:31%}
   .kit img:nth-child(2){width:66%;margin:0 -14% -14px}
   .pps{grid-template-columns:1fr 1fr}
+  .fl{grid-template-columns:1fr}
 }
