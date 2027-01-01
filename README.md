@@ -41,6 +41,7 @@
 3. `node tools/make-library.js`, `node tools/make-library-share.js`(링크 미리보기 그림, playwright 필요), `node tools/make-seo.js`를 차례로 돌려요.
 - 글을 고치면 `list.js`의 그 글에 `updated: '고친 날'`을 적어요. 글 이름(주소)은 공개한 뒤 바꾸지 않아요.
 - 글 쓰는 약속: 제목은 사람들이 찾는 물음 그대로, 첫 두세 문장에서 바로 답하기, 그림이나 계산이나 예시 하나, 끝에 이어지는 앱이나 책 한 줄. 연구나 역사를 쓰면 맨 아래에 출처를 적어요. 성경 본문은 옮기지 않고 장절과 쉬운 풀이만 써요. 겪지 않은 일을 겪은 것처럼 쓰지 않아요.
+- 글 끝의 글쓴이 소개는 `tools/make-library.js`의 `ME`예요. 만드는 사람 쪽(`/about/maker/`)의 첫 문장과 같게 둬요(2027-01-01).
 - 모양은 `library.css`, 주제 고르기와 통독 계산은 `library.js`예요.
 
 ## 소식 올리기

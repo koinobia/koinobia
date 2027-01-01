@@ -20,6 +20,8 @@ const { TOPICS, POSTS } = require('./library/list.js');
 const PICS = require('./library/pics.js');
 
 const INTRO = '성경을 읽고, 기도하고, 함께 배우다가 생기는 물음에 답합니다.';
+// 글 끝에 넣는 글쓴이 소개예요. 만드는 사람 쪽(/about/maker/)의 첫 문장과 같게 둬요(2027-01-01)
+const ME = '배움과 가르침을 연구하고 사람이 서로 마주 앉도록 돕는 사람, <b>이준유</b>입니다.';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 const day = d => { const [y, m, x] = d.split('-').map(Number); return y + '년 ' + m + '월 ' + x + '일'; };
@@ -92,6 +94,7 @@ function postPage(p, i) {
   const main = `<article class="rd"><a class="bk0" href="/library/">라이브러리</a>
 <small>${p.topic}</small><h1>${esc(p.title)}</h1>
 ${body}
+<p class="by">${ME} <a href="/about/maker/">소개 보기</a></p>
 <p class="day"><time datetime="${p.updated || p.date}">${day(p.updated || p.date)}</time>${p.updated ? '에 고쳤습니다.' : '에 썼습니다.'}</p>
 <nav class="mo" aria-label="이어서 읽기">${more.map(x => `<a href="/library/${x.id}/"><small>${x.topic}</small><b>${esc(x.title)}</b></a>`).join('')}<a class="all" href="/library/">글 모두 보기</a></nav>
 </article>`;
