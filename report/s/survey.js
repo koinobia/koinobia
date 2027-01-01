@@ -9,25 +9,33 @@
     if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); put(localStorage, 'rp-device', d); }
     return d;
   }
-  function list() { return S.questions.filter(function (q) { return !q.when || A[q.when.id] != null && A[q.when.id] !== q.when.not; }); }
+  // 앞 물음의 답에 따라 나오는 물음: not은 그 보기를 고르지 않았을 때, has는 골랐을 때
+  function seen(w) { var a = A[w.id]; return a != null && (w.has != null ? [].concat(a).indexOf(w.has) >= 0 : a !== w.not); }
+  function list() { return S.questions.filter(function (q) { return !q.when || seen(q.when); }); }
+  // 한 사람이 답하는 물음의 수. 영역을 몇 개 고르느냐에 따라 달라지면 '6~8개'처럼 적는다
+  function count() {
+    var n = S.questions.filter(function (q) { return !q.when; }).length, b = S.questions.filter(function (q) { return q.when && q.when.has != null; });
+    if (!b.length) return list().length + '개';
+    var up = S.questions.find(function (q) { return q.id === b[0].when.id; }), per = b.filter(function (q) { return q.when.has === b[0].when.has; }).length;
+    return (n + per) + '~' + (n + per * (up.max || 1)) + '개';
+  }
+  var TOTAL = '이름과 교회를 알 수 없게 여러 교회의 답을 더한 숫자만 남겨, 교육 자료를 고치고 코이노비아의 글에 씁니다.';
   function save() { put(sessionStorage, KEY, JSON.stringify(A)); }
 
   function first() {
     if (S.kind === 'T' || S.kind === 'L') return seminar(S.kind === 'L');
     var youth = S.audience === 'youth', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
-    // 연구 동의는 선택이다. 물어도 되는 설문인지는 서버가 정한다(청소년부, 대상 30명 미만은 묻지 않음)
-    var study = S.research && el('input', { type: 'checkbox', checked: A.agree_research === true, onchange: function (e) { A.agree_research = e.target.checked; save(); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
-      el('p', {}, '물음 ' + list().length + '개, 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      el('p', {}, '물음 ' + count() + ', 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       youth && el('p', {}, '만 14세가 넘은 분만 답해 주세요.'),
       el('ul', { class: 'notes' },
         el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 보고서만 갑니다. 분석을 맡은 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다. 어느 쪽지로 어떤 답을 했는지는 남기지 않습니다.'),
         el('li', {}, el('b', {}, '글로 적은 답은 AI가 주제별로 나눕니다'), 'Anthropic의 Claude를 씁니다. 이름과 연락처는 적지 말아 주세요.'),
-        el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), '신앙을 묻는 문항이 있습니다. 답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
+        el('li', {}, el('b', {}, '답은 보고서를 보내고 30일 뒤에 지웁니다'), youth ? '이름 없는 합계만 남깁니다.' : TOTAL),
+        el('li', {}, el('b', {}, '신앙을 묻는 문항이 있습니다'), '답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
-      el('label', { class: 'agree' }, yes, el('span', {}, (study ? '(필수) ' : '') + '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
-      study && el('label', { class: 'agree' }, study, el('span', {}, '(선택) 저는 만 19세 이상이며, 제 답을 이름 없이 3년까지 보관하며 교회 교육 연구에 쓰는 데 동의합니다. 동의하지 않아도 설문에 참여할 수 있습니다.')),
+      el('label', { class: 'agree' }, yes, el('span', {}, '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
       el('p', { class: 'err', role: 'alert' }),
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
@@ -35,11 +43,12 @@
   // 교사 세미나와 리더 세미나의 네 물음. 신앙을 묻지 않고 글로 적는 답도 없어 안내가 짧다
   function seminar(leader) {
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, leader ? '리더께 여쭙니다' : '선생님께 여쭙니다'),
-      el('p', {}, (leader ? '리더 모임' : '교사 모임') + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + list().length + '개이고 1~2분 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      el('p', {}, (leader ? '리더 모임' : '교사 모임') + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + count() + '이고 ' + (S.questions.length > 5 ? '2~3분' : '1~2분') + ' 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       el('ul', { class: 'notes' },
         el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 숫자만 갑니다. 3명보다 적게 고른 답은 알려 드리지 않습니다.'),
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다.'),
-        el('li', {}, el('b', {}, '가장 많은 답에 맞추어 주제를 정합니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다. 답은 자료를 보내고 30일 뒤에 지웁니다.')),
+        el('li', {}, el('b', {}, '가장 많은 답에 맞추어 주제를 정합니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
+        el('li', {}, el('b', {}, '답은 자료를 보내고 30일 뒤에 지웁니다'), TOTAL)),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
       el('p', { class: 'err', role: 'alert' }),
       el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '시작하기'));
@@ -108,7 +117,7 @@
 
   function send(b) {
     var out = {}; list().forEach(function (q) { var a = A[q.id]; if (a != null && !(q.type === 'text' && !a.trim())) out[q.id] = a; });
-    if (S.research && A.agree_research === true) out.agree_research = true;
+    out.total_told = true;                                                      // 합계에 쓴다는 안내(TOTAL)를 본 답이라는 표시. 안내를 빼면 이 줄도 뺀다
     b.disabled = true; b.textContent = '보내는 중';
     R.call('report_answer_put', { p_token: R.token, p_device: device(), p_ans: out }).then(function () { put(sessionStorage, KEY, null); put(localStorage, KEY + '-done', '1'); done(); })
       .catch(function (e) { b.disabled = false; b.textContent = '보내기'; if (/이미 답했|이미 쓴/.test(e.message)) { put(localStorage, KEY + '-done', '1'); already(); } else say(e.message); });
