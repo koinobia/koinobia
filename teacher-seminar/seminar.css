@@ -24,7 +24,20 @@
 .way.me h3,.way.me li b{color:var(--blue)}
 .way.me li{box-shadow:inset 0 0 0 2px var(--blue)}
 .way.me li+li::before{border-color:var(--blue)}
+/* 한 번 세미나와 한 해 세미나를 나란히 놓고 비교해요. 카드는 리포트의 .pc를 같이 써요 */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin:44px auto 0;text-align:left}
+.vs .pc,.vs .pc.main{padding:clamp(24px,3vw,36px);gap:26px}
+.vs .mt{flex-direction:column}
+.vs .mt em{text-align:left}
+.tm{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.vs .pc .tm li{display:block;flex:1 1 0;padding:10px 0;border-radius:12px;background:#fff;color:var(--blue);font-weight:600;text-align:center}
+.vs dl{margin:0;display:grid;gap:14px}
+.vs dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.vs dt{font-weight:600}
+.vs dd{margin:0;color:var(--sub);word-break:keep-all}
+.vs .main dd{color:#D9DEFA}
 @media(max-width:799px){
+  .vs{grid-template-columns:minmax(0,1fr)}
   .kit img{width:31%}
   .kit img:nth-child(2){width:66%;margin:0 -14% -14px}
   .pps{grid-template-columns:1fr 1fr}
