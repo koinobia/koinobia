@@ -167,6 +167,8 @@
       el('h1', {}, c.name),
       r ? el('section', { class: 'now' }, cover(r, c.name), el('div', {}, el('h2', {}, title(r)), el('p', { class: 'sub' }, ym(r.sent) + '에 받았습니다.'), el('div', { class: 'acts' }, two(r, c.name, e)), e)) : el('p', { class: 'sub' }, '아직 받은 보고서가 없습니다.'),
       r && learn(r), r && compare(r, L),
+      // 섬기는 사람에게 물은 보고서에만 교사 교육을 한 줄로 권한다(2027-01-01). 글은 리포트 쪽 맨 아래와 같게 둔다
+      r && (r.product === 'all' || r.product === 'B') && el('p', { class: 'note help' }, '교사 교육이 필요하시면 ', el('a', { href: '/teacher-seminar/' }, '교사 세미나'), '도 있습니다.'),
       L.length > 1 && [el('h2', {}, '지난 리포트'), el('ul', { class: 'old' }, L.slice(1).map(function (x) { var e2 = err(); return el('li', {}, cover(x, c.name), el('b', {}, title(x)), el('p', { class: 'sub' }, ym(x.closed)), two(x, c.name, e2, 'lk'), e2); }))],
       el('div', { class: 'end' }, el('a', { class: 'lk', href: '../#s-ask' }, '다음 설문 의뢰하기'), btn('다른 담당자 초대', function () { invite(c); }, 'lk'), btn('보관함에서 나가기', function () { leave(c); }, 'lk'), btn('로그아웃', logout, 'lk')),
       r && el('p', { class: 'note' }, '보고서는 설문을 마감한 날부터 3년 동안 보관합니다.'),
