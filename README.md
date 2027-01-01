@@ -8,7 +8,7 @@
 | 메뉴 | 주소 | 내용을 고치는 곳 |
 |---|---|---|
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
-| 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽은 신앙생활과 모임과 배움 두 갈래예요(2026-12-26). 갈래 단추와 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
+| 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽은 신앙생활과 모임과 배움 두 갈래예요(2026-12-26). 모임과 배움의 7리터는 소개 쪽을 따로 두지 않고 7liter.com으로 이어요(2027-01-01). 갈래 단추와 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
 | 공방 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
 | 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
 | 라이브러리 | `/library/` | `tools/library/`의 글을 고치고 `node tools/make-library.js`를 돌려요(아래 '라이브러리 글 올리기') |
