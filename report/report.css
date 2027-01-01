@@ -27,22 +27,31 @@
 .inc svg{display:block;width:30px;height:30px;margin:0 auto 8px;color:var(--blue)}
 .pl{max-width:820px;margin:52px auto 0;text-align:left}
 .pl h3{font-size:1.200rem;letter-spacing:-.03em;text-align:center;margin:44px 0 16px}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .pc{background:var(--gray);border-radius:24px;padding:28px 24px 24px;display:flex;flex-direction:column;gap:20px}
-.pc>div:not(.sum){flex:1}
 .pc b{display:block;font-size:1.200rem;letter-spacing:-.03em}
 .pc span{color:var(--sub);font-size:15px}
 .pc em{font-style:normal;font-weight:700;font-size:1.700rem;line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .pc em i{font-style:normal;font-weight:500;font-size:1rem;margin-left:2px}
 .ppl{display:block;width:136px;fill:#D0D5E4}
 .ppl .on{fill:var(--blue)}
-.pc.wide{flex-direction:row;align-items:center;gap:32px;padding:26px 32px 26px 24px}
-.pc.lec{margin-top:14px}
-.pc em small{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--sub);margin-top:9px;text-align:right}
-.pc.all{background:var(--blue);color:#fff}
-.pc.all span{color:#D9DEFA}
-.sum .ppl{width:78px;fill:#5A6CCB}
-.sum .ppl .on{fill:#fff}
+/* 대표 상품(종합)은 크게, 나머지는 아래에 작은 줄로 */
+.pc.main{background:var(--blue);color:#fff;padding:clamp(28px,4vw,44px);gap:34px}
+.pc.main span,.pc.main small{color:#D9DEFA}
+.pc.main .ppl{width:100%;max-width:136px;fill:#5A6CCB}
+.pc.main .ppl .on{fill:#fff}
+.mt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px}
+.mt b{font-size:clamp(1.500rem,3vw,2rem);line-height:1.3}
+.mt em{font-size:clamp(1.800rem,3.4vw,2.400rem);text-align:right}
+.mt em small{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.pc.main ul{list-style:none;margin:0;padding:30px 0 0;border-top:1px solid #5A6CCB;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pc.main li b{margin-top:16px;font-size:1.080rem}
+.few{list-style:none;margin:0;padding:0;border-top:1px solid #E1E4EC}
+.few li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid #E1E4EC;word-break:keep-all}
+.few b{display:block;font-weight:600}
+.few span{display:block;font-size:15px;color:var(--sub)}
+.few em{font-style:normal;font-weight:600;white-space:nowrap}
+.few i{font-style:normal;font-weight:500;margin-left:1px}
+.few .rl{margin:0;padding:10px 0 2px}
 .pl details{margin-top:22px}
 .pl summary{cursor:pointer;text-align:center;color:var(--blue);font-weight:600;font-size:15px;padding:10px;list-style:none}
 .pl summary::-webkit-details-marker{display:none}
@@ -67,7 +76,6 @@
 .rp+.hold+.rh{margin-top:28px}
 .lb{max-width:640px;margin:44px auto 0;padding:32px clamp(20px,4vw,40px);background:var(--gray);border-radius:24px;text-align:left}.lb h3{font-size:1.200rem;letter-spacing:-.03em;margin:0 0 10px}.lb ul{padding:0;margin:0;list-style:none}.lb li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-bottom:1px solid #DDE0E9}.lb li span{color:var(--sub)}.lb .note{margin-top:14px;font-size:14px}
 .rl{display:inline-block;margin-top:20px;font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;padding:10px}
-.pc.lec .rl{display:block;margin:0;padding:6px 0}
 /* 비용 비교: 막대 길이는 1,000,000원을 끝으로 한 실제 비율이에요. 진한 회색은 가장 낮은 가격까지, 옅은 회색은 가장 높은 가격까지 */
 .cb{list-style:none;max-width:860px;margin:clamp(36px,4vw,56px) auto 0;padding:0;text-align:left}
 .cb li+li{margin-top:34px}
@@ -102,16 +110,13 @@
   .st>div{grid-template-columns:1fr;padding:20px 0}
   .un.lc{grid-template-columns:1fr}
   .inc{font-size:13px;gap:16px}
-  .tri{grid-template-columns:1fr}
-  .pc,.pc.wide{flex-direction:row;align-items:center;gap:16px;padding:20px}
-  .pc .ppl{width:84px;flex:none}
-  .pc b{font-size:1.050rem}
-  .pc span{font-size:13.500px;display:block}
-  .pc em{font-size:1.200rem}
-  .pc em i{font-size:13px}
-  .pc.all{flex-wrap:wrap}
-  .pc.all .sum{width:100%;justify-content:center}
-  .pc.all .ppl{width:72px}
+  .mt{flex-direction:column}
+  .mt em{text-align:left}
+  .pc.main ul{grid-template-columns:1fr;gap:20px}
+  .pc.main li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center}
+  .pc.main .ppl{grid-row:1/3}
+  .pc.main li b{margin:0;align-self:end}
+  .pc.main li span{align-self:start}
   .un.four{grid-template-columns:1fr}
 }
 
