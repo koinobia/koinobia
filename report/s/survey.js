@@ -23,7 +23,8 @@
   function save() { put(sessionStorage, KEY, JSON.stringify(A)); }
 
   function first() {
-    if (S.kind === 'T' || S.kind === 'L') return seminar(S.kind === 'L');
+    if (S.audience === 'after') return after();
+    if (S.field || S.kind === 'T' || S.kind === 'L') return seminar(S.kind === 'L');
     var youth = S.audience === 'youth', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
       el('p', {}, '물음 ' + count() + ', 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
@@ -49,6 +50,18 @@
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다.'),
         el('li', {}, el('b', {}, '가장 많은 답에 맞추어 주제를 정합니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
         el('li', {}, el('b', {}, '답은 자료를 보내고 30일 뒤에 지웁니다'), TOTAL)),
+      el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
+      el('p', { class: 'err', role: 'alert' }),
+      el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '시작하기'));
+  }
+
+  // 세미나 한 달 뒤의 세 물음. 어느 분야든 같은 화면을 쓴다
+  function after() {
+    R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, '한 달 동안 어떠셨나요?'),
+      el('p', {}, S.field + '에서 정한 것을 해 보셨는지 여쭙니다. 물음은 ' + S.questions.length + '개이고 1분이면 됩니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      el('ul', { class: 'notes' },
+        el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '10명이 답하면 교회에 모은 숫자를 알려 드립니다. 3명보다 적게 고른 답은 알려 드리지 않습니다.'),
+        el('li', {}, el('b', {}, '답은 설문이 끝나고 30일 뒤에 지웁니다'), TOTAL)),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
       el('p', { class: 'err', role: 'alert' }),
       el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '시작하기'));

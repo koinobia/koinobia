@@ -3,10 +3,10 @@
   'use strict';
   var R = window.RP, el = R.el, NAME = { A: '교인 전체', B: '섬기는 사람', C: '새가족', T: '선생님', L: '리더' }, D;
   var PRODUCT = { dept: '부서 리포트', A: '교회 리포트 A', B: '교회 리포트 B', C: '교회 리포트 C', all: '교회 종합 리포트', T: '교사 세미나', L: '리더 세미나' };
-  function sem() { return D.product === 'T' || D.product === 'L'; }   // 세미나 상품. 설문이 짧고 자료를 보낸다
+  function sem() { return !!D.field || D.product === 'T' || D.product === 'L'; }   // 세미나 상품. 설문이 짧고 자료를 보낸다
   function pack() { return !!(D.kit && D.kit.pack); }
-  function name(s) { return NAME[s.kind] || D.dept || '부서'; }
-  function head(t, s) { return [R.logo(), el('p', { class: 'eyebrow' }, D.church + ' ' + PRODUCT[D.product]), el('h1', {}, t), s && el('p', {}, s)]; }
+  function name(s) { return NAME[s.kind] || D.who || D.dept || '부서'; }
+  function head(t, s) { return [R.logo(), el('p', { class: 'eyebrow' }, D.church + ' ' + (D.field || PRODUCT[D.product])), el('h1', {}, t), s && el('p', {}, s)]; }
   function btn(t, f, line) { return el('button', { class: 'btn' + (line ? ' line' : ''), type: 'button', onclick: f }, t); }
   function err() { return el('p', { class: 'err', role: 'alert' }); }
 
@@ -44,7 +44,7 @@
     var e1 = err();
     var small = D.surveys.some(function (s) { return s.small; });
     var ok = btn('이대로 시작', function () { act(ok, e1); });
-    R.show.apply(null, head('설문을 확인해 주세요', sem() ? NAME[D.product] + '들께 드릴 물음입니다. ' + (pack() ? '답이 많은 주제부터 네 번의 차례를 정합니다.' : '가장 많은 답에 맞추어 주제를 고릅니다.') : '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && !sem() && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
+    R.show.apply(null, head('설문을 확인해 주세요', sem() ? name({ kind: D.product }) + '들께 드릴 물음입니다. ' + (pack() ? '답이 많은 주제부터 네 번의 차례를 정합니다.' : '가장 많은 답에 맞추어 주제를 고릅니다.') : '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && !sem() && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
       el('div', { class: 'steps' },
         D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
           [ways(), el('div', { class: 'card' }, el('h3', {}, '문항을 확인하셨으면'), el('p', {}, '응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1)],
@@ -91,8 +91,35 @@
     }), btn('응답 수 새로 보기', load, true), swap()));
   }
   function draw() { paint(); document.querySelector('main').append(el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침'))); }
+  // 세미나 한 달 뒤: 짧은 설문의 링크나 답, 그리고 담당자의 후기
+  function later(a) {
+    if (a.state === 'open') {
+      var url = link({ token: a.token }), e = el('p', { class: 'sub', role: 'status' });
+      return el('div', { class: 'card' }, el('h3', {}, '한 달 뒤 설문'), el('p', { class: 'big' }, a.n + '명'), el('p', {}, name({ kind: D.product }) + '들께 아래 링크를 보내 주세요. 물음은 세 개입니다. ' + R.day(a.close_on) + '까지 받고, 10명이 답하면 모은 숫자를 알려 드립니다.'), el('span', { class: 'link' }, url),
+        el('div', { class: 'acts' }, btn('링크 복사', function () { navigator.clipboard.writeText(url).then(function () { e.textContent = '복사했습니다.'; }, function () { e.textContent = '위 주소를 길게 눌러 복사해 주세요.'; }); })), e);
+    }
+    if (a.sums) return el('div', { class: 'card' }, el('h3', {}, '한 달 뒤 설문의 답'), el('p', {}, a.n + '명이 답했습니다.'),
+      a.sums.map(function (q) { return [el('h4', {}, q.title), el('ul', { class: 'cnt' }, q.rows.map(function (r) { return el('li', {}, el('span', {}, r[0]), el('b', {}, r[1] == null ? '3명보다 적음' : r[1] + '명')); }))]; }).flat());
+    if (a.asked) return el('div', { class: 'card' }, el('h3', {}, '한 달 뒤 설문'), el('p', {}, a.n + '명이 답했습니다. 10명보다 적어 답은 보여 드리지 않습니다.'));
+    return el('div', { class: 'card' }, el('h3', {}, '함께 돌아보기'), el('p', {}, '모이셨을 때 10분만 이야기해 보세요.'), el('ul', { class: 'cnt' }, (a.titles || []).map(function (t) { return el('li', {}, t); })));
+  }
+  function review(a) {
+    var t = el('textarea', { maxlength: 500, 'aria-label': '후기' }), ok = el('input', { type: 'checkbox', checked: a.say_ok, onchange: show }), nm = el('input', { type: 'checkbox', checked: a.say_named }), e = el('p', { class: 'sub', role: 'status' });
+    var n = el('label', { class: 'agree' }, nm, el('span', {}, '교회 이름도 함께 적어도 됩니다.'));
+    function show() { n.hidden = !ok.checked; }
+    t.value = a.say || ''; show();
+    var b = btn(a.say ? '고치기' : '보내기', function () {
+      if (!t.value.trim() && !a.say) { e.textContent = '후기를 적어 주세요.'; return; }
+      b.disabled = true; e.textContent = '';
+      R.call('report_church_say', { p_token: R.token, p_text: t.value, p_ok: ok.checked, p_named: ok.checked && nm.checked }).then(function (d) { D = d; draw(); var m = document.querySelector('.said'); if (m) { m.textContent = d.after.say ? '고맙습니다. 잘 받았습니다.' : '후기를 지웠습니다.'; m.scrollIntoView({ block: 'center' }); } })
+        .catch(function (x) { b.disabled = false; e.textContent = x.message; });
+    });
+    e.classList.add('said');
+    return el('div', { class: 'card' }, el('h3', {}, '후기'), el('p', {}, '좋았던 것이나 아쉬웠던 것을 적어 주세요. 자료를 고치는 데 씁니다. 사람 이름은 적지 말아 주세요.'), t,
+      el('label', { class: 'agree' }, ok, el('span', {}, '코이노비아 사이트와 안내 글에 실어도 됩니다(선택).')), n, el('p', { class: 'sub' }, '이 화면에서 언제든 고치거나 거두실 수 있습니다.'), b, e);
+  }
   function kit() {
-    if (D.state === 'sent') return R.show.apply(null, head('자료를 보내 드렸습니다', '담당자 메일을 확인해 주세요. 보이지 않으면 스팸함도 살펴봐 주세요.'));
+    if (D.state === 'sent') return R.show.apply(null, head('자료를 보내 드렸습니다', '담당자 메일을 확인해 주세요. 보이지 않으면 스팸함도 살펴봐 주세요.').concat(D.after ? [later(D.after), review(D.after)] : []));
     R.show.apply(null, head('자료를 만들고 있습니다', '다 만들면 메일로 보내 드립니다.').concat(D.surveys.length ? el('p', { class: 'sub' }, '응답: ' + D.surveys[0].n + '명') : []));
   }
   function paint() {
