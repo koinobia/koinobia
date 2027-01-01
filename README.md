@@ -10,10 +10,10 @@
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
 | 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽에는 코이데, 디다코, 도키마, 텔리오만 둬요. 쓰닷.과 7리터, Deskmate Games는 만드는 사람 쪽(`/about/maker/#etc`)에서 이어요. 쓰닷. 소개 쪽은 링크가 끊기지 않게 그대로 두고, 7리터는 7liter.com으로 이어요(2027-01-01). 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
 | 교육 | `/education/` | 코이노비아 교육의 소개와 의뢰. 분야(교사, 리더, 부모, 재정, 결혼)를 고르면 그 분야의 주제와 견본이 보여요. `?f=leader`처럼 적으면 그 분야가 열려요. 옛 주소 `/teacher-seminar/`와 `/leader-seminar/`는 여기로 이어요 |
+| 리포트 | `/report/` | `report/` |
 | 책 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
-| 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
 | 라이브러리 | `/library/` | `tools/library/`의 글을 고치고 `node tools/make-library.js`를 돌려요(아래 '라이브러리 글 올리기') |
-| 소식 | `/news/` | 운영자 사이트(admin.koinobia.com) '소식'에서 올린 글 |
+| 만드는 이야기 | `/news/`, `/about/` | 글은 운영자 사이트(admin.koinobia.com) '소식'에서 올려요. 맨 위 세 칸은 시작한 까닭 `/about/`, 만드는 사람 `/about/maker/`, 이름과 로고 `/about/brand/`로 이어요. 2027-01-02에 '이야기'와 '소식' 메뉴를 하나로 합쳤고, 주소는 모두 그대로예요 |
 
 - 메뉴에 없는 쪽: 모임과 교회 `/church/`(홈, 앱, 코이데, 디다코 쪽과 찾기에서 들어가요. 메뉴에 넣지 않기로 했어요, 2026-12-24), 후원 `/support/`, 약관, 처리방침, 출처, 주간 보고서 자료실.
 - 게임은 Deskmate Games의 방 `/games/`에 따로 있어요(2026-12-29). 코이노비아 쪽에서는 맨 아래 줄 끝의 'Deskmate Games' 하나로만 이어지고, 게임 쪽 맨 아래에는 '코이노비아가 만듭니다'가 있어요. 모양은 `games/games.css`, 움직임은 `games/games.js`(고치면 두 쪽의 `?v=` 번호를 올려요). 제목이나 게임 이름을 바꾸면 `tools/make-game-fonts.py`를 돌려요. 로고 그림은 `games/logo.svg`, `logo-line.svg`, `friends.svg`예요. 첫 쪽의 허그 파이트 그림은 dwittung 저장소의 `app/logo.webp`와 `app/cover/`, Heroes at the Gate 그림은 time-gate 저장소의 `app/logo.webp`와 `app/first-tall.webp`, `first-wide.webp`에서 가져와요(2027-01-01). `-wide`는 폭 521~820px에서만 쓰여요. 올타임 레전드는 Heroes at the Gate의 예전 이름이에요. 새 게임은 `games/index.html`의 '새 게임 자리'에 `<article class="po new"><h2 class="n">이름</h2><p>한 줄 소개</p><b>만들고 있습니다</b><div class="pic"><img src="/games/그림.webp" alt="설명"></div></article>`를 넣으면 칸 배치가 두 칸씩 두 줄로 저절로 바뀌어요. 넣은 뒤 `tools/make-game-fonts.py`를 돌리고, 맨 위 설명 두 곳과 `tools/make-seo.js`의 게임 줄에도 이름을 더해요.
@@ -36,7 +36,7 @@
 - 첫 화면 사진은 `<link rel="preload">`로 먼저 받고, 나머지는 첫 화면이 다 뜬 뒤 미리 받아 둬요.
 
 ## 라이브러리 글 올리기(2026-12-25)
-라이브러리는 "성경을 읽고, 기도하고, 함께 배우다가 생기는 물음"에 답하는 글만 모으는 곳이에요. 찾아올 사람은 모임을 이끌거나 누군가를 가르치는 분이에요. 주제는 성경, 기도, 모임, 교회사, 교육 다섯이에요. 양식과 미리보기 같은 자료는 책에, 앱을 만든 이야기는 소식에 둬요.
+라이브러리는 "성경을 읽고, 기도하고, 함께 배우다가 생기는 물음"에 답하는 글만 모으는 곳이에요. 찾아올 사람은 모임을 이끌거나 누군가를 가르치는 분이에요. 주제는 성경, 기도, 모임, 교회사, 교육 다섯이에요. 양식과 미리보기 같은 자료는 책에, 앱을 만든 이야기와 새 안내는 만드는 이야기에 둬요.
 1. `tools/library/<글 이름>.html`에 본문을 써요. 비슷한 글을 복사해서 고치는 것이 쉬워요. `<!-- 그림 -->` 자리에 그림이 들어가요.
 2. `tools/library/list.js`에 한 줄을 더해요(주제, 제목, 한 줄 답, 그림 이름, 날짜). 적힌 순서대로 목록에 나와요. 새 그림은 `tools/library/pics.js`에 그려요.
 3. `node tools/make-library.js`, `node tools/make-library-share.js`(링크 미리보기 그림, playwright 필요), `node tools/make-seo.js`를 차례로 돌려요.
@@ -114,7 +114,7 @@
 
 ```
 이 사이트는 빌드 도구 없이 HTML·CSS·JS 파일만으로 된 GitHub Pages 사이트야.
-- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 교육(education/), 책(books/), 이야기(about/), 라이브러리(library/), 소식(news/)
+- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 교육(education/), 리포트(report/), 책(books/), 라이브러리(library/), 만드는 이야기(news/, about/)
 - 위 막대와 맨 아래는 tools/frame.js, 모양은 tabs.css
 - 홈·앱·책·이야기·소식 목록의 모양은 look.css, 읽는 쪽은 page.css. 색은 :root 변수만 써(새 색을 만들지 마)
 - 책 정보는 site.js의 books, 소식은 운영자 사이트('소식' 메뉴)
