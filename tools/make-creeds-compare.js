@@ -152,7 +152,7 @@ const ld = [{
   ]
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '교육과 책', item: ORIGIN + '/books/' },
+    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '책', item: ORIGIN + '/books/' },
     { '@type': 'ListItem', position: 3, name: '4대 신경', item: bookUrl }, { '@type': 'ListItem', position: 4, name: '비교표', item: url }
   ]
 }];

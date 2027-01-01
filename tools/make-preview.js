@@ -101,7 +101,7 @@ if (notes) {
     items.map(l => '<li>' + inline(l.replace(/^\d+\.\s*/, '')) + '</li>').join('') + '</ol></section>');
 }
 
-// 머리와 꼬리는 지금 교육과 책 목록 쪽에서 가져와요(스타일 파일 버전 번호가 바뀌어도 따라가요)
+// 머리와 꼬리는 지금 책 목록 쪽에서 가져와요(스타일 파일 버전 번호가 바뀌어도 따라가요)
 const idx = fs.readFileSync(path.join(ROOT, 'books/gospel/index.html'), 'utf8');
 const pick = re => { const m = re.exec(idx); if (!m) throw new Error('books/gospel/index.html에서 못 찾았어요: ' + re); return m[0]; };
 const frame = require('./frame.js'); // 위 막대·맨 아래·글꼴은 tools/frame.js 한 곳에서 와요
@@ -126,7 +126,7 @@ const ld = [{
   publisher: { '@type': 'Organization', name: '코이노비아', url: ORIGIN + '/' }
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '교육과 책', item: ORIGIN + '/books/' },
+    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '책', item: ORIGIN + '/books/' },
     { '@type': 'ListItem', position: 3, name: siteBook.title, item: bookUrl }, { '@type': 'ListItem', position: 4, name: '1과 미리보기', item: url }
   ]
 }];

@@ -96,7 +96,7 @@ const ld = [{
   associatedMedia: [{ '@type': 'MediaObject', name: '교회사 연표(CSV)', contentUrl: ORIGIN + '/books/files/church-timeline.csv', encodingFormat: 'text/csv' }]
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '교육과 책', item: ORIGIN + '/books/' },
+    { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '책', item: ORIGIN + '/books/' },
     { '@type': 'ListItem', position: 3, name: '교회사 연표와 지도', item: url }
   ]
 }];
