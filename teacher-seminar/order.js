@@ -19,9 +19,10 @@
   function few() { var n = val('n'); return /^\d{1,4}$/.test(n) && +n > 0 && +n < MIN; }
   function pack() { return val('pack') === '1'; }
   function draw() {
-    var any = form.querySelector('.any'), i = any.querySelector('input');
-    form.querySelector('.tpc').hidden = !few() || pack(); any.hidden = few();
-    if (few() && i.checked) i.checked = false;                                  // 답이 없으니 시간도 직접 골라요
+    var any = form.querySelector('.any'), i = any && any.querySelector('input');   // 교사 세미나는 시간을 늘 의뢰하는 분이 골라요
+    form.querySelector('.tpc').hidden = !few() || pack();
+    if (any) any.hidden = few();
+    if (!any) { /* 고르는 칸만 있어요 */ } else if (few() && i.checked) i.checked = false;                                  // 답이 없으니 시간도 직접 골라요
     else if (!few() && !form.querySelector('[name=minutes]:checked')) i.checked = true;
     form.querySelector('.sum-t').textContent = free ? '시범 기간이라 비용은 받지 않습니다.' : '비용 ' + (pack() ? '49,900원' : '19,900원');
   }
@@ -32,7 +33,7 @@
     if (!/^\d{1,4}$/.test(n) || +n < 1 || +n > 5000) return stop(WHO + ' 수를 숫자로 적어 주세요.', 'n');
     if (!/^[^@\s<>",;]+@[^@\s<>",;]+\.[^@\s<>",;]+$/.test(val('email'))) return stop('자료를 받으실 이메일을 다시 확인해 주세요.', 'email');
     if (few() && !pack() && !val('topic')) return stop('주제를 골라 주세요.', 'topic');
-    if (few() && !val('minutes')) return stop('시간을 골라 주세요.', 'minutes');
+    if ((few() || !form.querySelector('.any')) && !val('minutes')) return stop('시간을 골라 주세요.', 'minutes');
     if (!form.elements.agree.checked) return stop('개인정보 처리에 동의해 주세요.', 'agree');
     return true;
   }

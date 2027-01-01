@@ -46,3 +46,6 @@
   .way li{flex:none;padding:16px 18px}
   .way li+li::before{left:50%;top:-21px;margin:0 0 0 -5px;transform:rotate(135deg)}
 }
+/* 주제를 나눈 네 묶음의 이름 */
+.tph{max-width:860px;margin:clamp(34px,4vw,52px) auto 0;text-align:left;font-size:1.0625rem;font-weight:600;color:var(--sub)}
+.tph+.st{margin-top:10px}
