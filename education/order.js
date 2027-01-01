@@ -60,7 +60,7 @@
     form.querySelector('.tpc').hidden = !few() || pack(); any.hidden = self();
     if (self() && i.checked) i.checked = false;
     else if (!self() && !form.querySelector('[name=minutes]:checked')) i.checked = true;
-    form.querySelector('.sum-t').textContent = S[K] && S[K].free ? '시범 기간이라 비용은 받지 않습니다.' : '비용 ' + (pack() ? '49,900원' : '19,900원');
+    form.querySelector('.sum-t').textContent = S[K] && S[K].free ? '시범 기간이라 비용은 받지 않습니다.' : '비용 ' + (pack() ? '49,900원 (한 번씩 네 번이면 79,600원)' : '19,900원');
   }
   function stop(t, name) { msg.textContent = t; var e = name && form.querySelector('[name="' + name + '"]'); if (e) e.focus(); return false; }
   function check() {
@@ -78,7 +78,7 @@
     e.preventDefault(); msg.textContent = ''; if (send.disabled || !check()) return;
     send.disabled = true; send.textContent = '보내는 중입니다';
     call('report_order_new', { p: { product: K, church: val('church'), dept: val('dept'), name: val('name'), email: val('email'), expected: K === 'L' ? { L: +val('n') } : { T: +val('n') }, pack: pack(), topic: few() && !pack() ? val('topic') : '', minutes: val('minutes'),
-      want: val('want'), memo: val('memo'), agree: true } })
+      want: val('want'), memo: (form.elements.visit.checked ? '[출강 문의] ' : '') + val('memo'), agree: true } })
       .then(function () {
         var d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p');
         d.className = 'thx'; h.textContent = '의뢰를 받았습니다'; h.tabIndex = -1;
