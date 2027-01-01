@@ -9,7 +9,7 @@
 |---|---|---|
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
 | 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽에는 코이데, 디다코, 도키마, 텔리오만 둬요. 쓰닷.과 7리터, Deskmate Games는 만드는 사람 쪽(`/about/maker/#etc`)에서 이어요. 쓰닷. 소개 쪽은 링크가 끊기지 않게 그대로 두고, 7리터는 7liter.com으로 이어요(2027-01-01). 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
-| 교육 | `/teacher-seminar/` | 교사 세미나 소개와 의뢰. 2027-01-01에 책과 탭을 나눴어요. 교육 상품이 둘 이상이 되면 모아 보는 쪽을 만들어요 |
+| 교육 | `/teacher-seminar/`, `/leader-seminar/` | 교사 세미나와 리더 세미나의 소개와 의뢰. 두 쪽은 맨 위 단추로 오가고 `order.js`와 `seminar.css`를 같이 써요. 부모 세미나까지 셋이 되면 모아 보는 쪽을 만들어요 |
 | 책 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
 | 이야기 | `/about/` | `about/index.html`. 만드는 사람은 `about/maker/`, 이름과 로고는 `about/brand/` |
 | 라이브러리 | `/library/` | `tools/library/`의 글을 고치고 `node tools/make-library.js`를 돌려요(아래 '라이브러리 글 올리기') |
@@ -114,7 +114,7 @@
 
 ```
 이 사이트는 빌드 도구 없이 HTML·CSS·JS 파일만으로 된 GitHub Pages 사이트야.
-- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 교육(teacher-seminar/), 책(books/), 이야기(about/), 라이브러리(library/), 소식(news/)
+- 메뉴: 홈(index.html), 앱(apps/, koide/, didako/), 교육(teacher-seminar/, leader-seminar/), 책(books/), 이야기(about/), 라이브러리(library/), 소식(news/)
 - 위 막대와 맨 아래는 tools/frame.js, 모양은 tabs.css
 - 홈·앱·책·이야기·소식 목록의 모양은 look.css, 읽는 쪽은 page.css. 색은 :root 변수만 써(새 색을 만들지 마)
 - 책 정보는 site.js의 books, 소식은 운영자 사이트('소식' 메뉴)
