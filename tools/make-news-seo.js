@@ -133,11 +133,11 @@ function page(p, prev, next) {
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' },
-      { '@type': 'ListItem', position: 2, name: '소식', item: ORIGIN + '/news/' },
+      { '@type': 'ListItem', position: 2, name: '만드는 이야기', item: ORIGIN + '/news/' },
       { '@type': 'ListItem', position: 3, name: p.title, item: url }
     ]
   };
-  const title = p.title + ' · 소식 · 코이노비아';
+  const title = p.title + ' · 만드는 이야기 · 코이노비아';
   const near = [prev, next].filter(Boolean).map(n => '<a href="/news/' + n.id + '/"><small>' + n.cat + '</small><b>' + esc(n.title) + '</b></a>').join('');
   return frame.apply('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n' + MARK + '\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
@@ -149,7 +149,7 @@ function page(p, prev, next) {
     '<body data-tab="news" data-cat="' + p.cat + '">\n<header class="nav"></header>\n<main class="gut">\n<article class="post prose">\n' +
     '<small class="post-cat">' + esc(p.app ? p.app + ' 개발 노트' : p.cat) + '</small>\n<h1>' + esc(p.title) + '</h1>\n' +
     (p.lead ? '<p class="sum">' + p.lead + '</p>\n' : '') + (p.date ? '<time datetime="' + p.date + '">' + day(p.date) + '</time>\n' : '') +
-    '<!-- post -->' + sized(p.body) + '<!-- /post -->\n</article>\n<nav class="near" aria-label="다른 소식">' + near + '<a class="all" href="/news/">소식 모두 보기</a></nav>\n</main>\n' +
+    '<!-- post -->' + sized(p.body) + '<!-- /post -->\n</article>\n<nav class="near" aria-label="다른 글">' + near + '<a class="all" href="/news/">글 모두 보기</a></nav>\n</main>\n' +
     '<footer class="foot "></footer>\n<script src="/tabs.js?v=0"></script>\n</body>\n</html>\n');
 }
 
@@ -193,7 +193,7 @@ function page(p, prev, next) {
   if (!fs.existsSync(lf) || fs.readFileSync(lf, 'utf8') !== lt) { fs.writeFileSync(lf, lt); changed++; }
 
   // RSS
-  const rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n<title>코이노비아 소식</title>\n<link>' + ORIGIN + '/news/</link>\n' +
+  const rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n<title>코이노비아, 만드는 이야기</title>\n<link>' + ORIGIN + '/news/</link>\n' +
     '<description>코이노비아의 안내, 새 책, 앱 이야기</description>\n<language>ko</language>\n' +
     posts.map(n => '<item><title>' + esc(n.title) + '</title><link>' + ORIGIN + '/news/' + n.id + '/</link><guid>' + ORIGIN + '/news/' + n.id + '/</guid>' +
       (n.date ? '<pubDate>' + new Date(n.date + 'T00:00:00+09:00').toUTCString() + '</pubDate>' : '') +

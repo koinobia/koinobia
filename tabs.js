@@ -8,11 +8,10 @@
     ['home', '홈', '/'],
     ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/'], ['도키마', '/dokima/']]],
     ['edu', '교육', '/education/', [['교사', '/education/?f=teacher'], ['리더', '/education/?f=leader']]],
-    ['books', '책', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['report', '리포트', '/report/'],
-    ['about', '이야기', '/about/', [['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]],
+    ['books', '책', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['library', '라이브러리', '/library/'],
-    ['news', '소식', '/news/']
+    ['news', '만드는 이야기', '/news/', [['시작한 까닭', '/about/'], ['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]]
   ];
   function icon(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; }
   var X = icon('<path d="M5 5l14 14M19 5 5 19"/>');
@@ -75,7 +74,7 @@
     var d = D.getElementById('ds');
     if (!d) {
       d = dialog('ds', '찾기', '<div class="sr"><label class="sbx">' + icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>') +
-        '<input type="search" id="q" placeholder="앱, 책, 글, 소식 찾기" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"></label><button type="button" class="ib" data-x aria-label="찾기 닫기">' + X + '</button><div id="qr" aria-live="polite"></div></div>');
+        '<input type="search" id="q" placeholder="앱, 책, 글 찾기" autocomplete="off" enterkeyhint="search" aria-label="찾을 말"></label><button type="button" class="ib" data-x aria-label="찾기 닫기">' + X + '</button><div id="qr" aria-live="polite"></div></div>');
       var q0 = D.getElementById('q');
       q0.addEventListener('input', find);
       q0.addEventListener('keydown', function (e) {
