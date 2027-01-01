@@ -1,4 +1,4 @@
-/* 홈, 앱, 모임과 교회, 코이데, 디다코, 공방, 이야기, 소식 목록이 쓰는 모양이에요(2026-12-24 새 디자인). 움직임은 look.js가 맡아요.
+/* 홈, 앱, 모임과 교회, 코이데, 디다코, 책과 교육, 이야기, 소식 목록이 쓰는 모양이에요(2026-12-24 새 디자인). 움직임은 look.js가 맡아요.
    글꼴과 색 이름(--ink, --sub, --blue, --deep, --gray), 위 막대와 맨 아래는 tabs.css에 있어요.
    책 상세, 소식 글, 약관처럼 읽는 쪽은 page.css를 써요. 한 쪽에서 look.css와 page.css를 같이 쓰지 않아요. */
 *{box-sizing:border-box;margin:0}
@@ -195,7 +195,7 @@ h2.duet{font-size:clamp(1.5rem,3vw,2.6rem)}
 .koidec{--c:#2B6A62}
 .didakoc{--c:#6B4A2E}
 .koidec .btn,.didakoc .btn{background:var(--c)}
-/* 공방 */
+/* 책과 교육 */
 .top{padding-top:clamp(40px,3.8vw,60px)}
 .fan{position:relative;height:clamp(250px,36vw,440px);margin-top:clamp(36px,5vw,64px)}
 .fan img{position:absolute;left:50%;top:8%;width:clamp(130px,19vw,236px);aspect-ratio:176/248;object-fit:cover;border-radius:4px;margin-left:calc(clamp(130px,19vw,236px)/-2);box-shadow:0 16px 40px -18px rgba(20,22,31,.5);transform-origin:50% 130%;transform:rotate(calc(var(--i)*11deg));transition:transform 1.4s cubic-bezier(.2,.75,.2,1)}
@@ -271,7 +271,7 @@ section[id]{scroll-margin-top:20px}
 .nw[hidden]{display:none}
 .more{display:block;margin:36px auto 0;font:inherit;font-weight:600;min-height:48px;padding:0 26px;border:0;border-radius:99px;background:var(--gray);color:var(--ink);cursor:pointer}
 .more[hidden]{display:none}
-/* 공방의 자주 묻는 질문 */
+/* 책과 교육의 자주 묻는 질문 */
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
 .faq details{border-top:1px solid #E3E5EC}
 .faq details:last-child{border-bottom:1px solid #E3E5EC}

@@ -5,7 +5,7 @@
 ## 주요 쪽
 
 - [홈](https://koinobia.com/): 코이노비아 소개
-- [공방](https://koinobia.com/books/): 책 목록과 자료실
+- [책과 교육](https://koinobia.com/books/): 책 목록과 자료실
 - [앱](https://koinobia.com/apps/): 신앙생활에 쓰는 코이데와 디다코, 준비 중인 도키마와 텔리오.
 - [코이데](https://koinobia.com/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트
 - [디다코](https://koinobia.com/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트
