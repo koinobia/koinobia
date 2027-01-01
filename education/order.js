@@ -1,4 +1,4 @@
-/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더이고 부모, 재정, 결혼은 준비 중이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
+/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더, P 부모이고 재정, 결혼은 준비 중이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
    받지 않거나 서버에 닿지 않으면 처음 적힌 '받지 않습니다' 글이 그대로 남아요. 10명보다 적으면 주제를 고르는 칸을 열어요 */
 (function () {
   'use strict';
@@ -27,7 +27,8 @@
   // 분야마다 다른 글: 사람을 부르는 말(받침에 맞춘 말까지), 수의 보기, 모임 이름
   var KIND = {
     T: { who: '선생님', is: '선생님이', n: '예: 14', dept: '부서 이름 (선택)', eg: '예: 유초등부' },
-    L: { who: '리더', is: '리더가', n: '예: 12', dept: '모임 이름 (선택)', eg: '예: 구역, 목장, 청년부' }
+    L: { who: '리더', is: '리더가', n: '예: 12', dept: '모임 이름 (선택)', eg: '예: 구역, 목장, 청년부' },
+    P: { who: '부모님', is: '부모님이', n: '예: 14', dept: '아이들의 나이나 모임 이름 (선택)', eg: '예: 초등부 부모 모임' }
   };
   var C = window.RP_CONFIG, box = document.getElementById('ord'), MIN = 10; if (!C || !box) return;
   var form = box.querySelector('form'), msg = form.querySelector('.err'), send = form.querySelector('button'), S = {}, K = 'T';   // S: 분야마다 서버가 알려 준 것 {open, free}
@@ -73,7 +74,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); msg.textContent = ''; if (send.disabled || !check()) return;
     send.disabled = true; send.textContent = '보내는 중입니다';
-    call('report_order_new', { p: { product: K, church: val('church'), dept: val('dept'), name: val('name'), email: val('email'), expected: K === 'L' ? { L: +val('n') } : { T: +val('n') }, pack: pack(), topic: few() && !pack() ? val('topic') : '', minutes: val('minutes'),
+    call('report_order_new', { p: { product: K, church: val('church'), dept: val('dept'), name: val('name'), email: val('email'), expected: { [K]: +val('n') }, pack: pack(), topic: few() && !pack() ? val('topic') : '', minutes: val('minutes'),
       want: val('want'), memo: (form.elements.visit.checked ? '[출강 신청] ' : '') + val('memo'), agree: true } })
       .then(function () {
         var d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p');
