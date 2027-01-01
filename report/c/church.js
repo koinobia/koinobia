@@ -15,7 +15,7 @@
       return el('details', { open: D.surveys.length === 1 }, el('summary', {}, name(s) + ' 설문 문항 ' + s.questions.length + '개'),
         el('ol', { class: 'qs' }, s.questions.map(function (q) {
           var d = q.type === 'text' ? '글로 적기' : q.type === 'scale' ? '1~5점, ' + q.ends.join(' ~ ') : q.type === 'grid' ? '1~5점' + (q.na ? ' 또는 ' + q.na : '') + ': ' + q.rows.join(', ') : q.type === 'need' ? (q.ends.length > 2 ? '지금 하는 정도와 배우고 싶은 정도를' : '지금 수준과 필요한 수준을') + ' 1~5점으로: ' + q.rows.join(', ') : q.opts.join(' / ');
-          return el('li', {}, q.title, el('small', {}, d), q.when && el('small', {}, '앞 물음에 다른 답을 골랐을 때만 나옵니다.'));
+          return el('li', {}, q.title, el('small', {}, d), q.when && el('small', {}, q.when.has != null ? '‘' + s.questions.find(function (x) { return x.id === q.when.id; }).opts[q.when.has] + '’ 답을 고른 분께만 나옵니다.' : '앞 물음에 다른 답을 골랐을 때만 나옵니다.'));
         })));
     });
   }
@@ -45,7 +45,6 @@
     var small = D.surveys.some(function (s) { return s.small; });
     var ok = btn('이대로 시작', function () { act(ok, e1); });
     R.show.apply(null, head('설문을 확인해 주세요', sem() ? NAME[D.product] + '들께 드릴 물음입니다. ' + (pack() ? '답이 많은 주제부터 네 번의 차례를 정합니다.' : '가장 많은 답에 맞추어 주제를 고릅니다.') : '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && !sem() && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
-      D.surveys.some(function (s) { return s.research; }) && el('p', { class: 'sub' }, '설문 첫 화면에는 이름 없는 답을 교회 교육 연구에 써도 되는지 묻는 선택 칸이 있습니다. 동의하지 않아도 설문에 답할 수 있고, 연구에 쓰는 답에는 교회 이름을 남기지 않습니다.'),
       el('div', { class: 'steps' },
         D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
           [ways(), el('div', { class: 'card' }, el('h3', {}, '문항을 확인하셨으면'), el('p', {}, '응답은 열린 날부터 ' + D.days + '일 동안 받습니다.'), ok, e1)],
