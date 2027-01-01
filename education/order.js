@@ -74,7 +74,7 @@
     e.preventDefault(); msg.textContent = ''; if (send.disabled || !check()) return;
     send.disabled = true; send.textContent = '보내는 중입니다';
     call('report_order_new', { p: { product: K, church: val('church'), dept: val('dept'), name: val('name'), email: val('email'), expected: K === 'L' ? { L: +val('n') } : { T: +val('n') }, pack: pack(), topic: few() && !pack() ? val('topic') : '', minutes: val('minutes'),
-      want: val('want'), memo: (form.elements.visit.checked ? '[출강 문의] ' : '') + val('memo'), agree: true } })
+      want: val('want'), memo: (form.elements.visit.checked ? '[출강 신청] ' : '') + val('memo'), agree: true } })
       .then(function () {
         var d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p');
         d.className = 'thx'; h.textContent = '의뢰를 받았습니다'; h.tabIndex = -1;
