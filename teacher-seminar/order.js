@@ -51,7 +51,7 @@
       })
       .catch(function (x) { send.disabled = false; send.textContent = '의뢰 보내기'; msg.textContent = x.message; });
   });
-  // 서버에 새 SQL이 아직 없으면 교사 세미나만 예전 이름으로 묻고, 묶음은 보여 주지 않아요
+  // 서버에 새 SQL이 아직 없으면 교사 세미나만 예전 이름으로 묻고, 한 해 세미나는 보여 주지 않아요
   call('report_intake_s', { p_kind: K }).then(function (s) { form.querySelector('.pk').hidden = false; return s; }, function () { return K === 'T' ? call('report_intake_t', {}) : null; }).then(function (s) {
     if (!s || s.open !== true) return;
     free = s.free === true;
