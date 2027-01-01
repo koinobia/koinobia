@@ -67,3 +67,13 @@
 .tph{max-width:860px;margin:clamp(34px,4vw,52px) auto 0;text-align:left;font-size:1.0625rem;font-weight:600;color:var(--sub)}
 .tph+.st{margin-top:10px}
 .fp .ifh{scroll-margin-top:96px}
+
+/* 한 번씩 네 번 할 때의 값. 화면을 읽어 주는 기능은 그은 숫자를 건너뛰고 아래의 글을 읽어요 */
+.mt em s,.op em s{font-size:.55em;font-weight:500;letter-spacing:-.01em;color:var(--sub);margin-left:4px}
+.main .mt em s,.main .mt em .four{color:#D9DEFA}
+.op em{text-align:right}
+.op em s{font-size:15px}
+.op em small{font-weight:500}
+.op :checked~em s,.op :checked~em small{color:inherit}
+.ck.vis{max-width:none;margin:0 0 28px}
+@media(max-width:480px){.op:has(em s){flex-wrap:wrap;gap:8px 16px}.op:has(em s)>span{flex-basis:100%}.op:has(em s) em{text-align:left}}
