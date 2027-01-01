@@ -24,7 +24,7 @@
 
   function first() {
     if (S.audience === 'after') return after();
-    if (S.field || S.kind === 'T' || S.kind === 'L') return seminar(S.kind === 'L');
+    if (S.field || S.kind === 'T' || S.kind === 'L') return seminar();
     var youth = S.audience === 'youth', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church), el('h1', {}, (S.dept || { A: '교인', B: '섬기는 분', C: '새가족' }[S.kind] || '교회') + ' 설문'),
       el('p', {}, '물음 ' + count() + ', 5~15분 정도 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
@@ -41,18 +41,21 @@
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
 
-  // 교사 세미나와 리더 세미나의 네 물음. 신앙을 묻지 않고 글로 적는 답도 없어 안내가 짧다
-  function seminar(leader) {
-    R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, leader ? '리더께 여쭙니다' : '선생님께 여쭙니다'),
-      el('p', {}, (leader ? '리더 모임' : '교사 모임') + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + count() + '이고 ' + (S.questions.length > 5 ? '2~3분' : '1~2분') + ' 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+  // 세미나(교사, 리더, 부모)의 설문. 글로 적는 답이 없어 안내가 짧다. 물음에 신앙이 나오는 분야(부모)는 그것을 알리고 동의를 받는다
+  function seminar() {
+    var who = S.who || (S.kind === 'L' ? '리더' : '선생님'), name = S.field || (S.kind === 'L' ? '리더 세미나' : '교사 세미나'), faith = JSON.stringify(S.questions).indexOf('신앙') >= 0, yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
+    R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, who + '께 여쭙니다'),
+      el('p', {}, name + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + count() + '이고 ' + (S.questions.length > 5 ? '2~3분' : '1~2분') + ' 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       el('ul', { class: 'notes' },
         el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 숫자만 갑니다. 3명보다 적게 고른 답은 알려 드리지 않습니다.'),
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다.'),
         el('li', {}, el('b', {}, '가장 많은 답에 맞추어 주제를 정합니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
-        el('li', {}, el('b', {}, '답은 자료를 보내고 30일 뒤에 지웁니다'), TOTAL)),
+        el('li', {}, el('b', {}, '답은 자료를 보내고 30일 뒤에 지웁니다'), TOTAL),
+        faith && el('li', {}, el('b', {}, '집에서 신앙을 나누는 일에 관한 보기가 있습니다'), '답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
+      faith && el('label', { class: 'agree' }, yes, el('span', {}, '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
       el('p', { class: 'err', role: 'alert' }),
-      el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '시작하기'));
+      el('button', { class: 'btn', type: 'button', onclick: function () { if (faith && !yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
 
   // 세미나 한 달 뒤의 세 물음. 어느 분야든 같은 화면을 쓴다
