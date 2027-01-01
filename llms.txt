@@ -13,7 +13,7 @@
 - [쓰닷.](https://koinobia.com/apps/sseudot/): 사람의 글이 그리운 이들을 위한 글쓰기 쉼터, 쓸수록 물결이 쌓이는 글쓰기 노트(웹에서 사용, 아이폰 앱 준비 중)
 - [7리터](https://7liter.com/): 광고, 뉴스, 숫자, 긴 글을 읽고 하루 7문항을 푸는 어른을 위한 문해력 앱(웹에서 사용)
 - [Deskmate Games](https://koinobia.com/games/): 코이노비아가 만드는 게임 스튜디오. 넘겨넘겨, 허그 파이트, Heroes at the Gate(모두 준비 중)
-- [넘겨넘겨](https://koinobia.com/games/neomgyeo/): 폰 한 대를 돌려 가며 하는 놀이, 20개는 무료(준비 중)
+- [넘겨넘겨](https://koinobia.com/games/neomgyeo/): 폰 한 대를 돌려 가며 하는 놀이, 21개는 무료(준비 중)
 - [교회](https://koinobia.com/church/): 교회 단위로 앱을 쓰는 방법과 약속
 - [코이노비아 리포트](https://koinobia.com/report/): 우리 교회 건강 검진. 교인들에게 이름 없이 묻고 결과를 보고서로 정리해 드리는 일, 상품과 가격, 견본
 - [코이노비아 교육](https://koinobia.com/education/): 강사를 부르지 않고 하는 교회 교육. 주일학교 교사와 소그룹 리더의 답에 맞추어 세미나의 발표 자료와 대본, 활동지를 만들어 드리는 일, 주제와 가격, 견본(부모, 재정, 결혼은 준비 중)
