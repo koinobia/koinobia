@@ -1,4 +1,4 @@
-/* 책 상세(/books/<id>/)와 첫 과 미리보기, 자료실 쪽의 모양이에요. 색은 page.css의 변수만 써요. 책과 교육의 책장과 자료실 목록은 look.css에 있어요. */
+/* 책 상세(/books/<id>/)와 첫 과 미리보기, 자료실 쪽의 모양이에요. 색은 page.css의 변수만 써요. 교육과 책의 책장과 자료실 목록은 look.css에 있어요. */
 .bk-sec { margin-top: clamp(36px, 6vw, 64px); }
 .bk-sec:first-child { margin-top: 0; }
 .bk-sec > .eyebrow + .h2 { margin-top: .3em; }

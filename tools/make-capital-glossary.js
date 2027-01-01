@@ -138,7 +138,7 @@ function pageHtml() {
     hasDefinedTerm: T.map(t => ({ '@type': 'DefinedTerm', name: t.name, alternateName: [t.de, t.en], description: t.def, inDefinedTermSet: url }))
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '책과 교육', item: ORIGIN + '/books/' },
+      { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '교육과 책', item: ORIGIN + '/books/' },
       { '@type': 'ListItem', position: 3, name: '『자본』 강의', item: ORIGIN + '/books/capital-1/' }, { '@type': 'ListItem', position: 4, name: TITLE, item: url }
     ]
   }];
