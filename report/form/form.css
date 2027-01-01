@@ -30,7 +30,7 @@ h1:focus, h2:focus { outline: 0; }
 a { color: var(--b); }
 .agree { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: var(--bg); cursor: pointer; }
 .agree input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--b); }
-.agree + .agree { margin-top: 10px; }
+.agree + .agree { margin-top: 10px; } .agree[hidden] { display: none; } .card .agree { margin-top: 10px; background: #fff; } .card .agree + .sub { margin: 12px 0 8px; }
 .agree ~ .err:not(:empty) { margin: 12px 0 0; } .agree ~ .btn { margin-top: 16px; }
 
 /* 응답 */
@@ -72,6 +72,8 @@ textarea { width: 100%; min-height: 150px; margin-top: 20px; padding: 14px 16px;
 .qr { width: 168px; height: 168px; background: #fff; border-radius: 12px; padding: 10px; margin: 12px 0; display: block; }
 details { border-top: 1px solid var(--ln); } details:last-of-type { border-bottom: 1px solid var(--ln); margin-bottom: 24px; }
 summary { padding: 16px 0; font-weight: 600; cursor: pointer; }
+/* 세미나 한 달 뒤 설문의 답: 보기와 명수 */
+.card h4 { margin: 20px 0 6px; font-size: inherit; } .cnt { margin: 0; padding: 0; list-style: none; } .cnt li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--ln); } .cnt b { flex: none; }
 .qs { margin: 0 0 20px; padding-left: 24px; } .qs li { margin-bottom: 14px; } .qs small { display: block; color: var(--sub); font-size: 15px; }
 .two { margin-top: 12px; } .two .opt span { background: #fff; } .two .opt > span { padding: 16px 18px; } .two .opt span span { display: block; min-height: 0; padding: 0; background: none; box-shadow: none; }
 .two small { display: block; margin-top: 4px; color: var(--sub); font-size: 15px; font-weight: 400; line-height: 1.55; }
