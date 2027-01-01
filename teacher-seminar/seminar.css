@@ -11,9 +11,25 @@
 .sw{display:flex;justify-content:center;gap:8px}
 .sw a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;color:var(--sub);font-size:1rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
 .sw a[aria-current]{background:var(--gray);color:var(--blue)}
+/* 흐름도: 모여서 듣는 강의와 코이노비아 교육. 좁은 화면에서는 위에서 아래로 이어져요 */
+.pad .why a{color:var(--blue)}
+.way{max-width:1120px;margin:36px auto 0}
+.way h3{margin:0 0 12px;font-size:1.0625rem;font-weight:600;color:var(--sub);text-align:left}
+.way ol{display:flex;gap:30px;margin:0;padding:0;list-style:none;text-align:left}
+.way li{position:relative;flex:1 1 0;min-width:0;padding:18px 18px 20px;border-radius:14px;background:#fff;color:var(--sub)}
+.way li+li::before{content:"";position:absolute;left:-21px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.way li b{display:block;font-size:1.0625rem;color:var(--ink)}
+.way li p{margin:6px 0 0;font-size:15px;line-height:1.55;color:inherit;word-break:keep-all}
+.way li em{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:15px;line-height:1.5;color:var(--blue);word-break:keep-all}
+.way.me h3,.way.me li b{color:var(--blue)}
+.way.me li{box-shadow:inset 0 0 0 2px var(--blue)}
+.way.me li+li::before{border-color:var(--blue)}
 @media(max-width:799px){
   .kit img{width:31%}
   .kit img:nth-child(2){width:66%;margin:0 -14% -14px}
   .pps{grid-template-columns:1fr 1fr}
   .fl{grid-template-columns:1fr}
+  .way ol{flex-direction:column;gap:28px}
+  .way li{flex:none;padding:16px 18px}
+  .way li+li::before{left:50%;top:-21px;margin:0 0 0 -5px;transform:rotate(135deg)}
 }
