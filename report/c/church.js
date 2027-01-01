@@ -1,8 +1,8 @@
 /* 교회 담당자 화면. 문항 확인, 입금 안내, 응답 링크와 QR 코드, 진행 상황 */
 (function () {
   'use strict';
-  var R = window.RP, el = R.el, NAME = { A: '교인 전체', B: '섬기는 사람', C: '새가족' }, D;
-  var PRODUCT = { dept: '부서 리포트', A: '교회 리포트 A', B: '교회 리포트 B', C: '교회 리포트 C', all: '교회 종합 리포트' };
+  var R = window.RP, el = R.el, NAME = { A: '교인 전체', B: '섬기는 사람', C: '새가족', T: '선생님' }, D;
+  var PRODUCT = { dept: '부서 리포트', A: '교회 리포트 A', B: '교회 리포트 B', C: '교회 리포트 C', all: '교회 종합 리포트', T: '교사 세미나' };
   function name(s) { return NAME[s.kind] || D.dept || '부서'; }
   function head(t, s) { return [R.logo(), el('p', { class: 'eyebrow' }, D.church + ' ' + PRODUCT[D.product]), el('h1', {}, t), s && el('p', {}, s)]; }
   function btn(t, f, line) { return el('button', { class: 'btn' + (line ? ' line' : ''), type: 'button', onclick: f }, t); }
@@ -42,7 +42,7 @@
     var e1 = err();
     var small = D.surveys.some(function (s) { return s.small; });
     var ok = btn('이대로 시작', function () { act(ok, e1); });
-    R.show.apply(null, head('설문을 확인해 주세요', '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
+    R.show.apply(null, head('설문을 확인해 주세요', D.product === 'T' ? '선생님들께 드릴 물음입니다. 가장 많은 답에 맞추어 주제를 고릅니다.' : '문항을 읽어 보시고 시작해 주세요. 같은 교회가 다시 설문할 때 지난 결과와 비교할 수 있도록 정해 둔 문항을 그대로 씁니다.').concat(questions(), small && D.product !== 'T' && el('p', { class: 'sub' }, '대상이 적은 설문은 누가 답했는지 짐작할 수 없도록 나이를 묻지 않습니다.'),
       D.surveys.some(function (s) { return s.research; }) && el('p', { class: 'sub' }, '설문 첫 화면에는 이름 없는 답을 교회 교육 연구에 써도 되는지 묻는 선택 칸이 있습니다. 동의하지 않아도 설문에 답할 수 있고, 연구에 쓰는 답에는 교회 이름을 남기지 않습니다.'),
       el('div', { class: 'steps' },
         D.ok ? el('div', { class: 'card' }, el('h3', {}, '문항 확인을 마쳤습니다'), el('p', {}, D.slip ? '입금을 확인하면 설문이 열리고, 쪽지를 인쇄할 수 있다고 메일로 알려 드립니다.' : '입금을 확인하면 설문이 열리고, 응답 링크를 메일로 보내 드립니다.')) :
@@ -63,7 +63,7 @@
       var old = document.querySelector('.slips'); if (old) old.remove();
       document.body.append(el('div', { class: 'slips' }, d.codes.map(function (c) {
         return el('div', { class: 'slip' }, qr(link(s) + '.' + c, 6), el('div', {}, el('b', {}, D.church), el('b', {}, name(s) + ' 설문'),
-          el('p', {}, 'QR 코드를 휴대폰으로 찍어 주세요. 5~15분 정도 걸리고 이름은 묻지 않습니다.'), el('p', {}, '이 쪽지로 한 번만 답할 수 있습니다.', el('br'), R.day(D.close_on) + '까지 답해 주세요.')));
+          el('p', {}, 'QR 코드를 휴대폰으로 찍어 주세요. ' + (D.product === 'T' ? '1~2분' : '5~15분') + ' 정도 걸리고 이름은 묻지 않습니다.'), el('p', {}, '이 쪽지로 한 번만 답할 수 있습니다.', el('br'), R.day(D.close_on) + '까지 답해 주세요.')));
       })));
       b.disabled = false; e.textContent = '쪽지 ' + d.codes.length + '장, A4 ' + Math.ceil(d.codes.length / 10) + '쪽입니다. 인쇄 창이 열리지 않으면 컴퓨터에서 이 화면을 열어 주세요.';
       return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
@@ -81,7 +81,7 @@
     return el('div', { class: 'card' }, el('h3', {}, '응답 받는 방법 바꾸기'), el('p', {}, D.slip ? '링크 하나를 단체방에 올려 받습니다. 첫 응답이 들어오기 전까지만 바꿀 수 있습니다.' : '한 사람에 한 장씩 나눠 주는 QR 쪽지로 받습니다. 쪽지 한 장으로 한 번만 답할 수 있습니다. 첫 응답이 들어오기 전까지만 바꿀 수 있습니다.'), b, e);
   }
   function open() {
-    R.show.apply(null, head('응답을 받고 있습니다', R.day(D.close_on) + '까지 받습니다. 10명보다 적게 답한 설문은 보고서를 만들 수 없습니다.').concat(D.surveys.map(function (s) {
+    R.show.apply(null, head('응답을 받고 있습니다', R.day(D.close_on) + '까지 받습니다. ' + (D.product === 'T' ? '10명이 답하면 그 답으로 주제를 고를 수 있습니다.' : '10명보다 적게 답한 설문은 보고서를 만들 수 없습니다.')).concat(D.surveys.map(function (s) {
       if (D.slip) return slipCard(s);
       var url = link(s), c = qr(url, 12), e = el('p', { class: 'sub', role: 'status' });
       return el('div', { class: 'card' }, el('h3', {}, name(s)), el('p', { class: 'big' }, s.n + '명'), el('span', { class: 'link' }, url), c,
@@ -90,9 +90,14 @@
     }), btn('응답 수 새로 보기', load, true), swap()));
   }
   function draw() { paint(); document.querySelector('main').append(el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침'))); }
+  function kit() {
+    if (D.state === 'sent') return R.show.apply(null, head('자료를 보내 드렸습니다', '담당자 메일을 확인해 주세요. 보이지 않으면 스팸함도 살펴봐 주세요.'));
+    R.show.apply(null, head('자료를 만들고 있습니다', '다 만들면 메일로 보내 드립니다.').concat(D.surveys.length ? el('p', { class: 'sub' }, '응답: ' + D.surveys[0].n + '명') : []));
+  }
   function paint() {
     if (D.state === 'check') return check();
     if (D.state === 'open') return open();
+    if (D.product === 'T') return kit();
     if (D.state === 'sent') return R.show.apply(null, head('보고서를 보내 드렸습니다', '담당자 메일을 확인해 주세요. 보이지 않으면 스팸함도 살펴봐 주세요.'));
     R.show.apply(null, head('보고서를 만들고 있습니다', '설문이 끝났습니다. 다 만들면 메일로 보내 드립니다.').concat(el('p', { class: 'sub' }, '응답: ' + D.surveys.map(function (s) { return name(s) + ' ' + s.n + '명'; }).join(', '))));
   }
