@@ -78,7 +78,7 @@ function fixLinks(html, ids) {
   return html.replace(/href="#([\w-]+)"/g, (m, id) => 'href="' + (ids.has(id) ? '/news/' + id + '/' : '/news/read/#' + id) + '"');
 }
 
-// 글 한 편을 쪽에 넣을 조각들로 바꿔요. 분류(공지·공방·앱·이야기)와 사진 고르기는 /news/ 쪽과 같이 blog.js의 규칙을 써요
+// 글 한 편을 쪽에 넣을 조각들로 바꿔요. 분류(공지·책과 교육·앱·이야기)와 사진 고르기는 /news/ 쪽과 같이 blog.js의 규칙을 써요
 function toPost(n, ids) {
   const sum = plain(n.summary) || plain(B.lead(n.body));
   return {

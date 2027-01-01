@@ -123,7 +123,7 @@ function pageHtml(k) {
     ]
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '공방', item: ORIGIN + '/books/' },
+      { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: '책과 교육', item: ORIGIN + '/books/' },
       { '@type': 'ListItem', position: 3, name: b.title, item: bookUrl }, { '@type': 'ListItem', position: 4, name: b.page, item: url }
     ]
   }];
