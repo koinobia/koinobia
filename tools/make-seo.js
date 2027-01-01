@@ -2,7 +2,7 @@
 // 검색엔진과 AI 답변이 사이트를 잘 읽게 하는 파일을 한 번에 만드는 도구예요(2026-12-08).
 //
 // 왜 필요한가요?
-//   책과 교육의 책 소개·차례는 site.js에 있고, 화면은 books.js가 접속할 때 자바스크립트로 그려요.
+//   교육과 책의 책 소개·차례는 site.js에 있고, 화면은 books.js가 접속할 때 자바스크립트로 그려요.
 //   검색 로봇과 AI 수집 로봇 가운데에는 자바스크립트를 실행하지 않는 것이 많아서, 그대로 두면 책 페이지가 빈 껍데기로 읽혀요.
 //   이 도구가 site.js의 책 정보를 읽어 같은 내용을 HTML 안에 미리 써 넣어요(books.js는 접속하면 그 자리를 다시 그려요).
 //
@@ -50,6 +50,7 @@ const PAGES = [
   ['/games/neomgyeo/', 'games/neomgyeo/index.html'],
   ['/church/', 'church/index.html'],
   ['/report/', 'report/index.html'],
+  ['/teacher-seminar/', 'teacher-seminar/index.html'],
   ['/report/privacy/', 'report/privacy/index.html'],
   ['/news/', 'news/index.html'],
   ['/about/', 'about/index.html'],
@@ -197,7 +198,7 @@ function bookLd(b) {
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '코이노비아', item: ORIGIN + '/' },
-      { '@type': 'ListItem', position: 2, name: '책과 교육', item: ORIGIN + '/books/' },
+      { '@type': 'ListItem', position: 2, name: '교육과 책', item: ORIGIN + '/books/' },
       { '@type': 'ListItem', position: 3, name: b.title, item: url }
     ]
   };
@@ -279,7 +280,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     '> 코이노비아는 기도 노트 코이데와 말씀 질문 디다코를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
     '## 주요 쪽', '',
     '- [홈](' + ORIGIN + '/): 코이노비아 소개',
-    '- [책과 교육](' + ORIGIN + '/books/): 책 목록과 자료실',
+    '- [교육과 책](' + ORIGIN + '/books/): 책 목록과 자료실',
     '- [앱](' + ORIGIN + '/apps/): 신앙생활에 쓰는 코이데와 디다코, 준비 중인 도키마와 텔리오.',
     '- [코이데](' + ORIGIN + '/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트',
     '- [디다코](' + ORIGIN + '/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트',
@@ -290,6 +291,7 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     '- [넘겨넘겨](' + ORIGIN + '/games/neomgyeo/): 폰 한 대를 돌려 가며 하는 놀이, 20개는 무료(준비 중)',
     '- [교회](' + ORIGIN + '/church/): 교회 단위로 앱을 쓰는 방법과 약속',
     '- [코이노비아 리포트](' + ORIGIN + '/report/): 우리 교회 건강 검진. 교인들에게 이름 없이 묻고 결과를 보고서로 정리해 드리는 일, 상품과 가격, 견본',
+    '- [교사 세미나](' + ORIGIN + '/teacher-seminar/): 강사를 부르지 않고 하는 주일학교 교사 교육. 선생님들의 답에 맞추어 발표 자료와 대본, 활동지를 만들어 드리는 일, 주제와 가격, 견본',
     '- [이야기](' + ORIGIN + '/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지',
     '- [만드는 사람](' + ORIGIN + '/about/maker/): 대표 소개와 지키는 가치',
     '- [이름과 로고](' + ORIGIN + '/about/brand/): 이름의 뜻, 워드마크와 로고, 색',
@@ -324,8 +326,9 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
     ['앱', '7리터', '하루 7분, 속지 않고 읽어내는 힘 기르기', 'https://7liter.com/'],
     ['게임', '넘겨넘겨', '폰 한 대를 돌려 가며 하는 놀이', '/games/neomgyeo/'],
     ['게임', 'Deskmate Games', '넘겨넘겨, 허그 파이트, Heroes at the Gate', '/games/'],
-    ['책과 교육', '책과 교육', '디다코 교재, 칼로스 총서, 파레시아 총서, 자료실', '/books/'],
+    ['교육과 책', '교육과 책', '디다코 교재, 칼로스 총서, 파레시아 총서, 자료실', '/books/'],
     ['교회', '모임과 교회에서 쓰기', '공동체와 교회, 분석과 설문, 교회 신청, 이용료', '/church/'],
+    ['교육과 책', '교사 세미나', '강사 없이 하는 교사 교육, 발표 자료와 대본, 활동지, 주일학교 교사', '/teacher-seminar/'],
     ['리포트', '코이노비아 리포트', '우리 교회 건강 검진, 교회 설문과 결과 분석, 가격, 보고서 견본', '/report/'],
     ['안내', '이야기', '코이노비아를 왜, 누구를 위해 만드는지', '/about/'],
     ['안내', '만드는 사람', '대표 소개와 지키는 가치', '/about/maker/'],

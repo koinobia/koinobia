@@ -1,4 +1,4 @@
-// 홈, 앱, 코이데, 디다코, 책과 교육, 이야기, 소식 목록의 움직임이에요(2026-12-24 새 디자인). 모양은 look.css에 있어요.
+// 홈, 앱, 코이데, 디다코, 교육과 책, 이야기, 소식 목록의 움직임이에요(2026-12-24 새 디자인). 모양은 look.css에 있어요.
 // 움직임 줄이기를 켠 기기에서는 글과 그림이 처음부터 다 보이고 아무것도 움직이지 않아요.
 (() => {
   const D = document, H = D.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -14,7 +14,7 @@
     const bs = $$('button', w), im = ['.sc', '.pcs'].map(q => $$(q + ' img', w.nextElementSibling));
     bs.forEach((b, n) => b.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); im.forEach(g => g.forEach((e, i) => e.classList.toggle('on', i === n))); });
   });
-  // 책과 교육의 책장 바로가기, 흐르는 줄 멈추기, 종류 고르기
+  // 교육과 책의 책장 바로가기, 흐르는 줄 멈추기, 종류 고르기
   $$('.jump button').forEach(b => b.onclick = () => D.getElementById(b.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
   $$('.hold').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.previousElementSibling.classList.toggle('off')));
   const pick = (box, row) => D.addEventListener('click', e => {

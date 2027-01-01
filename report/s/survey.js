@@ -13,6 +13,7 @@
   function save() { put(sessionStorage, KEY, JSON.stringify(A)); }
 
   function first() {
+    if (S.kind === 'T') return teacher();
     var youth = S.audience === 'youth', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     // 연구 동의는 선택이다. 물어도 되는 설문인지는 서버가 정한다(청소년부, 대상 30명 미만은 묻지 않음)
     var study = S.research && el('input', { type: 'checkbox', checked: A.agree_research === true, onchange: function (e) { A.agree_research = e.target.checked; save(); } });
@@ -29,6 +30,19 @@
       study && el('label', { class: 'agree' }, study, el('span', {}, '(선택) 저는 만 19세 이상이며, 제 답을 이름 없이 3년까지 보관하며 교회 교육 연구에 쓰는 데 동의합니다. 동의하지 않아도 설문에 참여할 수 있습니다.')),
       el('p', { class: 'err', role: 'alert' }),
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
+  }
+
+  // 교사 세미나의 네 물음. 신앙을 묻지 않고 글로 적는 답도 없어 안내가 짧다
+  function teacher() {
+    R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, '선생님께 여쭙니다'),
+      el('p', {}, '교사 모임에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + list().length + '개이고 1~2분 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
+      el('ul', { class: 'notes' },
+        el('li', {}, el('b', {}, '이름을 묻지 않습니다'), '교회에는 여러 답을 모은 숫자만 갑니다. 3명보다 적게 고른 답은 알려 드리지 않습니다.'),
+        S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다.'),
+        el('li', {}, el('b', {}, '가장 많은 답이 주제가 됩니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다. 답은 자료를 보내고 30일 뒤에 지웁니다.')),
+      el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
+      el('p', { class: 'err', role: 'alert' }),
+      el('button', { class: 'btn', type: 'button', onclick: function () { at = 0; draw(); } }, '시작하기'));
   }
 
   function radio(name, val, now, label, aria, pick) {

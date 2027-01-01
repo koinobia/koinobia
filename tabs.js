@@ -7,7 +7,7 @@
   var MENU = [
     ['home', '홈', '/'],
     ['apps', '앱', '/apps/', [['코이데', '/koide/'], ['디다코', '/didako/'], ['도키마', '/dokima/']]],
-    ['books', '책과 교육', '/books/', [['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
+    ['books', '교육과 책', '/books/', [['교사 세미나', '/teacher-seminar/'], ['교재', '/books/#s-didako'], ['칼로스 총서', '/books/#s-kalos'], ['파레시아 총서', '/books/#s-par'], ['자료실', '/books/#s-lib']]],
     ['report', '리포트', '/report/'],
     ['about', '이야기', '/about/', [['만드는 사람', '/about/maker/'], ['이름과 로고', '/about/brand/']]],
     ['library', '라이브러리', '/library/'],
