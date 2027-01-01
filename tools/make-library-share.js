@@ -22,7 +22,7 @@ const font = n => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'f
   const css = `@font-face{font-family:P;font-weight:45 920;src:url(${font('a')})}@font-face{font-family:PB;font-weight:45 920;src:url(${font('b')})}` +
     fs.readFileSync(path.join(ROOT, 'library.css'), 'utf8') +
     `:root{--blue:#2B3FAE;--deep:#141C4F;--gray:#F4F5F8}*{box-sizing:border-box}body{margin:0;font-family:P,PB;letter-spacing:-.015em;word-break:keep-all}
-#x{width:1200px;height:630px;overflow:hidden}#x>svg{width:100%;height:100%;display:block}#x.dots{background:var(--deep);padding:50px}#x>.tl{zoom:1.7;width:706px;height:371px}`;
+#x{width:1200px;height:630px;overflow:hidden}#x>svg{width:100%;height:100%;display:block}#x.dots{background:var(--deep);padding:50px}#x>.hist{zoom:1.7;width:706px;height:371px}`;
   for (const p of list) {
     await g.setContent(`<style>${css}</style><div id="x" class="${p.pic}">${PICS[p.pic]}</div>`);
     await g.evaluate(() => document.fonts.ready);

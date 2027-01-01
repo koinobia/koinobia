@@ -75,7 +75,7 @@ function listPage() {
 <div class="w"><a class="big" href="/library/${big.id}/"><div><small>${big.topic}</small><h2>${esc(big.title)}</h2><p>${esc(big.sum)}</p></div>${pic(big)}</a></div>
 <div class="chips tp" id="tp">${['전체', ...TOPICS].map((x, i) => `<button type="button" aria-pressed="${!i}">${x}</button>`).join('')}</div>
 <div class="w gd" id="gd">
-${rest.map(p => `<a class="cd${p.wide ? ' wide' : ''}" data-c="${p.topic}" href="/library/${p.id}/"><span class="pic">${pic(p)}</span><small>${p.topic}</small><b>${esc(p.title)}</b><p>${esc(p.sum)}</p></a>`).join('\n')}
+${rest.map(p => `<a class="cd${p.wide ? ' wide' : ''}" data-c="${p.topic}" href="/library/${p.id}/"><span class="pic${p.pic === 'dots' ? ' pd' : ''}">${pic(p)}</span><small>${p.topic}</small><b>${esc(p.title)}</b><p>${esc(p.sum)}</p></a>`).join('\n')}
 </div></section>`;
   return shell({
     url: '/library/', title: '라이브러리', type: 'website', desc: INTRO, share: big.id, main, js: true,
