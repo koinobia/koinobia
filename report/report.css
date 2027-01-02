@@ -64,6 +64,8 @@
 .un.four{grid-template-columns:repeat(4,1fr)}
 .un.four b{color:var(--ink)}
 .rh{font-size:1.350rem;letter-spacing:-.03em;margin:56px 0 0}
+.vd{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1040px;margin:26px auto 30px}.vd figure{margin:0}.vd video{display:block;width:100%;height:auto;border-radius:16px;background:#fff}.vd figcaption{margin-top:14px;font-size:15px;line-height:1.6;color:var(--sub);word-break:keep-all}.vd b{display:block;font-size:1.120rem;letter-spacing:-.02em;color:var(--ink,#14161F)}.vd i{font-style:normal;font-weight:500;font-size:15px;color:var(--sub);margin-left:4px}
+@media(max-width:700px){.vd{grid-template-columns:1fr}}
 .rh i{font-style:normal;font-weight:500;color:var(--sub);font-size:1rem;margin-left:6px}
 .flow.rp{margin-top:22px;padding:2px 0}
 .rp .tr>span{flex:none;margin-right:18px}
