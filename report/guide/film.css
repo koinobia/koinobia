@@ -2,6 +2,7 @@
 .flm{position:relative;border-radius:16px;overflow:hidden;background:#F4F5F8}
 .flm video{display:block;width:100%;height:auto;border-radius:0}
 .flm button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.flm button[hidden]{display:none}
 .flm svg{width:72px;height:72px;padding:18px;box-sizing:border-box;border-radius:50%;background:#2B3FAE}
 .flm button:focus-visible{outline:3px solid #2B3FAE;outline-offset:-3px;border-radius:16px}
 .flm .on svg{animation:flm 1s ease-in-out infinite alternate}
