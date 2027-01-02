@@ -51,6 +51,7 @@ const PAGES = [
   ['/church/', 'church/index.html'],
   ['/report/', 'report/index.html'],
   ['/education/', 'education/index.html'],
+  ['/report/guide/', 'report/guide/index.html'],
   ['/report/privacy/', 'report/privacy/index.html'],
   ['/news/', 'news/index.html'],
   ['/about/', 'about/index.html'],
