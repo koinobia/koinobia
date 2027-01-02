@@ -22,7 +22,7 @@ const PICS = require('./library/pics.js');
 // 교회에서 무언가를 맡은 분(교사, 리더, 대표기도를 맡은 분, 부서 담당자)을 위한 쪽이에요(2027-01-02)
 const HEAD = '맡은 일 앞에서 막막할 때';
 const INTRO = '가르치고, 모임을 이끌고, 기도하는 분들의 물음에 짧게 답합니다.';
-// 글 끝에 넣는 글쓴이 소개예요. 만드는 사람 쪽(/about/maker/)의 첫 문장과 같게 둬요(2027-01-01)
+// 글 끝에 넣는 글쓴이 소개예요. 만드는 사람 쪽(/about/maker/)의 첫 문장은 두 사람 소개라 "돕는 사람들"로 끝나요(2027-01-02)
 const ME = '배움과 가르침을 연구하고 사람이 서로 마주 앉도록 돕는 사람, <b>이준유</b>입니다.';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
