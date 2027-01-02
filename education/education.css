@@ -24,7 +24,22 @@
 .soon a{color:var(--blue)}
 .fr :disabled+span{color:var(--sub);cursor:default}
 .fr small{margin-left:6px;font-size:14px;font-weight:500}
-/* 흐름도: 모여서 듣는 강의와 코이노비아 교육. 좁은 화면에서는 위에서 아래로 이어져요 */
+/* 비교표: 오른쪽 코이노비아 칸을 청금색으로 도드라지게 해요 */
+.cmp{max-width:1120px;margin:clamp(36px,4vw,52px) auto 0;padding:8px clamp(10px,2.4vw,28px) 10px;border-radius:20px;background:#fff}
+.cmp table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:left;word-break:keep-all}
+.cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmp th,.cmp td{padding:15px clamp(9px,1.6vw,22px);vertical-align:top;line-height:1.5;border-top:1px solid #E1E4EC}
+.cmp thead th,.cmp thead td{border:0;padding-top:16px;padding-bottom:14px;vertical-align:bottom;font-weight:600;color:var(--sub)}
+.cmp thead td,.cmp tbody th{width:15%}
+.cmp tbody th{font-weight:600}
+.cmp td{color:var(--sub)}
+.cmp tr>:last-child{background:#F0F2FB;color:var(--ink);font-weight:500}
+.cmp thead tr>:last-child{background:var(--blue);color:#fff;border-radius:14px 14px 0 0}
+.cmp tbody tr:last-child>:last-child{border-radius:0 0 14px 14px}
+.cmp small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--sub)}
+@media(min-width:800px){.cmp thead br{display:none}}
+@media(max-width:799px){.cmp{padding:8px 8px 10px}.cmp th,.cmp td{padding:13px 9px;font-size:15px}.cmp thead td,.cmp tbody th{width:54px;padding-left:6px;padding-right:0}.cmp small{font-size:14px}}
+/* 흐름도: 우리 교회에 맞추는 순서. 좁은 화면에서는 위에서 아래로 이어져요 */
 .pad .why a{color:var(--blue)}
 .way{max-width:1120px;margin:36px auto 0}
 .way h3{margin:0 0 12px;font-size:1.0625rem;font-weight:600;color:var(--sub);text-align:left}
@@ -34,6 +49,7 @@
 .way li b{display:block;font-size:1.0625rem;color:var(--ink)}
 .way li p{margin:6px 0 0;font-size:15px;line-height:1.55;color:inherit;word-break:keep-all}
 .way li em{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:15px;line-height:1.5;color:var(--blue);word-break:keep-all}
+.way.me{margin-top:clamp(40px,5vw,60px)}
 .way.me h3,.way.me li b{color:var(--blue)}
 .way.me li{box-shadow:inset 0 0 0 2px var(--blue)}
 .way.me li+li::before{border-color:var(--blue)}
