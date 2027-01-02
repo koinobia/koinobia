@@ -20,31 +20,31 @@
 - [시작한 까닭](https://koinobia.com/about/): 왜 시작했는지, 누구를 위해 앱과 책을 만드는지
 - [만드는 사람](https://koinobia.com/about/maker/): 대표 소개와 지키는 가치
 - [이름과 로고](https://koinobia.com/about/brand/): 이름의 뜻, 워드마크와 로고, 색
-- [라이브러리](https://koinobia.com/library/): 성경, 기도, 모임, 교회사, 교육의 물음에 답하는 글
+- [라이브러리](https://koinobia.com/library/): 교사, 소그룹 리더, 대표기도를 맡은 분, 부서 담당자의 물음에 짧게 답하는 글
 - [만드는 이야기](https://koinobia.com/news/): 앱과 책을 만든 까닭, 새 책과 안내
 - [개인정보 처리방침](https://koinobia.com/privacy/)
 
 ## 라이브러리
 
 - [교사 교육은 무엇부터 시작해야 할까요?](https://koinobia.com/library/teacher-training/): 강사를 찾기 전에, 지난 한 달 가장 어려웠던 순간을 선생님들께 먼저 묻습니다.
-- [성경을 1년에 다 읽으려면 하루 몇 장일까요?](https://koinobia.com/library/bible-year/): 모두 1,189장이니 하루 3.3장입니다. 하루 4장씩 읽으면 주일을 쉬어도 한 해 안에 끝납니다.
-- [대표기도는 어떻게 준비할까요?](https://koinobia.com/library/public-prayer/): 감사, 고백, 교회와 이웃, 오늘 예배의 순서로 3분 안에 드릴 만큼 적습니다.
-- [부활절 날짜는 왜 해마다 다를까요?](https://koinobia.com/library/easter-date/): 봄의 보름달을 따라 정하기 때문입니다. 2027년 부활절은 3월 28일입니다.
+- [교회학교 교사 모임은 어떤 순서가 좋을까요?](https://koinobia.com/library/teacher-meeting/): 공지를 10분으로 줄이고, 처음 30분에 서로의 수업 이야기를 나눕니다.
+- [아이를 칭찬할 때 어떤 말이 좋을까요?](https://koinobia.com/library/praise/): 똑똑하다는 말보다 애쓴 과정을 짚어 주는 말이 다음 문제 앞에서 힘이 됩니다.
 - [다시 읽기와 떠올리기, 어느 쪽이 오래 기억될까요?](https://koinobia.com/library/reread-or-recall/): 일주일 뒤에 읽기만 한 학생들은 40%, 떠올린 학생들은 61%를 기억했습니다.
-- [구약과 신약 사이에는 무슨 일이 있었을까요?](https://koinobia.com/library/between-testaments/): 400년 넘는 동안 페르시아, 헬라, 하스몬 왕조, 로마가 차례로 유다를 다스렸습니다.
-- [사도신경은 누가 썼을까요?](https://koinobia.com/library/apostles-creed/): 한 사람이 쓴 글이 아닙니다. 세례받을 때 묻던 세 물음에서 자랐습니다.
-- [교회 부서 설문에는 무엇을 물어야 할까요?](https://koinobia.com/library/department-survey/): 만족도, 먼저 고칠 것, 지난 한 주의 신앙생활, 배우고 싶은 것을 묻습니다.
-- [소그룹에서 기도 제목은 어떻게 나누면 좋을까요?](https://koinobia.com/library/prayer-sharing/): 한 사람이 하나씩, 다음 주에 다시 물을 수 있는 말로 나눕니다.
-- [한국 교회는 어떻게 시작됐을까요?](https://koinobia.com/library/korean-church/): 선교사보다 책이 먼저 왔습니다. 1784년부터 1945년까지 일곱 장면으로 봅니다.
-- [구약 39권은 어떻게 나뉠까요?](https://koinobia.com/library/old-testament-39/): 율법서 5권, 역사서 12권, 시가서 5권, 대선지서 5권, 소선지서 12권입니다.
 - [복습은 언제 하면 좋을까요?](https://koinobia.com/library/when-to-review/): 다음 날보다 8일 뒤에 복습한 학생들이 한 달 뒤 시험을 더 잘 봤습니다.
+- [AI와 함께 푼 연습은 시험 실력으로도 남을까요?](https://koinobia.com/library/ai-practice/): 연습 점수는 48% 높았지만, AI 없이 본 시험은 17% 낮았습니다.
 - [소그룹 성경공부 질문은 어떻게 만들까요?](https://koinobia.com/library/bible-questions/): 본문을 보는 질문, 까닭을 묻는 질문, 나에게 묻는 질문 순서로 만듭니다.
 - [고등부 성경공부, 첫 모임은 어떻게 시작할까요?](https://koinobia.com/library/first-meeting/): 진도보다 이름과 궁금한 것이 먼저입니다. 35분을 이렇게 나눠 보세요.
+- [소그룹에서 기도 제목은 어떻게 나누면 좋을까요?](https://koinobia.com/library/prayer-sharing/): 한 사람이 하나씩, 다음 주에 다시 물을 수 있는 말로 나눕니다.
+- [교회 부서 설문에는 무엇을 물어야 할까요?](https://koinobia.com/library/department-survey/): 만족도, 먼저 고칠 것, 지난 한 주의 신앙생활, 배우고 싶은 것을 묻습니다.
+- [대표기도는 어떻게 준비할까요?](https://koinobia.com/library/public-prayer/): 감사, 고백, 교회와 이웃, 오늘 예배의 순서로 3분 안에 드릴 만큼 적습니다.
 - [기도 제목을 자꾸 잊는다면 어떻게 적어 둘까요?](https://koinobia.com/library/remember-prayer/): 들은 자리에서 한 줄로 적고, 한 주에 한 번 옮겨 적습니다.
-- [아이를 칭찬할 때 어떤 말이 좋을까요?](https://koinobia.com/library/praise/): 똑똑하다는 말보다 애쓴 과정을 짚어 주는 말이 다음 문제 앞에서 힘이 됩니다.
-- [교회학교 교사 모임은 어떤 순서가 좋을까요?](https://koinobia.com/library/teacher-meeting/): 공지를 10분으로 줄이고, 처음 30분에 서로의 수업 이야기를 나눕니다.
-- [AI와 함께 푼 연습은 시험 실력으로도 남을까요?](https://koinobia.com/library/ai-practice/): 연습 점수는 48% 높았지만, AI 없이 본 시험은 17% 낮았습니다.
+- [성경을 1년에 다 읽으려면 하루 몇 장일까요?](https://koinobia.com/library/bible-year/): 모두 1,189장이니 하루 3.3장입니다. 하루 4장씩 읽으면 주일을 쉬어도 한 해 안에 끝납니다.
+- [구약 39권은 어떻게 나뉠까요?](https://koinobia.com/library/old-testament-39/): 율법서 5권, 역사서 12권, 시가서 5권, 대선지서 5권, 소선지서 12권입니다.
 - [신약 27권 가운데 편지는 몇 권일까요?](https://koinobia.com/library/new-testament-letters/): 바울 서신 13권과 일반 서신 8권, 모두 21권입니다.
+- [구약과 신약 사이에는 무슨 일이 있었을까요?](https://koinobia.com/library/between-testaments/): 400년 넘는 동안 페르시아, 헬라, 하스몬 왕조, 로마가 차례로 유다를 다스렸습니다.
+- [부활절 날짜는 왜 해마다 다를까요?](https://koinobia.com/library/easter-date/): 봄의 보름달을 따라 정하기 때문입니다. 2027년 부활절은 3월 28일입니다.
+- [사도신경은 누가 썼을까요?](https://koinobia.com/library/apostles-creed/): 한 사람이 쓴 글이 아닙니다. 세례받을 때 묻던 세 물음에서 자랐습니다.
+- [한국 교회는 어떻게 시작됐을까요?](https://koinobia.com/library/korean-church/): 선교사보다 책이 먼저 왔습니다. 1784년부터 1945년까지 일곱 장면으로 봅니다.
 
 ## 디다코 교재
 
