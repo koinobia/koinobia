@@ -63,7 +63,7 @@
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); addEventListener('pageshow', ask);
     tick();
   }
-  // 도키마 소개의 맞춤 학습 원리: 앱(dokima source/engine.js)과 같은 계산이다
+  // 디다코 소개의 맞춤 학습 원리: 앱(dokima source/engine.js)과 같은 계산이다
   const irt = document.getElementById('irt');
   if (irt) {
     const B = [-2.5, -1.5, -.5, .5, 1.5, 2.5], bars = $$('.irtb>div'), paint = () => {

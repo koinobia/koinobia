@@ -71,7 +71,7 @@ module.exports = function (C, shelfName) {
     const groups = GROUPS.map(([t, ids]) => [t, order(didako.filter(i => ids.includes(i) || (!inGroup.includes(i) && by[i].kind === t)), ids)]);
     const left = didako.filter(i => !groups.some(g => g[1].includes(i)));
     if (left.length) groups.push(['그 밖의 교재', left]);
-    out.push('<section class="gray" id="s-didako"><h2>디다코 교재</h2><p class="s">디다코 앱과 이어지는 성경공부 교재입니다. 모임에서 펼쳐 놓고 함께 읽고, 생긴 질문은 앱에 이어서 남깁니다.</p><div class="shelf">' +
+    out.push('<section class="gray" id="s-didako"><h2>디다코 교재</h2><p class="s">모임에서 펼쳐 놓고 함께 읽는 성경공부 교재입니다. 생긴 질문은 디다코 앱에 적어 둡니다.</p><div class="shelf">' +
       groups.filter(g => g[1].length).map(([t, ids]) => '<h3>' + t + '</h3>' + grid(ids)).join('') + '</div></section>');
     out.push('<section class="deep" id="s-kalos"><h2>칼로스 총서</h2><p class="s">세상의 학문을 깊이 배우고, 쉽게 풀어 나눕니다.</p><div class="shelf">' + grid(order(shelf('칼로스 총서'), LIB_ORDER)) + '</div></section>');
     const par = shelf('파레시아 총서');

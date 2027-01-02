@@ -13,7 +13,10 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20270102w';
+const V = '20270103a';
+// 디다코 앱 주소. 앱이 didako.koinobia.com으로 옮겨 가면 이 한 줄만 바꾸고 node tools/frame.js, node tools/make-seo.js를 돌려요.
+// data-app="didako" 링크(뒤의 #church 등은 그대로), 화면 그림의 주소 칸, JS의 /* 디다코 주소 */ 자리가 모두 따라 바뀌어요
+const DIDAKO = 'https://dokima.koinobia.com/';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['edu', '교육', '/education/'], ['report', '리포트', '/report/'], ['books', '책', '/books/'],
@@ -47,8 +50,10 @@ function apply(html) {
   if (!html.includes('/fonts/pretendard-a.woff2')) {
     html = html.replace(/(<link rel="stylesheet" href="\/?(?:page|tabs)\.css)/, '<link rel="preload" href="/fonts/pretendard-a.woff2" as="font" type="font/woff2" crossorigin>\n$1');
   }
+  html = html.replace(/(<a\b[^>]*data-app="didako"[^>]*href=")https:\/\/[^/"]+\//g, '$1' + DIDAKO);
+  html = html.replace(/(<div class="wb didako"[\s\S]*?<div class="wa">[\s\S]*?<\/svg>)[a-z.]+(<\/span>)/g, '$1' + new URL(DIDAKO).host + '$2');
   // 링크 미리보기 그림. 그림을 새로 만들면 번호를 바꿔요(카카오톡 등이 예전 그림을 기억하고 있어서)
-  html = html.replace(/(<meta property="og:image" content="https:\/\/koinobia\.com\/og\.png)[^"]*/, '$1?v=20261229b');
+  html = html.replace(/(<meta property="og:image" content="https:\/\/koinobia\.com\/og\.png)[^"]*/, '$1?v=20270103a');
   return html.replace(/((?:page|tabs|look|books|support|library|report\/report|apps\/apps)\.css|(?:site|tabs|look|books|blog|list|preview|support|library|report\/order)\.js)\?v=[\w-]+/g, '$1?v=' + V);
 }
 
@@ -61,7 +66,7 @@ function pages(dir, out) {
   return out;
 }
 
-module.exports = { apply, V, MENU, FOOT };
+module.exports = { apply, V, MENU, FOOT, DIDAKO };
 
 if (require.main === module) {
   const check = process.argv.includes('--check');
@@ -70,6 +75,11 @@ if (require.main === module) {
     if (a !== b && !check) fs.writeFileSync(f, b);
     return a !== b;
   }).map(f => path.relative(ROOT, f));
+  ['books.js', 'report/box/box.js'].forEach(n => {
+    const p = path.join(ROOT, n), a = fs.readFileSync(p, 'utf8'), b = a.replace(/(\/\* 디다코 주소 \*\/ ')[^']*/g, '$1' + DIDAKO);
+    if (a === b) return;
+    bad.push(n); if (!check) fs.writeFileSync(p, b);
+  });
   if (check && bad.length) { console.error('틀이 어긋난 쪽이 있어요. node tools/frame.js 를 돌려 주세요:\n  ' + bad.join('\n  ')); process.exit(1); }
   console.log(check ? '모든 쪽의 틀이 같아요.' : '맞춘 쪽 ' + bad.length + '개');
 }

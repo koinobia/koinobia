@@ -44,7 +44,7 @@ const PAGES = [
   ['/apps/', 'apps/index.html'],
   ['/koide/', 'koide/index.html'],
   ['/didako/', 'didako/index.html'],
-  ['/dokima/', 'dokima/index.html'],
+  ['/telio/', 'telio/index.html'],
   ['/apps/sseudot/', 'apps/sseudot/index.html'],
   ['/games/', 'games/index.html'],
   ['/games/neomgyeo/', 'games/neomgyeo/index.html'],
@@ -116,7 +116,7 @@ function bookStatic(b) {
   if (b.preview) act.push('<a class="btn btn-ghost" href="' + esc(b.preview) + '" target="_blank" rel="noopener">무료 미리보기</a>');
   if (!soon && /^https:\/\//.test(b.buy || '')) act.push('<a class="btn" href="' + esc(b.buy) + '" target="_blank" rel="noopener">종이책 주문하기</a>');
   if (act.length) o.push('<div class="row bk-act">' + act.join('') + '</div>');
-  if (b.app === 'didako') o.push('<p class="bk-spec bk-app">디다코 앱과 이어지는 교재입니다. 모임에서 함께 읽고, 생긴 질문은 앱에 남깁니다. <a href="https://didako.koinobia.com/">디다코 열기 →</a></p>');
+  if (b.app === 'didako') o.push('<p class="bk-spec bk-app">디다코 교재입니다. 모임에서 함께 읽고, 생긴 질문은 디다코 앱에 적어 둡니다. <a data-app="didako" href="https://dokima.koinobia.com/">디다코 열기 →</a></p>');
   o.push('</div></article>');
   if (typeof b.cards === 'number' && b.cards >= 1 && b.cards <= 40 && b.cards % 1 === 0) {
     const imgs = [];
@@ -237,7 +237,7 @@ const orgLd = [
   {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORIGIN + '/#org', name: '코이노비아', url: ORIGIN + '/',
     logo: ORIGIN + '/icons/favicon-32.png', email: C.contactEmail || undefined,
-    description: '기도 노트 코이데와 말씀 질문 디다코를 만들고, 함께 읽는 책을 씁니다.'
+    description: '기도 노트 코이데와 성경을 배우는 디다코, 하루를 맡기는 텔리오를 만들고, 함께 읽는 책을 씁니다.'
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': ORIGIN + '/#site', name: '코이노비아', url: ORIGIN + '/', inLanguage: 'ko', publisher: { '@id': ORIGIN + '/#org' } }
 ];
@@ -278,14 +278,14 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
 
 (function () {
   const l = ['# 코이노비아', '',
-    '> 코이노비아는 기도 노트 코이데와 말씀 질문 디다코를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
+    '> 코이노비아는 기도 노트 코이데와 성경을 배우는 디다코, 하루를 맡기는 텔리오를 만들고, 함께 읽는 책을 씁니다. 이 파일은 사이트의 주요 쪽을 글로 모은 안내입니다.', '',
     '## 주요 쪽', '',
     '- [홈](' + ORIGIN + '/): 코이노비아 소개',
     '- [책](' + ORIGIN + '/books/): 책 목록과 자료실',
-    '- [앱](' + ORIGIN + '/apps/): 신앙생활에 쓰는 코이데와 디다코, 준비 중인 도키마와 텔리오.',
+    '- [앱](' + ORIGIN + '/apps/): 신앙생활에 쓰는 코이데와 디다코, 준비 중인 텔리오.',
     '- [코이데](' + ORIGIN + '/koide/): 내 기도와 부탁받은 기도를 적고 날마다 꺼내 기도하는 노트',
-    '- [디다코](' + ORIGIN + '/didako/): 말씀 앞에서 생긴 질문을 적고 품고 답을 찾아가는 노트',
-    '- [도키마](' + ORIGIN + '/dokima/): 이야기 한 편을 읽고 문항을 풀며 성경을 배우는 앱(준비 중)',
+    '- [디다코](' + ORIGIN + '/didako/): 묻고 답하며 배우는 성경. 이야기를 읽고 문항을 풀고, 묵상과 질문을 적는 앱',
+    '- [텔리오](' + ORIGIN + '/telio/): 맡은 만큼 하고 나머지는 맡기는 하루. 목표와 할 일을 돌보는 앱(준비 중)',
     '- [쓰닷.](' + ORIGIN + '/apps/sseudot/): 사람의 글이 그리운 이들을 위한 글쓰기 쉼터, 쓸수록 물결이 쌓이는 글쓰기 노트(웹에서 사용, 아이폰 앱 준비 중)',
     '- [7리터](https://7liter.com/): 광고, 뉴스, 숫자, 긴 글을 읽고 하루 7문항을 푸는 어른을 위한 문해력 앱(웹에서 사용)',
     '- [Deskmate Games](' + ORIGIN + '/games/): 코이노비아가 만드는 게임 스튜디오. 넘겨넘겨, 허그 파이트, Heroes at the Gate(모두 준비 중)',
@@ -321,8 +321,8 @@ write('robots.txt', '# 모든 검색 로봇과 AI 수집 로봇에게 열려 있
 (function () {
   const l = [
     ['앱', '코이데', '기도제목을 적고 날마다 꺼내 기도하는 노트', '/koide/'],
-    ['앱', '디다코', '말씀 앞의 질문을 적고 품는 노트', '/didako/'],
-    ['앱', '도키마', '이야기를 읽고 문항을 풀며 성경을 배우는 앱(준비 중)', '/dokima/'],
+    ['앱', '디다코', '묻고 답하며 배우는 성경', '/didako/'],
+    ['앱', '텔리오', '맡은 만큼 하고 나머지는 맡기는 하루(준비 중)', '/telio/'],
     ['앱', '쓰닷.', '사람의 글이 그리운 이들을 위한 글쓰기 쉼터', '/apps/sseudot/'],
     ['앱', '7리터', '하루 7분, 속지 않고 읽어내는 힘 기르기', 'https://7liter.com/'],
     ['게임', '넘겨넘겨', '폰 한 대를 돌려 가며 하는 놀이', '/games/neomgyeo/'],

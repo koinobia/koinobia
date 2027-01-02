@@ -35,7 +35,7 @@ p{position:absolute;left:82px;top:414px;margin:0;font-size:27px;line-height:1.5;
 .ph img{display:block;width:100%}
 </style></head><body>${wordmarkInline}<h1>월요일에도<br>믿음이 깊어지도록</h1><p>하나님을 묵상하고<br>이웃을 사랑하는 매일의 습관</p>
 <div class="ph" style="left:690px;top:70px"><img src="data:image/webp;base64,${b64('img/home-koide.webp')}"></div>
-<div class="ph" style="left:912px;top:140px"><img src="data:image/webp;base64,${b64('img/home-didako.webp')}"></div></body></html>`;
+<div class="ph" style="left:912px;top:140px"><img src="data:image/webp;base64,${b64('img/didako-p-today.webp')}"></div></body></html>`;
 
 (async () => {
   fs.mkdirSync(path.join(root, 'icons'), { recursive: true });

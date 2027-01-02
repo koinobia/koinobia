@@ -8,7 +8,7 @@
 | 메뉴 | 주소 | 내용을 고치는 곳 |
 |---|---|---|
 | 홈 | `/` | `index.html` (흐르는 책 줄은 도구가 채워요) |
-| 앱 | `/apps/`, `/koide/`, `/didako/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽에는 코이데, 디다코, 도키마, 텔리오만 둬요. 쓰닷.과 7리터, Deskmate Games는 만드는 사람 쪽(`/about/maker/#etc`)에서 이어요. 쓰닷. 소개 쪽은 링크가 끊기지 않게 그대로 두고, 7리터는 7liter.com으로 이어요(2027-01-01). 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
+| 앱 | `/apps/`, `/koide/`, `/didako/`, `/telio/`, `/apps/sseudot/` | 각 폴더의 `index.html`. 앱 쪽에는 코이데, 디다코, 텔리오만 둬요. 쓰닷.과 7리터, Deskmate Games는 만드는 사람 쪽(`/about/maker/#etc`)에서 이어요. 쓰닷. 소개 쪽은 링크가 끊기지 않게 그대로 두고, 7리터는 7liter.com으로 이어요(2027-01-01). 쓰닷. 소개 쪽의 모양은 `apps/apps.css` |
 | 교육 | `/education/` | 코이노비아 교육의 소개와 의뢰. 분야(교사, 리더, 부모, 재정, 결혼)를 고르면 그 분야의 주제와 견본이 보여요. `?f=leader`처럼 적으면 그 분야가 열려요. 옛 주소 `/teacher-seminar/`와 `/leader-seminar/`는 여기로 이어요 |
 | 리포트 | `/report/` | `report/` |
 | 책 | `/books/` | 책장과 자료실은 `site.js`의 `books`·`bookShelves`에서 `node tools/make-seo.js`가 만들어요. 차례와 묶음은 `tools/books-page.js` |
@@ -105,8 +105,12 @@
 3. 켜기 전에 개인정보 처리방침(`privacy/index.html` 9장)에 한 줄을 먼저 더하고 시행일을 바꿔요. 이름·내용은 모으지 않고, 쿠키 없이 어느 쪽을 몇 번 봤는지만 세요.
 4. `tabs.js`를 고쳤으니 파일 버전 번호를 바꿔요(위 '파일 버전 번호').
 
+## 디다코 앱 주소 바꾸기
+- 디다코 앱은 지금 `https://dokima.koinobia.com`에 있어요(2027-01-03, 성경 학습 앱이 디다코와 하나가 됐어요). `didako.koinobia.com`으로 옮겨 가면 `tools/frame.js`의 `DIDAKO` 한 줄을 바꾸고 `node tools/frame.js`, `node tools/make-seo.js`를 돌려요. 새 링크를 넣을 때는 `<a data-app="didako" href="…">`로 적으면 함께 바뀌어요.
+- 예전 소개 주소 `/dokima/`는 `/didako/`로 보내요. 지우지 마세요.
+
 ## 앱 화면 사진 바꾸기
-- 홈과 앱 쪽의 화면은 `img/koide-*.webp`, `img/didako-*.webp`예요. 두 앱의 데모를 휴대폰 390×773, 컴퓨터 1536px 창으로 찍어 줄인 것이에요. 앱 화면이 바뀌면 같은 이름으로 바꿔 올려요.
+- 홈과 앱 쪽의 화면은 `img/koide-*.webp`, `img/didako-*.webp`, `img/telio-*.webp`예요. 앱의 둘러보기(`?demo`)를 찍어 줄인 것이에요. 디다코와 텔리오는 휴대폰 390×772(`-p-`, 폭 542px)와 컴퓨터 1280×735(`-w-`, 폭 1257px)로 찍었어요(2027-01-03). `didako-story-*`는 이야기 그림, `didako-stage-*`는 단계 그림이에요. 앱 화면이 바뀌면 같은 이름으로 바꿔 올려요.
 - 모임과 교회 쪽 사진은 `img/ch-*.webp`(두 앱의 데모를 390×773으로 찍어 580px로 줄인 것)예요. 소식과 예전 교회 쪽 사진은 `screens/`에 있고 `node tools/make-church-screens.js 코이데app주소 디다코주소`로 다시 찍어요. 소식 글의 사진은 `screens/notes/`, `screens/news/`예요.
 
 ## 챗지피티 같은 AI에게 고쳐 달라고 할 때

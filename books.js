@@ -187,9 +187,9 @@
     main.appendChild(act);
     // 디다코 앱에서 이어 쓰는 교재에만 앱으로 가는 한 줄을 붙여요
     if (b.app === 'didako') {
-      var ap = el('p', 'bk-spec bk-app', '디다코 앱과 이어지는 교재입니다. 모임에서 함께 읽고, 생긴 질문은 앱에 남깁니다. ');
+      var ap = el('p', 'bk-spec bk-app', '디다코 교재입니다. 모임에서 함께 읽고, 생긴 질문은 디다코 앱에 적어 둡니다. ');
       var go = el('a', null, '디다코 열기 →');
-      go.href = 'https://didako.koinobia.com/';
+      go.href = /* 디다코 주소 */ 'https://dokima.koinobia.com/';
       ap.appendChild(go);
       main.appendChild(ap);
     }
