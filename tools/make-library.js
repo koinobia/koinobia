@@ -19,7 +19,9 @@ const { apply, V } = require('./frame.js');
 const { TOPICS, POSTS } = require('./library/list.js');
 const PICS = require('./library/pics.js');
 
-const INTRO = '성경을 읽고, 기도하고, 함께 배우다가 생기는 물음에 답합니다.';
+// 교회에서 무언가를 맡은 분(교사, 리더, 대표기도를 맡은 분, 부서 담당자)을 위한 쪽이에요(2027-01-02)
+const HEAD = '맡은 일 앞에서 막막할 때';
+const INTRO = '가르치고, 모임을 이끌고, 기도하는 분들의 물음에 짧게 답합니다.';
 // 글 끝에 넣는 글쓴이 소개예요. 만드는 사람 쪽(/about/maker/)의 첫 문장과 같게 둬요(2027-01-01)
 const ME = '배움과 가르침을 연구하고 사람이 서로 마주 앉도록 돕는 사람, <b>이준유</b>입니다.';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -70,15 +72,23 @@ ${o.main}
 const crumbs = list => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: ORIGIN + x[1] })) });
 
 function listPage() {
-  const [big, ...rest] = POSTS;
-  const main = `<section class="top"><h1>라이브러리</h1><p class="s">${INTRO}</p>
-<div class="w"><a class="big" href="/library/${big.id}/"><div><small>${big.topic}</small><h2>${esc(big.title)}</h2><p>${esc(big.sum)}</p></div>${pic(big)}</a></div>
-<div class="chips tp" id="tp">${['전체', ...TOPICS].map((x, i) => `<button type="button" aria-pressed="${!i}">${x}</button>`).join('')}</div>
-<div class="w gd" id="gd">
-${rest.map(p => `<a class="cd${p.wide ? ' wide' : ''}" data-c="${p.topic}" href="/library/${p.id}/"><span class="pic${p.pic === 'dots' ? ' pd' : ''}">${pic(p)}</span><small>${p.topic}</small><b>${esc(p.title)}</b><p>${esc(p.sum)}</p></a>`).join('\n')}
-</div></section>`;
+  const big = POSTS[0];
+  const card = p => p === big
+    ? `<a class="big" href="/library/${p.id}/"><div><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></div>${pic(p)}</a>`
+    : `<a class="cd${p.wide ? ' wide' : ''}" href="/library/${p.id}/"><span class="pic${p.pic === 'dots' ? ' pd' : ''}">${pic(p)}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></a>`;
+  const part = t => {
+    const list = POSTS.filter(p => p.topic === t.name), top = list.filter(p => p === big), rest = list.filter(p => p !== big);
+    return `<div class="w sit" data-c="${t.name}"><h2>${t.name}</h2><p class="who">${t.who}</p>
+${top.map(card).join('')}<div class="gd">
+${rest.map(card).join('\n')}
+</div></div>`;
+  };
+  const main = `<section class="top"><p class="lbl">라이브러리</p><h1>${HEAD}</h1><p class="s">${INTRO}</p>
+<div class="chips tp" id="tp">${['전체', ...TOPICS.map(t => t.name)].map((x, i) => `<button type="button" aria-pressed="${!i}">${x}</button>`).join('')}</div>
+${TOPICS.map(part).join('\n')}
+</section>`;
   return shell({
-    url: '/library/', title: '라이브러리', type: 'website', desc: INTRO, share: big.id, main, js: true,
+    url: '/library/', title: '라이브러리', type: 'website', desc: HEAD + ', ' + INTRO, share: big.id, main, js: true,
     ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '라이브러리', description: INTRO, inLanguage: 'ko', url: ORIGIN + '/library/',
       hasPart: POSTS.map(p => ({ '@type': 'Article', headline: p.title, url: ORIGIN + '/library/' + p.id + '/' })) },
     crumbs([['코이노비아', '/'], ['라이브러리', '/library/']])]
@@ -87,7 +97,7 @@ ${rest.map(p => `<a class="cd${p.wide ? ' wide' : ''}" data-c="${p.topic}" href=
 
 function postPage(p, i) {
   const body = fs.readFileSync(path.join(__dirname, 'library', p.id + '.html'), 'utf8').trim().replace('<!-- 그림 -->', () => `<div class="fig">${pic(p)}</div>`);
-  // 이어서 읽을 글 두 편: 같은 주제를 먼저, 모자라면 목록의 다음 글
+  // 이어서 읽을 글 두 편: 같은 상황을 먼저, 모자라면 목록의 다음 글
   const next = POSTS.slice(i + 1).concat(POSTS.slice(0, i));
   const more = next.filter(x => x.topic === p.topic).concat(next.filter(x => x.topic !== p.topic)).slice(0, 2);
   const url = '/library/' + p.id + '/';
@@ -120,7 +130,7 @@ if (require.main === module) {
   const ids = new Set();
   POSTS.forEach(p => {
     if (!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id)) throw new Error('글 이름을 확인해 주세요: ' + p.id);
-    if (!TOPICS.includes(p.topic)) throw new Error(p.id + ': 주제를 확인해 주세요: ' + p.topic);
+    if (!TOPICS.some(t => t.name === p.topic)) throw new Error(p.id + ': 상황을 확인해 주세요: ' + p.topic);
     ids.add(p.id);
     if (!fs.existsSync(path.join(ROOT, 'library/share', p.id + '.png'))) console.warn('공유 그림이 없어요(node tools/make-library-share.js):', p.id);
   });

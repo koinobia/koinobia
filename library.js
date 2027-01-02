@@ -1,15 +1,14 @@
-// 라이브러리 쪽의 움직임이에요: 목록에서 주제 고르기, 성경 통독 계산(글 bible-year)
+// 라이브러리 쪽의 움직임이에요: 목록에서 상황 고르기, 성경 통독 계산(글 bible-year)
 (function () {
   var D = document, tp = D.getElementById('tp');
   if (tp) {
-    var cards = [].slice.call(D.querySelectorAll('#gd .cd'));
+    var cards = [].slice.call(D.querySelectorAll('.sit'));
     tp.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
       var c = b.textContent, all = c === '전체';
       [].forEach.call(tp.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       cards.forEach(function (a) { a.hidden = !all && a.getAttribute('data-c') !== c; });
-      D.getElementById('gd').classList.toggle('pick', !all);
     });
   }
 
