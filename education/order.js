@@ -1,4 +1,4 @@
-/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더, P 부모이고 재정, 결혼은 준비 중이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
+/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더, P 부모, M 재정이고 결혼은 준비 중이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
    받지 않거나 서버에 닿지 않으면 처음 적힌 '받지 않습니다' 글이 그대로 남아요. 10명보다 적으면 주제를 고르는 칸을 열어요 */
 (function () {
   'use strict';
@@ -28,7 +28,8 @@
   var KIND = {
     T: { who: '선생님', is: '선생님이', n: '예: 14', dept: '부서 이름 (선택)', eg: '예: 유초등부' },
     L: { who: '리더', is: '리더가', n: '예: 12', dept: '모임 이름 (선택)', eg: '예: 구역, 목장, 청년부' },
-    P: { who: '부모님', is: '부모님이', n: '예: 14', dept: '아이들의 나이나 모임 이름 (선택)', eg: '예: 초등부 부모 모임' }
+    P: { who: '부모님', is: '부모님이', n: '예: 14', dept: '아이들의 나이나 모임 이름 (선택)', eg: '예: 초등부 부모 모임' },
+    M: { who: '성도님', is: '성도님이', n: '예: 14', dept: '모임 이름 (선택)', eg: '예: 신혼부부 모임, 청년부' }
   };
   var C = window.RP_CONFIG, box = document.getElementById('ord'), MIN = 10; if (!C || !box) return;
   var form = box.querySelector('form'), msg = form.querySelector('.err'), send = form.querySelector('button'), S = {}, K = 'T';   // S: 분야마다 서버가 알려 준 것 {open, free}

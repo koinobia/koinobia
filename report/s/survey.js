@@ -41,9 +41,9 @@
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
 
-  // 세미나(교사, 리더, 부모)의 설문. 글로 적는 답이 없어 안내가 짧다. 물음에 신앙이 나오는 분야(부모)는 그것을 알리고 동의를 받는다
+  // 세미나(교사, 리더, 부모, 재정)의 설문. 글로 적는 답이 없어 안내가 짧다. 보기에 신앙(부모)이나 헌금(재정)이 나오는 분야는 그것을 알리고 동의를 받는다
   function seminar() {
-    var who = S.who || (S.kind === 'L' ? '리더' : '선생님'), name = S.field || (S.kind === 'L' ? '리더 세미나' : '교사 세미나'), faith = JSON.stringify(S.questions).indexOf('신앙') >= 0, yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
+    var who = S.who || (S.kind === 'L' ? '리더' : '선생님'), name = S.field || (S.kind === 'L' ? '리더 세미나' : '교사 세미나'), ask = JSON.stringify(S.questions), faith = ask.indexOf('헌금') >= 0 ? '헌금에 관한 보기가 있습니다' : ask.indexOf('신앙') >= 0 ? '집에서 신앙을 나누는 일에 관한 보기가 있습니다' : '', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, who + '께 여쭙니다'),
       el('p', {}, name + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + count() + '이고 ' + (S.questions.length > 5 ? '2~3분' : '1~2분') + ' 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       el('ul', { class: 'notes' },
@@ -51,7 +51,7 @@
         S.slip && el('li', {}, el('b', {}, '쪽지로 누구인지 찾지 않습니다'), '쪽지 번호는 한 번만 답하게 하려고 씁니다.'),
         el('li', {}, el('b', {}, '가장 많은 답에 맞추어 주제를 정합니다'), '자료를 만드는 코이노비아 담당자는 이름 없는 답을 한 줄씩 볼 수 있습니다.'),
         el('li', {}, el('b', {}, '답은 자료를 보내고 30일 뒤에 지웁니다'), TOTAL),
-        faith && el('li', {}, el('b', {}, '집에서 신앙을 나누는 일에 관한 보기가 있습니다'), '답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
+        faith && el('li', {}, el('b', {}, faith), (ask.indexOf('헌금') >= 0 ? '수입이나 빚, 헌금의 액수는 묻지 않습니다. ' : '') + '답하고 싶지 않으면 언제든 창을 닫으셔도 됩니다.')),
       el('p', { class: 'sub' }, el('a', { href: '../privacy/', target: '_blank', rel: 'noopener' }, '개인정보 처리방침 보기')),
       faith && el('label', { class: 'agree' }, yes, el('span', {}, '신앙에 관한 답을 위와 같이 처리하는 데 동의합니다.')),
       el('p', { class: 'err', role: 'alert' }),
