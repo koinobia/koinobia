@@ -281,17 +281,18 @@ section[id]{scroll-margin-top:20px}
 .faq details[open] summary::after{content:"−"}
 .faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .faq p{color:var(--sub);padding:0 0 24px}
-/* 대표 소개 */
+/* 대표와 매니저 소개 */
 .mkr{display:grid;grid-template-columns:150px auto;gap:36px;justify-content:center;align-items:start;margin:52px auto 0;text-align:left}
 .mkr h3{margin:0;font-size:1.2rem;letter-spacing:-.03em}
 .mkr p{margin:4px 0 0;color:var(--sub);font-size:16px}
 .mkr dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:22px 0 0;font-size:15px;line-height:1.8;word-break:keep-all}
 .mkr dt{font-weight:600}
 .mkr dd{margin:0;color:var(--sub)}
-.pho{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.pho{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;outline:1px solid rgba(20,28,79,.1);outline-offset:-1px}
 @media(max-width:799px){
   .mkr{grid-template-columns:1fr;gap:20px;margin-top:40px}
   .pho{width:120px}
+  .mkr .pho~.pho{margin-top:28px}
 }
 /* 앱 모션 */
 .pan{clip-path:inset(0 calc(var(--k,0)*7vw) round calc(var(--k,0)*56px))}
