@@ -9,7 +9,7 @@
       var c = b.textContent, all = c === '전체';
       [].forEach.call(tp.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       cards.forEach(function (a) { a.hidden = !all && a.getAttribute('data-c') !== c; });
-      D.getElementById('gd').classList.toggle('one', !all);
+      D.getElementById('gd').classList.toggle('pick', !all);
     });
   }
 
