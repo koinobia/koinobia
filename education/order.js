@@ -1,15 +1,17 @@
-/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더, P 부모, M 재정이고 결혼은 준비 중이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
+/* 코이노비아 교육 쪽(education/)의 분야 고르기와 의뢰 칸. 분야는 T 교사, L 리더, P 부모, M 재정, W 결혼이에요. 리포트의 order.js와 같은 방법으로 서버에 지금 의뢰를 받는지, 시범 기간이라 무료인지 물어봐요.
    받지 않거나 서버에 닿지 않으면 처음 적힌 '받지 않습니다' 글이 그대로 남아요. 10명보다 적으면 주제를 고르는 칸을 열어요 */
 (function () {
   'use strict';
   // ───── 분야 고르기: 누르면 그 분야의 주제와 견본을 보여 주고, 의뢰 칸의 분야도 맞춰요 ─────
   var tabs = [].slice.call(document.querySelectorAll('.fds [role=tab]')), onField = function () {};
+  // 결혼은 한 해 대신 네 주 동안 해요. data-w에 적어 둔 글로 바꾸고, 다른 분야를 고르면 처음 글로 돌려요
+  function words(k) { document.querySelectorAll('[data-w]').forEach(function (e) { if (e.dataset.y === undefined) e.dataset.y = e.textContent; e.textContent = k === 'W' ? e.dataset.w : e.dataset.y; }); }
   function field(k, focus) {
     tabs.forEach(function (t) {
       var on = t.dataset.k === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById('f-' + t.dataset.k).hidden = !on;
       if (on && focus) t.focus();
     });
-    onField(k);
+    words(k); onField(k);
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { field(t.dataset.k); });
@@ -29,7 +31,8 @@
     T: { who: '선생님', is: '선생님이', n: '예: 14', dept: '부서 이름 (선택)', eg: '예: 유초등부' },
     L: { who: '리더', is: '리더가', n: '예: 12', dept: '모임 이름 (선택)', eg: '예: 구역, 목장, 청년부' },
     P: { who: '부모님', is: '부모님이', n: '예: 14', dept: '아이들의 나이나 모임 이름 (선택)', eg: '예: 초등부 부모 모임' },
-    M: { who: '성도님', is: '성도님이', n: '예: 14', dept: '모임 이름 (선택)', eg: '예: 신혼부부 모임, 청년부' }
+    M: { who: '성도님', is: '성도님이', n: '예: 14', dept: '모임 이름 (선택)', eg: '예: 청년부, 남전도회' },
+    W: { who: '참가자', is: '참가자가', n: '부부마다 두 명으로 세어 주세요', dept: '모임 이름 (선택)', eg: '예: 결혼예비학교, 신혼부부 모임' }
   };
   var C = window.RP_CONFIG, box = document.getElementById('ord'), MIN = 10; if (!C || !box) return;
   var form = box.querySelector('form'), msg = form.querySelector('.err'), send = form.querySelector('button'), S = {}, K = 'T';   // S: 분야마다 서버가 알려 준 것 {open, free}
@@ -50,7 +53,7 @@
   function kind(k) {
     if (!KIND[k] || !S[k]) return;
     if (k !== K) form.querySelectorAll('[name=topic]').forEach(function (e) { e.checked = false; });
-    K = k; form.querySelector('[name=kind][value=' + k + ']').checked = true;
+    K = k; words(k); form.querySelector('[name=kind][value=' + k + ']').checked = true;
     var w = KIND[k]; form.querySelector('.n-l').textContent = w.who + ' 수'; form.querySelector('.d-l').textContent = w.dept; form.querySelector('.w-l').textContent = w.is;
     form.elements.n.placeholder = w.n; form.elements.dept.placeholder = w.eg;
     form.querySelectorAll('[data-of]').forEach(function (e) { e.hidden = e.dataset.of !== k; });

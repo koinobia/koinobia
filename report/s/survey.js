@@ -41,9 +41,9 @@
       el('button', { class: 'btn', type: 'button', onclick: function () { if (!yes.checked) { say('동의 칸을 눌러 주세요.'); return; } at = 0; draw(); } }, '시작하기'));
   }
 
-  // 세미나(교사, 리더, 부모, 재정)의 설문. 글로 적는 답이 없어 안내가 짧다. 보기에 신앙(부모)이나 헌금(재정)이 나오는 분야는 그것을 알리고 동의를 받는다
+  // 세미나(교사, 리더, 부모, 재정, 결혼)의 설문. 글로 적는 답이 없어 안내가 짧다. 보기에 신앙(부모)이나 헌금(재정)이 나오는 분야는 그것을 알리고 동의를 받는다
   function seminar() {
-    var who = S.who || (S.kind === 'L' ? '리더' : '선생님'), name = S.field || (S.kind === 'L' ? '리더 세미나' : '교사 세미나'), ask = JSON.stringify(S.questions), faith = ask.indexOf('헌금') >= 0 ? '헌금에 관한 보기가 있습니다' : ask.indexOf('신앙') >= 0 ? '집에서 신앙을 나누는 일에 관한 보기가 있습니다' : '', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
+    var who = S.who || (S.kind === 'L' ? '리더' : '선생님'), name = S.field || (S.kind === 'L' ? '리더 세미나' : '교사 세미나'), ask = JSON.stringify(S.questions), faith = ask.indexOf('헌금') >= 0 ? '헌금에 관한 보기가 있습니다' : ask.indexOf('신앙생활') >= 0 ? '함께 신앙생활 하는 일에 관한 보기가 있습니다' : ask.indexOf('신앙') >= 0 ? '집에서 신앙을 나누는 일에 관한 보기가 있습니다' : '', yes = el('input', { type: 'checkbox', onchange: function () { say(''); } });
     R.show(R.logo(), el('p', { class: 'eyebrow' }, S.church + ' ' + S.dept), el('h1', {}, who + '께 여쭙니다'),
       el('p', {}, name + '에서 무엇을 함께 배울지 정하려고 합니다. 물음은 ' + count() + '이고 ' + (S.questions.length > 5 ? '2~3분' : '1~2분') + ' 걸립니다. ' + R.day(S.close_on) + '까지 답할 수 있습니다.'),
       el('ul', { class: 'notes' },
