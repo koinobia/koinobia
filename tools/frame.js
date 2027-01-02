@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
-const V = '20270102u';
+const V = '20270102v';
 const MAIL = 'koinobia.admin@gmail.com';
 const MENU = [
   ['home', '홈', '/'], ['apps', '앱', '/apps/'], ['edu', '교육', '/education/'], ['report', '리포트', '/report/'], ['books', '책', '/books/'],
